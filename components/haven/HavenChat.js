@@ -1171,12 +1171,12 @@ export default function HavenChat() {
 
           const guestDraft = loadGuestChatDraft()
           if (guestDraftHasUserMessages(guestDraft) && !pendingReplyRef.current) {
-            await fetch('/api/chat/import-guest', {
+            const importRes = await fetch('/api/chat/import-guest', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ messages: guestDraft.messages }),
             }).catch(() => null)
-
+            const imported = importRes?.ok ? await importRes.json().catch(() => null) : null
             setMessages(guestDraft.messages)
             const modeId = guestDraft.chatModeId || guestDraft.pendingModeId
             if (modeId) {
@@ -1187,7 +1187,9 @@ export default function HavenChat() {
             setIsNewSession(false)
             setActiveSessionId(CURRENT_SESSION_ID)
             restoreLiveSessionFromMeta(loadLiveSessionMeta(), { history: guestDraft.messages })
-            clearGuestChatDraft()
+            if (imported?.ok) {
+              clearGuestChatDraft()
+            }
             setHistoryLoading(false)
             return
           }

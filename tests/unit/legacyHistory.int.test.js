@@ -21,6 +21,7 @@ const {
 } = require('../../lib/parle/conversations')
 const { authorizeConversationSend } = require('../../lib/parle/conversationSendPolicy')
 const { wrapUserLegacyTimeline, legacyRowFingerprint } = require('../../lib/parle/legacyWrapCopy')
+const { wrapAfterFreeze } = require('../helpers/frozenWrap')
 const { decodeLegacyCursor } = require('../../lib/parle/legacyCursor')
 
 const { CURRENT_REHEARSAL_BRANCH: REHEARSAL_BRANCH } = require('../../scripts/rehearsalEnv')
@@ -89,7 +90,7 @@ test('V2-D.3 wrap pagination, isolation, and read-only enforcement', async (t) =
     ],
   )
   const before = await legacyRowFingerprint(owner)
-  await wrapUserLegacyTimeline(owner, { writesQuiesced: true })
+  await wrapAfterFreeze(owner)
 
   const total = 220
   const wrapRow = await db.query(

@@ -1,6 +1,7 @@
+import { persistGuestImportToV2, planGuestImport } from '../../../lib/parle/guestImport'
 import { insertChatMessage, listChatMessages } from '../../../lib/chatMemoryDb'
-import { planGuestImport } from '../../../lib/parle/guestImport'
 import { runApiPipeline, handleApiError } from '../../../lib/security/pipeline'
+import { v2WritesAllowed } from '../../../lib/parle/v2Rollout'
 import { assertLegacyWritesAdmitted } from '../../../lib/parle/legacyWriteBarrier'
 
 export default async function handler(req, res) {
@@ -10,6 +11,11 @@ export default async function handler(req, res) {
   if (guard.handled) return
 
   try {
+    if (await v2WritesAllowed()) {
+      const result = await persistGuestImportToV2(guard.payload.id, req.body?.messages)
+      return res.status(200).json(result)
+    }
+
     await assertLegacyWritesAdmitted()
     const existing = await listChatMessages(guard.payload.id, { limit: 1, order: 'ASC' })
     const plan = planGuestImport(existing.length, req.body?.messages)

@@ -45,6 +45,7 @@ async function main() {
   if (!process.env.DATABASE_URL) {
     throw new Error('DATABASE_URL missing; run via scripts/run-with-rehearsal.js')
   }
+  await require('../lib/parle/v2Rollout').setV2Rollout({ writes: true, ui: true, reason: 'rehearsal-v2-gate' })
 
   const child = spawn(
     process.execPath,

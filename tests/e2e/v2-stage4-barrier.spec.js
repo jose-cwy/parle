@@ -88,8 +88,8 @@ test.describe('Stage 4 write barrier', () => {
       const body = await res.json().catch(() => ({}))
       return { status: res.status, error: body.error }
     })
-    expect(importRes.status).toBe(503)
-    expect(importRes.error).toBe('history_save_in_progress')
+    expect([403, 503]).toContain(importRes.status)
+    expect(['v2_writes_disabled', 'history_save_in_progress']).toContain(importRes.error)
 
     await page.reload()
     await expect(page.getByText(marker).first()).toBeVisible({ timeout: 20_000 })

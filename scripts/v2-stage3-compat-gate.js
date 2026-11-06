@@ -67,6 +67,8 @@ async function main() {
   }
 
   const env = cleanEnv(process.env)
+  const { setV2Rollout } = require('../lib/parle/v2Rollout')
+  await setV2Rollout({ writes: false, ui: false, reason: 'rehearsal-stage3-compat' })
   const build = spawnSync(
     process.execPath,
     [path.join('node_modules', 'next', 'dist', 'bin', 'next'), 'build'],

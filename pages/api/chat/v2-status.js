@@ -1,0 +1,29 @@
+const { runApiPipeline, handleApiError } = require('../../../lib/security/pipeline')
+const { readV2Rollout } = require('../../../lib/parle/v2Rollout')
+const { readLegacyWriteStatus } = require('../../../lib/parle/legacyWriteBarrier')
+
+async function handler(req, res) {
+  if (req.method !== 'GET') return res.status(405).end()
+  const guard = await runApiPipeline(req, res)
+  if (guard.handled) return
+
+  try {
+    const rollout = await readV2Rollout()
+    const barrier = await readLegacyWriteStatus()
+    return res.status(200).json({
+      ui: rollout.ui === true,
+      writes: rollout.writes === true,
+      writesFlag: rollout.writesFlag === true,
+      controlPresent: rollout.controlPresent === true,
+      partial: rollout.partial === true,
+      historyReady: rollout.historyReady === true,
+      frozen: barrier.frozen === true,
+      writableLegacy: barrier.writable === true,
+    })
+  } catch (error) {
+    return handleApiError(res, error, 'v2_status')
+  }
+}
+
+module.exports = handler
+module.exports.default = handler

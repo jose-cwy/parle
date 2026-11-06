@@ -64,6 +64,11 @@ const PRIMARY_FOLLOW_ON = Object.freeze({
     cli: '--execute-primary-0012',
     checksum: 'aeee1ddcc6cfe0e51f2750733a156f210af2503b12cef3b0807c3ef550ab056b',
   },
+  '0013_parle_v2_rollout.sql': {
+    flag: 'executePrimary0013',
+    cli: '--execute-primary-0013',
+    checksum: 'bfaa4993e60c2ce1756fda3462ac815fc4766d36fb07cfc879baa532bed43f68',
+  },
 })
 
 function parseArgs(argv, env = process.env) {
@@ -349,6 +354,17 @@ function assertAuthorizedPrimaryFollowOn(args, migrations = []) {
       throw new Error('Refusing 0012: must not rewrite chat_memory rows')
     }
   }
+  if (spec.file === '0013_parle_v2_rollout.sql') {
+    if (!/CREATE TABLE IF NOT EXISTS parle_v2_rollout/i.test(executable)) {
+      throw new Error('Refusing 0013: expected parle_v2_rollout')
+    }
+    if (!/enabled BOOLEAN NOT NULL DEFAULT FALSE/i.test(executable)) {
+      throw new Error('Refusing 0013: expected disabled default')
+    }
+    if (/\bchat_memory\b/i.test(executable)) {
+      throw new Error('Refusing 0013: must not touch chat_memory')
+    }
+  }
   if (args.rehearsePrimaryAuthorization) {
     if (args.intendedPrimaryBranch !== PRIMARY_BRANCH_ID) {
       throw new Error(`Rehearsal must name intended primary ${PRIMARY_BRANCH_ID}`)
@@ -446,7 +462,7 @@ function assertSafeIdentity(identity, args) {
     if (args.identityOnly) return
     if (!executeFlag) {
       throw new Error(
-        'Primary execution is disabled until an explicit --execute-primary-0003 through --execute-primary-0012 approval' +
+        'Primary execution is disabled until an explicit --execute-primary-0003 through --execute-primary-0013 approval' +
           (args.authorizePrimaryAdditive
             ? ' (--authorize-primary-additive is assembled but not executable)'
             : ''),

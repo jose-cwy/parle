@@ -13,7 +13,7 @@ if (process.env.REHEARSAL_DATABASE_URL) {
 const db = require('../lib/db')
 const { encrypt } = require('../lib/security/encryption')
 const { insertChatMessage } = require('../lib/chatMemoryDb')
-const { wrapUserLegacyTimeline } = require('../lib/parle/legacyWrapCopy')
+const { wrapAfterFreeze } = require('../tests/helpers/frozenWrap')
 const { createConversation, archiveConversation } = require('../lib/parle/conversations')
 
 const EMAIL = 'testuser_d4@parle.test'
@@ -61,7 +61,7 @@ async function main() {
       )
     }
   }
-  const wrap = await wrapUserLegacyTimeline(userId, { writesQuiesced: true, batchSize: 40 })
+  const wrap = await wrapAfterFreeze(userId, { batchSize: 40 })
 
   const existingLive = await db.query(
     `SELECT c.id

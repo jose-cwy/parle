@@ -619,7 +619,11 @@ test('0011 and 0012 primary execute flags stay refused by default', () => {
   const migrations = loadMigrations(path.join(__dirname, '../../database/migrations'))
   const identity = { project_id: EXPECTED_PROJECT_ID, branch_id: PRIMARY_BRANCH_ID }
   const migrateSrc = fs.readFileSync(path.join(__dirname, '../../scripts/migrate.js'), 'utf8')
-  for (const file of ['0011_legacy_write_barrier.sql', '0012_chat_memory_write_guard.sql']) {
+  for (const file of [
+    '0011_legacy_write_barrier.sql',
+    '0012_chat_memory_write_guard.sql',
+    '0013_parle_v2_rollout.sql',
+  ]) {
     const spec = PRIMARY_FOLLOW_ON[file]
     const onDisk = migrations.find((row) => row.version === file)
     assert.ok(spec, file)
@@ -650,6 +654,10 @@ test('0011 and 0012 primary execute flags stay refused by default', () => {
   assert.equal(
     PRIMARY_FOLLOW_ON['0012_chat_memory_write_guard.sql'].checksum,
     'aeee1ddcc6cfe0e51f2750733a156f210af2503b12cef3b0807c3ef550ab056b',
+  )
+  assert.equal(
+    PRIMARY_FOLLOW_ON['0013_parle_v2_rollout.sql'].checksum,
+    'bfaa4993e60c2ce1756fda3462ac815fc4766d36fb07cfc879baa532bed43f68',
   )
   const eleven = PRIMARY_FOLLOW_ON['0011_legacy_write_barrier.sql']
   const assembled11 = parseArgs(

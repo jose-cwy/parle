@@ -133,7 +133,8 @@ test('V2-F generation control live, read_only, sticky failure, concurrency, in-f
   const admin = await createSynthUser('admin', adminEmail)
   const live = await createConversation(owner.id, { modeId: 'cross' })
   await insertMemory(owner.id, 'v2f-legacy-row', new Date(Date.UTC(2024, 5, 1)))
-  const wrap = await wrapUserLegacyTimeline(owner.id, { writesQuiesced: true, batchSize: 40 })
+  const { wrapAfterFreeze } = require('../helpers/frozenWrap')
+  const wrap = await wrapAfterFreeze(owner.id, { batchSize: 40 })
 
   let lastRevision = 0
   try {

@@ -148,31 +148,39 @@ body.body--app .haven-shell--no-rail:has(.parle-chat-layout) .haven-shell__conte
   padding: 1.1rem 0.85rem 0.75rem;
 }
 
-.parle-chat-sidebar__history {
+.parle-chat-sidebar__scroll {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 0.35rem 0.5rem 0.75rem;
+  display: flex;
+  flex-direction: column;
   scrollbar-width: thin;
   scrollbar-color: rgba(61, 53, 48, 0.28) rgba(61, 53, 48, 0.06);
 }
 
-.parle-chat-sidebar__history::-webkit-scrollbar {
+.parle-chat-sidebar__history {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: visible;
+  padding: 0.35rem 0.5rem 0.75rem;
+}
+
+.parle-chat-sidebar__scroll::-webkit-scrollbar {
   width: 7px;
 }
 
-.parle-chat-sidebar__history::-webkit-scrollbar-track {
+.parle-chat-sidebar__scroll::-webkit-scrollbar-track {
   background: rgba(61, 53, 48, 0.05);
   border-radius: 999px;
   margin: 4px 0;
 }
 
-.parle-chat-sidebar__history::-webkit-scrollbar-thumb {
+.parle-chat-sidebar__scroll::-webkit-scrollbar-thumb {
   background: rgba(61, 53, 48, 0.24);
   border-radius: 999px;
 }
 
-.parle-chat-sidebar__history::-webkit-scrollbar-thumb:hover {
+.parle-chat-sidebar__scroll::-webkit-scrollbar-thumb:hover {
   background: rgba(61, 53, 48, 0.36);
 }
 
@@ -214,6 +222,11 @@ body.body--app .haven-shell--no-rail:has(.parle-chat-layout) .haven-shell__conte
   cursor: pointer;
   pointer-events: none;
   transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.parle-chat-sidebar__restore.parle-chat-sidebar__session-action {
+  pointer-events: auto;
+  opacity: 1;
 }
 
 .group:hover .parle-chat-sidebar__session-action,
@@ -408,13 +421,13 @@ body.body--app .haven-shell--no-rail:has(.parle-chat-layout) .haven-shell__conte
   .parle-chat-sidebar {
     position: fixed;
     top: 0;
-    left: 0;
+    left: -100%;
     bottom: 0;
     width: min(260px, 86vw);
     max-width: min(260px, 86vw);
     z-index: 56;
-    transform: translateX(-100%);
-    transition: transform 0.22s ease;
+    transform: none;
+    transition: left 0.22s ease;
     box-shadow: 4px 0 24px rgba(61, 53, 48, 0.12);
     pointer-events: auto;
     padding-top: env(safe-area-inset-top, 0px);
@@ -425,7 +438,7 @@ body.body--app .haven-shell--no-rail:has(.parle-chat-layout) .haven-shell__conte
   }
 
   .parle-chat-sidebar--open {
-    transform: translateX(0);
+    left: 0;
   }
 
   .parle-chat-sidebar__footer {
@@ -1765,13 +1778,15 @@ body.body--app .haven-shell--no-rail:has(.parle-chat-layout) .haven-shell__conte
 }
 
 .parle-onboarding--open {
-  pointer-events: auto;
   visibility: visible;
 }
 
 .parle-onboarding__backdrop {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: calc(var(--parle-mobile-nav-inset, 0px) + 5.75rem);
   border: 0;
   padding: 0;
   margin: 0;
@@ -1779,6 +1794,13 @@ body.body--app .haven-shell--no-rail:has(.parle-chat-layout) .haven-shell__conte
   opacity: 0;
   transition: opacity 250ms ease-out;
   cursor: default;
+  pointer-events: none;
+}
+
+.parle-onboarding--open .parle-onboarding__sheet,
+.parle-onboarding--open .parle-onboarding__skip,
+.parle-onboarding--open .parle-onboarding__backdrop {
+  pointer-events: auto;
 }
 
 .parle-onboarding--open .parle-onboarding__backdrop {

@@ -129,10 +129,11 @@ test('V2-D.4 recovery reads, isolation, wrap idempotency, and revision stale', a
         i % 2 === 0 ? 'user' : 'assistant',
       )
     }
-    const firstWrap = await wrapUserLegacyTimeline(owner, { writesQuiesced: true, batchSize: 40 })
+    const { wrapAfterFreeze } = require('../helpers/frozenWrap')
+    const firstWrap = await wrapAfterFreeze(owner, { batchSize: 40 })
     assert.equal(firstWrap.state, 'migrated')
     assert.equal(firstWrap.unmappedCount, 0)
-    const again = await wrapUserLegacyTimeline(owner, { writesQuiesced: true, batchSize: 40 })
+    const again = await wrapAfterFreeze(owner, { batchSize: 40 })
     assert.equal(again.mappedCount, firstWrap.mappedCount)
     assert.equal(again.extraDestCount, 0)
 
@@ -216,7 +217,7 @@ test('V2-D.4 recovery reads, isolation, wrap idempotency, and revision stale', a
     for (let i = 55; i < 58; i += 1) {
       await insertMemory(owner, `d4-catchup-${i}`, new Date(Date.UTC(2024, 4, 3, 0, 1, i)))
     }
-    const catchUp = await wrapUserLegacyTimeline(owner, { writesQuiesced: true, batchSize: 40 })
+    const catchUp = await wrapAfterFreeze(owner, { batchSize: 40 })
     assert.equal(catchUp.unmappedCount, 0)
     const reconcile = await reconcileUserLegacyWrap(owner)
     assert.equal(reconcile.unmappedCount, 0)

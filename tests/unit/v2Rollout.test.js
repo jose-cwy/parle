@@ -4,9 +4,71 @@ const {
   isV2WriteFlagOn,
   isV2SurfaceEnabled,
   v2WritesAllowed,
+  v2UiAllowed,
+  readV2Rollout,
   PRIMARY_BRANCH_ID,
   REHEARSAL_BRANCH_ID,
 } = require('../../lib/parle/v2Rollout')
+const { EXPECTED_PROJECT_ID } = require('../../scripts/rehearsalEnv')
+
+function mockQuery({
+  branchId,
+  projectId = EXPECTED_PROJECT_ID,
+  writes = false,
+  ui = false,
+  missing = false,
+  fail = false,
+} = {}) {
+  return async (sql) => {
+    if (fail) throw new Error('db down')
+    const text = String(sql)
+    if (text.includes('neon.project_id')) {
+      return { rows: [{ project_id: projectId, branch_id: branchId }] }
+    }
+    if (text.includes('to_regclass')) {
+      return { rows: [{ name: missing ? null : 'parle_v2_rollout' }] }
+    }
+    if (text.includes('FROM parle_v2_rollout')) {
+      if (missing) return { rows: [] }
+      const enabled = text.includes("'writes'") || false
+      return { rows: [{ enabled: writes }] }
+    }
+    return { rows: [] }
+  }
+}
+
+function mockQueryKeyed({
+  branchId,
+  projectId = EXPECTED_PROJECT_ID,
+  writes = false,
+  ui = false,
+  missing = false,
+  historyReady = true,
+} = {}) {
+  return async (sql, params) => {
+    const text = String(sql)
+    if (text.includes('neon.project_id')) {
+      return { rows: [{ project_id: projectId, branch_id: branchId }] }
+    }
+    if (text.includes('to_regclass')) {
+      if (text.includes('parle_v2_rollout')) {
+        return { rows: [{ name: missing ? null : 'parle_v2_rollout' }] }
+      }
+      if (text.includes('chat_memory')) return { rows: [{ name: 'chat_memory' }] }
+      if (text.includes('user_chat_migration')) return { rows: [{ name: 'user_chat_migration' }] }
+      return { rows: [{ name: missing ? null : 'parle_v2_rollout' }] }
+    }
+    if (text.includes('FROM parle_v2_rollout')) {
+      if (missing) return { rows: [] }
+      const key = params?.[0]
+      return { rows: [{ enabled: key === 'writes' ? writes : ui }] }
+    }
+    if (text.includes('AS ready')) {
+      return { rows: [{ ready: historyReady }] }
+    }
+    return { rows: [] }
+  }
+}
 
 test('V2 writes and surface default off and are distinct from generation recovery', () => {
   assert.equal(isV2WriteFlagOn({}), false)
@@ -16,36 +78,159 @@ test('V2 writes and surface default off and are distinct from generation recover
   assert.equal(isV2WriteFlagOn({ PARLE_V2_OPS_CONTROL: '1', PARLE_V2_RECOVERY: '1' }), false)
 })
 
-test('V2 writes stay disabled without the flag even on rehearsal', async () => {
+test('client surface flag never authorizes writes', async () => {
   const allowed = await v2WritesAllowed({
-    env: {},
-    query: async () => ({ rows: [{ branch_id: REHEARSAL_BRANCH_ID }] }),
+    env: { NEXT_PUBLIC_PARLE_V2_SURFACE: '1' },
+    query: mockQueryKeyed({ branchId: PRIMARY_BRANCH_ID, writes: true, ui: true }),
   })
   assert.equal(allowed, false)
 })
 
-test('V2 writes never enable on primary even with the flag', async () => {
+test('missing rollout table fails closed even with env flag', async () => {
   const allowed = await v2WritesAllowed({
     env: { PARLE_V2_WRITES: '1' },
-    query: async () => ({ rows: [{ branch_id: PRIMARY_BRANCH_ID }] }),
+    query: mockQueryKeyed({ branchId: REHEARSAL_BRANCH_ID, missing: true }),
   })
   assert.equal(allowed, false)
 })
 
-test('V2 writes enable only with the flag on the rehearsal branch', async () => {
-  const allowed = await v2WritesAllowed({
-    env: { PARLE_V2_WRITES: '1' },
-    query: async () => ({ rows: [{ branch_id: REHEARSAL_BRANCH_ID }] }),
-  })
-  assert.equal(allowed, true)
+test('primary stays off unless env and database writes are both on', async () => {
+  assert.equal(
+    await v2WritesAllowed({
+      env: { PARLE_V2_WRITES: '1' },
+      query: mockQueryKeyed({ branchId: PRIMARY_BRANCH_ID, writes: false }),
+    }),
+    false,
+  )
+  assert.equal(
+    await v2WritesAllowed({
+      env: { PARLE_V2_WRITES: '1' },
+      query: mockQueryKeyed({ branchId: PRIMARY_BRANCH_ID, writes: true }),
+    }),
+    true,
+  )
 })
 
-test('V2 writes fail closed if branch identity cannot be read', async () => {
-  const allowed = await v2WritesAllowed({
+test('rehearsal still requires env plus database writes', async () => {
+  assert.equal(
+    await v2WritesAllowed({
+      env: { PARLE_V2_WRITES: '1' },
+      query: mockQueryKeyed({ branchId: REHEARSAL_BRANCH_ID, writes: false }),
+    }),
+    false,
+  )
+  assert.equal(
+    await v2WritesAllowed({
+      env: { PARLE_V2_WRITES: '1' },
+      query: mockQueryKeyed({ branchId: REHEARSAL_BRANCH_ID, writes: true }),
+    }),
+    true,
+  )
+})
+
+test('UI eligibility is server/db authoritative and ignores NEXT_PUBLIC', async () => {
+  assert.equal(
+    await v2UiAllowed({
+      query: mockQueryKeyed({ branchId: REHEARSAL_BRANCH_ID, ui: false }),
+    }),
+    false,
+  )
+  assert.equal(
+    await v2UiAllowed({
+      query: mockQueryKeyed({ branchId: REHEARSAL_BRANCH_ID, ui: true }),
+    }),
+    true,
+  )
+})
+
+test('primary UI cannot become a usable cutover when writes are off or wraps are incomplete', async () => {
+  assert.equal(
+    await v2UiAllowed({
+      env: { PARLE_V2_WRITES: '1' },
+      query: mockQueryKeyed({
+        branchId: PRIMARY_BRANCH_ID,
+        writes: false,
+        ui: true,
+        historyReady: true,
+      }),
+    }),
+    false,
+  )
+  assert.equal(
+    await v2UiAllowed({
+      env: {},
+      query: mockQueryKeyed({
+        branchId: PRIMARY_BRANCH_ID,
+        writes: true,
+        ui: true,
+        historyReady: true,
+      }),
+    }),
+    false,
+  )
+  assert.equal(
+    await v2UiAllowed({
+      env: { PARLE_V2_WRITES: '1' },
+      query: mockQueryKeyed({
+        branchId: PRIMARY_BRANCH_ID,
+        writes: true,
+        ui: true,
+        historyReady: false,
+      }),
+    }),
+    false,
+  )
+  assert.equal(
+    await v2UiAllowed({
+      env: { PARLE_V2_WRITES: '1' },
+      query: mockQueryKeyed({
+        branchId: PRIMARY_BRANCH_ID,
+        writes: true,
+        ui: true,
+        historyReady: true,
+      }),
+    }),
+    true,
+  )
+  const partial = await readV2Rollout({
     env: { PARLE_V2_WRITES: '1' },
-    query: async () => {
-      throw new Error('db down')
-    },
+    query: mockQueryKeyed({
+      branchId: PRIMARY_BRANCH_ID,
+      writes: true,
+      ui: true,
+      historyReady: false,
+    }),
   })
-  assert.equal(allowed, false)
+  assert.equal(partial.writes, true)
+  assert.equal(partial.ui, false)
+  assert.equal(partial.historyReady, false)
+  assert.equal(partial.partial, true)
+})
+
+test('wrong project and unreadable identity fail closed', async () => {
+  assert.equal(
+    await v2WritesAllowed({
+      env: { PARLE_V2_WRITES: '1' },
+      query: mockQueryKeyed({
+        branchId: PRIMARY_BRANCH_ID,
+        projectId: 'other-project',
+        writes: true,
+      }),
+    }),
+    false,
+  )
+  assert.equal(
+    await v2WritesAllowed({
+      env: { PARLE_V2_WRITES: '1' },
+      query: mockQueryKeyed({ branchId: REHEARSAL_BRANCH_ID, writes: true, missing: false }),
+    }).then(async () =>
+      v2WritesAllowed({
+        env: { PARLE_V2_WRITES: '1' },
+        query: async () => {
+          throw new Error('db down')
+        },
+      }),
+    ),
+    false,
+  )
 })

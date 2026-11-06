@@ -44,6 +44,7 @@ function waitForServer(child, timeoutMs = 90_000) {
 
 async function main() {
   if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL missing')
+  await require('../lib/parle/v2Rollout').setV2Rollout({ writes: true, ui: true, reason: 'rehearsal-v2-gate' })
   const seed = spawnSync(process.execPath, ['scripts/seed-test-users.js'], {
     cwd: path.join(__dirname, '..'),
     env: process.env,

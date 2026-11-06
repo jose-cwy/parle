@@ -13,7 +13,7 @@ if (process.env.REHEARSAL_DATABASE_URL) {
 
 const db = require('../lib/db')
 const { insertChatMessage } = require('../lib/chatMemoryDb')
-const { wrapUserLegacyTimeline } = require('../lib/parle/legacyWrapCopy')
+const { wrapAfterFreeze } = require('../tests/helpers/frozenWrap')
 
 const EMAIL = 'testuser_legacy@parle.test'
 const PASSWORD = 'TestPassword123!'
@@ -57,7 +57,7 @@ async function main() {
       )
     }
   }
-  const result = await wrapUserLegacyTimeline(userId, { writesQuiesced: true, batchSize: 40 })
+  const result = await wrapAfterFreeze(userId, { batchSize: 40 })
   process.stdout.write(
     JSON.stringify({
       email: EMAIL,

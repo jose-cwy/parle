@@ -19,6 +19,7 @@ import {
   getModeShortLabel,
   MODE_PILL_ORDER,
 } from '../../lib/parle/modes'
+import { loadUnsentDraft, saveUnsentDraft, clearUnsentDraft } from '../../lib/parle/unsentDraft'
 
 const IMAGE_CONSENT_KEY = 'parle.image.consent.v1'
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024
@@ -48,12 +49,20 @@ export function ChatComposerProvider({ children, restore, onOccupied, draftRef }
   const restoreKeyRef = useRef(null)
 
   useEffect(() => {
+    const saved = loadUnsentDraft()
+    if (!saved) return
+    setDraftState((prev) => prev || saved)
+    if (draftRef && !draftRef.current) draftRef.current = saved
+  }, [draftRef])
+
+  useEffect(() => {
     if (!restore || restore.key == null) return
     if (restoreKeyRef.current === restore.key) return
     restoreKeyRef.current = restore.key
     const next = String(restore.text || '')
     setDraftState(next)
     if (draftRef) draftRef.current = next
+    saveUnsentDraft(next)
   }, [restore, draftRef])
 
   const setDraft = useCallback(
@@ -61,6 +70,7 @@ export function ChatComposerProvider({ children, restore, onOccupied, draftRef }
       setDraftState((prev) => {
         const next = typeof value === 'function' ? value(prev) : value
         if (draftRef) draftRef.current = String(next || '')
+        saveUnsentDraft(next)
         return next
       })
       onOccupied?.()
@@ -71,6 +81,7 @@ export function ChatComposerProvider({ children, restore, onOccupied, draftRef }
   const clearDraft = useCallback(() => {
     setDraftState('')
     if (draftRef) draftRef.current = ''
+    clearUnsentDraft()
   }, [draftRef])
 
   const value = useMemo(

@@ -58,6 +58,7 @@ function warmup(pathName) {
 
 async function main() {
   if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL missing')
+  await require('../lib/parle/v2Rollout').setV2Rollout({ writes: true, ui: true, reason: 'rehearsal-v2-gate' })
   const cwd = path.join(__dirname, '..')
   for (const script of [
     'scripts/seed-test-users.js',

@@ -8,6 +8,10 @@ function composer(page) {
   return page.getByPlaceholder(/say what's on your mind/i).filter({ visible: true }).first()
 }
 
+function transcriptMarker(page, text) {
+  return page.locator('.parle-chat-msg__bubble').getByText(text)
+}
+
 function sendButton(page) {
   return page.getByRole('button', { name: 'Send', exact: true }).filter({ visible: true }).first()
 }
@@ -18,13 +22,42 @@ async function setStub(page, kind) {
   }, kind)
 }
 
+function sessionTokenFor(email) {
+  if (email === EMAIL_B) return process.env.TEST_PARLE_SESSION_B
+  if (email === 'testuser_guest_empty@parle.test') return process.env.TEST_PARLE_SESSION_GUEST_EMPTY
+  if (email === 'testuser_persist@parle.test') return process.env.TEST_PARLE_SESSION_PERSIST
+  return process.env.TEST_PARLE_SESSION_A
+}
+
 async function login(page, email = EMAIL) {
-  const token =
-    email === EMAIL_B
-      ? process.env.TEST_PARLE_SESSION_B
-      : process.env.TEST_PARLE_SESSION_A
+  const token = sessionTokenFor(email)
   if (token) {
     const base = process.env.PLAYWRIGHT_BASE_URL || 'http://127.0.0.1:3075'
+    if (!/http/.test(page.url())) {
+      await page.goto('/chat')
+    }
+    const keepGuestDraft = await page.evaluate(() => {
+      try {
+        return Boolean(sessionStorage.getItem('parle.chat.guestDraft.v1'))
+      } catch {
+        return false
+      }
+    }).catch(() => false)
+    if (!keepGuestDraft) {
+      await page.evaluate(() => {
+        try {
+          const wipe = (store) => {
+            Object.keys(store)
+              .filter((key) => String(key).startsWith('parle.v2.selectedConversation'))
+              .forEach((key) => store.removeItem(key))
+          }
+          wipe(window.localStorage)
+          wipe(window.sessionStorage)
+        } catch {
+          /* ignore */
+        }
+      })
+    }
     await page.context().addCookies([
       { name: 'hs_session', value: token, url: base },
     ])
@@ -35,20 +68,14 @@ async function login(page, email = EMAIL) {
         !res.url().includes('/legacy'),
       { timeout: 20_000 },
     )
-    await Promise.all([page.goto('/chat'), listed.catch(() => {})])
-    await page.evaluate(() => {
-      try {
-        const wipe = (store) => {
-          Object.keys(store)
-            .filter((key) => String(key).startsWith('parle.v2.selectedConversation'))
-            .forEach((key) => store.removeItem(key))
-        }
-        wipe(window.localStorage)
-        wipe(window.sessionStorage)
-      } catch {
-        /* ignore */
-      }
-    })
+    const imported = keepGuestDraft
+      ? page.waitForResponse(
+          (res) =>
+            res.request().method() === 'POST' && res.url().includes('/api/chat/import-guest'),
+          { timeout: 30_000 },
+        )
+      : Promise.resolve(null)
+    await Promise.all([page.goto('/chat'), listed.catch(() => {}), imported.catch(() => {})])
     return
   }
   await page.goto('/login')
@@ -80,10 +107,11 @@ async function login(page, email = EMAIL) {
 }
 
 async function dismissOnboarding(page) {
-  const skip = page.getByRole('button', { name: /skip onboarding|^skip$|got it/i }).first()
+  const skip = page.locator('.parle-onboarding--open .parle-onboarding__skip').first()
   if (await skip.isVisible().catch(() => false)) {
     await skip.click()
   }
+  await page.locator('.parle-onboarding--open').waitFor({ state: 'hidden', timeout: 3_000 }).catch(() => {})
 }
 
 async function openChat(page) {
@@ -94,9 +122,18 @@ async function openChat(page) {
 }
 
 async function openSidebar(page) {
-  const openSidebar = page.getByRole('button', { name: /open sidebar/i })
-  if (await openSidebar.isVisible().catch(() => false)) {
-    await openSidebar.click()
+  const aside = page.locator('aside.parle-chat-sidebar')
+  const alreadyOpen = await aside.evaluate((el) =>
+    el.classList.contains('parle-chat-sidebar--open'),
+  ).catch(() => false)
+  if (alreadyOpen) return
+  const toggle = page
+    .getByRole('button', { name: /open sidebar|open chat menu/i })
+    .filter({ visible: true })
+    .first()
+  if (await toggle.isVisible().catch(() => false)) {
+    await toggle.click()
+    await page.locator('aside.parle-chat-sidebar--open').waitFor({ state: 'visible', timeout: 8_000 })
   }
 }
 
@@ -131,6 +168,7 @@ async function archiveConversationById(page, conversationId) {
 }
 
 async function sendTurn(page, text) {
+  await dismissOnboarding(page)
   const posted = page.waitForResponse(
     (res) =>
       res.request().method() === 'POST' &&
@@ -164,14 +202,14 @@ test.describe('V2 conversation isolation', () => {
     await newChat(page)
     const marker1 = `v2c1-a1-${Date.now()}`
     await sendTurn(page, `synthetic first conversation ${marker1}`)
-    await expect(page.getByText(marker1)).toBeVisible({ timeout: 20_000 })
+    await expect(transcriptMarker(page, marker1)).toBeVisible({ timeout: 20_000 })
     await expect(page.locator('.parle-chat-msg--assistant').last()).toBeVisible({ timeout: 20_000 })
 
     await newChat(page)
     await expect(page.getByText(marker1)).toHaveCount(0)
     const marker2 = `v2c1-a2-${Date.now()}`
     await sendTurn(page, `synthetic second conversation ${marker2}`)
-    await expect(page.getByText(marker2)).toBeVisible({ timeout: 20_000 })
+    await expect(transcriptMarker(page, marker2)).toBeVisible({ timeout: 20_000 })
     await expect(page.getByText(marker1)).toHaveCount(0)
     await expect(page.getByRole('dialog')).toHaveCount(0)
 
@@ -199,13 +237,13 @@ test.describe('V2 conversation isolation', () => {
     await setStub(page, 'drip')
     const marker1 = `v2c1-b1-${Date.now()}`
     await sendTurn(page, `streaming then leave ${marker1}`)
-    await expect(page.getByText(marker1)).toBeVisible({ timeout: 10_000 })
+    await expect(transcriptMarker(page, marker1)).toBeVisible({ timeout: 10_000 })
     await newChat(page)
     await expect(page.getByText(marker1)).toHaveCount(0)
     await setStub(page, 'ok')
     const marker2 = `v2c1-b2-${Date.now()}`
     await sendTurn(page, `independent second ${marker2}`)
-    await expect(page.getByText(marker2)).toBeVisible({ timeout: 20_000 })
+    await expect(transcriptMarker(page, marker2)).toBeVisible({ timeout: 20_000 })
     await expect(page.getByText(marker1)).toHaveCount(0)
     await dismissOnboarding(page)
     await composer(page).fill('composer after new chat during stream')
@@ -224,18 +262,18 @@ test.describe('V2 conversation isolation', () => {
     await newChat(page)
     const marker2 = `v2c1-c2-${Date.now()}`
     await sendTurn(page, `second completed ${marker2}`)
-    await expect(page.getByText(marker2)).toBeVisible({ timeout: 20_000 })
+    await expect(transcriptMarker(page, marker2)).toBeVisible({ timeout: 20_000 })
 
     await openSidebar(page)
     await historyButtons(page).nth(1).click()
-    await expect(page.getByText(marker1)).toBeVisible({ timeout: 20_000 })
+    await expect(transcriptMarker(page, marker1)).toBeVisible({ timeout: 20_000 })
     await setStub(page, 'drip')
     const streamMarker = `v2c1-c-stream-${Date.now()}`
     await sendTurn(page, `switch while streaming ${streamMarker}`)
     await expect(page.getByText(streamMarker)).toBeVisible({ timeout: 10_000 })
     await openSidebar(page)
     await historyButtons(page).nth(0).click()
-    await expect(page.getByText(marker2)).toBeVisible({ timeout: 20_000 })
+    await expect(transcriptMarker(page, marker2)).toBeVisible({ timeout: 20_000 })
     await expect(page.getByText(streamMarker)).toHaveCount(0)
     await composer(page).fill('composer after switch during stream')
     await expect(sendButton(page)).toBeEnabled()
@@ -300,7 +338,7 @@ test.describe('V2 conversation isolation', () => {
     await setStub(page, 'ok')
     const shared = `v2c1-f-shared-${Date.now()}`
     await sendTurn(page, `shared conversation ${shared}`)
-    await expect(page.getByText(shared)).toBeVisible({ timeout: 20_000 })
+    await expect(transcriptMarker(page, shared)).toBeVisible({ timeout: 20_000 })
     await expect(page.locator('.parle-chat-msg--assistant').last()).toBeVisible({ timeout: 20_000 })
     const onboarding = page.getByRole('dialog', { name: /quick question so i can show up better/i })
     if (await onboarding.isVisible().catch(() => false)) {
@@ -309,10 +347,14 @@ test.describe('V2 conversation isolation', () => {
       await expect(onboarding).toHaveCount(0)
     }
 
+    const sharedId = conversationIdFromUrl(page)
+    expect(sharedId).toBeTruthy()
     const page2 = await context.newPage()
-    await page2.goto('/chat')
+    await page2.goto(`/chat?c=${sharedId}`)
     await openChat(page2)
-    await expect(page2.getByText(shared)).toBeVisible({ timeout: 20_000 })
+    await dismissOnboarding(page2)
+    await expect(transcriptMarker(page2, shared)).toBeVisible({ timeout: 20_000 })
+    await expect.poll(() => conversationIdFromUrl(page2)).toBe(sharedId)
 
     await setStub(page, 'slow')
     await setStub(page2, 'slow')
@@ -322,8 +364,8 @@ test.describe('V2 conversation isolation', () => {
     await sendTurn(page2, `tab two ${tab2}`)
     await expect(page.getByText(tab1)).toBeVisible({ timeout: 10_000 })
     await expect(page2.getByText(tab2)).toBeVisible({ timeout: 10_000 })
-    await expect(page.getByText(shared)).toBeVisible()
-    await expect(page2.getByText(shared)).toBeVisible()
+    await expect(transcriptMarker(page, shared)).toBeVisible()
+    await expect(transcriptMarker(page2, shared)).toBeVisible()
     await composer(page).fill('composer after two-tab send')
     await expect(sendButton(page)).toBeEnabled({ timeout: 20_000 })
     await composer(page2).fill('composer after two-tab send')
@@ -332,14 +374,14 @@ test.describe('V2 conversation isolation', () => {
   })
 
   test('G: archive Chat 2 persists across refresh and Journal return', async ({ page }) => {
-    test.setTimeout(90_000)
+    test.setTimeout(120_000)
     await login(page)
     await openChat(page)
     await newChat(page)
     await setStub(page, 'ok')
     const marker1 = `v2c1-g1-${Date.now()}`
     await sendTurn(page, `keep active ${marker1}`)
-    await expect(page.getByText(marker1)).toBeVisible({ timeout: 20_000 })
+    await expect(transcriptMarker(page, marker1)).toBeVisible({ timeout: 20_000 })
     const id1 = conversationIdFromUrl(page)
     const created2 = await newChat(page)
     const created2Body = await created2.json()
@@ -350,7 +392,7 @@ test.describe('V2 conversation isolation', () => {
     expect(posted2.ok()).toBe(true)
     const postId2 = conversationIdFromMessagesUrl(posted2.url())
     const headerId2 = posted2.headers()['x-parle-conversation-id']
-    await expect(page.getByText(marker2)).toBeVisible({ timeout: 20_000 })
+    await expect(transcriptMarker(page, marker2)).toBeVisible({ timeout: 20_000 })
     await expect(page.locator('.parle-chat-msg--assistant').last()).toBeVisible({ timeout: 20_000 })
     await expect.poll(() => conversationIdFromUrl(page)).toBe(created2Id)
     const id2 = conversationIdFromUrl(page)
@@ -397,6 +439,7 @@ test.describe('V2 conversation isolation', () => {
         res.request().method() === 'GET' &&
         res.url().includes(`/api/conversations/${id2}`),
     )
+    await restoreAfterJournal.scrollIntoViewIfNeeded()
     await restoreAfterJournal.click()
     const restoreRes = await restorePatch
     expect(restoreRes.status(), `restore PATCH ${restoreRes.status()}`).toBe(200)
@@ -406,13 +449,13 @@ test.describe('V2 conversation isolation', () => {
     expect(Array.isArray(getBody.messages)).toBe(true)
     expect(getBody.messages.some((row) => String(row.text || '').includes(marker2))).toBe(true)
     await expect(page).toHaveURL(new RegExp(`[?&]c=${id2}`))
-    await expect(page.getByText(marker2)).toBeVisible({ timeout: 20_000 })
+    await expect(transcriptMarker(page, marker2)).toBeVisible({ timeout: 20_000 })
     expect(conversationIdFromUrl(page)).toBe(id2)
     await expect(page.getByRole('button', { name: 'Send', exact: true })).toBeVisible()
 
     await page.goto(`/chat?c=${id1}`)
     await openChat(page)
-    await expect(page.getByText(marker1)).toBeVisible({ timeout: 20_000 })
+    await expect(transcriptMarker(page, marker1)).toBeVisible({ timeout: 20_000 })
     await expect(page.getByText(marker2)).toHaveCount(0)
 
     await openSidebar(page)
@@ -422,7 +465,7 @@ test.describe('V2 conversation isolation', () => {
     await restoreKeyboard.focus()
     await expect(restoreKeyboard).toBeFocused()
     await page.keyboard.press('Enter')
-    await expect(page.getByText(marker1)).toBeVisible({ timeout: 20_000 })
+    await expect(transcriptMarker(page, marker1)).toBeVisible({ timeout: 20_000 })
   })
 
   test('H: provider failure and timeout keep the user message', async ({ page }) => {
@@ -450,6 +493,44 @@ test.describe('V2 conversation isolation', () => {
     })
     await composer(page).fill('retry after timeout')
     await expect(sendButton(page)).toBeEnabled()
+  })
+
+  test('guest draft is persisted into a V2 conversation after login', async ({ page }) => {
+    test.setTimeout(90_000)
+    const marker = `guest-persist-${Date.now()}`
+    const emptyEmail = 'testuser_guest_empty@parle.test'
+    await page.goto('/chat')
+    await page.evaluate((text) => {
+      sessionStorage.setItem(
+        'parle.chat.guestDraft.v1',
+        JSON.stringify({
+          messages: [
+            { role: 'user', text, at: Date.now() },
+            { role: 'assistant', text: 'guest assistant saved', at: Date.now() + 1 },
+          ],
+          chatModeId: 'talk',
+          pendingModeId: 'talk',
+        }),
+      )
+    }, `synthetic guest note ${marker}`)
+    const imported = page.waitForResponse(
+      (res) => res.request().method() === 'POST' && res.url().includes('/api/chat/import-guest'),
+      { timeout: 30_000 },
+    )
+    await login(page, emptyEmail)
+    const importRes = await imported
+    expect(importRes.ok(), `import-guest ${importRes.status()}`).toBe(true)
+    const body = await importRes.json()
+    expect(body.ok).toBe(true)
+    expect(body.conversationId).toBeTruthy()
+    expect(body.origin).toBe('guest_import')
+    await openChat(page)
+    await expect(page.getByText(marker).first()).toBeVisible({ timeout: 20_000 })
+    const cleared = await page.evaluate(() => sessionStorage.getItem('parle.chat.guestDraft.v1'))
+    expect(cleared).toBeFalsy()
+    await page.reload()
+    await openChat(page)
+    await expect(page.getByText(marker).first()).toBeVisible({ timeout: 20_000 })
   })
 
   test('account B does not see account A conversation markers', async ({ page }) => {

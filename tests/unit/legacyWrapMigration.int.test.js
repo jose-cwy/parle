@@ -25,6 +25,7 @@ const {
   legacyRowFingerprint,
   othersFingerprint,
 } = require('../../lib/parle/legacyWrapCopy')
+const { wrapAfterFreeze } = require('../helpers/frozenWrap')
 
 const { CURRENT_REHEARSAL_BRANCH: REHEARSAL_BRANCH } = require('../../scripts/rehearsalEnv')
 const STAMP = Date.now()
@@ -154,7 +155,7 @@ test('V2-D.1–D.2 synthetic wrap-copy, constraints, idempotency, and recovery',
   )
   assert.equal(dest.rows.every((row) => String(row.text_enc).startsWith(PREFIX)), true)
 
-  const second = await wrapUserLegacyTimeline(owner, { writesQuiesced: true })
+  const second = await wrapAfterFreeze(owner)
   assert.equal(second.state, 'migrated')
   assert.equal(second.copiedThisRun, 0)
   assert.equal(second.mappedCount, 4)
@@ -292,7 +293,7 @@ test('V2-D.1–D.2 synthetic wrap-copy, constraints, idempotency, and recovery',
   )
   assert.equal(interrupted.rows[0].state, 'interrupted')
 
-  const resumed = await wrapUserLegacyTimeline(interruptUser, { writesQuiesced: true })
+  const resumed = await wrapAfterFreeze(interruptUser)
   assert.equal(resumed.complete, true)
   assert.equal(resumed.mappedCount, 4)
   assert.equal(resumed.state, 'migrated')
@@ -303,8 +304,8 @@ test('V2-D.1–D.2 synthetic wrap-copy, constraints, idempotency, and recovery',
     { role: 'assistant', text: 'race-b', createdAt: t1 },
   ])
   const concurrent = await Promise.all([
-    wrapUserLegacyTimeline(raceUser, { writesQuiesced: true }),
-    wrapUserLegacyTimeline(raceUser, { writesQuiesced: true }),
+    wrapAfterFreeze(raceUser),
+    wrapAfterFreeze(raceUser),
   ])
   const race = await reconcileUserLegacyWrap(raceUser)
   assert.equal(race.mappedCount, 2)
@@ -331,7 +332,7 @@ test('V2-D.1–D.2 synthetic wrap-copy, constraints, idempotency, and recovery',
   } finally {
     hold.release()
   }
-  const afterLate = await wrapUserLegacyTimeline(lateUser, { writesQuiesced: true })
+  const afterLate = await wrapAfterFreeze(lateUser)
   assert.equal(afterLate.sourceCount, 2)
   assert.equal(afterLate.mappedCount, 2)
   assert.equal(afterLate.orderMismatchCount, 0)
@@ -358,7 +359,7 @@ test('V2-D.1–D.2 synthetic wrap-copy, constraints, idempotency, and recovery',
   })
   const duringResult = await during
   assert.notEqual(duringResult.state, 'migrated')
-  const writerFinal = await wrapUserLegacyTimeline(concurrentWriter, { writesQuiesced: true })
+  const writerFinal = await wrapAfterFreeze(concurrentWriter)
   assert.equal(writerFinal.mappedCount, writerFinal.sourceCount)
   assert.equal(writerFinal.state, 'migrated')
 

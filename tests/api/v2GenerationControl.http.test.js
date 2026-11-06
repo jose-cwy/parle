@@ -103,7 +103,8 @@ test('V2-F HTTP ops control authorization, read_only, audit, and re-enable', { s
      VALUES ($1, 'user', $2, $2, $3)`,
     [owner.id, encrypt('v2f-http-legacy'), new Date(Date.UTC(2024, 6, 1))],
   )
-  const wrap = await wrapUserLegacyTimeline(owner.id, { writesQuiesced: true, batchSize: 40 })
+  const { wrapAfterFreeze } = require('../helpers/frozenWrap')
+  const wrap = await wrapAfterFreeze(owner.id, { batchSize: 40 })
 
   const created = await request('/api/conversations', {
     method: 'POST',

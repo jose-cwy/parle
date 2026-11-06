@@ -81,6 +81,8 @@ function runPlaywright(args, env) {
 
 async function main() {
   if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL missing')
+  const { setV2Rollout } = require('../lib/parle/v2Rollout')
+  await setV2Rollout({ writes: true, ui: true, reason: 'rehearsal-v2-gate' })
   const cwd = path.join(__dirname, '..')
 
   const stubInProduction = resolveV2StreamFn(
@@ -109,7 +111,12 @@ async function main() {
     throw new Error(`refusing branch ${branchId}`)
   }
 
-  const emails = ['testuser_a@parle.test', 'testuser_b@parle.test', 'testuser_persist@parle.test']
+  const emails = [
+    'testuser_a@parle.test',
+    'testuser_b@parle.test',
+    'testuser_persist@parle.test',
+    'testuser_guest_empty@parle.test',
+  ]
   const sessionUsers = await db.query(`SELECT id, email FROM users WHERE email = ANY($1)`, [emails])
   const byEmail = Object.fromEntries(sessionUsers.rows.map((row) => [row.email, row]))
   const token = (email) => {
@@ -155,6 +162,7 @@ async function main() {
         PARLE_V2_TEST_STUB: '',
         PARLE_V2_SKIP_DAILY: '',
         PARLE_V2_RECOVERY: '',
+        PARLE_V2_WRITES: '1',
       },
       stdio: ['ignore', 'pipe', 'pipe'],
     },
@@ -176,6 +184,7 @@ async function main() {
     TEST_PARLE_SESSION_A: token('testuser_a@parle.test'),
     TEST_PARLE_SESSION_B: token('testuser_b@parle.test'),
     TEST_PARLE_SESSION_PERSIST: token('testuser_persist@parle.test'),
+    TEST_PARLE_SESSION_GUEST_EMPTY: token('testuser_guest_empty@parle.test'),
   }
   delete pwEnv.PARLE_V2_TEST_STUB
 
@@ -201,6 +210,42 @@ async function main() {
     const fail = (status) => {
       process.stderr.write(nextLog.slice(-3000))
       process.exit(status)
+    }
+
+    const emptyUser = byEmail['testuser_guest_empty@parle.test']
+    if (emptyUser?.id) {
+      await db.query('DELETE FROM conversations WHERE user_id = $1', [emptyUser.id])
+    }
+
+    if (PHASE === 'cutover') {
+      const journeys = [
+        [
+          'tests/e2e/v2-conversations.spec.js',
+          '-g',
+          'Chat 1 completes then Chat 2|two tabs send|archive Chat 2|guest draft|account B',
+          '--project=chromium',
+        ],
+        [
+          'tests/e2e/v2-conversations.spec.js',
+          '-g',
+          'Chat 1 completes then Chat 2|archive Chat 2',
+          '--project=mobile',
+        ],
+        ['tests/e2e/v2-guest-import.spec.js', '--project=chromium'],
+      ]
+      for (const args of journeys) {
+        if (String(args[0] || '').includes('v2-guest-import') && emptyUser?.id) {
+          await db.query('DELETE FROM conversations WHERE user_id = $1', [emptyUser.id])
+        }
+        const status = run(args)
+        if (status !== 0) fail(status)
+      }
+      try {
+        child.kill('SIGTERM')
+      } catch {
+        /* ignore */
+      }
+      process.exit(0)
     }
 
     if (PHASE === 'mobile-a' || PHASE === 'targeted') {

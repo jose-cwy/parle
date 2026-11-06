@@ -186,6 +186,7 @@ export default function ParleChatSidebar({
           </button>
         </div>
 
+        <div className="parle-chat-sidebar__scroll">
         <div className="parle-chat-sidebar__history">
           {sessions.length > 0 ? (
               <ul className="flex flex-col gap-0.5">
@@ -313,9 +314,24 @@ export default function ParleChatSidebar({
                 Your conversations will appear here.
               </p>
             )}
-          {isAuthed && archivedSessions.length > 0 && (
+          {!isAuthed && (
             <div className="px-3 mt-3 pt-3 border-t border-border/60">
-              <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground mb-2">Archived</p>
+              <p className="text-[11px] text-muted-foreground leading-relaxed">
+                Nothing is stored. Your chat exists only in this session.{' '}
+                <Link
+                  href="/register"
+                  className="text-foreground underline underline-offset-2 hover:text-primary transition"
+                >
+                  Sign up
+                </Link>{' '}
+                to sync across devices.
+              </p>
+            </div>
+          )}
+        </div>
+          {isAuthed && archivedSessions.length > 0 && (
+            <div className="parle-chat-sidebar__archived">
+              <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground mb-2 px-1">Archived</p>
               <ul className="flex flex-col gap-0.5">
                 {archivedSessions.map((session) => (
                   <li key={session.id} className="group relative">
@@ -337,7 +353,7 @@ export default function ParleChatSidebar({
                   </li>
                 ))}
               </ul>
-              <p className="mt-2 text-[10px] text-muted-foreground leading-relaxed">
+              <p className="mt-2 text-[10px] text-muted-foreground leading-relaxed px-1">
                 Archived chats stay stored and can be restored. They are not permanently deleted.
               </p>
             </div>
@@ -365,20 +381,6 @@ export default function ParleChatSidebar({
                     : legacyHistory.migration?.complete
                       ? 'Previous account history, kept in the order it was saved. Not one original chat.'
                       : 'Previous account history, kept in the order it was saved.'}
-              </p>
-            </div>
-          )}
-          {!isAuthed && (
-            <div className="px-3 mt-3 pt-3 border-t border-border/60">
-              <p className="text-[11px] text-muted-foreground leading-relaxed">
-                Nothing is stored. Your chat exists only in this session.{' '}
-                <Link
-                  href="/register"
-                  className="text-foreground underline underline-offset-2 hover:text-primary transition"
-                >
-                  Sign up
-                </Link>{' '}
-                to sync across devices.
               </p>
             </div>
           )}

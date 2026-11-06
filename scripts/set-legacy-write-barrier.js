@@ -11,10 +11,11 @@
  * barrier-aware deployment plus 0012, not by reopening unaware writers.
  */
 const { loadEnvLocal } = require('../tests/helpers/loadEnvLocal')
-const { CURRENT_REHEARSAL_BRANCH } = require('./rehearsalEnv')
+const { CURRENT_REHEARSAL_BRANCH, PRIMARY_BRANCH_ID } = require('./rehearsalEnv')
 
 loadEnvLocal()
-if (process.env.REHEARSAL_DATABASE_URL) {
+const authorizePrimaryFreeze = process.argv.includes('--authorize-primary-freeze')
+if (!authorizePrimaryFreeze && process.env.REHEARSAL_DATABASE_URL) {
   process.env.DATABASE_URL = process.env.REHEARSAL_DATABASE_URL
 }
 
@@ -31,8 +32,14 @@ async function main() {
     SELECT current_setting('neon.project_id', true) AS project_id,
            current_setting('neon.branch_id', true) AS branch_id
   `)
+  if (ident.rows[0]?.branch_id === PRIMARY_BRANCH_ID) {
+    throw new Error('refusing primary freeze (not authorized in this phase)')
+  }
   if (ident.rows[0]?.branch_id !== CURRENT_REHEARSAL_BRANCH) {
     throw new Error(`refusing branch ${ident.rows[0]?.branch_id}`)
+  }
+  if (authorizePrimaryFreeze) {
+    throw new Error('primary freeze authorization is not executable in this phase')
   }
   const result = await setLegacyWriteBarrier({
     frozen,

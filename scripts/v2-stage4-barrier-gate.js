@@ -68,6 +68,7 @@ async function main() {
   }
 
   const env = cleanEnv(process.env)
+  await require('../lib/parle/v2Rollout').setV2Rollout({ writes: false, ui: false, reason: 'rehearsal-stage4-legacy' })
   spawnSync(process.execPath, [path.join(__dirname, 'clean-next.js')], {
     cwd: path.join(__dirname, '..'),
     env,

@@ -892,6 +892,8 @@ export default function HavenChat() {
   const [legacyLoadingMore, setLegacyLoadingMore] = useState(false)
   const [legacyStale, setLegacyStale] = useState(false)
   const [generationRecovery, setGenerationRecovery] = useState(false)
+  const [v2WritesOn, setV2WritesOn] = useState(true)
+  const [historySaveFrozen, setHistorySaveFrozen] = useState(false)
   const [incompleteStream, setIncompleteStream] = useState(null)
   const [conversationTitles, setConversationTitles] = useState({})
   const [archivesRevision, setArchivesRevision] = useState(0)
@@ -1073,6 +1075,9 @@ export default function HavenChat() {
       if (bumpOrder) setArchivesRevision((n) => n + 1)
       return
     }
+    if (!hasUserMessages(current) && guestDraftHasUserMessages(loadGuestChatDraft())) {
+      return
+    }
     saveGuestChatDraft({
       messages: current,
       chatModeId: chatModeRef.current?.id || null,
@@ -1108,8 +1113,14 @@ export default function HavenChat() {
     }
 
     if (persist && !isAuthedRef.current) {
+      const draftMessages = isViewingStorageKey(storageKey)
+        ? next
+        : currentGuestDraftMessages(storageKey, next)
+      if (!hasUserMessages(draftMessages) && guestDraftHasUserMessages(loadGuestChatDraft())) {
+        return next
+      }
       saveGuestChatDraft({
-        messages: isViewingStorageKey(storageKey) ? next : currentGuestDraftMessages(storageKey, next),
+        messages: draftMessages,
         chatModeId: chatModeId || chatModeRef.current?.id || null,
         pendingModeId: pendingModeIdRef.current,
       })
@@ -1189,6 +1200,26 @@ export default function HavenChat() {
       localStorage.setItem(SIDEBAR_COLLAPSED_KEY, 'false')
     } catch {
       /* ignore */
+    }
+  }, [])
+
+  useEffect(() => {
+    let active = true
+    const tick = () => {
+      fetch('/api/chat/v2-status')
+        .then((res) => (res.ok ? res.json() : {}))
+        .then((data) => {
+          if (!active) return
+          setV2WritesOn(data?.writes !== false)
+          setHistorySaveFrozen(data?.frozen === true)
+        })
+        .catch(() => {})
+    }
+    tick()
+    const timer = setInterval(tick, 8000)
+    return () => {
+      active = false
+      clearInterval(timer)
     }
   }, [])
 
@@ -1293,6 +1324,45 @@ export default function HavenChat() {
             archivedConversations: archived,
           })
 
+          const guestDraft = loadGuestChatDraft()
+          if (guestDraftHasUserMessages(guestDraft) && !pendingReplyRef.current) {
+            const importRes = await fetch('/api/chat/import-guest', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ messages: guestDraft.messages }),
+            }).catch(() => null)
+            const imported = importRes?.ok ? await importRes.json().catch(() => null) : null
+            if (imported?.ok && imported.conversationId) {
+              rememberSelectedConversation(imported.conversationId, authUser.id)
+              await refreshServerConversations().catch(() => {})
+              const loaded = await getConversation(imported.conversationId).catch(() => null)
+              const history = loaded?.messages?.length
+                ? mapConversationMessages(loaded)
+                : guestDraft.messages
+              setMessages(history)
+              const modeId = guestDraft.chatModeId || guestDraft.pendingModeId
+              if (modeId) {
+                const mode = getModeById(modeId)
+                setChatMode({ id: mode.id, style: mode.style, mood: mode.mood })
+                setPendingModeId(mode.id)
+              }
+              setIsNewSession(false)
+              clearGuestChatDraft()
+              setHistoryLoading(false)
+              return
+            }
+            setMessages(guestDraft.messages)
+            const modeId = guestDraft.chatModeId || guestDraft.pendingModeId
+            if (modeId) {
+              const mode = getModeById(modeId)
+              setChatMode({ id: mode.id, style: mode.style, mood: mode.mood })
+              setPendingModeId(mode.id)
+            }
+            setIsNewSession(false)
+            setHistoryLoading(false)
+            return
+          }
+
           if (resolved.fetchId) {
             let payload = null
             try {
@@ -1318,7 +1388,6 @@ export default function HavenChat() {
               setIsNewSession(true)
               setActiveSessionId(null)
               activeSessionIdRef.current = null
-              clearGuestChatDraft()
               setHistoryLoading(false)
               return
             }
@@ -1338,7 +1407,6 @@ export default function HavenChat() {
             }
             if (payload.conversation?.origin === 'legacy_timeline') {
               applyLegacyTranscript(payload, resolved.fetchId, authUser.id, { bump: false })
-              clearGuestChatDraft()
               setHistoryLoading(false)
               return
             }
@@ -1351,25 +1419,6 @@ export default function HavenChat() {
                 setChatMode({ id: mode.id, style: mode.style, mood: mode.mood })
               }
             }
-            clearGuestChatDraft()
-            setHistoryLoading(false)
-            return
-          }
-
-          const guestDraft = loadGuestChatDraft()
-          if (guestDraftHasUserMessages(guestDraft) && !pendingReplyRef.current) {
-            const created = await createConversation(guestDraft.chatModeId || guestDraft.pendingModeId || 'cross')
-            rememberSelectedConversation(created.id, authUser.id)
-            await refreshServerConversations().catch(() => {})
-            setMessages(guestDraft.messages)
-            const modeId = guestDraft.chatModeId || guestDraft.pendingModeId
-            if (modeId) {
-              const mode = getModeById(modeId)
-              setChatMode({ id: mode.id, style: mode.style, mood: mode.mood })
-              setPendingModeId(mode.id)
-            }
-            setIsNewSession(false)
-            clearGuestChatDraft()
             setHistoryLoading(false)
             return
           }
@@ -3024,7 +3073,7 @@ export default function HavenChat() {
   const viewingLegacy = isLegacyHistoryId(activeSessionId)
   const chatActive = hasLiveUserMessages || thinking || viewingLegacy || generationRecovery
   const guestDailyCapReached = !isAuthed && guestUsageRemaining === 0
-  const inputDisabled = thinking || historyLoading || guestDailyCapReached || viewingLegacy || generationRecovery
+  const inputDisabled = thinking || historyLoading || guestDailyCapReached || viewingLegacy || generationRecovery || (isAuthed && !v2WritesOn) || (isAuthed && historySaveFrozen)
   const showEmptyUI = !viewingLegacy && !generationRecovery && (entryExiting || (!hasLiveUserMessages && !thinking))
   const userMessageCount = visibleMessages.filter((m) => m.role === 'user').length
   const showUsageHint =
@@ -3291,6 +3340,15 @@ export default function HavenChat() {
               isGuest={!isAuthed}
               onDismiss={() => setProductPulseVisible(false)}
             />
+            {isAuthed && (historySaveFrozen || !v2WritesOn) ? (
+              <div className="parle-chat__composer-notice">
+                <div className="parle-chat__composer-notice-bar">
+                  <p className="parle-chat__composer-notice-text">
+                    Chat is briefly unavailable while we save your history. Your draft is still here.
+                  </p>
+                </div>
+              </div>
+            ) : null}
             {!showEmptyUI && showGuestBanner && (
               <div className="parle-chat__composer-notice">
                 <div className="parle-chat__composer-notice-bar">
