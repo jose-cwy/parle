@@ -44,6 +44,8 @@ function parseRehearsalFlags(argv, env = process.env) {
     executePrimary0008: false,
     executePrimary0009: false,
     executePrimary0010: false,
+    executePrimary0011: false,
+    executePrimary0012: false,
     rehearsePrimaryAuthorization: false,
     intendedPrimaryBranch: null,
     databaseUrlFlag: false,
@@ -63,6 +65,8 @@ function parseRehearsalFlags(argv, env = process.env) {
     else if (raw === '--execute-primary-0008') args.executePrimary0008 = true
     else if (raw === '--execute-primary-0009') args.executePrimary0009 = true
     else if (raw === '--execute-primary-0010') args.executePrimary0010 = true
+    else if (raw === '--execute-primary-0011') args.executePrimary0011 = true
+    else if (raw === '--execute-primary-0012') args.executePrimary0012 = true
     else if (raw === '--rehearse-primary-authorization') args.rehearsePrimaryAuthorization = true
     else if (raw.startsWith('--require-branch=')) args.requireBranch = raw.slice('--require-branch='.length)
     else if (raw.startsWith('--intended-primary-branch=')) {

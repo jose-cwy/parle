@@ -54,6 +54,16 @@ const PRIMARY_FOLLOW_ON = Object.freeze({
     cli: '--execute-primary-0010',
     checksum: '299cbe82d498fa00dad1cbf59371fdd2016ed6eee6324fa7c1bec430e392a886',
   },
+  '0011_legacy_write_barrier.sql': {
+    flag: 'executePrimary0011',
+    cli: '--execute-primary-0011',
+    checksum: '87f98071c52344b636761c5fd1873371dc8622988edddd214ed227be37ca47fe',
+  },
+  '0012_chat_memory_write_guard.sql': {
+    flag: 'executePrimary0012',
+    cli: '--execute-primary-0012',
+    checksum: 'aeee1ddcc6cfe0e51f2750733a156f210af2503b12cef3b0807c3ef550ab056b',
+  },
 })
 
 function parseArgs(argv, env = process.env) {
@@ -238,7 +248,7 @@ function isPrimaryFollowOnRehearsal(args) {
 function assertAuthorizedPrimaryFollowOn(args, migrations = []) {
   const spec = followOnSpecFor(args)
   if (!spec) {
-    throw new Error('Refusing: 0006–0010 primary path requires an exact follow-on migration filename')
+    throw new Error('Refusing: 0006–0012 primary path requires an exact follow-on migration filename')
   }
   if (!args.authorizePrimaryAdditive) {
     throw new Error(`Refusing: --authorize-primary-additive is required for the ${spec.file} primary path`)
@@ -272,10 +282,13 @@ function assertAuthorizedPrimaryFollowOn(args, migrations = []) {
     throw new Error(`Refusing non-additive ${spec.file}`)
   }
   const executable = executableSql(migration.sql)
+  const triggerEventOnly =
+    /\bBEFORE INSERT OR UPDATE OR DELETE ON\b/i.test(executable) &&
+    !/\bUPDATE\s+\w+/i.test(executable.replace(/BEFORE INSERT OR UPDATE OR DELETE ON/gi, ''))
   if (
     /\bDELETE\s+FROM\b/i.test(executable) ||
     /\bTRUNCATE\b/i.test(executable) ||
-    /\bUPDATE\s+(?!OF\b|ON\b)/i.test(executable)
+    (!triggerEventOnly && /\bUPDATE\s+(?!OF\b|ON\b)/i.test(executable))
   ) {
     throw new Error(`Refusing ${spec.file}: must not rewrite existing rows`)
   }
@@ -312,6 +325,28 @@ function assertAuthorizedPrimaryFollowOn(args, migrations = []) {
     }
     if (/\bchat_memory\b/i.test(executable)) {
       throw new Error('Refusing 0010: must not touch chat_memory')
+    }
+  }
+  if (spec.file === '0011_legacy_write_barrier.sql') {
+    if (!/CREATE TABLE IF NOT EXISTS parle_legacy_write_barrier/i.test(executable)) {
+      throw new Error('Refusing 0011: expected parle_legacy_write_barrier')
+    }
+    if (!/frozen BOOLEAN NOT NULL DEFAULT FALSE/i.test(executable)) {
+      throw new Error('Refusing 0011: expected unfrozen default')
+    }
+    if (/\b(UPDATE|DELETE FROM|INSERT INTO|ALTER TABLE|DROP TABLE|TRUNCATE)\s+chat_memory\b/i.test(executable)) {
+      throw new Error('Refusing 0011: must not rewrite or lock chat_memory')
+    }
+  }
+  if (spec.file === '0012_chat_memory_write_guard.sql') {
+    if (!/FOR SHARE/i.test(executable)) {
+      throw new Error('Refusing 0012: expected FOR SHARE lock compatibility')
+    }
+    if (!/CREATE TRIGGER trg_chat_memory_legacy_write_barrier/i.test(executable)) {
+      throw new Error('Refusing 0012: expected chat_memory write-guard trigger')
+    }
+    if (/\bDELETE\s+FROM\b/i.test(executable) || /\bUPDATE\s+chat_memory\b/i.test(executable)) {
+      throw new Error('Refusing 0012: must not rewrite chat_memory rows')
     }
   }
   if (args.rehearsePrimaryAuthorization) {
@@ -411,7 +446,7 @@ function assertSafeIdentity(identity, args) {
     if (args.identityOnly) return
     if (!executeFlag) {
       throw new Error(
-        'Primary execution is disabled until an explicit --execute-primary-0003 through --execute-primary-0010 approval' +
+        'Primary execution is disabled until an explicit --execute-primary-0003 through --execute-primary-0012 approval' +
           (args.authorizePrimaryAdditive
             ? ' (--authorize-primary-additive is assembled but not executable)'
             : ''),
@@ -535,11 +570,12 @@ async function main() {
       }
       if (
         identity.branch_id === PRIMARY_BRANCH_ID &&
-        (String(migration.version).startsWith('0011_') ||
-          String(migration.version).startsWith('0012_'))
+        String(migration.version).startsWith('0012_')
       ) {
-        console.log('SKIP_PRIMARY', migration.version)
-        continue
+        const prior = byVersion.get('0011_legacy_write_barrier.sql')
+        if (prior?.status !== 'applied') {
+          throw new Error('Refusing 0012: 0011_legacy_write_barrier.sql must be applied first')
+        }
       }
 
       const existing = byVersion.get(migration.version)

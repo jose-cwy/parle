@@ -476,7 +476,7 @@ test('primary-authorization rehearsal for 0005 names the real primary and refuse
   )
 })
 
-test('authorized primary 0006–0010 bundles require matching file, checksum, and primary branch', () => {
+test('authorized primary 0006–0012 bundles require matching file, checksum, and primary branch', () => {
   const migrations = loadMigrations(path.join(__dirname, '../../database/migrations'))
   for (const [file, spec] of Object.entries(PRIMARY_FOLLOW_ON)) {
     const onDisk = migrations.find((row) => row.version === file)
@@ -615,27 +615,72 @@ test('migration apply sets bounded lock_timeout and statement_timeout', async ()
   ])
 })
 
-test('0011 write barrier is rehearsal-only and additive', () => {
+test('0011 and 0012 primary execute flags stay refused by default', () => {
   const migrations = loadMigrations(path.join(__dirname, '../../database/migrations'))
-  const file = migrations.find((row) => row.version === '0011_legacy_write_barrier.sql')
-  assert.ok(file)
-  assert.equal(file.destructive, false)
-  assert.equal(require('../../scripts/migrate').sqlIsAdditive(file.sql), true)
-  assert.equal(PRIMARY_FOLLOW_ON['0011_legacy_write_barrier.sql'], undefined)
-  assert.doesNotMatch(file.sql, /\b(UPDATE|DELETE)\s+.*\bchat_memory\b/i)
-})
-
-test('0012 chat_memory write guard is rehearsal-only, additive, and SHARE-compatible', () => {
-  const migrations = loadMigrations(path.join(__dirname, '../../database/migrations'))
-  const file = migrations.find((row) => row.version === '0012_chat_memory_write_guard.sql')
+  const identity = { project_id: EXPECTED_PROJECT_ID, branch_id: PRIMARY_BRANCH_ID }
   const migrateSrc = fs.readFileSync(path.join(__dirname, '../../scripts/migrate.js'), 'utf8')
-  assert.ok(file)
-  assert.equal(file.destructive, false)
-  assert.equal(require('../../scripts/migrate').sqlIsAdditive(file.sql), true)
-  assert.equal(PRIMARY_FOLLOW_ON['0012_chat_memory_write_guard.sql'], undefined)
-  assert.match(file.sql, /FOR SHARE/)
-  assert.match(file.sql, /BEFORE INSERT OR UPDATE OR DELETE ON chat_memory/)
-  assert.doesNotMatch(file.sql, /\bDELETE\s+FROM\b/i)
-  assert.doesNotMatch(file.sql, /\bUPDATE\s+chat_memory\b/i)
-  assert.match(migrateSrc, /startsWith\('0012_'\)/)
+  for (const file of ['0011_legacy_write_barrier.sql', '0012_chat_memory_write_guard.sql']) {
+    const spec = PRIMARY_FOLLOW_ON[file]
+    const onDisk = migrations.find((row) => row.version === file)
+    assert.ok(spec, file)
+    assert.equal(onDisk.checksum, spec.checksum, file)
+    assert.equal(onDisk.destructive, false, file)
+    assert.equal(require('../../scripts/migrate').sqlIsAdditive(onDisk.sql), true, file)
+    assert.doesNotMatch(onDisk.sql, /\bDELETE\s+FROM\b/i)
+    const assembled = parseArgs(
+      [
+        'node',
+        'migrate.js',
+        '--authorize-primary-additive',
+        `--migration=${file}`,
+        `--expected-checksum=${spec.checksum}`,
+        `--require-branch=${PRIMARY_BRANCH_ID}`,
+      ],
+      { DATABASE_URL: 'postgres://primary.example/neondb' },
+    )
+    assert.equal(assembled[spec.flag], false)
+    assert.doesNotThrow(() => assertAuthorizedPrimaryFollowOn(assembled, migrations))
+    assert.throws(() => assertSafeIdentity(identity, assembled), /Primary execution is disabled/)
+    assert.doesNotThrow(() => assertSafeIdentity(identity, { ...assembled, [spec.flag]: true }))
+  }
+  assert.equal(
+    PRIMARY_FOLLOW_ON['0011_legacy_write_barrier.sql'].checksum,
+    '87f98071c52344b636761c5fd1873371dc8622988edddd214ed227be37ca47fe',
+  )
+  assert.equal(
+    PRIMARY_FOLLOW_ON['0012_chat_memory_write_guard.sql'].checksum,
+    'aeee1ddcc6cfe0e51f2750733a156f210af2503b12cef3b0807c3ef550ab056b',
+  )
+  const eleven = PRIMARY_FOLLOW_ON['0011_legacy_write_barrier.sql']
+  const assembled11 = parseArgs(
+    [
+      'node',
+      'migrate.js',
+      '--authorize-primary-additive',
+      '--migration=0011_legacy_write_barrier.sql',
+      `--expected-checksum=${eleven.checksum}`,
+      `--require-branch=${PRIMARY_BRANCH_ID}`,
+    ],
+    { DATABASE_URL: 'postgres://primary.example/neondb' },
+  )
+  assert.throws(
+    () =>
+      assertSafeIdentity(identity, {
+        ...assembled11,
+        executePrimary0011: true,
+        executePrimary0012: true,
+      }),
+    /both --execute-primary-0011 and --execute-primary-0012/,
+  )
+  assert.throws(
+    () =>
+      assertAuthorizedPrimaryFollowOn(
+        { ...assembled11, executePrimary0012: true, migration: '0012_chat_memory_write_guard.sql' },
+        migrations,
+      ),
+    /only authorizes 0012|expected-checksum|approved/,
+  )
+  assert.match(migrateSrc, /0011_legacy_write_barrier.sql must be applied first/)
+  assert.match(migrateSrc, /status = 'failed'/)
+  assert.match(migrateSrc, /!args.retryFailed/)
 })

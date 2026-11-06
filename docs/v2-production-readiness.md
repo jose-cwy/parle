@@ -233,6 +233,29 @@ node scripts/migrate.js --authorize-primary-additive --execute-primary-0010 --mi
 
 ---
 
+## 8a. Stage 4 write-barrier schema (not executed)
+
+**Status:** Runner gates exist. Do **not** apply 0011/0012 on primary without a fresh backup and a separate founder execute approval. Freeze stays off. Compatibility app SHA `1cb7bdb16cbf18c5b33fc3f7ed08e2f935ff9632` already fail-opens when the barrier table is absent.
+
+| File | Checksum |
+| --- | --- |
+| `0011_legacy_write_barrier.sql` | `87f98071c52344b636761c5fd1873371dc8622988edddd214ed227be37ca47fe` |
+| `0012_chat_memory_write_guard.sql` | `aeee1ddcc6cfe0e51f2750733a156f210af2503b12cef3b0807c3ef550ab056b` |
+
+**One file per approval.** 0012 is refused unless 0011 is `applied`. Default primary run without `--execute-primary-0011` / `--execute-primary-0012` is refused. Forbids a second `--execute-primary-*`, `--allow-destructive`, `--rehearsal`, `--database-url=`, `--dry-run`. Do not pass `--retry-failed` on the first attempt. Timeouts: `lock_timeout=5s`, `statement_timeout=30s`. A failed file is recorded as `schema_migrations.status=failed`, never `applied`.
+
+```text
+node scripts/migrate.js --authorize-primary-additive --execute-primary-0011 --migration=0011_legacy_write_barrier.sql --expected-checksum=87f98071c52344b636761c5fd1873371dc8622988edddd214ed227be37ca47fe --require-branch=br-morning-sun-apghun9g
+
+node scripts/migrate.js --authorize-primary-additive --execute-primary-0012 --migration=0012_chat_memory_write_guard.sql --expected-checksum=aeee1ddcc6cfe0e51f2750733a156f210af2503b12cef3b0807c3ef550ab056b --require-branch=br-morning-sun-apghun9g
+```
+
+**0012 live-traffic note:** `CREATE TRIGGER` takes ACCESS EXCLUSIVE on `chat_memory`. Brief stall or a 5s lock-timeout abort is possible. No row rewrite. After success the barrier stays `frozen=false` unless a later freeze approval.
+
+**Backup:** existing Stage 1/2 children are not a current recovery point. Create a fresh primary backup before execute (separate authorization).
+
+---
+
 ## 9. Stage 3 compatibility release (not deployed)
 
 **Goal:** ship V2 **read** APIs without changing the production chatbot. Not a V2 UI or send cutover.
