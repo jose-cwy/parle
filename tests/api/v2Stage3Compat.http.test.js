@@ -14,6 +14,9 @@ const STAMP = Date.now()
 const db = require('../../lib/db')
 const { signToken } = require('../../lib/auth')
 const { createConversation } = require('../../lib/parle/conversations')
+const { listChatMessages } = require('../../lib/chatMemoryDb')
+const { readV2Rollout } = require('../../lib/parle/v2Rollout')
+const { readLegacyWriteStatus } = require('../../lib/parle/legacyWriteBarrier')
 
 function request(path, { method = 'GET', headers = {}, body } = {}) {
   return new Promise((resolve, reject) => {
@@ -85,6 +88,17 @@ test('Stage 3 compatibility: legacy chatbot plus read-only V2 APIs', { skip: !RU
   const cookieB = cookieFor(userB)
   const seeded = await createConversation(userA.id, { modeId: 'cross' })
 
+  const rollout = await readV2Rollout({ env: { ...process.env, PARLE_V2_WRITES: '' } })
+  assert.equal(rollout.writes, false)
+  assert.equal(rollout.ui, false)
+  const barrier = await readLegacyWriteStatus()
+  assert.equal(barrier.frozen, false)
+
+  const v2Status = await request('/api/chat/v2-status')
+  assert.equal(v2Status.status, 200)
+  assert.equal(v2Status.json()?.ui, false)
+  assert.equal(v2Status.json()?.writes, false)
+
   const health = await request('/api/health')
   assert.equal(health.status, 200)
 
@@ -111,6 +125,29 @@ test('Stage 3 compatibility: legacy chatbot plus read-only V2 APIs', { skip: !RU
   })
   assert.equal(send.status, 200)
   assert.equal(send.json()?.safety, true)
+
+  const persisted = await listChatMessages(userA.id)
+  assert.ok(persisted.some((row) => String(row.text || '').includes('i just want to disappear')))
+
+  const importer = await createUser('import')
+  const importedLegacy = await request('/api/chat/import-guest', {
+    method: 'POST',
+    headers: { Cookie: cookieFor(importer) },
+    body: {
+      messages: [{ role: 'user', text: `legacy-guest-${STAMP}`, at: Date.now() }],
+    },
+  })
+  assert.equal(importedLegacy.status, 200)
+  assert.equal(importedLegacy.json()?.ok, true)
+  assert.equal(importedLegacy.json()?.conversationId, undefined)
+  const importedMem = await listChatMessages(importer.id)
+  assert.equal(importedMem.length, 1)
+  assert.match(importedMem[0].text, new RegExp(`legacy-guest-${STAMP}`))
+  const importedV2 = await db.query(
+    `SELECT COUNT(*)::int AS n FROM conversations WHERE user_id = $1 AND origin = 'guest_import'`,
+    [importer.id],
+  )
+  assert.equal(importedV2.rows[0].n, 0)
 
   const history = await request('/api/chat/history', { headers: { Cookie: cookieA } })
   assert.equal(history.status, 200)

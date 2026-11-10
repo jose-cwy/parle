@@ -1,157 +1,128 @@
 const { test, expect } = require('@playwright/test')
 
-const EMPTY_EMAIL = 'testuser_guest_empty@parle.test'
-const EXISTING_EMAIL = process.env.TEST_PARLE_EMAIL || 'testuser_a@parle.test'
-const PASSWORD = process.env.TEST_PARLE_PASSWORD || 'TestPassword123!'
+const BASE = process.env.PLAYWRIGHT_BASE_URL || 'http://127.0.0.1:3083'
 
-function composer(page) {
-  return page.getByPlaceholder(/say what's on your mind/i).filter({ visible: true }).first()
+function token(name) {
+  return process.env[name] || ''
 }
 
-function sendButton(page) {
-  return page.getByRole('button', { name: 'Send', exact: true }).filter({ visible: true }).first()
+async function plantDraft(page, messages) {
+  await page.goto('/chat')
+  await page.evaluate((rows) => {
+    sessionStorage.setItem(
+      'parle.chat.guestDraft.v1',
+      JSON.stringify({
+        messages: rows,
+        chatModeId: 'talk',
+        pendingModeId: 'talk',
+      }),
+    )
+  }, messages)
 }
 
-function sessionTokenFor(email) {
-  if (email === EMPTY_EMAIL) return process.env.TEST_PARLE_SESSION_GUEST_EMPTY
-  return process.env.TEST_PARLE_SESSION_A
-}
-
-async function loginWithDraft(page, email) {
-  const token = sessionTokenFor(email)
-  const base = process.env.PLAYWRIGHT_BASE_URL || 'http://127.0.0.1:3082'
+async function loginImport(page, sessionEnv) {
+  const value = token(sessionEnv)
+  expect(value, `${sessionEnv} missing`).toBeTruthy()
   const imported = page.waitForResponse(
     (res) => res.request().method() === 'POST' && res.url().includes('/api/chat/import-guest'),
     { timeout: 30_000 },
   )
-  if (token) {
-    await page.context().addCookies([{ name: 'hs_session', value: token, url: base }])
-    await page.goto('/chat')
-  } else {
-    await page.goto('/login')
-    await page.locator('input[type="email"]').fill(email)
-    await page.locator('input[type="password"]').fill(PASSWORD)
-    await page.getByRole('button', { name: /^log in$/i }).click()
-    await page.waitForURL(/\/(chat|dashboard|home)/, { timeout: 20_000 })
-    await page.goto('/chat')
-  }
+  await page.context().addCookies([{ name: 'hs_session', value, url: BASE }])
+  await page.goto('/chat')
   return imported
+}
+
+async function cookieRequest(page, path, options = {}) {
+  return page.request.fetch(`${BASE}${path}`, {
+    ...options,
+    headers: {
+      ...(options.headers || {}),
+    },
+  })
 }
 
 test.describe('V2 guest import persistence', () => {
   test('empty account persists guest turns as a V2 conversation', async ({ page }) => {
-    test.setTimeout(120_000)
+    test.setTimeout(90_000)
     const marker = `guest-empty-${Date.now()}`
     const second = `guest-empty-2-${Date.now()}`
-    await page.goto('/chat')
-    await composer(page).fill(`synthetic guest first ${marker}`)
-    const guestSend = page.waitForResponse(
-      (res) => res.request().method() === 'POST' && res.url().includes('/api/chat/guest-send'),
-      { timeout: 45_000 },
-    ).catch(() => null)
-    await sendButton(page).click()
-    await guestSend
-    await expect(page.getByText(marker)).toBeVisible({ timeout: 45_000 })
-    await composer(page).fill(`synthetic guest second ${second}`)
-    const guestSend2 = page.waitForResponse(
-      (res) => res.request().method() === 'POST' && res.url().includes('/api/chat/guest-send'),
-      { timeout: 45_000 },
-    ).catch(() => null)
-    await sendButton(page).click()
-    await guestSend2
-    await expect(page.getByText(second)).toBeVisible({ timeout: 45_000 })
+    await plantDraft(page, [
+      { role: 'user', text: `synthetic guest first ${marker}`, at: Date.now() - 2 },
+      { role: 'assistant', text: 'guest assistant first', at: Date.now() - 1 },
+      { role: 'user', text: `synthetic guest second ${second}`, at: Date.now() },
+    ])
 
-    const importRes = await loginWithDraft(page, EMPTY_EMAIL)
+    const importRes = await loginImport(page, 'TEST_PARLE_SESSION_EMPTY')
     expect(importRes.ok()).toBe(true)
     const imported = await importRes.json()
     expect(imported.ok).toBe(true)
     expect(imported.conversationId).toBeTruthy()
     expect(imported.origin).toBe('guest_import')
 
-    const listed = await page.request.get('/api/conversations')
+    const listed = await cookieRequest(page, '/api/conversations')
     expect(listed.ok()).toBe(true)
     const listBody = await listed.json()
-    const guestRow = (listBody.conversations || []).find((row) => row.id === imported.conversationId)
-    expect(guestRow, 'imported conversation missing from list').toBeTruthy()
-    expect(guestRow.origin).toBe('guest_import')
+    const guestRows = (listBody.conversations || []).filter((row) => row.origin === 'guest_import')
+    expect(guestRows.length).toBe(1)
+    expect(guestRows[0].id).toBe(imported.conversationId)
 
-    const detail = await page.request.get(`/api/conversations/${imported.conversationId}`)
+    const detail = await cookieRequest(page, `/api/conversations/${imported.conversationId}`)
     expect(detail.ok()).toBe(true)
     const detailBody = await detail.json()
     const texts = (detailBody.messages || []).map((row) => String(row.text || ''))
     expect(texts.some((text) => text.includes(marker))).toBe(true)
     expect(texts.some((text) => text.includes(second))).toBe(true)
-    const firstIdx = texts.findIndex((text) => text.includes(marker))
-    const secondIdx = texts.findIndex((text) => text.includes(second))
-    expect(firstIdx).toBeGreaterThanOrEqual(0)
-    expect(secondIdx).toBeGreaterThan(firstIdx)
+    expect(texts.findIndex((text) => text.includes(marker))).toBeLessThan(
+      texts.findIndex((text) => text.includes(second)),
+    )
+    const messageCount = (detailBody.messages || []).length
 
-    await page.goto(`/chat?c=${imported.conversationId}`)
     await expect(page.getByText(marker).first()).toBeVisible({ timeout: 20_000 })
-    await expect(page.getByText(second).first()).toBeVisible({ timeout: 20_000 })
     const cleared = await page.evaluate(() => sessionStorage.getItem('parle.chat.guestDraft.v1'))
     expect(cleared).toBeFalsy()
     await page.reload()
     await expect(page.getByText(marker).first()).toBeVisible({ timeout: 20_000 })
     await expect(page.getByText(second).first()).toBeVisible({ timeout: 20_000 })
 
-    const retry = await page.request.post('/api/chat/import-guest', {
-      data: {
-        messages: [
-          { role: 'user', text: `synthetic guest first ${marker}`, at: Date.now() - 2 },
-          { role: 'user', text: `synthetic guest second ${second}`, at: Date.now() - 1 },
-        ],
-      },
+    const retry = await page.evaluate(async (messages) => {
+      const res = await fetch('/api/chat/import-guest', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages }),
+      })
+      return { ok: res.ok, status: res.status, body: await res.json().catch(() => null) }
+    }, [
+      { role: 'user', text: `synthetic guest first ${marker}`, at: Date.now() - 2 },
+      { role: 'assistant', text: 'guest assistant first', at: Date.now() - 1 },
+      { role: 'user', text: `synthetic guest second ${second}`, at: Date.now() },
+    ])
+    expect(retry.ok, `retry import-guest ${retry.status}`).toBe(true)
+    expect(retry.body.conversationId).toBe(imported.conversationId)
+    expect(retry.body.imported === 0 || retry.body.skipped === true).toBe(true)
+
+    const afterRetry = await cookieRequest(page, `/api/conversations/${imported.conversationId}`)
+    const afterBody = await afterRetry.json()
+    expect((afterBody.messages || []).length).toBe(messageCount)
+
+    const strangerToken = token('TEST_PARLE_SESSION_STRANGER')
+    const stolen = await page.request.get(`${BASE}/api/conversations/${imported.conversationId}`, {
+      headers: { Cookie: `hs_session=${strangerToken}` },
     })
-    expect(retry.ok()).toBe(true)
-    const retryBody = await retry.json()
-    expect(retryBody.conversationId).toBe(imported.conversationId)
+    expect(stolen.status()).toBe(404)
   })
 
   test('existing V2 account keeps prior chats and still imports a separate guest conversation', async ({ page }) => {
     test.setTimeout(90_000)
-    const prior = `existing-keep-${Date.now()}`
-    const token = process.env.TEST_PARLE_SESSION_A
-    const base = process.env.PLAYWRIGHT_BASE_URL || 'http://127.0.0.1:3082'
-    if (token) {
-      await page.context().addCookies([{ name: 'hs_session', value: token, url: base }])
-    }
-    await page.goto('/chat')
-    await page.locator('button.parle-chat-sidebar__new-chat').click()
-    await composer(page).fill(`keep this existing thread ${prior}`)
-    const posted = page.waitForResponse(
-      (res) =>
-        res.request().method() === 'POST' &&
-        /\/api\/conversations\/[0-9a-f-]{36}\/messages/i.test(res.url()),
-      { timeout: 45_000 },
-    )
-    await sendButton(page).click()
-    const created = await posted
-    expect(created.ok()).toBe(true)
-    const priorId = String(created.url()).match(/\/api\/conversations\/([0-9a-f-]{36})/i)?.[1]
+    const priorId = process.env.TEST_PARLE_EXISTING_V2_CONVERSATION_ID
+    const priorMarker = process.env.TEST_PARLE_EXISTING_V2_MARKER
     expect(priorId).toBeTruthy()
-    await expect(page.getByText(prior)).toBeVisible({ timeout: 45_000 })
-    const before = await page.request.get('/api/conversations')
-    const beforeBody = await before.json()
-    const beforeIds = new Set((beforeBody.conversations || []).map((row) => row.id))
-
-    await page.context().clearCookies()
-    await page.goto('/chat')
     const marker = `guest-existing-${Date.now()}`
-    await page.evaluate((text) => {
-      sessionStorage.setItem(
-        'parle.chat.guestDraft.v1',
-        JSON.stringify({
-          messages: [
-            { role: 'user', text, at: Date.now() },
-            { role: 'assistant', text: 'guest assistant kept', at: Date.now() + 1 },
-          ],
-          chatModeId: 'talk',
-        }),
-      )
-    }, `synthetic guest onto existing ${marker}`)
+    await plantDraft(page, [
+      { role: 'user', text: `synthetic guest onto existing ${marker}`, at: Date.now() },
+      { role: 'assistant', text: 'guest assistant kept', at: Date.now() + 1 },
+    ])
 
-    const importRes = await loginWithDraft(page, EXISTING_EMAIL)
+    const importRes = await loginImport(page, 'TEST_PARLE_SESSION_EXISTING_V2')
     expect(importRes.ok()).toBe(true)
     const imported = await importRes.json()
     expect(imported.ok).toBe(true)
@@ -159,21 +130,52 @@ test.describe('V2 guest import persistence', () => {
     expect(imported.conversationId).not.toBe(priorId)
     await expect(page.getByText(marker).first()).toBeVisible({ timeout: 20_000 })
 
-    const after = await page.request.get('/api/conversations')
-    const afterBody = await after.json()
-    const afterIds = new Set((afterBody.conversations || []).map((row) => row.id))
-    for (const id of beforeIds) {
-      expect(afterIds.has(id), `prior conversation ${id} missing after guest import`).toBe(true)
-    }
-    const guestRow = (afterBody.conversations || []).find((row) => row.id === imported.conversationId)
-    expect(guestRow.origin).toBe('guest_import')
-    const priorDetail = await page.request.get(`/api/conversations/${priorId}`)
+    const listed = await cookieRequest(page, '/api/conversations')
+    const afterBody = await listed.json()
+    const ids = new Set((afterBody.conversations || []).map((row) => row.id))
+    expect(ids.has(priorId)).toBe(true)
+    expect(ids.has(imported.conversationId)).toBe(true)
+    const guestRows = (afterBody.conversations || []).filter((row) => row.origin === 'guest_import')
+    expect(guestRows.length).toBe(1)
+
+    const priorDetail = await cookieRequest(page, `/api/conversations/${priorId}`)
     const priorBody = await priorDetail.json()
-    expect((priorBody.messages || []).some((row) => String(row.text || '').includes(prior))).toBe(true)
+    expect((priorBody.messages || []).some((row) => String(row.text || '').includes(priorMarker))).toBe(true)
     expect((priorBody.messages || []).some((row) => String(row.text || '').includes(marker))).toBe(false)
-    const guestDetail = await page.request.get(`/api/conversations/${imported.conversationId}`)
+
+    const guestDetail = await cookieRequest(page, `/api/conversations/${imported.conversationId}`)
     const guestBody = await guestDetail.json()
     expect((guestBody.messages || []).some((row) => String(row.text || '').includes(marker))).toBe(true)
+    expect((guestBody.messages || []).some((row) => String(row.text || '').includes(priorMarker))).toBe(false)
+  })
+
+  test('legacy-history account imports guest turns without writing chat_memory', async ({ page }) => {
+    test.setTimeout(90_000)
+    const legacyMarker = process.env.TEST_PARLE_LEGACY_MARKER
+    expect(legacyMarker).toBeTruthy()
+    const marker = `guest-legacy-${Date.now()}`
+    await plantDraft(page, [
+      { role: 'user', text: `synthetic guest with legacy ${marker}`, at: Date.now() },
+    ])
+
+    const importRes = await loginImport(page, 'TEST_PARLE_SESSION_LEGACY')
+    expect(importRes.ok()).toBe(true)
+    const imported = await importRes.json()
+    expect(imported.ok).toBe(true)
+    expect(imported.origin).toBe('guest_import')
+    await expect(page.getByText(marker).first()).toBeVisible({ timeout: 20_000 })
+
+    const history = await cookieRequest(page, '/api/chat/history')
+    expect(history.ok()).toBe(true)
+    const historyText = JSON.stringify(await history.json())
+    expect(historyText).toContain(legacyMarker)
+    expect(historyText).not.toContain(marker)
+
+    const listed = await cookieRequest(page, '/api/conversations')
+    const listBody = await listed.json()
+    const guestRows = (listBody.conversations || []).filter((row) => row.origin === 'guest_import')
+    expect(guestRows.length).toBe(1)
+    expect(guestRows[0].id).toBe(imported.conversationId)
   })
 
   test('failed import retains browser guest history and does not clear it', async ({ page }) => {
@@ -186,17 +188,8 @@ test.describe('V2 guest import persistence', () => {
         body: JSON.stringify({ error: 'write_unavailable' }),
       })
     })
-    await page.goto('/chat')
-    await page.evaluate((text) => {
-      sessionStorage.setItem(
-        'parle.chat.guestDraft.v1',
-        JSON.stringify({
-          messages: [{ role: 'user', text, at: Date.now() }],
-          chatModeId: 'talk',
-        }),
-      )
-    }, `retain this guest source ${marker}`)
-    await loginWithDraft(page, EMPTY_EMAIL).catch(() => {})
+    await plantDraft(page, [{ role: 'user', text: `retain this guest source ${marker}`, at: Date.now() }])
+    await loginImport(page, 'TEST_PARLE_SESSION_FAIL').catch(() => {})
     await expect(page.getByText(marker).first()).toBeVisible({ timeout: 20_000 })
     const retained = await page.evaluate(() => sessionStorage.getItem('parle.chat.guestDraft.v1'))
     expect(retained).toContain(marker)
