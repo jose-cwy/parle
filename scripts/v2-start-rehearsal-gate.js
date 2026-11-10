@@ -116,6 +116,7 @@ async function main() {
     'testuser_b@parle.test',
     'testuser_persist@parle.test',
     'testuser_guest_empty@parle.test',
+    'testuser_legacy@parle.test',
   ]
   const sessionUsers = await db.query(`SELECT id, email FROM users WHERE email = ANY($1)`, [emails])
   const byEmail = Object.fromEntries(sessionUsers.rows.map((row) => [row.email, row]))
@@ -185,6 +186,10 @@ async function main() {
     TEST_PARLE_SESSION_B: token('testuser_b@parle.test'),
     TEST_PARLE_SESSION_PERSIST: token('testuser_persist@parle.test'),
     TEST_PARLE_SESSION_GUEST_EMPTY: token('testuser_guest_empty@parle.test'),
+    TEST_PARLE_SESSION_EMPTY: token('testuser_guest_empty@parle.test'),
+    TEST_PARLE_SESSION_LEGACY: token('testuser_legacy@parle.test'),
+    TEST_PARLE_SESSION_FAIL: token('testuser_persist@parle.test'),
+    TEST_PARLE_LEGACY_MARKER: 'v2d3-hist-marker',
   }
   delete pwEnv.PARLE_V2_TEST_STUB
 
@@ -218,6 +223,13 @@ async function main() {
     }
 
     if (PHASE === 'cutover') {
+      const { setLegacyWriteBarrier } = require('../lib/parle/legacyWriteBarrier')
+      spawnSync(process.execPath, ['scripts/seed-v2d3-legacy-fixture.js'], {
+        cwd,
+        env: process.env,
+        stdio: 'inherit',
+      })
+      await setLegacyWriteBarrier({ frozen: true, reason: 'rehearsal-cutover-gate' })
       const journeys = [
         [
           'tests/e2e/v2-conversations.spec.js',
@@ -231,20 +243,33 @@ async function main() {
           'Chat 1 completes then Chat 2|archive Chat 2',
           '--project=mobile',
         ],
-        ['tests/e2e/v2-guest-import.spec.js', '--project=chromium'],
+        [
+          'tests/e2e/v2-guest-import.spec.js',
+          '-g',
+          'empty account persists|legacy-history account imports|failed import retains',
+          '--project=chromium',
+        ],
+        ['tests/e2e/v2-legacy-history.spec.js', '--project=chromium'],
+        ['tests/e2e/v2-cutover-freeze.spec.js', '--project=chromium'],
       ]
-      for (const args of journeys) {
-        if (String(args[0] || '').includes('v2-guest-import') && emptyUser?.id) {
-          await db.query('DELETE FROM conversations WHERE user_id = $1', [emptyUser.id])
-        }
-        const status = run(args)
-        if (status !== 0) fail(status)
-      }
+      let cutoverStatus = 0
       try {
-        child.kill('SIGTERM')
-      } catch {
-        /* ignore */
+        for (const args of journeys) {
+          if (String(args[0] || '').includes('v2-guest-import') && emptyUser?.id) {
+            await db.query('DELETE FROM conversations WHERE user_id = $1', [emptyUser.id])
+          }
+          const status = run(args)
+          if (status !== 0) cutoverStatus = status
+        }
+      } finally {
+        await setLegacyWriteBarrier({ frozen: false, reason: 'rehearsal-cutover-gate-reset' }).catch(() => {})
+        try {
+          child.kill('SIGTERM')
+        } catch {
+          /* ignore */
+        }
       }
+      if (cutoverStatus !== 0) fail(cutoverStatus)
       process.exit(0)
     }
 

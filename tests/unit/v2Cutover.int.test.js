@@ -269,6 +269,40 @@ test('cutover recovery scenarios A–E keep reads and never unfreeze a partial w
     const barrier = await readLegacyWriteStatus()
     assert.equal(barrier.frozen, true)
     await assert.rejects(insertChatMessage(user, 'user', 'post-v2-legacy'))
+
+    const wrapRow = await db.query(
+      `SELECT id FROM conversations WHERE user_id = $1 AND origin = 'legacy_timeline'`,
+      [user],
+    )
+    const seq = await db.query(
+      `SELECT COALESCE(MAX(seq), 0) + 1 AS seq FROM conversation_messages WHERE conversation_id = $1`,
+      [wrapRow.rows[0].id],
+    )
+    const { PREFIX } = require('../../lib/security/encryption')
+    const { EXTRA_DESTINATION_ROWS } = require('../../lib/parle/legacyWrapCopy')
+    await db.query(
+      `INSERT INTO conversation_messages
+        (conversation_id, user_id, role, seq, text_enc, created_at)
+       VALUES ($1, $2, 'user', $3, $4, now())`,
+      [wrapRow.rows[0].id, user, seq.rows[0].seq, `${PREFIX}recovery-extra`],
+    )
+    await assert.rejects(
+      wrapUserLegacyTimeline(user, { writesQuiesced: true }),
+      (error) => String(error.message || error) === EXTRA_DESTINATION_ROWS,
+    )
+    const extraState = await db.query(`SELECT state FROM user_chat_migration WHERE user_id = $1`, [user])
+    assert.notEqual(extraState.rows[0].state, 'migrated')
+    assert.equal((await readLegacyWriteStatus()).frozen, true)
+    assert.ok(live.id)
+    await setV2Rollout({ writes: false, ui: false, reason: 'recovery-writes-off' })
+    process.env.PARLE_V2_WRITES = ''
+    assert.equal(await v2WritesAllowed({ env: { ...process.env, PARLE_V2_WRITES: '' } }), false)
+    await setV2Rollout({ writes: true, ui: false, reason: 'recovery-ui-off' })
+    process.env.PARLE_V2_WRITES = '1'
+    const afterUiOff = await readV2Rollout({ env: { ...process.env, PARLE_V2_WRITES: '1' } })
+    assert.equal(afterUiOff.writes, true)
+    assert.equal(afterUiOff.ui, false)
+    assert.equal((await listChatMessages(user)).length, 1)
   } finally {
     process.env.PARLE_V2_WRITES = ''
     for (const fn of after) await fn()

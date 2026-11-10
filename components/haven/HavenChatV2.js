@@ -892,8 +892,9 @@ export default function HavenChat() {
   const [legacyLoadingMore, setLegacyLoadingMore] = useState(false)
   const [legacyStale, setLegacyStale] = useState(false)
   const [generationRecovery, setGenerationRecovery] = useState(false)
-  const [v2WritesOn, setV2WritesOn] = useState(true)
+  const [v2WritesOn, setV2WritesOn] = useState(false)
   const [historySaveFrozen, setHistorySaveFrozen] = useState(false)
+  const [generationReadOnly, setGenerationReadOnly] = useState(false)
   const [incompleteStream, setIncompleteStream] = useState(null)
   const [conversationTitles, setConversationTitles] = useState({})
   const [archivesRevision, setArchivesRevision] = useState(0)
@@ -1210,10 +1211,14 @@ export default function HavenChat() {
         .then((res) => (res.ok ? res.json() : {}))
         .then((data) => {
           if (!active) return
-          setV2WritesOn(data?.writes !== false)
+          setV2WritesOn(data?.writes === true)
           setHistorySaveFrozen(data?.frozen === true)
+          setGenerationReadOnly(data?.generationReadOnly === true)
         })
-        .catch(() => {})
+        .catch(() => {
+          if (!active) return
+          setV2WritesOn(false)
+        })
     }
     tick()
     const timer = setInterval(tick, 8000)
@@ -2404,7 +2409,8 @@ export default function HavenChat() {
   }
 
   async function send({ text: value, images = [] } = {}) {
-    if (generationRecovery) return
+    if (generationRecovery || generationReadOnly) return
+    if (isAuthed && !v2WritesOn) return
     if (isLegacyHistoryId(activeSessionIdRef.current)) return
     const v = String(value || '').trim()
     const imagePayload = Array.isArray(images) ? images.filter(Boolean).slice(0, 2) : []
@@ -3071,10 +3077,17 @@ export default function HavenChat() {
     activeSessionId ??
     (hasLiveUserMessages && isLiveSession ? CURRENT_SESSION_ID : null)
   const viewingLegacy = isLegacyHistoryId(activeSessionId)
-  const chatActive = hasLiveUserMessages || thinking || viewingLegacy || generationRecovery
+  const generationBlocked = generationRecovery || generationReadOnly
+  const chatActive = hasLiveUserMessages || thinking || viewingLegacy || generationBlocked
   const guestDailyCapReached = !isAuthed && guestUsageRemaining === 0
-  const inputDisabled = thinking || historyLoading || guestDailyCapReached || viewingLegacy || generationRecovery || (isAuthed && !v2WritesOn) || (isAuthed && historySaveFrozen)
-  const showEmptyUI = !viewingLegacy && !generationRecovery && (entryExiting || (!hasLiveUserMessages && !thinking))
+  const inputDisabled =
+    thinking
+    || historyLoading
+    || guestDailyCapReached
+    || viewingLegacy
+    || generationBlocked
+    || (isAuthed && !v2WritesOn)
+  const showEmptyUI = !viewingLegacy && !generationBlocked && (entryExiting || (!hasLiveUserMessages && !thinking))
   const userMessageCount = visibleMessages.filter((m) => m.role === 'user').length
   const showUsageHint =
     !isAuthed &&
@@ -3176,7 +3189,7 @@ export default function HavenChat() {
             </div>
           ) : chatActive ? (
             <div className="parle-chat__messages">
-              {generationRecovery && !viewingLegacy ? (
+              {generationBlocked && !viewingLegacy ? (
                 <motion.div
                   className="parle-chat-history-banner"
                   initial={{ opacity: 0, y: 8 }}
@@ -3252,9 +3265,9 @@ export default function HavenChat() {
                     thinking={thinking}
                     isAuthed={isAuthed}
                     compactActions={i !== lastUserIndex && i !== lastAssistantIndex}
-                    onEditUserMessage={viewingLegacy || generationRecovery ? undefined : editUserMessage}
-                    onResendUserMessage={viewingLegacy || generationRecovery ? undefined : resendUserMessage}
-                    onBranchChange={viewingLegacy || generationRecovery ? undefined : switchMessageBranch}
+                    onEditUserMessage={viewingLegacy || generationBlocked ? undefined : editUserMessage}
+                    onResendUserMessage={viewingLegacy || generationBlocked ? undefined : resendUserMessage}
+                    onBranchChange={viewingLegacy || generationBlocked ? undefined : switchMessageBranch}
                   />
                 )
               })}
@@ -3298,7 +3311,7 @@ export default function HavenChat() {
             <div className="parle-chat-empty-state__input parle-chat-empty-state__input--center">
               {guestDailyCapReached ? (
                 <GuestLimitBlock />
-              ) : (
+              ) : generationBlocked ? null : (
                 <ChatInputBar
                   onSend={onSendStable}
                   disabled={inputDisabled}
@@ -3313,7 +3326,7 @@ export default function HavenChat() {
 
             <EmptyStateQuickPrompts
               onSelect={(prompt) => send({ text: prompt })}
-              disabled={thinking || historyLoading || guestDailyCapReached}
+              disabled={thinking || historyLoading || guestDailyCapReached || generationBlocked || (isAuthed && !v2WritesOn)}
               exiting={entryExiting}
             />
           </div>
@@ -3340,11 +3353,13 @@ export default function HavenChat() {
               isGuest={!isAuthed}
               onDismiss={() => setProductPulseVisible(false)}
             />
-            {isAuthed && (historySaveFrozen || !v2WritesOn) ? (
+            {isAuthed && !v2WritesOn ? (
               <div className="parle-chat__composer-notice">
                 <div className="parle-chat__composer-notice-bar">
                   <p className="parle-chat__composer-notice-text">
-                    Chat is briefly unavailable while we save your history. Your draft is still here.
+                    {historySaveFrozen
+                      ? 'Chat is briefly unavailable while we save your history. Your draft is still here.'
+                      : 'New messages cannot be saved right now. Your draft is still here.'}
                   </p>
                 </div>
               </div>
@@ -3386,7 +3401,7 @@ export default function HavenChat() {
                 showEmptyUI && 'parle-chat-main__bottom-input--empty-mobile',
               )}
             >
-              {viewingLegacy || generationRecovery ? null : guestDailyCapReached ? (
+              {viewingLegacy || generationBlocked ? null : guestDailyCapReached ? (
                 <GuestLimitBlock />
               ) : (
                 <ChatInputBar

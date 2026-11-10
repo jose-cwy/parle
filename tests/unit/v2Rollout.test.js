@@ -207,6 +207,17 @@ test('primary UI cannot become a usable cutover when writes are off or wraps are
   assert.equal(partial.partial, true)
 })
 
+test('historyReady SQL does not treat migrated state as sufficient', () => {
+  const src = require('node:fs').readFileSync(
+    require('node:path').join(__dirname, '../../lib/parle/v2Rollout.js'),
+    'utf8',
+  )
+  assert.match(src, /extra_destination|extras AS/i)
+  assert.match(src, /unmapped AS/)
+  assert.match(src, /m.state IS DISTINCT FROM 'migrated'/)
+  assert.match(src, /COALESCE\(w.n, 0\) <> 1/)
+})
+
 test('wrong project and unreadable identity fail closed', async () => {
   assert.equal(
     await v2WritesAllowed({
