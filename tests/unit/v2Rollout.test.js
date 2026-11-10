@@ -218,6 +218,28 @@ test('historyReady SQL does not treat migrated state as sufficient', () => {
   assert.match(src, /COALESCE\(w.n, 0\) <> 1/)
 })
 
+test('setV2Rollout refuses primary mutation even when authorizePrimary is set', async () => {
+  const { setV2Rollout } = require('../../lib/parle/v2Rollout')
+  await assert.rejects(
+    () => setV2Rollout({
+      writes: true,
+      authorizePrimary: true,
+      connect: async () => ({
+        async query(sql) {
+          const text = String(sql)
+          if (text.includes('BEGIN') || text.includes('ROLLBACK') || text.includes('COMMIT')) return { rows: [] }
+          if (text.includes('neon.project_id')) {
+            return { rows: [{ project_id: EXPECTED_PROJECT_ID, branch_id: PRIMARY_BRANCH_ID }] }
+          }
+          return { rows: [{ name: 'parle_v2_rollout' }] }
+        },
+        release() {},
+      }),
+    }),
+    /not executable in this phase/,
+  )
+})
+
 test('wrong project and unreadable identity fail closed', async () => {
   assert.equal(
     await v2WritesAllowed({

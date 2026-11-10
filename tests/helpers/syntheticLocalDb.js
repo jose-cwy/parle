@@ -1,0 +1,158 @@
+const fs = require('fs')
+const os = require('os')
+const path = require('path')
+const crypto = require('crypto')
+const { spawnSync } = require('child_process')
+const { Client } = require('pg')
+const {
+  EXPECTED_PROJECT_ID,
+  SYNTHETIC_LOCAL_BRANCH_ID,
+} = require('../../scripts/rehearsalEnv')
+
+function findPgBin() {
+  const roots = [
+    path.join('C:\\Program Files\\PostgreSQL\\17\\bin'),
+    path.join('C:\\Program Files\\PostgreSQL\\16\\bin'),
+    path.join('C:\\Program Files\\PostgreSQL\\15\\bin'),
+  ]
+  for (const dir of roots) {
+    if (fs.existsSync(path.join(dir, 'initdb.exe')) && fs.existsSync(path.join(dir, 'pg_ctl.exe'))) {
+      return dir
+    }
+  }
+  throw new Error('local PostgreSQL bin not found')
+}
+
+function run(bin, args, opts = {}) {
+  const result = spawnSync(bin, args, {
+    encoding: 'utf8',
+    windowsHide: true,
+    env: { ...process.env, PATH: `${path.dirname(bin)}${path.delimiter}${process.env.PATH || ''}` },
+    ...opts,
+  })
+  if (result.status !== 0) {
+    throw new Error(`${path.basename(bin)} failed`)
+  }
+  return result
+}
+
+async function applySql(client, filePath) {
+  const sql = fs.readFileSync(filePath, 'utf8')
+  await client.query(sql)
+}
+
+async function startSyntheticCluster() {
+  const bin = findPgBin()
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'parle-synth-'))
+  const dataDir = path.join(root, 'data')
+  const logFile = path.join(root, 'pg.log')
+  const port = 20000 + (process.pid % 20000)
+  const initdb = path.join(bin, 'initdb.exe')
+  const pgctl = path.join(bin, 'pg_ctl.exe')
+  const pgEnv = { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH || ''}` }
+  try {
+    run(initdb, [
+      '-D',
+      dataDir,
+      '-U',
+      'parle',
+      '-A',
+      'trust',
+      '--encoding=UTF8',
+      '--no-locale',
+    ], { env: pgEnv })
+  } catch {
+    run(initdb, [
+      '-D',
+      dataDir,
+      '-U',
+      'parle',
+      '-A',
+      'trust',
+      '--encoding=UTF8',
+    ], { env: pgEnv })
+  }
+  const started = spawnSync(
+    pgctl,
+    ['-D', dataDir, '-l', logFile, '-o', `-p ${port} -h 127.0.0.1`, 'start'],
+    { encoding: 'utf8', windowsHide: true, timeout: 20000, env: pgEnv },
+  )
+  if (started.status !== 0) {
+    throw new Error('pg_ctl start failed')
+  }
+  async function stop() {
+    spawnSync(pgctl, ['-D', dataDir, '-m', 'fast', 'stop'], {
+      encoding: 'utf8',
+      windowsHide: true,
+      timeout: 15000,
+      env: pgEnv,
+    })
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+  const adminUrl = `postgresql://parle@127.0.0.1:${port}/postgres`
+  const dbUrl = `postgresql://parle@127.0.0.1:${port}/parle_synth`
+  try {
+  const admin = new Client({ connectionString: adminUrl, ssl: false })
+  await admin.connect()
+  try {
+    await admin.query('CREATE DATABASE parle_synth OWNER parle')
+  } finally {
+    await admin.end()
+  }
+  const client = new Client({ connectionString: dbUrl, ssl: false })
+  await client.connect()
+  try {
+    await client.query(`SELECT set_config('neon.project_id', $1, false)`, [EXPECTED_PROJECT_ID])
+    await client.query(`SELECT set_config('neon.branch_id', $1, false)`, [SYNTHETIC_LOCAL_BRANCH_ID])
+    await client.query(`ALTER DATABASE parle_synth SET neon.project_id = '${EXPECTED_PROJECT_ID}'`)
+    await client.query(`ALTER DATABASE parle_synth SET neon.branch_id = '${SYNTHETIC_LOCAL_BRANCH_ID}'`)
+    const repo = path.join(__dirname, '..', '..')
+    const schemaPath = path.join(repo, 'database', 'schema.sql')
+    const schema = fs.readFileSync(schemaPath, 'utf8')
+    const wrapMarker = '-- V2-D.1 wrap-copy tracking'
+    const wrapAt = schema.indexOf(wrapMarker)
+    if (wrapAt < 0) throw new Error('schema wrap marker missing')
+    await client.query(schema.slice(0, wrapAt))
+    await client.query(`CREATE UNIQUE INDEX IF NOT EXISTS idx_chat_memory_id_user ON chat_memory (id, user_id)`)
+    await client.query(
+      `CREATE UNIQUE INDEX IF NOT EXISTS idx_conversation_messages_id_convo_user
+       ON conversation_messages (id, conversation_id, user_id)`,
+    )
+    await client.query(schema.slice(wrapAt))
+    const migrations = [
+      '0003_phase3_analytics.sql',
+      '0004_auth_identities.sql',
+      '0005_conversations_v2.sql',
+      '0006_conversation_lease_token.sql',
+      '0007_legacy_wrap_migration.sql',
+      '0008_legacy_wrap_origin_triggers.sql',
+      '0009_timeline_revision.sql',
+      '0010_parle_ops_controls.sql',
+      '0011_legacy_write_barrier.sql',
+      '0012_chat_memory_write_guard.sql',
+      '0013_parle_v2_rollout.sql',
+    ]
+    for (const name of migrations) {
+      await applySql(client, path.join(repo, 'database', 'migrations', name))
+    }
+  } finally {
+    await client.end()
+  }
+  return {
+    url: dbUrl,
+    port,
+    dataDir,
+    pgctl,
+    key: crypto.randomBytes(32).toString('base64'),
+    stop,
+  }
+  } catch (error) {
+    await stop()
+    throw error
+  }
+}
+
+module.exports = {
+  findPgBin,
+  startSyntheticCluster,
+}

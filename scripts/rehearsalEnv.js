@@ -3,10 +3,28 @@ const { loadEnvLocal } = require('../tests/helpers/loadEnvLocal')
 const PRIMARY_BRANCH_ID = 'br-morning-sun-apghun9g'
 const EXPECTED_PROJECT_ID = 'little-truth-88273418'
 const CURRENT_REHEARSAL_BRANCH = 'br-rough-lab-apixtzmm'
+const SYNTHETIC_LOCAL_BRANCH_ID = 'br-synthetic-local-only'
+const PRIMARY_CUTOVER_EXECUTE_ENABLED = false
 const EXPIRED_REHEARSAL_BRANCHES = Object.freeze([
   'br-misty-recipe-apcj8oyo',
   'br-square-unit-apbswjj3',
 ])
+
+function isLoopbackDatabaseUrl(connectionString) {
+  const raw = String(connectionString || '')
+  if (!raw) return false
+  try {
+    const host = new URL(raw.replace(/^postgres(ql)?:/i, 'https:')).hostname
+    return host === '127.0.0.1' || host === 'localhost' || host === '::1'
+  } catch {
+    return /@127\.0\.0\.1\b|@localhost\b/i.test(raw)
+  }
+}
+
+function syntheticLocalEnabled(env = process.env) {
+  return String(env.PARLE_SYNTHETIC_LOCAL || '') === '1'
+    && isLoopbackDatabaseUrl(env.DATABASE_URL)
+}
 
 function publicHost(connectionString) {
   try {
@@ -95,8 +113,12 @@ module.exports = {
   publicHost,
   resolveRehearsalUrl,
   parseRehearsalFlags,
+  isLoopbackDatabaseUrl,
+  syntheticLocalEnabled,
   PRIMARY_BRANCH_ID,
   EXPECTED_PROJECT_ID,
   CURRENT_REHEARSAL_BRANCH,
+  SYNTHETIC_LOCAL_BRANCH_ID,
+  PRIMARY_CUTOVER_EXECUTE_ENABLED,
   EXPIRED_REHEARSAL_BRANCHES,
 }

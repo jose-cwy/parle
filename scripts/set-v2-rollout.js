@@ -39,14 +39,17 @@ async function main() {
   if (row.project_id !== EXPECTED_PROJECT_ID) {
     throw new Error('unexpected project')
   }
-  if (row.branch_id === PRIMARY_BRANCH_ID) {
-    throw new Error('refusing primary V2 rollout (not authorized in this phase)')
+  if (row.branch_id === PRIMARY_BRANCH_ID || authorizePrimary) {
+    const { assertPreparedNotExecutable } = require('../lib/parle/primaryCutoverOps')
+    const op = process.argv.includes('--writes-off') && !process.argv.includes('--writes-on')
+      ? 'emergencyDisable'
+      : process.argv.includes('--ui-on')
+        ? 'uiOn'
+        : 'writesOn'
+    assertPreparedNotExecutable(op, process.argv, row)
   }
   if (row.branch_id !== CURRENT_REHEARSAL_BRANCH) {
     throw new Error(`refusing branch ${row.branch_id}`)
-  }
-  if (authorizePrimary) {
-    throw new Error('primary V2 rollout authorization is not executable in this phase')
   }
   const result = await setV2Rollout({
     writes,

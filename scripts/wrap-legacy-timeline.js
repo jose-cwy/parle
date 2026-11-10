@@ -31,14 +31,12 @@ async function main() {
   `)
   const row = ident.rows[0] || {}
   if (row.project_id !== EXPECTED_PROJECT_ID) throw new Error('unexpected project')
-  if (row.branch_id === PRIMARY_BRANCH_ID) {
-    throw new Error('refusing primary wrap-copy (not authorized in this phase)')
+  if (row.branch_id === PRIMARY_BRANCH_ID || authorizePrimary) {
+    const { assertPreparedNotExecutable } = require('../lib/parle/primaryCutoverOps')
+    assertPreparedNotExecutable('wrap', process.argv, row)
   }
   if (row.branch_id !== CURRENT_REHEARSAL_BRANCH) {
     throw new Error(`refusing branch ${row.branch_id}`)
-  }
-  if (authorizePrimary) {
-    throw new Error('primary wrap authorization is not executable in this phase')
   }
   const barrier = await readLegacyWriteStatus()
   if (!(barrier.source === 'db' && barrier.frozen === true)) {

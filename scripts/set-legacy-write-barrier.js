@@ -32,14 +32,12 @@ async function main() {
     SELECT current_setting('neon.project_id', true) AS project_id,
            current_setting('neon.branch_id', true) AS branch_id
   `)
-  if (ident.rows[0]?.branch_id === PRIMARY_BRANCH_ID) {
-    throw new Error('refusing primary freeze (not authorized in this phase)')
+  if (ident.rows[0]?.branch_id === PRIMARY_BRANCH_ID || authorizePrimaryFreeze) {
+    const { assertPreparedNotExecutable } = require('../lib/parle/primaryCutoverOps')
+    assertPreparedNotExecutable('freeze', process.argv, ident.rows[0] || {})
   }
   if (ident.rows[0]?.branch_id !== CURRENT_REHEARSAL_BRANCH) {
     throw new Error(`refusing branch ${ident.rows[0]?.branch_id}`)
-  }
-  if (authorizePrimaryFreeze) {
-    throw new Error('primary freeze authorization is not executable in this phase')
   }
   const result = await setLegacyWriteBarrier({
     frozen,
