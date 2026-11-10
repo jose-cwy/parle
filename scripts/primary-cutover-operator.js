@@ -1,25 +1,20 @@
 #!/usr/bin/env node
 /**
- * Primary cutover operator CLI. This phase only validates flags and identity.
- * It never mutates. It never rewrites DATABASE_URL. It never retries.
+ * Cutover operator CLI. Primary execution stays disabled.
+ * Synthetic-local execution is allowed only on the throwaway loopback cluster.
+ * Never rewrites DATABASE_URL. Never retries. Never restores a backup.
  */
 const { loadEnvLocal } = require('../tests/helpers/loadEnvLocal')
-const { OPS, assertPreparedNotExecutable } = require('../lib/parle/primaryCutoverOps')
+const {
+  OPS,
+  argValue,
+  runCutoverOperator,
+} = require('../lib/parle/primaryCutoverOps')
 
 loadEnvLocal()
 
 function opFromArgv(argv) {
-  const raw = argv.find((item) => item.startsWith('--op='))
-  return raw ? raw.slice('--op='.length) : null
-}
-
-async function readIdentity() {
-  const db = require('../lib/db')
-  const ident = await db.query(`
-    SELECT current_setting('neon.project_id', true) AS project_id,
-           current_setting('neon.branch_id', true) AS branch_id
-  `)
-  return ident.rows[0] || {}
+  return argValue(argv, '--op=')
 }
 
 async function main() {
@@ -28,11 +23,34 @@ async function main() {
   if (!op || !OPS[op]) {
     throw new Error(`pass --op=${Object.keys(OPS).join('|')}`)
   }
-  const identity = await readIdentity()
-  assertPreparedNotExecutable(op, argv, identity)
+  const db = require('../lib/db')
+  const { setLegacyWriteBarrier } = require('../lib/parle/legacyWriteBarrier')
+  const {
+    wrapUserLegacyTimeline,
+    listEligibleOwners,
+  } = require('../lib/parle/legacyWrapCopy')
+  const { setV2Rollout, legacyHistoryReadyForUi } = require('../lib/parle/v2Rollout')
+  const { publicGenerationSnapshot } = require('../lib/parle/v2GenerationControl')
+  const generation = await publicGenerationSnapshot()
+  const result = await runCutoverOperator({
+    op,
+    argv,
+    query: (text, params) => db.query(text, params),
+    wrapUser: (userId, options) => wrapUserLegacyTimeline(userId, options),
+    listOwners: () => listEligibleOwners(),
+    setBarrier: (options) => setLegacyWriteBarrier(options),
+    setRollout: (options) => setV2Rollout(options),
+    historyReady: () => legacyHistoryReadyForUi((text, params) => db.query(text, params)),
+    generationAvailable: generation.available !== false,
+  })
+  console.log(JSON.stringify(result))
 }
 
 main().catch((error) => {
-  console.error(String(error.message || error).slice(0, 240))
+  console.error(JSON.stringify({
+    ok: false,
+    error: String(error.code || 'operator_error'),
+    message: String(error.message || error).slice(0, 240),
+  }))
   process.exit(1)
 })

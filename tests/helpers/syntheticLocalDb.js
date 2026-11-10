@@ -134,6 +134,13 @@ async function startSyntheticCluster() {
     ]
     for (const name of migrations) {
       await applySql(client, path.join(repo, 'database', 'migrations', name))
+      await client.query(
+        `INSERT INTO schema_migrations (version, checksum, applied_at, status)
+         VALUES ($1, $2, now(), 'applied')
+         ON CONFLICT (version) DO UPDATE
+           SET status = 'applied', checksum = EXCLUDED.checksum, applied_at = now()`,
+        [name, `synthetic:${name}`],
+      )
     }
   } finally {
     await client.end()
