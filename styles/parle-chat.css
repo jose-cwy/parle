@@ -159,9 +159,11 @@ body.body--app .haven-shell--no-rail:has(.parle-chat-layout) .haven-shell__conte
 }
 
 .parle-chat-sidebar__history {
-  flex: 0 1 auto;
-  min-height: 0;
+  flex: 0 0 auto;
+  min-height: auto;
   overflow: visible;
+  position: relative;
+  z-index: 1;
   padding: 0.35rem 0.5rem 0.75rem;
 }
 
@@ -447,6 +449,15 @@ body.body--app .haven-shell--no-rail:has(.parle-chat-layout) .haven-shell__conte
 
   .parle-chat-sidebar__new-chat {
     min-height: 44px;
+  }
+
+  .parle-chat-sidebar__session-actions {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .parle-chat-sidebar__session-action {
+    pointer-events: auto;
   }
 }
 

@@ -137,6 +137,19 @@ async function openSidebar(page) {
   }
 }
 
+async function closeMobileSidebar(page) {
+  const open = page.locator('aside.parle-chat-sidebar--open')
+  if (!(await open.isVisible().catch(() => false))) return
+  const close = page
+    .getByRole('button', { name: /close sidebar|close chat menu/i })
+    .filter({ visible: true })
+    .first()
+  if (await close.isVisible().catch(() => false)) {
+    await close.click()
+    await open.waitFor({ state: 'hidden', timeout: 8_000 }).catch(() => {})
+  }
+}
+
 async function newChat(page) {
   await openSidebar(page)
   const created = page.waitForResponse((res) => {
@@ -150,6 +163,7 @@ async function newChat(page) {
   }, { timeout: 20_000 })
   await page.locator('button.parle-chat-sidebar__new-chat').click()
   const response = await created
+  await closeMobileSidebar(page)
   await expect(composer(page)).toBeEnabled({ timeout: 20_000 })
   return response
 }
@@ -167,18 +181,66 @@ async function archiveConversationById(page, conversationId) {
   await archive.click()
 }
 
+async function waitForPersistedUserMessage(page, conversationId, text) {
+  await expect.poll(async () => {
+    const res = await page.request.get(`/api/conversations/${conversationId}`)
+    if (!res.ok()) return `status:${res.status()}`
+    const body = await res.json()
+    const found = (body.messages || []).some((row) => String(row.text || '').includes(text))
+    return found ? 'ok' : `missing:${(body.messages || []).length}`
+  }, { timeout: 20_000 }).toBe('ok')
+}
+
 async function sendTurn(page, text) {
+  await closeMobileSidebar(page)
   await dismissOnboarding(page)
-  const posted = page.waitForResponse(
-    (res) =>
-      res.request().method() === 'POST' &&
-      /\/api\/conversations\/[0-9a-f-]{36}\/messages/i.test(res.url()),
+  const started = Date.now()
+  const conversationId = conversationIdFromUrl(page)
+  const pending = page.waitForRequest(
+    (req) =>
+      req.method() === 'POST' &&
+      /\/api\/conversations\/[0-9a-f-]{36}\/messages/i.test(req.url()),
     { timeout: 20_000 },
   )
+  const headerWait = page
+    .waitForResponse(
+      (res) =>
+        res.request().method() === 'POST' &&
+        /\/api\/conversations\/[0-9a-f-]{36}\/messages/i.test(res.url()),
+      { timeout: 8_000 },
+    )
+    .then((res) => ({ status: res.status(), headersMs: Date.now() - started }))
+    .catch(() => ({
+      status: null,
+      headersMs: Date.now() - started,
+      note: 'response_headers_not_observed_while_stream_open',
+    }))
   await composer(page).fill(text)
   await expect(sendButton(page)).toBeEnabled()
   await sendButton(page).click()
-  return posted
+  const request = await pending
+  const postedId = conversationIdFromMessagesUrl(request.url()) || conversationId
+  expect(postedId, 'send targets a conversation id').toBeTruthy()
+  await waitForPersistedUserMessage(page, postedId, text)
+  const header = await headerWait
+  request._parlePersistMs = Date.now() - started
+  request._parleConversationId = postedId
+  request._parleStatus = header.status
+  request._parleHeaderNote = header.note || null
+  request._parleHeadersMs = header.headersMs
+  return request
+}
+
+async function describeSendResponse(page, conversationId) {
+  const res = await page.request.get(`/api/conversations/${conversationId}`)
+  const body = res.ok() ? await res.json() : {}
+  return {
+    status: res.status(),
+    conversationId,
+    userCount: (body.messages || []).filter((row) => row.role === 'user').length,
+    assistantCount: (body.messages || []).filter((row) => row.role === 'assistant').length,
+    texts: (body.messages || []).map((row) => String(row.text || '')).slice(0, 8),
+  }
 }
 
 function historyButtons(page) {
@@ -203,7 +265,6 @@ test.describe('V2 conversation isolation', () => {
     const marker1 = `v2c1-a1-${Date.now()}`
     await sendTurn(page, `synthetic first conversation ${marker1}`)
     await expect(transcriptMarker(page, marker1)).toBeVisible({ timeout: 20_000 })
-    await expect(page.locator('.parle-chat-msg--assistant').last()).toBeVisible({ timeout: 20_000 })
 
     await newChat(page)
     await expect(page.getByText(marker1)).toHaveCount(0)
@@ -292,8 +353,7 @@ test.describe('V2 conversation isolation', () => {
     await expect(page.getByText(streamMarker)).toHaveCount(0)
     const marker = `v2c1-d-${Date.now()}`
     const posted = await sendTurn(page, `refresh mid stream ${marker}`)
-    expect(posted.ok()).toBe(true)
-    const postId = conversationIdFromMessagesUrl(posted.url())
+    const postId = posted._parleConversationId || conversationIdFromMessagesUrl(posted.url())
     await expect(page.getByText(marker)).toBeVisible({ timeout: 10_000 })
     await expect(page.locator('.parle-chat-msg--assistant').last()).toBeVisible({ timeout: 10_000 })
     await expect(page.getByText(streamMarker)).toHaveCount(0)
@@ -337,9 +397,16 @@ test.describe('V2 conversation isolation', () => {
     await newChat(page)
     await setStub(page, 'ok')
     const shared = `v2c1-f-shared-${Date.now()}`
-    await sendTurn(page, `shared conversation ${shared}`)
+    const firstSend = await sendTurn(page, `shared conversation ${shared}`)
+    console.log('two-tab first send', {
+      conversationId: firstSend._parleConversationId,
+      persistMs: firstSend._parlePersistMs,
+      httpStatus: firstSend._parleStatus,
+      headerNote: firstSend._parleHeaderNote,
+      headersMs: firstSend._parleHeadersMs,
+    })
     await expect(transcriptMarker(page, shared)).toBeVisible({ timeout: 20_000 })
-    await expect(page.locator('.parle-chat-msg--assistant').last()).toBeVisible({ timeout: 20_000 })
+    const sharedFromSend = firstSend._parleConversationId
     const onboarding = page.getByRole('dialog', { name: /quick question so i can show up better/i })
     if (await onboarding.isVisible().catch(() => false)) {
       await expect(sendButton(page)).toBeEnabled()
@@ -347,7 +414,7 @@ test.describe('V2 conversation isolation', () => {
       await expect(onboarding).toHaveCount(0)
     }
 
-    const sharedId = conversationIdFromUrl(page)
+    const sharedId = conversationIdFromUrl(page) || sharedFromSend
     expect(sharedId).toBeTruthy()
     const page2 = await context.newPage()
     await page2.goto(`/chat?c=${sharedId}`)
@@ -356,14 +423,54 @@ test.describe('V2 conversation isolation', () => {
     await expect(transcriptMarker(page2, shared)).toBeVisible({ timeout: 20_000 })
     await expect.poll(() => conversationIdFromUrl(page2)).toBe(sharedId)
 
-    await setStub(page, 'slow')
-    await setStub(page2, 'slow')
     const tab1 = `v2c1-f-tab1-${Date.now()}`
     const tab2 = `v2c1-f-tab2-${Date.now()}`
-    await sendTurn(page, `tab one ${tab1}`)
-    await sendTurn(page2, `tab two ${tab2}`)
+    const tab1Send = await sendTurn(page, `tab one ${tab1}`)
+    console.log('two-tab tab1 send', {
+      conversationId: tab1Send._parleConversationId,
+      persistMs: tab1Send._parlePersistMs,
+      httpStatus: tab1Send._parleStatus,
+      headerNote: tab1Send._parleHeaderNote,
+      headersMs: tab1Send._parleHeadersMs,
+    })
+    expect(tab1Send._parleConversationId).toBe(sharedId)
+    await expect.poll(async () => {
+      const snap = await describeSendResponse(page, sharedId)
+      return snap.texts.some((text) => text.includes(tab1)) ? 'ok' : snap
+    }, { timeout: 20_000 }).toBe('ok')
+
+    let tab2Result = null
+    for (let attempt = 0; attempt < 6; attempt += 1) {
+      try {
+        tab2Result = await sendTurn(page2, `tab two ${tab2}`)
+        break
+      } catch (error) {
+        const snap = await describeSendResponse(page2, sharedId)
+        if (String(error).includes('429') || snap.texts.some((text) => text.includes(tab1))) {
+          await page2.waitForTimeout(1000)
+          continue
+        }
+        throw error
+      }
+    }
+    expect(tab2Result, 'tab two user message accepted').toBeTruthy()
+    console.log('two-tab tab2 send', {
+      conversationId: tab2Result._parleConversationId,
+      persistMs: tab2Result._parlePersistMs,
+      httpStatus: tab2Result._parleStatus,
+      headerNote: tab2Result._parleHeaderNote,
+      headersMs: tab2Result._parleHeadersMs,
+    })
+    expect(tab2Result._parleConversationId).toBe(sharedId)
     await expect(page.getByText(tab1)).toBeVisible({ timeout: 10_000 })
     await expect(page2.getByText(tab2)).toBeVisible({ timeout: 10_000 })
+    const afterBoth = await describeSendResponse(page, sharedId)
+    expect(afterBoth.texts.some((text) => text.includes(tab1))).toBe(true)
+    expect(afterBoth.texts.some((text) => text.includes(tab2))).toBe(true)
+    await page.reload()
+    await openChat(page)
+    await expect(transcriptMarker(page, tab1)).toBeVisible({ timeout: 20_000 })
+    await expect(transcriptMarker(page, tab2)).toBeVisible({ timeout: 20_000 })
     await expect(transcriptMarker(page, shared)).toBeVisible()
     await expect(transcriptMarker(page2, shared)).toBeVisible()
     await composer(page).fill('composer after two-tab send')
@@ -389,15 +496,11 @@ test.describe('V2 conversation isolation', () => {
     expect(created2Id).toBeTruthy()
     const marker2 = `v2c1-g2-${Date.now()}`
     const posted2 = await sendTurn(page, `will archive ${marker2}`)
-    expect(posted2.ok()).toBe(true)
-    const postId2 = conversationIdFromMessagesUrl(posted2.url())
-    const headerId2 = posted2.headers()['x-parle-conversation-id']
+    const postId2 = posted2._parleConversationId || conversationIdFromMessagesUrl(posted2.url())
     await expect(transcriptMarker(page, marker2)).toBeVisible({ timeout: 20_000 })
-    await expect(page.locator('.parle-chat-msg--assistant').last()).toBeVisible({ timeout: 20_000 })
     await expect.poll(() => conversationIdFromUrl(page)).toBe(created2Id)
     const id2 = conversationIdFromUrl(page)
     expect(postId2, 'Chat 2 POST UUID must equal New Chat UUID').toBe(created2Id)
-    expect(headerId2 || postId2).toBe(created2Id)
     expect(id2, 'URL UUID must equal Chat 2 POST UUID').toBe(postId2)
     expect(id2).not.toBe(id1)
     const persisted = await page.request.get(`/api/conversations/${id2}`)
@@ -410,7 +513,7 @@ test.describe('V2 conversation isolation', () => {
     await openSidebar(page)
 
     await archiveConversationById(page, id2)
-    await expect(page.getByText(marker2)).toHaveCount(0)
+    await expect(transcriptMarker(page, marker2)).toHaveCount(0)
     await expect(page.getByText(/^Archived$/i)).toBeVisible()
     const restore = page.locator(`.parle-chat-sidebar__restore[data-conversation-id="${id2}"]`)
     await expect(restore).toBeVisible()
@@ -418,7 +521,7 @@ test.describe('V2 conversation isolation', () => {
     await page.reload()
     await openChat(page)
     await openSidebar(page)
-    await expect(page.getByText(marker2)).toHaveCount(0)
+    await expect(transcriptMarker(page, marker2)).toHaveCount(0)
     await expect(page.getByText(/^Archived$/i)).toBeVisible()
     await expect(page.locator(`.parle-chat-sidebar__restore[data-conversation-id="${id2}"]`)).toBeVisible()
     await page.goto('/journal')

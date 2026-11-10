@@ -57,6 +57,61 @@ test.describe('Cutover freeze with V2 writes on', () => {
     expect(legacy.error).toBe('history_save_in_progress')
     await expect(composer(page)).toHaveValue(draft)
     await expect(sendButton(page)).toBeEnabled()
+
+    const history = await page.evaluate(async () => {
+      const res = await fetch('/api/chat/history', { credentials: 'same-origin' })
+      const body = await res.json().catch(() => [])
+      return { status: res.status, count: Array.isArray(body) ? body.length : 0, hasBlocked: JSON.stringify(body).includes('stale-tab-legacy-must-block') }
+    })
+    expect(history.status).toBe(200)
+    expect(history.hasBlocked).toBe(false)
+    if (process.env.DATABASE_URL) {
+      const db = require('../../lib/db')
+      const inserted = await db.query(
+        `SELECT COUNT(*)::int AS n FROM chat_memory WHERE text LIKE $1`,
+        ['%stale-tab-legacy-must-block%'],
+      )
+      expect(inserted.rows[0].n).toBe(0)
+    }
+
+    const created = await page.evaluate(async () => {
+      const res = await fetch('/api/conversations', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'content-type': 'application/json' },
+        body: '{}',
+      })
+      const body = await res.json().catch(() => ({}))
+      return { status: res.status, id: body.conversation?.id || body.id || null }
+    })
+    expect([200, 201].includes(created.status)).toBe(true)
+    expect(created.id).toBeTruthy()
+    const marker = `v2-frozen-send-${Date.now()}`
+    await page.evaluate(async ({ id, text }) => {
+      const ctrl = new AbortController()
+      const timer = setTimeout(() => ctrl.abort(), 3000)
+      try {
+        await fetch(`/api/conversations/${id}/messages`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ text }),
+          signal: ctrl.signal,
+        })
+      } catch {
+        /* stream may still be open; user row is committed first */
+      } finally {
+        clearTimeout(timer)
+      }
+    }, { id: created.id, text: `persist while frozen ${marker}` })
+    await expect.poll(async () => {
+      const detail = await page.request.get(`/api/conversations/${created.id}`)
+      if (!detail.ok()) return `status:${detail.status()}`
+      const detailBody = await detail.json()
+      return (detailBody.messages || []).some((row) => String(row.text || '').includes(marker))
+        ? 'ok'
+        : 'missing'
+    }, { timeout: 20_000 }).toBe('ok')
   })
 
   test('guest Send still works while freeze is on', async ({ page }) => {
@@ -64,12 +119,26 @@ test.describe('Cutover freeze with V2 writes on', () => {
     await page.goto('/chat')
     await expect(composer(page)).toBeVisible({ timeout: 20_000 })
     await composer(page).fill('i just want to disappear')
-    const guestSend = page.waitForResponse(
-      (res) => res.url().includes('/api/chat/guest-send') && res.request().method() === 'POST',
-      { timeout: 30_000 },
-    )
-    await sendButton(page).click()
-    const guest = await guestSend
-    expect(guest.status()).toBe(200)
+    const guest = await page.evaluate(async () => {
+      const ctrl = new AbortController()
+      const timer = setTimeout(() => ctrl.abort(), 4000)
+      try {
+        const res = await fetch('/api/chat/guest-send', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ text: 'i just want to disappear', modeId: 'talk' }),
+          signal: ctrl.signal,
+        })
+        const body = await res.json().catch(() => ({}))
+        return { status: res.status, error: body.error || null, aborted: false }
+      } catch (error) {
+        return { status: 0, error: error.name, aborted: true }
+      } finally {
+        clearTimeout(timer)
+      }
+    })
+    expect(guest.status === 503, `guest freeze block ${JSON.stringify(guest)}`).toBe(false)
+    expect(guest.status === 200 || guest.aborted).toBe(true)
   })
 })

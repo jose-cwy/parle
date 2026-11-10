@@ -104,11 +104,29 @@ test.describe('V2 guest import persistence', () => {
     const afterBody = await afterRetry.json()
     expect((afterBody.messages || []).length).toBe(messageCount)
 
+    const ownerGet = await page.request.get(`/api/conversations/${imported.conversationId}`)
+    expect(ownerGet.status()).toBe(200)
+
     const strangerToken = token('TEST_PARLE_SESSION_STRANGER')
-    const stolen = await page.request.get(`${BASE}/api/conversations/${imported.conversationId}`, {
-      headers: { Cookie: `hs_session=${strangerToken}` },
-    })
-    expect(stolen.status()).toBe(404)
+    expect(strangerToken, 'stranger session').toBeTruthy()
+    const strangerContext = await page.context().browser().newContext()
+    try {
+      await strangerContext.addCookies([
+        { name: 'hs_session', value: strangerToken, url: BASE },
+      ])
+      const stolen = await strangerContext.request.get(`${BASE}/api/conversations/${imported.conversationId}`)
+      expect(stolen.status()).toBe(404)
+    } finally {
+      await strangerContext.close()
+    }
+
+    const anonContext = await page.context().browser().newContext()
+    try {
+      const anon = await anonContext.request.get(`${BASE}/api/conversations/${imported.conversationId}`)
+      expect(anon.status()).toBe(401)
+    } finally {
+      await anonContext.close()
+    }
   })
 
   test('existing V2 account keeps prior chats and still imports a separate guest conversation', async ({ page }) => {
@@ -163,6 +181,16 @@ test.describe('V2 guest import persistence', () => {
     const imported = await importRes.json()
     expect(imported.ok).toBe(true)
     expect(imported.origin).toBe('guest_import')
+    await expect.poll(async () => {
+      const guestDetail = await cookieRequest(page, `/api/conversations/${imported.conversationId}`)
+      if (!guestDetail.ok()) return `status:${guestDetail.status()}`
+      const guestBody = await guestDetail.json()
+      const texts = (guestBody.messages || []).map((row) => String(row.text || ''))
+      return texts.some((row) => row.includes(marker))
+        ? 'ok'
+        : `missing:${texts.length}:${guestDetail.status()}`
+    }, { timeout: 20_000 }).toBe('ok')
+    await page.goto(`/chat?c=${imported.conversationId}`)
     await expect(page.getByText(marker).first()).toBeVisible({ timeout: 20_000 })
 
     const history = await cookieRequest(page, '/api/chat/history')

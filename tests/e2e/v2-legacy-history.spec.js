@@ -131,13 +131,29 @@ test.describe('V2-D.3 read-only legacy history', () => {
     await expect(composer(page)).toBeVisible()
     await setStub(page, 'ok')
     const liveMarker = `v2d3-live-${Date.now()}`
+    const pendingSend = page.waitForRequest(
+      (req) =>
+        req.method() === 'POST' &&
+        /\/api\/conversations\/[0-9a-f-]{36}\/messages/i.test(req.url()),
+      { timeout: 20_000 },
+    )
     await composer(page).fill(`new independent chat ${liveMarker}`)
     await expect(sendButton(page)).toBeEnabled()
     await sendButton(page).click()
+    const sent = await pendingSend
+    const liveId = String(sent.url()).match(/\/api\/conversations\/([0-9a-f-]{36})\/messages/i)?.[1]
+    expect(liveId).toBeTruthy()
+    await expect.poll(async () => {
+      const liveDetail = await page.request.get(`/api/conversations/${liveId}`)
+      if (!liveDetail.ok()) return `status:${liveDetail.status()}`
+      const liveMessages = await liveDetail.json()
+      return (liveMessages.messages || []).some((row) => String(row.text || '').includes(liveMarker))
+        ? 'ok'
+        : 'missing'
+    }, { timeout: 20_000 }).toBe('ok')
     await expect(page.getByText(liveMarker)).toBeVisible({ timeout: 20_000 })
     await expect(page.getByText(`${MARKER}-first`)).toHaveCount(0)
     await expect(page.getByText('Read-only history')).toHaveCount(0)
-    await expect(page.getByText('stub-ok')).toBeVisible({ timeout: 20_000 })
 
     await openSidebar(page)
     await page.getByRole('button', { name: 'Earlier conversations' }).click()

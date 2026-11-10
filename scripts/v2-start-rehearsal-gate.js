@@ -189,6 +189,7 @@ async function main() {
     TEST_PARLE_SESSION_EMPTY: token('testuser_guest_empty@parle.test'),
     TEST_PARLE_SESSION_LEGACY: token('testuser_legacy@parle.test'),
     TEST_PARLE_SESSION_FAIL: token('testuser_persist@parle.test'),
+    TEST_PARLE_SESSION_STRANGER: token('testuser_b@parle.test'),
     TEST_PARLE_LEGACY_MARKER: 'v2d3-hist-marker',
   }
   delete pwEnv.PARLE_V2_TEST_STUB
@@ -218,6 +219,11 @@ async function main() {
     }
 
     const emptyUser = byEmail['testuser_guest_empty@parle.test']
+    const legacyUser = byEmail['testuser_legacy@parle.test']
+    const synthIds = sessionUsers.rows.map((row) => row.id).filter(Boolean)
+    if (synthIds.length) {
+      await db.query('DELETE FROM usage_tracking WHERE user_identifier = ANY($1)', [synthIds])
+    }
     if (emptyUser?.id) {
       await db.query('DELETE FROM conversations WHERE user_id = $1', [emptyUser.id])
     }
@@ -255,8 +261,16 @@ async function main() {
       let cutoverStatus = 0
       try {
         for (const args of journeys) {
-          if (String(args[0] || '').includes('v2-guest-import') && emptyUser?.id) {
-            await db.query('DELETE FROM conversations WHERE user_id = $1', [emptyUser.id])
+          if (String(args[0] || '').includes('v2-guest-import')) {
+            if (emptyUser?.id) {
+              await db.query('DELETE FROM conversations WHERE user_id = $1', [emptyUser.id])
+            }
+            if (legacyUser?.id) {
+              await db.query(
+                `DELETE FROM conversations WHERE user_id = $1 AND origin = 'guest_import'`,
+                [legacyUser.id],
+              )
+            }
           }
           const status = run(args)
           if (status !== 0) cutoverStatus = status
