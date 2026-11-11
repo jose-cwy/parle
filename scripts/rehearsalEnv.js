@@ -4,6 +4,9 @@ const PRIMARY_BRANCH_ID = 'br-morning-sun-apghun9g'
 const EXPECTED_PROJECT_ID = 'little-truth-88273418'
 const CURRENT_REHEARSAL_BRANCH = 'br-rough-lab-apixtzmm'
 const SYNTHETIC_LOCAL_BRANCH_ID = 'br-synthetic-local-only'
+// Fail-closed for application runtime and npm scripts. Never set this true.
+// One-shot primary CLI enablement is argv-only: --enable-primary-execute=<op>
+// on scripts/primary-cutover-operator.js. Environment variables are ignored.
 const PRIMARY_CUTOVER_EXECUTE_ENABLED = false
 const EXPIRED_REHEARSAL_BRANCHES = Object.freeze([
   'br-misty-recipe-apcj8oyo',

@@ -42,12 +42,12 @@ Identity flags (must match **live** `neon.project_id`, `neon.branch_id`, and `cu
 --require-database=neondb
 ```
 
-Primary mutations also require `PRIMARY_CUTOVER_EXECUTE_ENABLED=true` in the **operator process** (not in the Next.js deployment). That constant is currently `false` in `scripts/rehearsalEnv.js`. Flipping it is a source change plus a separate authorization; it must not be baked into the public app.
+Primary mutations also require `--enable-primary-execute=<op>` on **this CLI invocation only**, and `<op>` must equal `--op=`. The `PRIMARY_CUTOVER_EXECUTE_ENABLED` constant in `scripts/rehearsalEnv.js` stays **false**. `PRIMARY_CUTOVER_EXECUTE_ENABLED=true` in the environment, including Vercel, never authorizes a mutation. Do not add that variable to the Next.js deployment.
 
 ### A. Freeze
 
 ```text
-node scripts/primary-cutover-operator.js --op=freeze
+node scripts/primary-cutover-operator.js --op=freeze --enable-primary-execute=freeze
   --authorize-primary-freeze --execute-primary-freeze --confirm-legacy-send-downtime
   --require-project=little-truth-88273418
   --require-branch=br-morning-sun-apghun9g
@@ -77,7 +77,7 @@ SELECT tgenabled FROM pg_trigger WHERE tgname = 'trg_chat_memory_legacy_write_ba
 ### B. Owner wrap
 
 ```text
-node scripts/primary-cutover-operator.js --op=wrap
+node scripts/primary-cutover-operator.js --op=wrap --enable-primary-execute=wrap
   --authorize-primary-wrap --execute-primary-wrap
   --require-project=little-truth-88273418
   --require-branch=br-morning-sun-apghun9g
@@ -90,7 +90,7 @@ Preconditions: barrier frozen, V2 off. Copies ciphertext and timestamps into one
 ### C. Reconcile all eligible owners
 
 ```text
-node scripts/primary-cutover-operator.js --op=reconcile
+node scripts/primary-cutover-operator.js --op=reconcile --enable-primary-execute=reconcile
   --authorize-primary-reconcile --execute-primary-reconcile
   --require-project=little-truth-88273418
   --require-branch=br-morning-sun-apghun9g
@@ -104,7 +104,7 @@ Global `legacyHistoryReadyForUi` must be true before writes/UI.
 ### D. V2 database writes
 
 ```text
-node scripts/primary-cutover-operator.js --op=writesOn
+node scripts/primary-cutover-operator.js --op=writesOn --enable-primary-execute=writesOn
   --authorize-primary-v2-writes --execute-primary-v2-writes-on
   --require-project=little-truth-88273418
   --require-branch=br-morning-sun-apghun9g
@@ -118,7 +118,7 @@ This only sets the **database** bit. Runtime `PARLE_V2_WRITES` is a separate Ver
 ### E. V2 UI
 
 ```text
-node scripts/primary-cutover-operator.js --op=uiOn
+node scripts/primary-cutover-operator.js --op=uiOn --enable-primary-execute=uiOn
   --authorize-primary-v2-ui --execute-primary-v2-ui-on
   --require-project=little-truth-88273418
   --require-branch=br-morning-sun-apghun9g
@@ -132,7 +132,7 @@ Expected `/api/chat/v2-status`: `ui=true`, `writes=true`, `writesFlag=true`, `hi
 ### F. Emergency V2 disable
 
 ```text
-node scripts/primary-cutover-operator.js --op=emergencyDisable
+node scripts/primary-cutover-operator.js --op=emergencyDisable --enable-primary-execute=emergencyDisable
   --authorize-primary-v2-emergency-disable --execute-primary-v2-emergency-disable
   --require-project=little-truth-88273418
   --require-branch=br-morning-sun-apghun9g
@@ -226,4 +226,4 @@ Generation `read_only` is independent and is not a substitute for rollout bits.
 
 ## Synthetic proof
 
-Operators execute on the throwaway local cluster (`PARLE_SYNTHETIC_LOCAL=1`, branch `br-synthetic-local-only`, database `parle_synth`) only. Wrong project/branch/database, missing flags, missing/stale backup, unfrozen wrap, incomplete UI, duplicate freeze, wrap failure, extra destination rows, and emergency disable were exercised there. Primary remains refused while `PRIMARY_CUTOVER_EXECUTE_ENABLED=false`.
+Operators execute on the throwaway local cluster (`PARLE_SYNTHETIC_LOCAL=1`, branch `br-synthetic-local-only`, database `parle_synth`) only. Wrong project/branch/database, missing flags, missing/stale backup, unfrozen wrap, incomplete UI, duplicate freeze, wrap failure, extra destination rows, and emergency disable were exercised there. Primary remains refused unless `--enable-primary-execute=<op>` matches `--op=` on `scripts/primary-cutover-operator.js`. The source constant stays false.

@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /**
- * Cutover operator CLI. Primary execution stays disabled.
- * Synthetic-local execution is allowed only on the throwaway loopback cluster.
+ * Cutover operator CLI. Primary execution stays disabled unless this process
+ * is given --enable-primary-execute=<op> matching --op=, plus authorize/execute
+ * flags. Env PRIMARY_CUTOVER_EXECUTE_ENABLED never authorizes. Synthetic-local
+ * execution is allowed only on the throwaway loopback cluster.
  * Never rewrites DATABASE_URL. Never retries. Never restores a backup.
  */
 const { loadEnvLocal } = require('../tests/helpers/loadEnvLocal')

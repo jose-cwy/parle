@@ -16,7 +16,10 @@ const {
   classifyTarget,
   admissionOrThrow,
   executionAllowed,
+  enabledPrimaryExecuteOp,
+  runCutoverOperator,
   verifyBackupAttest,
+  EXPECTED_LEDGER,
 } = require('../../lib/parle/primaryCutoverOps')
 const {
   PRIMARY_BRANCH_ID,
@@ -43,6 +46,17 @@ function identityFlags(branch, database) {
   ]
 }
 
+test('application pages cannot invoke cutover operators or env-enable them', () => {
+  const chat = fs.readFileSync(path.join(__dirname, '../../pages/chat.js'), 'utf8')
+  const status = fs.readFileSync(path.join(__dirname, '../../pages/api/chat/v2-status.js'), 'utf8')
+  const send = fs.readFileSync(path.join(__dirname, '../../pages/api/chat/send.js'), 'utf8')
+  for (const source of [chat, status, send]) {
+    assert.equal(source.includes('runCutoverOperator'), false)
+    assert.equal(source.includes('enable-primary-execute'), false)
+    assert.equal(source.includes('PRIMARY_CUTOVER_EXECUTE_ENABLED'), false)
+  }
+})
+
 test('primary execute remains disabled even with matching authorization flags', () => {
   assert.equal(PRIMARY_CUTOVER_EXECUTE_ENABLED, false)
   for (const op of Object.keys(OPS)) {
@@ -52,6 +66,37 @@ test('primary execute remains disabled even with matching authorization flags', 
     )
   }
   assert.equal(executionAllowed('primary', {}), false)
+  assert.equal(executionAllowed('primary', { PRIMARY_CUTOVER_EXECUTE_ENABLED: 'true' }), false)
+  assert.equal(executionAllowed('primary', { PRIMARY_CUTOVER_EXECUTE_ENABLED: '1' }, flags('freeze'), 'freeze'), false)
+})
+
+test('primary execute requires a matching one-op CLI enablement and ignores env', () => {
+  assert.equal(
+    executionAllowed('primary', {}, ['--enable-primary-execute=freeze'], 'freeze'),
+    true,
+  )
+  assert.equal(
+    executionAllowed('primary', { PRIMARY_CUTOVER_EXECUTE_ENABLED: 'true' }, ['--enable-primary-execute=wrap'], 'freeze'),
+    false,
+  )
+  assert.equal(enabledPrimaryExecuteOp(['--enable-primary-execute=freeze']), 'freeze')
+  assert.throws(
+    () => enabledPrimaryExecuteOp(['--enable-primary-execute=freeze', '--enable-primary-execute=wrap']),
+    /exactly one operation/,
+  )
+  assert.throws(
+    () => enabledPrimaryExecuteOp(['--enable-primary-execute=all']),
+    /known operator/,
+  )
+  assert.equal(
+    executionAllowed(
+      'synthetic',
+      { PARLE_SYNTHETIC_LOCAL: '1', DATABASE_URL: 'postgresql://parle@127.0.0.1:20001/parle_synth' },
+      [],
+      'freeze',
+    ),
+    true,
+  )
 })
 
 test('primary operators refuse alternate URLs, retries, wrong host, and missing flags', () => {
@@ -215,4 +260,184 @@ test('wrap and UI activation preconditions stay fail-closed', () => {
   assert.match(notes.generationSeparate, /read_only/)
   assert.match(notes.noDestructiveRestore, /0011/)
   assert.match(notes.sendingDecisionTree, /never unfreeze/)
+})
+
+function primaryQuery(state = {}) {
+  const frozen = state.frozen === true
+  const epoch = state.epoch == null ? 0 : state.epoch
+  const writes = state.writes === true
+  const ui = state.ui === true
+  const projectId = state.project_id || EXPECTED_PROJECT_ID
+  const branchId = state.branch_id || PRIMARY_BRANCH_ID
+  const database = state.database || PRIMARY_DATABASE
+  const ledger = (state.ledger || EXPECTED_LEDGER).map((version) => ({ version }))
+  return async (text) => {
+    if (text.includes('neon.project_id')) {
+      return { rows: [{ project_id: projectId, branch_id: branchId, database }] }
+    }
+    if (text.includes('schema_migrations')) return { rows: ledger }
+    if (text.includes('parle_legacy_write_barrier')) {
+      return { rows: [{ frozen, epoch, reason: 'default_live', updated_at: new Date() }] }
+    }
+    if (text.includes('pg_trigger')) return { rows: [{ tgenabled: 'O' }] }
+    if (text.includes('parle_v2_rollout')) {
+      return {
+        rows: [
+          { key: 'ui', enabled: ui, epoch: '0' },
+          { key: 'writes', enabled: writes, epoch: '0' },
+        ],
+      }
+    }
+    return {
+      rows: [{
+        chat_memory: '176',
+        owners: '8',
+        conversations: '0',
+        conversation_messages: '0',
+        migrated: '0',
+        wrap_in_progress: '0',
+      }],
+    }
+  }
+}
+
+function freezeAttestArgv(createdAt = new Date().toISOString()) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'parle-primary-gate-'))
+  const file = path.join(dir, 'attest.json')
+  const attest = {
+    projectId: EXPECTED_PROJECT_ID,
+    parentBranchId: PRIMARY_BRANCH_ID,
+    backupBranchId: 'br-long-pine-ap1aid5c',
+    database: PRIMARY_DATABASE,
+    createdAt,
+    lsn: '0/52E2728',
+    ledger: EXPECTED_LEDGER.slice(),
+    frozen: false,
+    writes: false,
+    ui: false,
+  }
+  fs.writeFileSync(file, JSON.stringify(attest))
+  return {
+    dir,
+    argv: [
+      ...flags('freeze'),
+      ...identityFlags(PRIMARY_BRANCH_ID, PRIMARY_DATABASE),
+      `--backup-attest=${file}`,
+      '--require-backup-branch=br-long-pine-ap1aid5c',
+      `--backup-parent=${PRIMARY_BRANCH_ID}`,
+      `--backup-min-created-at=${createdAt}`,
+      '--backup-max-age-minutes=120',
+    ],
+  }
+}
+
+test('mocked primary freeze honors one-op enablement and all refusal gates', async () => {
+  const createdAt = new Date().toISOString()
+  const pack = freezeAttestArgv(createdAt)
+  const calls = { barrier: 0 }
+  const deps = {
+    query: primaryQuery(),
+    now: new Date(createdAt),
+    wrapUser: async () => { throw new Error('wrap must not run') },
+    listOwners: async () => [],
+    setBarrier: async () => {
+      calls.barrier += 1
+      return { frozen: true, epoch: 1, reason: 'primary_cutover_freeze' }
+    },
+    setRollout: async () => { throw new Error('rollout must not run') },
+    historyReady: async () => false,
+    generationAvailable: true,
+    env: { PRIMARY_CUTOVER_EXECUTE_ENABLED: 'true' },
+  }
+  await assert.rejects(
+    runCutoverOperator({ op: 'freeze', argv: pack.argv, ...deps }),
+    /not executable/,
+  )
+  await assert.rejects(
+    runCutoverOperator({
+      op: 'freeze',
+      argv: pack.argv.filter((item) => item !== OPS.freeze.authorizeFlag).concat(['--enable-primary-execute=freeze']),
+      ...deps,
+    }),
+    /authorize-primary-freeze/,
+  )
+  await assert.rejects(
+    runCutoverOperator({
+      op: 'freeze',
+      argv: [...pack.argv, '--enable-primary-execute=wrap'],
+      ...deps,
+    }),
+    /not executable/,
+  )
+  await assert.rejects(
+    runCutoverOperator({
+      op: 'freeze',
+      argv: [...pack.argv, '--enable-primary-execute=freeze', '--enable-primary-execute=wrap'],
+      ...deps,
+    }),
+    /exactly one operation/,
+  )
+  await assert.rejects(
+    runCutoverOperator({
+      op: 'freeze',
+      argv: pack.argv.concat(['--enable-primary-execute=freeze']).map((item) => (
+        item.startsWith('--require-project=') ? '--require-project=other-project' : item
+      )),
+      ...deps,
+    }),
+    /require-project/,
+  )
+  await assert.rejects(
+    runCutoverOperator({
+      op: 'freeze',
+      argv: pack.argv.concat(['--enable-primary-execute=freeze']),
+      ...deps,
+      query: primaryQuery({ project_id: 'other-project' }),
+    }),
+    /unexpected Neon project/,
+  )
+  await assert.rejects(
+    runCutoverOperator({
+      op: 'freeze',
+      argv: pack.argv.concat(['--enable-primary-execute=freeze']),
+      ...deps,
+      now: new Date(Date.parse(createdAt) + 121 * 60 * 1000),
+    }),
+    /stale/,
+  )
+  await assert.rejects(
+    runCutoverOperator({
+      op: 'freeze',
+      argv: pack.argv.concat(['--enable-primary-execute=freeze']),
+      ...deps,
+      query: primaryQuery({ frozen: true, epoch: 1 }),
+    }),
+    /already frozen/,
+  )
+  await assert.rejects(
+    runCutoverOperator({
+      op: 'wrap',
+      argv: [...flags('wrap'), ...identityFlags(PRIMARY_BRANCH_ID, PRIMARY_DATABASE), '--enable-primary-execute=wrap'],
+      ...deps,
+    }),
+    /frozen/,
+  )
+  await assert.rejects(
+    runCutoverOperator({
+      op: 'writesOn',
+      argv: [...flags('writesOn'), ...identityFlags(PRIMARY_BRANCH_ID, PRIMARY_DATABASE), '--enable-primary-execute=writesOn'],
+      ...deps,
+      query: primaryQuery({ frozen: true, epoch: 1 }),
+    }),
+    /reconciliation/,
+  )
+  const ok = await runCutoverOperator({
+    op: 'freeze',
+    argv: pack.argv.concat(['--enable-primary-execute=freeze']),
+    ...deps,
+  })
+  assert.equal(ok.ok, true)
+  assert.equal(ok.target, 'primary')
+  assert.equal(calls.barrier, 1)
+  fs.rmSync(pack.dir, { recursive: true, force: true })
 })
