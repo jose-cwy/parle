@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /**
- * Phase 2 eval: synthetic scenarios against current prompt stack.
- * Usage:
+ * Legacy Phase 2 eval (preserved). Makes live OpenAI calls via .env.local.
+ * Prefer the P2.2 dry-run harness:
+ *   node scripts/eval-run.js --pilot
+ * Usage (legacy):
  *   node scripts/phase2-eval-run.js --label=baseline --think=on
  *   node scripts/phase2-eval-run.js --label=baseline-think-off --think=off --subset=think
  */

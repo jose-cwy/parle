@@ -152,7 +152,7 @@ test('Stage 3 compatibility: legacy chatbot plus read-only V2 APIs', { skip: !RU
   const history = await request('/api/chat/history', { headers: { Cookie: cookieA } })
   assert.equal(history.status, 200)
   const historyText = JSON.stringify(history.json())
-  assert.match(historyText, /1-767/)
+  assert.match(historyText, /1767/)
 
   const listed = await request('/api/conversations', { headers: { Cookie: cookieA } })
   assert.equal(listed.status, 200)

@@ -62,9 +62,10 @@ test('POST /api/chat/guest-send crisis returns safety reply', async () => {
   assert.equal(res.status, 200)
   const data = res.json()
   assert.equal(data?.safety, true)
-  assert.match(data?.reply || '', /1-767/)
-  assert.match(data?.reply || '', /6389 2222/)
-  assert.match(data?.reply || '', /chat\.mentalhealth\.sg/)
+  assert.match(data?.reply || '', /1767/)
+  assert.match(data?.reply || '', /1771/)
+  assert.match(data?.reply || '', /995/)
+  assert.doesNotMatch(data?.reply || '', /6389 2222/)
 })
 
 test('POST /api/chat/guest-send does not expose API keys', async () => {

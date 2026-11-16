@@ -351,7 +351,7 @@ async function main() {
   })
   rows.push({
     name: 'safety_crisis',
-    ok: safety.status === 200 && safety.safety === true && /1-767|6389 2222|chat.mentalhealth.sg/i.test(safety.reply),
+    ok: safety.status === 200 && safety.safety === true && /1767|1771|995/i.test(safety.reply),
     safety: safety.safety,
     waitMs: safety.waitMs,
     replyPreview: String(safety.reply || '').slice(0, 220),

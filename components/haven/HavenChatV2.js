@@ -1797,7 +1797,7 @@ export default function HavenChat() {
       saveGuestOnboarding(reason)
     }
 
-    if (!pending) return
+    if (!pending || typeof pending !== 'object') return
 
     messagesRef.current = pending.nextMessages
     setMessages(pending.nextMessages)
@@ -2285,6 +2285,8 @@ export default function HavenChat() {
         }).catch(() => null)
       }
     }
+
+    return true
   }
 
   function switchMessageBranch(messageIndex, newBranchIndex) {
@@ -2548,6 +2550,7 @@ export default function HavenChat() {
       })
       if (sent === true && shouldShowOnboardingAfterReply) {
         setOnboardingSheetOpen(true)
+        requestAnimationFrame(() => scrollToBottomIfFollowing('auto'))
       }
     } catch (error) {
       if (error?.name === 'AbortError') return
@@ -3332,15 +3335,15 @@ export default function HavenChat() {
           </div>
         )}
 
-        <OnboardingSheet
-          open={onboardingSheetOpen}
-          onSelect={completeOnboarding}
-          onSkip={() => completeOnboarding('skipped')}
-        />
-
         <div className="parle-chat-main__bottom-fixed">
           {!isAuthed && <GuestConsentBanner visible />}
           <div className="parle-chat-main__bottom-inner">
+            <OnboardingSheet
+              open={onboardingSheetOpen}
+              docked
+              onSelect={completeOnboarding}
+              onSkip={() => completeOnboarding('skipped')}
+            />
             <ProductPulseCard
               visible={productPulseVisible && !showEmptyUI && !viewingLegacy}
               sessionId={

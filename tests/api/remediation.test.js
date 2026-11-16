@@ -71,7 +71,7 @@ test('forged privileged fields do not bypass guest crisis handling', async () =>
   assert.equal(res.status, 200)
   const data = res.json()
   assert.equal(data?.safety, true)
-  assert.match(data?.reply || '', /1-767/)
+  assert.match(data?.reply || '', /1767/)
   assert.doesNotMatch(res.body.toLowerCase(), /sk-[a-z0-9]{10,}/)
 })
 
@@ -139,7 +139,7 @@ test('authed chat ignores forged summary fields on crisis and normal turns', asy
   assert.equal(crisis.status, 200)
   const crisisData = crisis.json()
   assert.equal(crisisData?.safety, true)
-  assert.match(crisisData?.reply || '', /1-767/)
+  assert.match(crisisData?.reply || '', /1767/)
   assert.doesNotMatch(crisis.body, new RegExp(FORGED_MARKER))
 
   const normal = await request('/api/chat/send', {

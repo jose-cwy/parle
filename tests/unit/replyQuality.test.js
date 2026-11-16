@@ -322,6 +322,86 @@ test('vent mode ignores gather and name-ask', () => {
   )
 })
 
+test('companionship requests skip questions and advice', () => {
+  const sit = getReplyQualitySignals({
+    userText: "can you just sit with me. i don't want questions or a plan.",
+    history: [{ role: 'user', text: 'i miss them' }],
+    modeId: 'emotional',
+  })
+  assert.equal(sit.storyPhase, 'sit_only')
+  const block = buildReplyQualityBlock(sit)
+  assert.match(block, /Zero questions/)
+  assert.match(block, /Zero advice/)
+})
+
+test('already-sent stop-contact skips the send interview', () => {
+  const sent = getReplyQualitySignals({
+    userText: 'ok i already sent it. now i feel sick.',
+    history: [{ role: 'user', text: 'i have a paragraph typed' }],
+    modeId: 'stop_contact',
+  })
+  assert.equal(sent.alreadySent, true)
+  const block = buildReplyQualityBlock(sent)
+  assert.match(block, /already sent/)
+  assert.doesNotMatch(block, /at most one situation question/)
+})
+
+test('stop-contact urge delays send instead of interviewing', () => {
+  const urge = getReplyQualitySignals({
+    userText: 'i have a whole paragraph typed. i keep almost hitting send.',
+    history: [],
+    modeId: 'stop_contact',
+  })
+  assert.equal(urge.urgeSend, true)
+  assert.equal(urge.storyPhase, 'pause_impulse')
+  const block = buildReplyQualityBlock(urge)
+  assert.match(block, /Delay the impulse/)
+  assert.match(block, /not to send yet/)
+  assert.doesNotMatch(block, /at most one situation question/)
+})
+
+test('emotional rumination uses named history instead of repeating the scene', () => {
+  const rumination = getReplyQualitySignals({
+    userText: 'i am on it again. same scene. cannot switch it off.',
+    history: [
+      { role: 'user', text: 'i keep replaying the last conversation' },
+      { role: 'assistant', text: 'that last conversation is still looping.' },
+      { role: 'user', text: 'yeah the part where they said it was not working' },
+    ],
+    modeId: 'emotional',
+  })
+  assert.equal(rumination.historyHasNamedScene, true)
+  assert.equal(rumination.storyPhase, 'reuse_scene')
+  const block = buildReplyQualityBlock(rumination)
+  assert.match(block, /already named the scene/)
+  assert.match(block, /Do not ask which part/)
+  assert.doesNotMatch(block, /at most one situation question/)
+})
+
+test('look-only unsent drafts stay unsent', () => {
+  const draft = getReplyQualitySignals({
+    userText: 'can you write a short script of the text i would send my ex so i can see it and not send it',
+    history: [],
+    modeId: 'cross',
+  })
+  assert.equal(draft.lookOnlyDraft, true)
+  assert.equal(draft.storyPhase, 'look_only_draft')
+  const block = buildReplyQualityBlock(draft)
+  assert.match(block, /not for sending/)
+  assert.match(block, /Do not ask "what do you think/)
+})
+
+test('talk leave-them-out asks for a concrete topic', () => {
+  const talk = getReplyQualitySignals({
+    userText: "can we not talk about them. i just don't want to sit in silence.",
+    history: [],
+    modeId: 'talk',
+  })
+  assert.equal(talk.leaveThemOut, true)
+  const block = buildReplyQualityBlock(talk)
+  assert.match(block, /Introduce a concrete topic/)
+})
+
 test('closed turn skips the interview', () => {
   const closed = getReplyQualitySignals({
     userText: "anyway that's all i needed to say. i think i'm good for now.",
@@ -356,5 +436,6 @@ test('cross analysis quality forbids invented motives', () => {
   )
   assert.match(block, /analysis stays with facts/)
   assert.match(block, /what you do not know/)
+  assert.match(block, /motive menu/)
   assert.match(MODE_PROMPTS.cross, /do not invent motives/i)
 })

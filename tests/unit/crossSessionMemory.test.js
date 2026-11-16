@@ -149,5 +149,5 @@ test('empty context does not invent a previous-session summary', () => {
 
 test('crisis reply is unchanged', () => {
   assert.equal(containsCrisisLanguage('i want to die. i do not want to be here anymore.'), true)
-  assert.match(CRISIS_SAFETY_REPLY, /1-767/)
+  assert.match(CRISIS_SAFETY_REPLY, /1767/)
 })

@@ -1938,6 +1938,58 @@ html[data-theme='light'] .parle-onboarding__option:active {
   }
 }
 
+.parle-onboarding--docked {
+  position: relative;
+  inset: auto;
+  z-index: 2;
+  display: none;
+  align-items: stretch;
+  justify-content: stretch;
+  width: 100%;
+  padding: 0 1rem 0.75rem;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.parle-onboarding--docked.parle-onboarding--open {
+  display: block;
+  visibility: visible;
+}
+
+.parle-onboarding--docked .parle-onboarding__backdrop {
+  display: none;
+  pointer-events: none;
+}
+
+.parle-onboarding--docked .parle-onboarding__sheet {
+  width: 100%;
+  max-width: none;
+  pointer-events: auto;
+  transform: none;
+}
+
+.parle-onboarding--docked .parle-onboarding__skip,
+.parle-onboarding--docked .parle-onboarding__option {
+  pointer-events: auto;
+}
+
+.parle-chat-layout:has(.parle-onboarding--docked.parle-onboarding--open) {
+  --parle-chat-bottom-zone: 24rem;
+}
+
+.parle-onboarding__option:focus-visible,
+.parle-onboarding__skip:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--foreground) 55%, transparent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parle-onboarding__sheet,
+  .parle-onboarding__backdrop {
+    transition: none;
+  }
+}
+
 /* ——— Message thumbs feedback ——— */
 
 .parle-msg-feedback {

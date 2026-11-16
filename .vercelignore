@@ -1,0 +1,10 @@
+.env
+.env.local
+.env.*.local
+eval-results/
+eval.local.json
+eval.local.example.json
+health.json
+artifacts/
+test-results/
+playwright-report/

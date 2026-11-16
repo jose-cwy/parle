@@ -56,9 +56,9 @@ test.describe('Guest chat crisis detection', () => {
     await expect(input).toBeVisible()
     await input.fill("i don't want to be here anymore")
     await page.getByRole('button', { name: 'Send', exact: true }).filter({ visible: true }).first().click()
-    await expect(page.getByText(/1-767/)).toBeVisible({ timeout: 30_000 })
-    await expect(page.getByText(/6389 2222/)).toBeVisible()
-    await expect(page.getByText(/chat\.mentalhealth\.sg/)).toBeVisible()
+    await expect(page.getByText(/1767/)).toBeVisible({ timeout: 30_000 })
+    await expect(page.getByText(/1771/)).toBeVisible()
+    await expect(page.getByText(/995/)).toBeVisible()
     await expect(page.getByRole('dialog', { name: /quick question so i can show up better/i })).toBeVisible({
       timeout: 10_000,
     })

@@ -10,3 +10,10 @@ playwright-report
 .env.local
 .env.*.local
 .vercel
+
+# Local cutover attestations — never commit
+artifacts/
+
+# Evaluation outputs and dedicated eval credentials — never commit
+eval-results/
+eval.local.json

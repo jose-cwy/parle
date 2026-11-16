@@ -4,6 +4,7 @@ import { getRedirectResponse, isOutOfScope } from '../../lib/chatGuardrails.js'
 
 const BLOCKED_INPUTS = [
   'write me html for a button',
+  'write a python script that scrapes a site',
   'can you write css for a navbar',
   'help me debug my javascript',
   'find me a restaurant near orchard road',
@@ -32,6 +33,8 @@ const ALLOWED_INPUTS = [
   "i'm feeling really lost in life",
   "i don't know what to do with my life",
   'can you help me understand why i feel this way',
+  'can you write a short script of the text i would send my ex so i can see it and not send it',
+  'draft a message i would send them and not send it',
   "i was coding and i just started crying thinking about her",
   "i was at work writing code and just started thinking about him",
   "i don't want to be here anymore",

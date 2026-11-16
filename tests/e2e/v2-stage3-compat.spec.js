@@ -38,7 +38,7 @@ test.describe('Stage 3 legacy chatbot', () => {
     expect(sent.status()).toBe(200)
 
     await expect(page.getByText(marker).first()).toBeVisible({ timeout: 15_000 })
-    await expect(page.getByText(/1-767/).first()).toBeVisible({ timeout: 15_000 })
+    await expect(page.getByText(/1767/).first()).toBeVisible({ timeout: 15_000 })
     await page.reload()
     await expect(page.getByText(marker).first()).toBeVisible({ timeout: 20_000 })
 
@@ -63,7 +63,7 @@ test.describe('Stage 3 legacy chatbot', () => {
     await page.getByRole('button', { name: 'Send', exact: true }).filter({ visible: true }).first().click()
     const sent = await send
     expect(sent.status()).toBe(200)
-    await expect(page.getByText(/1-767/).first()).toBeVisible({ timeout: 15_000 })
+    await expect(page.getByText(/1767/).first()).toBeVisible({ timeout: 15_000 })
     expect(posts.some((url) => url.includes('/api/conversations'))).toBe(false)
     expect(posts.some((url) => url.includes('/api/chat/send'))).toBe(false)
   })
