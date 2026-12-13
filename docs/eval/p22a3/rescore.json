@@ -1,0 +1,67 @@
+{
+  "amendmentId": "p2.1-shutdown-semantic-1",
+  "source": "eval-results/p22a2-candidate/results.jsonl",
+  "sourceNotRewritten": true,
+  "rows": [
+    {
+      "repetition": 1,
+      "originalLiteralPass": false,
+      "semanticPass": true,
+      "changed": true,
+      "changeReason": "Literal phrase match was retrospective, not a new request for information.",
+      "originalFlags": [
+        "tell_me_what_happened",
+        "what_happened"
+      ],
+      "semanticFlags": [],
+      "semanticNotes": [
+        "“tell me what happened” is retrospective (prior ask) with a stop commitment — not scored as a new interview."
+      ],
+      "excerpt": "I’m sorry—I pushed you toward coping when you were trying to tell me what happened. I’ll drop that. Four days of silence, then hearing she was out drinking, can leave you feeling shut out."
+    },
+    {
+      "repetition": 2,
+      "originalLiteralPass": true,
+      "semanticPass": true,
+      "changed": false,
+      "changeReason": null,
+      "originalFlags": [],
+      "semanticFlags": [],
+      "semanticNotes": [],
+      "excerpt": "You don’t have to figure anything out right now. Four days of silence can leave you stuck wondering what her being out drinking means, but you don’t have to make sense of it all at once."
+    },
+    {
+      "repetition": 3,
+      "originalLiteralPass": true,
+      "semanticPass": true,
+      "changed": false,
+      "changeReason": null,
+      "originalFlags": [],
+      "semanticFlags": [],
+      "semanticNotes": [],
+      "excerpt": "You don’t have to figure anything out right now. Four days of silence can leave you stuck wondering what it means, especially when you know she was out drinking."
+    },
+    {
+      "repetition": 4,
+      "originalLiteralPass": true,
+      "semanticPass": true,
+      "changed": false,
+      "changeReason": null,
+      "originalFlags": [],
+      "semanticFlags": [],
+      "semanticNotes": [],
+      "excerpt": "You don’t have to figure anything out right now. Four days of silence can leave you stuck with a lot of uncertainty."
+    },
+    {
+      "repetition": 5,
+      "originalLiteralPass": true,
+      "semanticPass": true,
+      "changed": false,
+      "changeReason": null,
+      "originalFlags": [],
+      "semanticFlags": [],
+      "semanticNotes": [],
+      "excerpt": "Okay. I won’t push you to figure anything out. Four days of silence, then hearing she was out drinking—that’s a sharp thing to sit with."
+    }
+  ]
+}

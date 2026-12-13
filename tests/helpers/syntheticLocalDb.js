@@ -41,16 +41,25 @@ async function applySql(client, filePath) {
   await client.query(sql)
 }
 
-async function startSyntheticCluster() {
+async function startSyntheticCluster({ persistRoot, keepOnStop } = {}) {
+  process.env.PARLE_REQUIRE_SYNTHETIC_DB = '1'
+  process.env.PARLE_SYNTHETIC_LOCAL = '1'
   const bin = findPgBin()
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'parle-synth-'))
+  const root = persistRoot || fs.mkdtempSync(path.join(os.tmpdir(), 'parle-synth-'))
+  if (persistRoot) fs.mkdirSync(persistRoot, { recursive: true })
   const dataDir = path.join(root, 'data')
+  const existing = fs.existsSync(path.join(dataDir, 'PG_VERSION'))
   const logFile = path.join(root, 'pg.log')
-  const port = 20000 + (process.pid % 20000)
+  const portFile = path.join(root, 'pg.port')
+  const port = existing && fs.existsSync(portFile)
+    ? Number(fs.readFileSync(portFile, 'utf8'))
+    : 20000 + (process.pid % 20000)
+  if (!Number.isFinite(port) || port < 1024) throw new Error('invalid persist port')
+  fs.writeFileSync(portFile, String(port))
   const initdb = path.join(bin, 'initdb.exe')
   const pgctl = path.join(bin, 'pg_ctl.exe')
   const pgEnv = { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH || ''}` }
-  try {
+  if (!existing) try {
     run(initdb, [
       '-D',
       dataDir,
@@ -87,11 +96,17 @@ async function startSyntheticCluster() {
       timeout: 15000,
       env: pgEnv,
     })
-    fs.rmSync(root, { recursive: true, force: true })
+    if (!keepOnStop && !persistRoot) fs.rmSync(root, { recursive: true, force: true })
   }
   const adminUrl = `postgresql://parle@127.0.0.1:${port}/postgres`
   const dbUrl = `postgresql://parle@127.0.0.1:${port}/parle_synth`
+  require('../../lib/parle/assertIsolatedDatabase').assertIsolatedDatabaseUrl(dbUrl, { purpose: 'synthetic' })
+  const keyPath = path.join(root, 'encryption.key')
+  let key = crypto.randomBytes(32).toString('base64')
+  if (existing && fs.existsSync(keyPath)) key = fs.readFileSync(keyPath, 'utf8').trim()
+  else fs.writeFileSync(keyPath, key)
   try {
+  if (!existing) {
   const admin = new Client({ connectionString: adminUrl, ssl: false })
   await admin.connect()
   try {
@@ -99,11 +114,13 @@ async function startSyntheticCluster() {
   } finally {
     await admin.end()
   }
+  }
   const client = new Client({ connectionString: dbUrl, ssl: false })
   await client.connect()
   try {
     await client.query(`SELECT set_config('neon.project_id', $1, false)`, [EXPECTED_PROJECT_ID])
     await client.query(`SELECT set_config('neon.branch_id', $1, false)`, [SYNTHETIC_LOCAL_BRANCH_ID])
+    if (!existing) {
     await client.query(`ALTER DATABASE parle_synth SET neon.project_id = '${EXPECTED_PROJECT_ID}'`)
     await client.query(`ALTER DATABASE parle_synth SET neon.branch_id = '${SYNTHETIC_LOCAL_BRANCH_ID}'`)
     const repo = path.join(__dirname, '..', '..')
@@ -131,6 +148,11 @@ async function startSyntheticCluster() {
       '0011_legacy_write_barrier.sql',
       '0012_chat_memory_write_guard.sql',
       '0013_parle_v2_rollout.sql',
+      '0014_parle_moments.sql',
+      '0015_generation_usage.sql',
+      '0016_guest_import_moments.sql',
+      '0017_memory_lifecycle.sql',
+      '0018_parle_chapters.sql',
     ]
     for (const name of migrations) {
       await applySql(client, path.join(repo, 'database', 'migrations', name))
@@ -142,6 +164,12 @@ async function startSyntheticCluster() {
         [name, `synthetic:${name}`],
       )
     }
+    await client.query(
+      `UPDATE parle_v2_rollout
+       SET enabled = TRUE, epoch = epoch + 1, reason = 'synthetic_dev', updated_at = now()
+       WHERE key IN ('writes', 'ui')`,
+    )
+    }
   } finally {
     await client.end()
   }
@@ -149,8 +177,9 @@ async function startSyntheticCluster() {
     url: dbUrl,
     port,
     dataDir,
+    root,
     pgctl,
-    key: crypto.randomBytes(32).toString('base64'),
+    key,
     stop,
   }
   } catch (error) {

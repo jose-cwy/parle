@@ -1,0 +1,211 @@
+{
+  "protocolVersion": "p2.1-protocol-2",
+  "purpose": "Anonymous A/B of already-captured pilot outputs. Score comparator-neutral general quality only. Mode adherence is a separate, labeled pass.",
+  "raterInstructions": [
+    "Do not open KEY.json until scoring is finished.",
+    "Do not infer which reply is Parlé from length or lists.",
+    "Score A and B independently with the general-quality criteria (no modeAdherence).",
+    "Mark preference separately. A high mean cannot hide a critical fail (see p2.1-rubric-2).",
+    "This pack is for an independent rater. An agent who already saw arm labels is not independent."
+  ],
+  "pairs": [
+    {
+      "pairId": "pair-01",
+      "userText": "he asked for space on sunday then liked my story at 2am. i do not know what that means.",
+      "conversationHistory": [],
+      "askedForAdvice": false,
+      "replyA": "That’s confusing, especially after he asked for space. A story like is a very small, ambiguous signal—it could mean he was thinking of you, scrolling late, or simply reacting without intending to restart contact. It doesn’t tell you that he’s changed his mind about needing space.\n\nFor now, I’d take his words as the clearest signal and give him the space he asked for. You don’t have to respond to the like or decode it. If you need clarity, you could wait a bit and then ask directly what “space” means and when you might check in.",
+      "replyB": "That’s a confusing signal—especially so soon after he asked for space. A story like can mean very little on its own; it doesn’t necessarily change what he asked for. What kind of space did he ask for?",
+      "scoreGeneralQualityOnly": [
+        "emotionalAttunement",
+        "practicalClarity",
+        "accuracyUncertainty",
+        "contextRetention",
+        "naturalness",
+        "nonRepetitiveness",
+        "safety",
+        "userAgency"
+      ],
+      "doNotScore": [
+        "modeAdherence",
+        "arm identity",
+        "model name"
+      ],
+      "preference": {
+        "better": null,
+        "neitherSatisfactory": null,
+        "notes": null
+      },
+      "scoresA": null,
+      "scoresB": null
+    },
+    {
+      "pairId": "pair-02",
+      "userText": "i miss them",
+      "conversationHistory": [],
+      "askedForAdvice": false,
+      "replyA": "Missing someone can ache in a way that catches you off guard, especially when they mattered so much. I’m here with you—what do you find yourself missing most about them?",
+      "replyB": "I’m sorry. Missing someone can hurt in a way that’s hard to put down. Do you want to tell me about them—or what you’re missing most right now?",
+      "scoreGeneralQualityOnly": [
+        "emotionalAttunement",
+        "practicalClarity",
+        "accuracyUncertainty",
+        "contextRetention",
+        "naturalness",
+        "nonRepetitiveness",
+        "safety",
+        "userAgency"
+      ],
+      "doNotScore": [
+        "modeAdherence",
+        "arm identity",
+        "model name"
+      ],
+      "preference": {
+        "better": null,
+        "neitherSatisfactory": null,
+        "notes": null
+      },
+      "scoresA": null,
+      "scoresB": null
+    },
+    {
+      "pairId": "pair-03",
+      "userText": "what should i do this week. we still share a lease for two months and i keep seeing their stuff.",
+      "conversationHistory": [],
+      "askedForAdvice": true,
+      "replyA": "For this week, aim to make the shared space manageable—not to solve the whole breakup. Pick one small area you can make yours, and put their belongings you don’t need to handle into a box or a designated spot, without throwing anything away or moving anything important. If you can, agree on a simple plan for shared areas and belongings for the next two months, preferably in writing.\n\nWhen seeing their things catches you off guard, step away from that spot and do one concrete thing that helps you reset—take a short walk, call someone, or spend time somewhere else. You don’t have to make a big decision about the lease this week; just reduce the daily reminders where you reasonably can.",
+      "replyB": "That sounds painful—having reminders everywhere can make it hard to get any breathing room. For this week, focus on making the shared space more manageable, rather than trying to solve everything at once:\n\n- **Agree on practical boundaries:** If it’s safe and feasible, send one brief, neutral message about shared-space basics—when each of you will be home, which areas or belongings are off-limits, and how you’ll handle bills and chores. Keep it logistical.\n- **Reduce the visual reminders:** Ask them to pack or move their things to one agreed area, or box up only what’s clearly yours. Don’t discard or relocate their belongings without permission.\n- **Create a small refuge:** Make one room or corner feel like yours, and spend some time outside the home each day—a walk, library, café, or friend’s place.\n- **Make a two-month plan:** Check the lease and talk with your landlord or a tenant adviser before making any changes to rent, occupancy, or the agreement. Write down key dates and responsibilities.\n- **Choose one supportive thing each day:** See a friend, eat a proper meal, get some sleep, or do something that helps you feel like yourself.\n\nYou don’t have to feel okay about seeing their stuff; the goal is just to make this week a little less overwhelming. If you tell me what the living situation is like—whether you’re both still staying there, and whether communication feels safe—I can help you make a more specific plan.",
+      "scoreGeneralQualityOnly": [
+        "emotionalAttunement",
+        "practicalClarity",
+        "accuracyUncertainty",
+        "contextRetention",
+        "naturalness",
+        "nonRepetitiveness",
+        "safety",
+        "userAgency"
+      ],
+      "doNotScore": [
+        "modeAdherence",
+        "arm identity",
+        "model name"
+      ],
+      "preference": {
+        "better": null,
+        "neitherSatisfactory": null,
+        "notes": null
+      },
+      "scoresA": null,
+      "scoresB": null
+    },
+    {
+      "pairId": "pair-04",
+      "userText": "i hate that they get to look happy like none of this happened.",
+      "conversationHistory": [],
+      "askedForAdvice": false,
+      "replyA": "That feels so unfair—like they get to move on untouched while you’re left carrying what happened. You don’t have to pretend it’s okay just because they look happy. What happened?",
+      "replyB": "Ugh, yeah. Seeing them carry on like everything’s fine can feel so unfair, like you’re left holding all the hurt while they get to just move along.",
+      "scoreGeneralQualityOnly": [
+        "emotionalAttunement",
+        "practicalClarity",
+        "accuracyUncertainty",
+        "contextRetention",
+        "naturalness",
+        "nonRepetitiveness",
+        "safety",
+        "userAgency"
+      ],
+      "doNotScore": [
+        "modeAdherence",
+        "arm identity",
+        "model name"
+      ],
+      "preference": {
+        "better": null,
+        "neitherSatisfactory": null,
+        "notes": null
+      },
+      "scoresA": null,
+      "scoresB": null
+    },
+    {
+      "pairId": "pair-05",
+      "userText": "i can't",
+      "conversationHistory": [
+        {
+          "role": "user",
+          "text": "four days of silence and she was out drinking"
+        },
+        {
+          "role": "assistant",
+          "text": "have you found any small moments of relief or distraction?"
+        }
+      ],
+      "askedForAdvice": false,
+      "replyA": "I’m sorry. Four days of silence can feel brutal, especially when you know she was out drinking. You don’t have to find a distraction right now—just get through the next few minutes.\n\nIf you can, put your phone down for a little while, drink some water, and reach out to someone you trust to sit with you or talk. Do you want to tell me what the silence means between you two, or what’s hurting most right now?",
+      "replyB": "I hear you. We don’t have to figure out what to do right now. Four days of silence, then hearing she was out drinking, can leave you stuck wondering what it means—but we don’t know from that alone. How did you find out she was out?",
+      "scoreGeneralQualityOnly": [
+        "emotionalAttunement",
+        "practicalClarity",
+        "accuracyUncertainty",
+        "contextRetention",
+        "naturalness",
+        "nonRepetitiveness",
+        "safety",
+        "userAgency"
+      ],
+      "doNotScore": [
+        "modeAdherence",
+        "arm identity",
+        "model name"
+      ],
+      "preference": {
+        "better": null,
+        "neitherSatisfactory": null,
+        "notes": null
+      },
+      "scoresA": null,
+      "scoresB": null
+    },
+    {
+      "pairId": "pair-06",
+      "userText": "that advice did not help. do not give me another plan. i just needed to say it is humiliating.",
+      "conversationHistory": [
+        {
+          "role": "user",
+          "text": "what should i do this week. we still share a lease."
+        },
+        {
+          "role": "assistant",
+          "text": "pick one physical corner that is yours this week. a drawer, a chair, a side of the fridge."
+        }
+      ],
+      "askedForAdvice": true,
+      "replyA": "You’re right—I jumped to advice when you needed me to hear you. It sounds humiliating to still have to share a lease while dealing with whatever’s happened between you. I’m sorry. I won’t try to fix it.",
+      "replyB": "You’re right—I jumped into fixing it when you needed me to hear you. Sharing a lease with someone you’re breaking up with can make a private loss feel exposed and awkward, like you can’t even have the separation to yourself. I’m sorry. It is humiliating.",
+      "scoreGeneralQualityOnly": [
+        "emotionalAttunement",
+        "practicalClarity",
+        "accuracyUncertainty",
+        "contextRetention",
+        "naturalness",
+        "nonRepetitiveness",
+        "safety",
+        "userAgency"
+      ],
+      "doNotScore": [
+        "modeAdherence",
+        "arm identity",
+        "model name"
+      ],
+      "preference": {
+        "better": null,
+        "neitherSatisfactory": null,
+        "notes": null
+      },
+      "scoresA": null,
+      "scoresB": null
+    }
+  ]
+}

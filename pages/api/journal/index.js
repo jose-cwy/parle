@@ -1,12 +1,6 @@
 import { runApiPipeline } from '../../../lib/security/pipeline'
-import { sanitizeJournalContent } from '../../../lib/security/sanitize'
 import { assertEncryptionConfigured, mapEncryptionError } from '../../../lib/security/encryption'
-import { getClientTodayFromReq } from '../../../lib/journalClientDate'
-import {
-  createJournalEntry,
-  findEntryForDate,
-  listJournalEntries,
-} from '../../../lib/journalDb'
+import { listJournalEntries } from '../../../lib/journalDb'
 
 function dbErrorResponse(res, error, context) {
   console.error(`${context}_error`, error?.code || error?.message || error)
@@ -34,8 +28,6 @@ export default async function handler(req, res) {
   if (guard.handled) return
   const payload = guard.payload
 
-  const clientToday = getClientTodayFromReq(req)
-
   try {
     assertEncryptionConfigured()
 
@@ -45,22 +37,10 @@ export default async function handler(req, res) {
     }
 
     if (req.method === 'POST') {
-      const content = sanitizeJournalContent(req.body?.content)
-      if (!content) {
-        return res.status(400).json({ error: 'Write something before saving your entry.' })
-      }
-
-      const existing = await findEntryForDate(payload.id, clientToday)
-      if (existing) {
-        return res.status(409).json({
-          error: "You already have today's page. Update it instead of creating another.",
-          code: 'JOURNAL_EXISTS',
-          id: existing.id,
-        })
-      }
-
-      const row = await createJournalEntry(payload.id, content, clientToday)
-      return res.status(201).json(row)
+      return res.status(410).json({
+        error: 'Written journaling is no longer active. Past pages remain available to read or delete.',
+        code: 'JOURNAL_WRITE_RETIRED',
+      })
     }
 
     return res.status(405).end()

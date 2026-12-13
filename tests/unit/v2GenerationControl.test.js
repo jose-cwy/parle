@@ -8,6 +8,7 @@ const {
   publicGenerationSnapshot,
   setGenerationControl,
 } = require('../../lib/parle/v2GenerationControl')
+const { CURRENT_REHEARSAL_BRANCH } = require('../../scripts/rehearsalEnv')
 
 test('ops control is off unless PARLE_V2_OPS_CONTROL=1', async () => {
   resetGenerationControlCache()
@@ -23,7 +24,7 @@ test('missing control row defaults to live', async () => {
   resetGenerationControlCache()
   const query = async (sql) => {
     if (String(sql).includes('neon.branch_id')) {
-      return { rows: [{ branch_id: 'br-rough-lab-apixtzmm' }] }
+      return { rows: [{ branch_id: CURRENT_REHEARSAL_BRANCH }] }
     }
     return { rows: [] }
   }
@@ -41,7 +42,7 @@ test('confirmed read_only stays read_only when the control read fails', async ()
   let reads = 0
   const query = async (sql) => {
     if (String(sql).includes('neon.branch_id')) {
-      return { rows: [{ branch_id: 'br-rough-lab-apixtzmm' }] }
+      return { rows: [{ branch_id: CURRENT_REHEARSAL_BRANCH }] }
     }
     reads += 1
     if (reads === 1) return { rows: [{ value: 'read_only', revision: 4 }] }
@@ -67,7 +68,7 @@ test('new sends bypass the live success cache and fail closed on control-read er
   let controlReads = 0
   const query = async (sql) => {
     if (String(sql).includes('neon.branch_id')) {
-      return { rows: [{ branch_id: 'br-rough-lab-apixtzmm' }] }
+      return { rows: [{ branch_id: CURRENT_REHEARSAL_BRANCH }] }
     }
     if (String(sql).includes('FROM parle_ops_controls')) {
       controlReads += 1
@@ -96,7 +97,7 @@ test('unknown control-read failure fail-closes to read_only', async () => {
   resetGenerationControlCache()
   const query = async (sql) => {
     if (String(sql).includes('neon.branch_id')) {
-      return { rows: [{ branch_id: 'br-rough-lab-apixtzmm' }] }
+      return { rows: [{ branch_id: CURRENT_REHEARSAL_BRANCH }] }
     }
     throw Object.assign(new Error('db down'), { code: '57P01' })
   }
@@ -114,7 +115,7 @@ test('setGenerationControl requires confirmation, reason, and matching revision'
   const env = { PARLE_V2_OPS_CONTROL: '1' }
   const query = async (sql) => {
     if (String(sql).includes('neon.branch_id')) {
-      return { rows: [{ branch_id: 'br-rough-lab-apixtzmm' }] }
+      return { rows: [{ branch_id: CURRENT_REHEARSAL_BRANCH }] }
     }
     return { rows: [] }
   }

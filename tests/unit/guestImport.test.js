@@ -1,6 +1,6 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const { planGuestImport, planGuestV2Import, MAX_IMPORT_MESSAGES } = require('../../lib/parle/guestImport')
+const { planGuestImport, planGuestV2Import, planGuestConversationsImport, MAX_IMPORT_MESSAGES } = require('../../lib/parle/guestImport')
 
 test('guest import is skipped when authenticated history already exists', () => {
   const plan = planGuestImport(1, [{ role: 'user', text: 'this must not overwrite' }])
@@ -35,6 +35,17 @@ test('V2 guest import still plans messages when the account already has history'
   ])
   assert.equal(plan.skip, false)
   assert.equal(plan.messages.length, 2)
+})
+
+test('guest Moment import plans unique guest ids only', () => {
+  const plan = planGuestConversationsImport([], [
+    { id: 'guest-1', text: 'Keep this boundary.', source: 'response' },
+    { id: 'guest-1', text: 'Keep this boundary.', source: 'response' },
+    { id: 'guest-2', text: '   ' },
+  ])
+  assert.equal(plan.moments.length, 1)
+  assert.equal(plan.moments[0].text, 'Keep this boundary.')
+  assert.equal(plan.moments[0].importKey, 'guest_moment:v1:guest-1')
 })
 
 test('guest import caps message count', () => {

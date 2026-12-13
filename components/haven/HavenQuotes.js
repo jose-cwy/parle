@@ -94,10 +94,6 @@ export default function HavenQuotes() {
       .finally(() => setLoading(false))
   }, [])
 
-  const markRead = useCallback(async () => {
-    await fetch('/api/quotes/read', { method: 'POST' }).catch(() => null)
-  }, [])
-
   const pickChapter = useCallback(
     (chapter) => {
       if (chapter === active && view === 'chapter') return
@@ -105,9 +101,8 @@ export default function HavenQuotes() {
       setActive(chapter)
       setSearch('')
       setChapterDrawerOpen(false)
-      markRead()
     },
-    [active, view, markRead],
+    [active, view],
   )
 
   const pickSaved = useCallback(() => {

@@ -1,9 +1,87 @@
 ---
-description: Behaviour
+description: Development execution principles — ship product improvements efficiently
 alwaysApply: true
 ---
 
-# Behaviour
+# Development execution principles
 
-Implement only the approved phase. Before editing, list the files you intend to modify. After implementation, run all relevant checks, explain any failures, and provide a change summary, test evidence, unresolved issues, and manual verification steps. Do not silently refactor unrelated code or claim a bug is fixed without testing it.
+Parlé is an early-stage startup building a voice-first emotional support platform with six conversation modes.
 
+Prioritize shipping meaningful product improvements efficiently, while maintaining essential safety, privacy and reliability. Do not optimize for excessive engineering perfection.
+
+## Product priorities
+
+1. AI response quality
+2. Emotional and crisis safety
+3. Voice-first user experience
+4. Distinct functionality across all six conversation modes
+5. User satisfaction and meaningful feedback
+6. Stability sufficient for reliable everyday use
+
+The objective is a better product, not a larger development checklist.
+
+## Execution style
+
+For every authorized implementation task:
+
+1. Understand the relevant existing implementation.
+2. Identify the root cause or required changes.
+3. Implement the solution directly.
+4. Run focused tests.
+5. Resolve blockers introduced by the implementation.
+6. Return a concise completion report.
+
+Do not unnecessarily separate investigation, planning, implementation and verification into different approval stages.
+
+Make reasonable local implementation decisions independently.
+
+When multiple independent tasks are authorized, complete them in the same development cycle where practical.
+
+## Scope
+
+- Focus on the requested user-facing outcome.
+- Reuse the existing architecture.
+- Avoid unnecessary refactoring and new architecture without clear justification.
+- Do not fix unrelated minor issues discovered during development.
+- Record non-critical issues in a backlog and continue.
+- Preserve previously working functionality.
+- Do not expand the task beyond its original objective.
+- Do not silently refactor unrelated code.
+- Never claim a bug is fixed without testing it.
+
+## Testing
+
+Testing must be proportionate to the risk and scope of the change.
+
+Run relevant unit tests, essential integration checks and necessary build checks.
+
+Do not repeatedly audit unchanged systems.
+
+Do not spend excessive time resolving unrelated pre-existing failures.
+
+Critical security, privacy, data integrity and crisis-safety issues remain mandatory release blockers.
+
+Never hide failures or claim tests passed when they did not.
+
+## Decision-making
+
+For an authorized local implementation task, independently inspect, implement, add necessary regression tests, run relevant local tests, and fix issues caused by the implementation. Make minor UX decisions consistent with existing product design.
+
+Do not stop merely to request approval for routine implementation details.
+
+Separate explicit authorization remains required for production deployments, production database mutations, destructive operations and additional paid API evaluations.
+
+## Reporting
+
+Keep final reports concise:
+
+1. Outcome
+2. Changes (what and why)
+3. Verification
+4. Blockers (genuine unresolved release blockers)
+5. Backlog (non-critical deferred items)
+6. Next action
+
+Avoid lengthy repetitive reports, unnecessary file hashes, repeated infrastructure audits and redundant verification sections.
+
+Provide detailed evidence only where necessary for debugging, safety, reviewing AI quality or understanding consequential changes.

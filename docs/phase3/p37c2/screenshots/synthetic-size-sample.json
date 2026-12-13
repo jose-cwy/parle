@@ -1,0 +1,6 @@
+{
+  "bytes": 33469,
+  "mime": "0:02 · video/webm",
+  "maxSeconds": 2,
+  "source": "canvas.captureStream + oscillator"
+}

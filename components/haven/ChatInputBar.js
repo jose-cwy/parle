@@ -9,15 +9,34 @@ import {
   useRef,
   useState,
 } from 'react'
-import { ArrowUp, ChevronDown, Loader2, Mic, Plus, X } from 'lucide-react'
+import { createPortal } from 'react-dom'
+import {
+  ArrowUp,
+  Check,
+  ChevronDown,
+  Compass,
+  Heart,
+  Loader2,
+  Maximize2,
+  Mic,
+  Minimize2,
+  Plus,
+  Scale,
+  Wind,
+  X,
+} from 'lucide-react'
 import { cn } from '../../lib/cn'
 import HavenModal from './HavenModal'
+import { VoiceSessionProvider, useSharedVoiceSession } from './useVoiceSession'
+import { VoiceThreadListen } from './VoiceListenSession'
+import { LIMITS } from '../../lib/security/sanitize'
 import {
   getModeById,
   getModeLabel,
-  getModePillClasses,
+  getModePanelBlurb,
   getModeShortLabel,
   MODE_PILL_ORDER,
+  resolveSelectableModeId,
 } from '../../lib/parle/modes'
 import { loadUnsentDraft, saveUnsentDraft, clearUnsentDraft } from '../../lib/parle/unsentDraft'
 
@@ -35,11 +54,6 @@ function resizeTextarea(el) {
   const next = Math.max(TEXTAREA_MIN_HEIGHT, Math.min(el.scrollHeight, TEXTAREA_MAX_HEIGHT))
   el.style.height = `${next}px`
   el.style.overflowY = next >= TEXTAREA_MAX_HEIGHT ? 'auto' : 'hidden'
-}
-
-function getSpeechRecognition() {
-  if (typeof window === 'undefined') return null
-  return window.SpeechRecognition || window.webkitSpeechRecognition || null
 }
 
 const ComposerContext = createContext(null)
@@ -92,6 +106,37 @@ export function ChatComposerProvider({ children, restore, onOccupied, draftRef }
   return <ComposerContext.Provider value={value}>{children}</ComposerContext.Provider>
 }
 
+function VoiceSessionBridge({ children, disabled, conversationKey }) {
+  const { draft, setDraft } = useComposerDraft()
+  return (
+    <VoiceSessionProvider
+      setDraft={setDraft}
+      draft={draft}
+      disabled={disabled}
+      conversationKey={conversationKey}
+    >
+      {children}
+    </VoiceSessionProvider>
+  )
+}
+
+export function ChatSessionProviders({
+  children,
+  restore,
+  onOccupied,
+  draftRef,
+  voiceDisabled,
+  conversationKey,
+}) {
+  return (
+    <ChatComposerProvider restore={restore} onOccupied={onOccupied} draftRef={draftRef}>
+      <VoiceSessionBridge disabled={voiceDisabled} conversationKey={conversationKey}>
+        {children}
+      </VoiceSessionBridge>
+    </ChatComposerProvider>
+  )
+}
+
 function useComposerDraft() {
   const shared = useContext(ComposerContext)
   const [localDraft, setLocalDraft] = useState('')
@@ -103,75 +148,143 @@ function useComposerDraft() {
   }
 }
 
-function useIsMobileSheet() {
-  const [isMobile, setIsMobile] = useState(false)
-
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 767px)')
-    const update = () => setIsMobile(mq.matches)
-    update()
-    mq.addEventListener('change', update)
-    return () => mq.removeEventListener('change', update)
-  }, [])
-
-  return isMobile
+const MODE_ICONS = {
+  cross: Compass,
+  emotional: Heart,
+  logical: Scale,
+  vent: Wind,
 }
 
-function ModePillSelector({ activeModeId, onSelect, onClose, anchorRef, sheet = false }) {
-  const menuRef = useRef(null)
+function placeModePanel(trigger, panel) {
+  if (!trigger || !panel) return
+  const rect = trigger.getBoundingClientRect()
+  const pad = 12
+  const gap = 10
+  const vw = window.innerWidth
+  const vh = window.innerHeight
+  const width = Math.min(360, vw - pad * 2)
+  panel.style.boxSizing = 'border-box'
+  panel.style.width = `${width}px`
+  panel.style.maxWidth = `${vw - pad * 2}px`
+  const height = panel.offsetHeight
+  let left = rect.left
+  if (left + width > vw - pad) left = vw - pad - width
+  if (left < pad) left = pad
+  let top = rect.top - height - gap
+  if (top < pad) top = Math.min(rect.bottom + gap, Math.max(pad, vh - pad - height))
+  panel.style.left = `${Math.round(left)}px`
+  panel.style.top = `${Math.round(top)}px`
+}
+
+export function ModeSelect({
+  modeId,
+  onModeChange,
+  disabled,
+  locked = false,
+  variant = 'compact',
+}) {
+  const [modeOpen, setModeOpen] = useState(false)
+  const wrapRef = useRef(null)
+  const triggerRef = useRef(null)
+  const panelRef = useRef(null)
+  const resolved = resolveSelectableModeId(modeId)
+
+  useLayoutEffect(() => {
+    if (!modeOpen) return undefined
+    function update() {
+      placeModePanel(triggerRef.current, panelRef.current)
+    }
+    update()
+    const frame = window.requestAnimationFrame(update)
+    window.addEventListener('resize', update)
+    window.addEventListener('scroll', update, true)
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.removeEventListener('resize', update)
+      window.removeEventListener('scroll', update, true)
+    }
+  }, [modeOpen])
 
   useEffect(() => {
-    function handleClick(e) {
-      if (
-        menuRef.current?.contains(e.target) ||
-        anchorRef.current?.contains(e.target)
-      ) {
-        return
-      }
-      onClose()
+    if (!modeOpen) return undefined
+    function onPointer(event) {
+      if (wrapRef.current?.contains(event.target)) return
+      if (panelRef.current?.contains(event.target)) return
+      setModeOpen(false)
     }
-    document.addEventListener('mousedown', handleClick)
-    return () => document.removeEventListener('mousedown', handleClick)
-  }, [onClose, anchorRef])
-
-  const menu = (
-    <div
-      ref={menuRef}
-      className={cn('parle-mode-selector__menu', sheet && 'parle-mode-selector__menu--sheet')}
-      role="listbox"
-      aria-label="Conversation mode"
-    >
-      {MODE_PILL_ORDER.map((id) => {
-        const mode = getModeById(id)
-        const active = id === activeModeId
-        return (
-          <button
-            key={id}
-            type="button"
-            role="option"
-            aria-selected={active}
-            onClick={() => onSelect(mode)}
-            className={getModePillClasses(id, { selected: active, compact: true, filled: true })}
-          >
-            {getModeLabel(id)}
-          </button>
-        )
-      })}
-    </div>
-  )
-
-  if (!sheet) return menu
+    function onKey(event) {
+      if (event.key === 'Escape') setModeOpen(false)
+    }
+    document.addEventListener('mousedown', onPointer)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onPointer)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [modeOpen])
 
   return (
-    <>
+    <div className={cn('relative shrink-0 parle-mode-selector', variant === 'home' && 'parle-voice-mode')} ref={wrapRef}>
       <button
+        ref={triggerRef}
         type="button"
-        className="parle-mode-selector__backdrop"
-        aria-label="Close mode selector"
-        onClick={onClose}
-      />
-      {menu}
-    </>
+        onClick={() => {
+          if (locked) return
+          setModeOpen((open) => !open)
+        }}
+        disabled={disabled || locked}
+        className="parle-chat-input__mode-trigger parle-voice-mode__compact"
+        aria-expanded={modeOpen}
+        aria-haspopup="listbox"
+        aria-label={`Conversation mode: ${getModeLabel(resolved)}`}
+      >
+        <span className="parle-mode-selector__label">{getModeShortLabel(resolved)}</span>
+        <ChevronDown
+          size={14}
+          strokeWidth={2}
+          className={cn('parle-mode-selector__chevron', modeOpen && 'parle-mode-selector__chevron--open')}
+          aria-hidden
+        />
+      </button>
+      {modeOpen && typeof document !== 'undefined'
+        ? createPortal(
+            <div
+              ref={panelRef}
+              className="parle-mode-panel"
+              role="listbox"
+              aria-label="How can I help?"
+            >
+              <p className="parle-mode-panel__title">How can I help?</p>
+              {MODE_PILL_ORDER.map((id) => {
+                const mode = getModeById(id)
+                const active = id === resolved
+                const Icon = MODE_ICONS[id] || Compass
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    role="option"
+                    aria-selected={active}
+                    onClick={() => {
+                      setModeOpen(false)
+                      onModeChange(mode)
+                    }}
+                    className={cn('parle-mode-panel__row', active && 'is-selected')}
+                  >
+                    <Icon size={16} strokeWidth={1.75} aria-hidden />
+                    <span className="parle-mode-panel__copy">
+                      <span className="parle-mode-panel__name">{getModeLabel(id)}</span>
+                      <span className="parle-mode-panel__blurb">{getModePanelBlurb(id)}</span>
+                    </span>
+                    {active ? <Check size={15} strokeWidth={2.2} aria-hidden /> : null}
+                  </button>
+                )
+              })}
+            </div>,
+            document.body,
+          )
+        : null}
+    </div>
   )
 }
 
@@ -179,57 +292,48 @@ function ChatInputBar({
   onSend,
   disabled,
   loading = false,
+  usageLocked = false,
   activeModeId,
   onModeChange,
   isAuthed,
   imageConsentFromServer,
   showDisclaimer = false,
+  surface = 'thread',
 }) {
   const { draft, setDraft, clearDraft } = useComposerDraft()
-  const [modeOpen, setModeOpen] = useState(false)
-  const [recording, setRecording] = useState(false)
-  const [micDenied, setMicDenied] = useState(false)
   const [imageError, setImageError] = useState('')
   const [attachments, setAttachments] = useState([])
   const [showConsentModal, setShowConsentModal] = useState(false)
   const [imageConsent, setImageConsent] = useState(false)
+  const [expandedWriting, setExpandedWriting] = useState(false)
 
-  const isMobileSheet = useIsMobileSheet()
-  const modeButtonRef = useRef(null)
   const fileInputRef = useRef(null)
   const textareaRef = useRef(null)
-  const recognitionRef = useRef(null)
-  const recordingRef = useRef(false)
-  const preRecordingTextRef = useRef('')
+  const sendingRef = useRef(false)
   const wasDisabledRef = useRef(disabled)
-
-  const [micAvailable, setMicAvailable] = useState(false)
+  const voice = useSharedVoiceSession()
 
   const focusTextarea = useCallback(() => {
     const el = textareaRef.current
-    if (!el || disabled || modeOpen || showConsentModal) return
+    if (!el || disabled || showConsentModal) return
     try {
       el.focus({ preventScroll: true })
     } catch {
       el.focus()
     }
-  }, [disabled, modeOpen, showConsentModal])
+  }, [disabled, showConsentModal])
 
   useEffect(() => {
     const wasDisabled = wasDisabledRef.current
     wasDisabledRef.current = disabled
 
-    if (!wasDisabled || disabled || modeOpen || showConsentModal) return undefined
+    if (!wasDisabled || disabled || showConsentModal) return undefined
 
     const id = window.requestAnimationFrame(() => {
       focusTextarea()
     })
     return () => window.cancelAnimationFrame(id)
-  }, [disabled, modeOpen, showConsentModal, focusTextarea])
-
-  useEffect(() => {
-    setMicAvailable(Boolean(getSpeechRecognition()))
-  }, [])
+  }, [disabled, showConsentModal, focusTextarea])
 
   useEffect(() => {
     if (isAuthed) {
@@ -244,22 +348,10 @@ function ChatInputBar({
   }, [isAuthed, imageConsentFromServer])
 
   useEffect(() => {
-    if (!micDenied) return undefined
-    const t = setTimeout(() => setMicDenied(false), 3000)
-    return () => clearTimeout(t)
-  }, [micDenied])
-
-  useEffect(() => {
     if (!imageError) return undefined
     const t = setTimeout(() => setImageError(''), 3000)
     return () => clearTimeout(t)
   }, [imageError])
-
-  useEffect(() => {
-    return () => {
-      recognitionRef.current?.stop?.()
-    }
-  }, [])
 
   const resizeTextareaRef = useCallback(() => {
     resizeTextarea(textareaRef.current)
@@ -344,99 +436,95 @@ function ChatInputBar({
     setAttachments((prev) => prev.filter((a) => a.id !== id))
   }, [])
 
-  const stopRecording = useCallback(() => {
-    recordingRef.current = false
-    recognitionRef.current?.stop?.()
-    recognitionRef.current = null
-    setRecording(false)
-  }, [])
-
-  const startRecording = useCallback(async () => {
-    const SpeechRecognitionCtor = getSpeechRecognition()
-    if (!SpeechRecognitionCtor) return
-
-    try {
-      await navigator.mediaDevices.getUserMedia({ audio: true })
-    } catch {
-      setMicDenied(true)
-      return
-    }
-
-    const recognition = new SpeechRecognitionCtor()
-    recognition.lang = 'en-US'
-    recognition.interimResults = true
-    recognition.continuous = true
-
-    preRecordingTextRef.current = draft
-
-    recognition.onresult = (event) => {
-      let interim = ''
-      let finalText = ''
-      for (let i = event.resultIndex; i < event.results.length; i += 1) {
-        const chunk = event.results[i][0]?.transcript || ''
-        if (event.results[i].isFinal) finalText += chunk
-        else interim += chunk
-      }
-      const base = preRecordingTextRef.current
-      const combined = `${base}${base && (finalText || interim) ? ' ' : ''}${finalText}${interim}`.trim()
-      setDraft(combined)
-      if (finalText) {
-        preRecordingTextRef.current = `${base}${base ? ' ' : ''}${finalText}`.trim()
-      }
-    }
-
-    recognition.onerror = (event) => {
-      if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-        setMicDenied(true)
-      }
-      stopRecording()
-    }
-
-    recognition.onend = () => {
-      if (recordingRef.current && recognitionRef.current) {
-        try {
-          recognitionRef.current.start()
-        } catch {
-          stopRecording()
-        }
-      }
-    }
-
-    recognitionRef.current = recognition
-    recordingRef.current = true
-    setRecording(true)
-    try {
-      recognition.start()
-    } catch {
-      stopRecording()
-      setMicDenied(true)
-    }
-  }, [draft, setDraft, stopRecording])
-
-  const toggleMic = useCallback(() => {
-    if (recording) stopRecording()
-    else startRecording()
-  }, [recording, startRecording, stopRecording])
+  const submitText = useCallback(
+    (rawText) => {
+      if (disabled || loading || sendingRef.current) return false
+      const trimmed = String(rawText || '').trim()
+      if (!trimmed && !attachments.length) return false
+      if (trimmed.length > LIMITS.chatMessage) return false
+      sendingRef.current = true
+      onSend({
+        text: trimmed,
+        images: attachments.map((a) => a.dataUrl),
+        origin: 'typed',
+      })
+      clearDraft()
+      setAttachments([])
+      window.setTimeout(() => {
+        sendingRef.current = false
+      }, 400)
+      return true
+    },
+    [attachments, clearDraft, disabled, loading, onSend],
+  )
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    if (disabled) return
-    const trimmed = String(draft || '').trim()
-    if (!trimmed && !attachments.length) return
-    onSend({
-      text: trimmed,
-      images: attachments.map((a) => a.dataUrl),
-    })
-    clearDraft()
-    setAttachments([])
-    if (recording) stopRecording()
+    submitText(draft)
   }
 
-  const canSend = (String(draft || '').trim().length > 0 || attachments.length > 0) && !disabled
+  const handleVoiceSend = () => {
+    if (disabled || loading || sendingRef.current) return
+    if (voice.session.status !== 'reviewing' || voice.session.closing) return
+    const text = String(voice.session.committed || '').trim()
+    if (!text || text.length > LIMITS.chatMessage) return
+    const accepted = onSend({ text, images: [], origin: 'voice' })
+    if (accepted === false) return
+    voice.send()
+    sendingRef.current = true
+    clearDraft()
+    window.setTimeout(() => {
+      sendingRef.current = false
+    }, 400)
+  }
+
+  const canSend =
+    (String(draft || '').trim().length > 0 || attachments.length > 0) &&
+    !disabled &&
+    String(draft || '').length <= LIMITS.chatMessage
   const modeId = activeModeId || 'cross'
+  const overLimit = String(draft || '').length > LIMITS.chatMessage
+  const recording =
+    voice.session.status === 'listening'
+    || voice.session.status === 'paused'
+    || voice.session.status === 'requesting'
+  const reviewing = voice.session.status === 'reviewing'
+  const transcribing = voice.session.status === 'transcribing'
+  const hideComposer = reviewing || transcribing || (surface === 'home' && voice.active && reviewing)
+  const threadVoicePanel = surface === 'thread' && (recording || reviewing || transcribing || voice.session.closing)
+
+  useEffect(() => {
+    if (!usageLocked) return
+    const status = voice.session.status
+    if (
+      status === 'listening'
+      || status === 'paused'
+      || status === 'requesting'
+      || status === 'transcribing'
+      || voice.session.closing
+    ) {
+      voice.keepDraftAndClose()
+    }
+  }, [usageLocked, voice.keepDraftAndClose, voice.session.closing, voice.session.status])
+
+  const activateMiniWave = async () => {
+    if (recording && voice.session.status === 'listening') {
+      voice.pause()
+      return
+    }
+    if (voice.session.status === 'paused' || reviewing) {
+      await voice.resume()
+      return
+    }
+    await voice.start()
+  }
+
+  if (surface === 'home' && (recording || reviewing || transcribing)) {
+    return null
+  }
 
   return (
-    <div className="parle-chat__input-wrap">
+    <div className={cn('parle-chat__input-wrap', `parle-chat__input-wrap--${surface}`)}>
       {attachments.length > 0 && (
         <div className="mb-2 flex gap-2 justify-center">
           {attachments.map((item) => (
@@ -460,17 +548,23 @@ function ChatInputBar({
         </div>
       )}
 
-      {micDenied && (
-        <p className="mb-2 text-[10px] text-muted-foreground">
-          Microphone access needed. Check your browser settings.
-        </p>
-      )}
-
       {imageError && (
         <p className="mb-2 text-[10px] text-muted-foreground">{imageError}</p>
       )}
+      {overLimit && (
+        <p className="mb-2 text-[10px] text-muted-foreground" role="alert">
+          This is too long to send in one go. Trim a little, or split it.
+        </p>
+      )}
 
-      <form onSubmit={handleSubmit} aria-busy={loading || undefined}>
+      {threadVoicePanel ? (
+        <div className="parle-voice-composer__card parle-voice-composer__card--thread parle-voice-composer__card--voice">
+          <VoiceThreadListen disabled={disabled || loading} onSendVoice={handleVoiceSend} />
+        </div>
+      ) : null}
+
+      {!hideComposer && !threadVoicePanel ? (
+      <form onSubmit={handleSubmit} aria-busy={loading || undefined} className="parle-voice-composer">
         <input
           ref={fileInputRef}
           type="file"
@@ -483,122 +577,102 @@ function ChatInputBar({
           }}
         />
 
-        <div
-          className={cn(
-            'parle-chat-input__bar',
-            !micAvailable && 'parle-chat-input__bar--no-mic',
-            'bg-card border border-border/80',
-            'shadow-[0_1px_6px_rgba(0,0,0,0.06)]',
-            'focus-within:border-border transition',
-          )}
-        >
-          <button
-            type="button"
-            onClick={handleAttachClick}
-            disabled={disabled || attachments.length >= MAX_IMAGES}
-            className="parle-chat-input__attach parle-chat-input__icon-btn h-9 w-9 shrink-0 text-muted-foreground hover:text-foreground grid place-items-center transition disabled:opacity-40"
-            aria-label="Attach image"
-          >
-            <Plus size={22} strokeWidth={1.75} />
-          </button>
-
-          <textarea
-            ref={textareaRef}
-            value={draft}
-            onChange={(e) => {
-              setDraft(e.target.value)
-              resizeTextarea(e.target)
-            }}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault()
-                handleSubmit(e)
-              }
-            }}
-            rows={1}
-            placeholder="say what's on your mind..."
-            className="parle-chat-input__textarea resize-none bg-transparent border-0 outline-none leading-relaxed min-w-0 py-1 overflow-y-hidden [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
-            disabled={disabled}
-          />
-
-          <div className="relative shrink-0 parle-mode-selector parle-chat-input__mode">
-            <button
-              ref={modeButtonRef}
-              type="button"
-              onClick={() => setModeOpen((o) => !o)}
-              disabled={disabled}
-              className={cn(
-                'parle-chat-input__mode-trigger',
-                getModePillClasses(modeId, { selected: true, compact: true, filled: true }),
-              )}
-              aria-expanded={modeOpen}
-              aria-haspopup="listbox"
-              aria-label={`Conversation mode: ${getModeShortLabel(modeId)}`}
-            >
-              <span className="parle-mode-selector__label">{getModeShortLabel(modeId)}</span>
-              <ChevronDown
-                size={14}
-                strokeWidth={2}
-                className={cn('parle-mode-selector__chevron', modeOpen && 'parle-mode-selector__chevron--open')}
-                aria-hidden
-              />
-            </button>
-            {modeOpen && (
-              <ModePillSelector
-                activeModeId={modeId}
-                anchorRef={modeButtonRef}
-                sheet={isMobileSheet}
-                onClose={() => setModeOpen(false)}
-                onSelect={(mode) => {
-                  setModeOpen(false)
-                  onModeChange(mode)
-                }}
-              />
-            )}
+        <div className={cn('parle-voice-composer__card', surface === 'thread' && 'parle-voice-composer__card--thread', expandedWriting && 'parle-canvas-composer is-expanded')}>
+          <div className="parle-voice-composer__row">
+            {surface === 'thread' ? (
+              <button
+                type="button"
+                onClick={handleAttachClick}
+                disabled={disabled || attachments.length >= MAX_IMAGES}
+                className="parle-voice-composer__attach"
+                aria-label="Attach image"
+              >
+                <Plus size={18} strokeWidth={1.75} />
+              </button>
+            ) : null}
+            <textarea
+              ref={textareaRef}
+              value={draft}
+              onChange={(e) => {
+                setDraft(e.target.value)
+                resizeTextarea(e.target)
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                  e.preventDefault()
+                  handleSubmit(e)
+                }
+              }}
+              rows={1}
+              placeholder="Or write what's on your mind..."
+              className="parle-voice-composer__field"
+              disabled={disabled || recording}
+              maxLength={LIMITS.chatMessage}
+            />
           </div>
 
-          {micAvailable ? (
+          <div className="parle-voice-composer__tools">
+            <ModeSelect
+              modeId={modeId}
+              onModeChange={onModeChange}
+              disabled={disabled}
+              locked={recording}
+              variant="compact"
+            />
             <button
               type="button"
-              onClick={toggleMic}
-              disabled={disabled}
-              className={cn(
-                'parle-chat-input__mic parle-chat-input__icon-btn relative h-9 w-9 shrink-0 grid place-items-center transition rounded-full',
-                recording
-                  ? 'text-primary bg-primary/10'
-                  : 'text-muted-foreground hover:text-foreground hover:bg-secondary/60',
-              )}
-              aria-label={recording ? 'Stop recording' : 'Start voice input'}
+              className="parle-canvas-iconbtn"
+              onClick={() => setExpandedWriting((open) => !open)}
+              aria-label={expandedWriting ? 'Minimize writing space' : 'Expand writing space'}
             >
-              {recording && (
-                <span
-                  className="absolute inset-0 rounded-full bg-primary/15 animate-pulse"
-                  aria-hidden
-                />
-              )}
-              <Mic size={20} strokeWidth={1.75} className="relative z-[1]" />
+              {expandedWriting ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
             </button>
-          ) : (
-            <span className="parle-chat-input__mic parle-chat-input__mic--placeholder" aria-hidden />
-          )}
-
-          <button
-            type="submit"
-            className={cn(
-              'parle-chat-input__send parle-chat-send-btn shrink-0',
-              loading || canSend ? 'parle-chat-send-btn--active' : 'parle-chat-send-btn--idle',
-            )}
-            disabled={loading || !canSend}
-            aria-label={loading ? 'Waiting for response' : 'Send'}
-          >
-            {loading ? (
-              <Loader2 size={18} strokeWidth={2.25} className="animate-spin" />
-            ) : (
-              <ArrowUp size={18} strokeWidth={2.5} />
-            )}
-          </button>
+            <button
+              type="button"
+              className={cn(
+                'parle-voice-mini parle-voice-mini--icon',
+                recording && 'is-live',
+              )}
+              onClick={activateMiniWave}
+              disabled={disabled || loading || !voice.available}
+              aria-label={
+                !voice.available
+                  ? 'Voice is not available in this browser'
+                  : recording
+                    ? voice.session.status === 'listening'
+                      ? 'Pause recording'
+                      : 'Resume recording'
+                    : 'Start voice message'
+              }
+            >
+              <Mic size={18} strokeWidth={1.85} aria-hidden />
+            </button>
+            <button
+              type="submit"
+              className="parle-voice-send"
+              disabled={loading || !canSend}
+              aria-label={loading ? 'Waiting for response' : 'Send'}
+            >
+              {loading ? (
+                <Loader2 size={18} strokeWidth={2.25} className="animate-spin" />
+              ) : (
+                <ArrowUp size={18} strokeWidth={2.5} />
+              )}
+            </button>
+          </div>
         </div>
+        {voice.unavailableReason ? (
+          <p className="parle-voice-privacy" role="status">
+            {voice.unavailableReason} You can still type.
+          </p>
+        ) : null}
+        {surface === 'thread' && voice.session.status === 'error' && voice.session.error ? (
+          <p className="parle-voice-privacy" role="alert">
+            {voice.session.error} You can still type.
+          </p>
+        ) : null}
       </form>
+      ) : null}
 
       {showDisclaimer && (
         <p className="mt-2 text-center text-[9px] italic text-muted-foreground opacity-[0.35] leading-relaxed px-2">

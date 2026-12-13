@@ -11,6 +11,8 @@ const root = path.join(__dirname, '..')
 const targets = [
   path.join(root, '.next'),
   path.join(root, '.cache', 'next'),
+  path.join(root, '.cache', 'next-dev'),
+  path.join(root, '.cache', 'next-build'),
   path.join(root, 'node_modules', '.cache', 'next'),
 ]
 

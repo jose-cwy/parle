@@ -1,15 +1,14 @@
-import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { useEffect, useRef, useState } from 'react'
 import {
   ChevronLeft,
-  Lock,
   Menu,
   PanelLeftClose,
   PanelLeftOpen,
   Pencil,
   Settings,
   SquarePen,
+  Bookmark,
   Archive,
   History,
   RotateCcw,
@@ -23,6 +22,8 @@ import {
   rememberChatReturnFromReferrer,
 } from '../../lib/parle/chatNavigation'
 import ParleLogo from '../brand/ParleLogo'
+import PrivacySpaceNote from './canvas/PrivacySpaceNote'
+import { groupSessionsByTime } from '../../lib/parle/canvasView'
 
 function userDisplayName(user) {
   if (!user) return 'Guest'
@@ -69,7 +70,7 @@ export default function ParleChatSidebar({
   useEffect(() => {
     rememberChatReturnFromReferrer()
     prefetchChatExitRoutes(router)
-  }, [router])
+  }, [router.pathname])
 
   function navigateFromSidebar(path) {
     navigateAwayFromChat(router, path, { onNavigate: onCloseMobile })
@@ -182,15 +183,31 @@ export default function ParleChatSidebar({
             className="parle-chat-sidebar__new-chat mt-4 w-full flex items-center gap-2 px-3 py-2.5 rounded-xl border border-border/80 text-[11px] text-foreground/90 hover:bg-black/[0.03] transition"
           >
             <SquarePen size={15} strokeWidth={1.75} className="shrink-0 opacity-70" />
-            <span>New Chat</span>
+            <span>New chat</span>
           </button>
+          <button
+            type="button"
+            className={cn(
+              'parle-canvas-nav mt-2 w-full flex items-center gap-2 px-3 py-2.5',
+              router.pathname === '/moments' && 'parle-canvas-nav--active',
+            )}
+            aria-current={router.pathname === '/moments' ? 'page' : undefined}
+            onClick={() => navigateFromSidebar('/moments')}
+          >
+            <Bookmark size={15} strokeWidth={1.75} className="parle-canvas-nav__mark shrink-0" />
+            <span>Moments</span>
+          </button>
+          <div className="parle-chat-sidebar__nav-rule" aria-hidden="true" />
         </div>
 
         <div className="parle-chat-sidebar__scroll">
         <div className="parle-chat-sidebar__history">
           {sessions.length > 0 ? (
+              groupSessionsByTime(sessions).map((group) => (
+              <div key={group.id}>
+                <p className="parle-chat-sidebar__group-label">{group.label}</p>
               <ul className="flex flex-col gap-0.5">
-                {sessions.map((session) => {
+                {group.items.map((session) => {
                   const active = session.id === activeSessionId
                   const disabled = session.loadable === false
                   const showDelete = session.deletable && !disabled
@@ -237,13 +254,10 @@ export default function ParleChatSidebar({
                               }
                             }}
                             className={cn(
-                              'w-full text-left px-3 py-2.5 rounded-lg text-[11px] leading-snug transition',
+                              'parle-chat-sidebar__session-btn w-full text-left px-3 py-2.5 rounded-lg text-[11px] leading-snug transition',
                               showActions ? 'pr-[4.25rem]' : '',
-                              active
-                                ? 'bg-black/[0.06] text-foreground'
-                                : disabled
-                                  ? 'text-muted-foreground/50 cursor-default'
-                                  : 'text-foreground/80 hover:bg-black/[0.04]',
+                              active && 'parle-chat-sidebar__session-btn--active',
+                              disabled && 'parle-chat-sidebar__session-btn--disabled',
                             )}
                             title={session.title}
                           >
@@ -309,25 +323,9 @@ export default function ParleChatSidebar({
                   )
                 })}
               </ul>
-            ) : (
-              <p className="px-3 text-[10px] text-muted-foreground leading-relaxed">
-                Your conversations will appear here.
-              </p>
-            )}
-          {!isAuthed && (
-            <div className="px-3 mt-3 pt-3 border-t border-border/60">
-              <p className="text-[11px] text-muted-foreground leading-relaxed">
-                Nothing is stored. Your chat exists only in this session.{' '}
-                <Link
-                  href="/register"
-                  className="text-foreground underline underline-offset-2 hover:text-primary transition"
-                >
-                  Sign up
-                </Link>{' '}
-                to sync across devices.
-              </p>
-            </div>
-          )}
+              </div>
+              ))
+            ) : null}
         </div>
           {isAuthed && archivedSessions.length > 0 && (
             <div className="parle-chat-sidebar__archived">
@@ -387,17 +385,19 @@ export default function ParleChatSidebar({
         </div>
 
         <div className="parle-chat-sidebar__footer">
-          <div className="parle-chat-sidebar__privacy-note">
-            <Lock size={11} strokeWidth={2} aria-hidden />
-            <span>No public feed</span>
-          </div>
+          {!isAuthed ? (
+            <div className="parle-chat-sidebar__guest-bar">
+              <span className="parle-chat-sidebar__guest-mode">Guest mode</span>
+              <PrivacySpaceNote iconOnly />
+            </div>
+          ) : null}
 
           {isAuthed && user ? (
-            <div className="flex items-center gap-2 px-2 py-2 rounded-xl mx-1 hover:bg-black/[0.03] transition">
+            <div className="parle-chat-sidebar__account">
               <span className="parle-chat-sidebar__avatar" aria-hidden="true">
                 {userInitial(user)}
               </span>
-              <span className="flex-1 min-w-0 text-[11px] text-foreground truncate">
+              <span className="parle-chat-sidebar__account-name">
                 {userDisplayName(user)}
               </span>
               <button

@@ -140,9 +140,9 @@ export default function HavenDashboard({ user }) {
             <MessageCircle size={18} strokeWidth={1.6} />
             <span className="haven-dashboard__quick-label">talk it through</span>
           </Link>
-          <Link href="/journal" className="haven-dashboard__quick-card ma-tap">
+          <Link href="/chapters" className="haven-dashboard__quick-card ma-tap">
             <BookHeart size={18} strokeWidth={1.6} />
-            <span className="haven-dashboard__quick-label">write it down</span>
+            <span className="haven-dashboard__quick-label">capture a chapter</span>
           </Link>
           <Link href="/quotes" className="haven-dashboard__quick-card ma-tap">
             <BookOpen size={18} strokeWidth={1.6} />
@@ -186,11 +186,11 @@ export default function HavenDashboard({ user }) {
             delay="rise-2"
           />
           <NoteCard
-            href="/journal"
+            href="/chapters"
             icon={BookHeart}
-            kicker="Journal"
-            title="Write today"
-            sub="Put your thoughts somewhere safe."
+            kicker="Chapters"
+            title="Capture this moment"
+            sub="A private recording space for every version of you."
             doodle="underline"
             delay="rise-3"
           />

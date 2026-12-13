@@ -57,3 +57,9 @@ test('provider stub is ignored in production even when PARLE_V2_TEST_STUB is set
     else process.env.PARLE_V2_TEST_STUB = prev
   }
 })
+
+test('synthetic local injects only when a stub kind is present', () => {
+  const env = { PARLE_SYNTHETIC_LOCAL: '1', NODE_ENV: 'development' }
+  assert.equal(resolveV2StreamFn({ headers: {}, body: {} }, env), undefined)
+  assert.equal(typeof resolveV2StreamFn({ headers: {}, body: { testStub: 'fail401' } }, env), 'function')
+})

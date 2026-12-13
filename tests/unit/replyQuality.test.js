@@ -16,6 +16,21 @@ const {
   buildReplyQualityBlock,
 } = require('../../lib/parle/replyQuality')
 
+test('provider failures are not stored as canned assistant replies', () => {
+  const sendSrc = fs.readFileSync(path.join(__dirname, '../../pages/api/chat/send.js'), 'utf8')
+  const guestSrc = fs.readFileSync(path.join(__dirname, '../../pages/api/chat/guest-send.js'), 'utf8')
+  const streamSrc = fs.readFileSync(
+    path.join(__dirname, '../../lib/parle/chatStreamResponse.js'),
+    'utf8',
+  )
+  assert.doesNotMatch(sendSrc, /STREAM_FALLBACK_REPLY/)
+  assert.doesNotMatch(guestSrc, /STREAM_FALLBACK_REPLY/)
+  assert.doesNotMatch(sendSrc, /userText\)\.slice\(0, 120\)/)
+  assert.doesNotMatch(guestSrc, /userText\)\.slice\(0, 120\)/)
+  assert.doesNotMatch(streamSrc, /hiccuped/)
+  assert.match(streamSrc, /provider_error/)
+})
+
 test('stream helper does not clamp the final streamed reply', () => {
   const src = fs.readFileSync(
     path.join(__dirname, '../../lib/parle/chatStreamResponse.js'),
@@ -128,8 +143,8 @@ test('name ask waits until the 3rd person mention and stops after the 5th', () =
       history: turn3,
     }),
   )
-  assert.match(block, /MUST/)
   assert.match(block, /name ask/)
+  assert.match(block, /comfortable sharing/)
 
   const many = []
   for (let i = 0; i < 5; i += 1) {
@@ -153,11 +168,10 @@ test('cross sits with the story until they ask for a take', () => {
   assert.equal(story.userTurnCount, 1)
   assert.equal(story.wantsAdvice, false)
   const storyBlock = buildReplyQualityBlock(story)
-  assert.match(storyBlock, /MUST/)
-  assert.match(storyBlock, /comfort\/understanding/)
+  assert.match(storyBlock, /at most one situation question/)
   assert.match(storyBlock, /how do you cope with that sense of loss/)
   assert.match(storyBlock, /have you found any small moments of relief or distraction/)
-  assert.match(storyBlock, /at most one situation question/)
+  assert.match(storyBlock, /sitting heaviest/)
 
   assert.equal(wantsAdvice('what should i do'), true)
   const asked = getReplyQualitySignals({
@@ -180,7 +194,7 @@ test('story phases: gather, held, skip-story, distressed, i can\'t', () => {
   })
   assert.equal(miserable.storyPhase, 'gather')
   const miserableBlock = buildReplyQualityBlock(miserable)
-  assert.match(miserableBlock, /comfort\/understanding/)
+  assert.match(miserableBlock, /at most one situation question/)
   assert.match(miserableBlock, /how do you cope with that sense of loss/)
 
   const firstDump = getReplyQualitySignals({
@@ -203,7 +217,7 @@ test('story phases: gather, held, skip-story, distressed, i can\'t', () => {
   assert.equal(held.storyHeld, true)
   const heldBlock = buildReplyQualityBlock(held)
   assert.match(heldBlock, /enough of the situation/)
-  assert.match(heldBlock, /callback/)
+  assert.match(heldBlock, /Do not re-ask what happened/)
   assert.doesNotMatch(heldBlock, /gather the situation/)
 
   const skip = getReplyQualitySignals({
@@ -259,21 +273,18 @@ test('talk mode does not ask for a name unless they are talking about a person',
 })
 
 test('base prompt teaches no parrot, name ask, and thin-situation handling', () => {
-  assert.match(BASE_SYSTEM_PROMPT, /i miss them/)
-  assert.match(BASE_SYSTEM_PROMPT, /what's her name, if you're ok saying/)
-  assert.match(BASE_SYSTEM_PROMPT, /that's not the version of space she described/)
-  assert.match(BASE_SYSTEM_PROMPT, /Never generate a long answer and then cut it down/)
-  assert.match(BASE_SYSTEM_PROMPT, /you MUST ask/)
-  assert.match(BASE_SYSTEM_PROMPT, /Do not ask for a name on the first/)
-  assert.match(MODE_PROMPTS.cross, /Comfort and understanding first/)
+  assert.match(BASE_SYSTEM_PROMPT, /Do not parrot/)
+  assert.match(BASE_SYSTEM_PROMPT, /If you're comfortable sharing, what's her name/)
+  assert.match(BASE_SYSTEM_PROMPT, /Do not ask on the first mention/)
+  assert.match(BASE_SYSTEM_PROMPT, /Do not write a long answer and then cut it down/)
+  assert.match(BASE_SYSTEM_PROMPT, /What's sitting heaviest right now/)
+  assert.match(MODE_PROMPTS.cross, /Do not lock into one sub-mode/)
   assert.match(MODE_PROMPTS.talk, /Mid-sentence "that's" is fine/)
-  assert.match(BASE_SYSTEM_PROMPT, /User: "i can't"/)
-  assert.match(BASE_SYSTEM_PROMPT, /how do you cope with that sense of loss/)
-  assert.match(BASE_SYSTEM_PROMPT, /have you found any small moments of relief or distraction/)
-  assert.match(BASE_SYSTEM_PROMPT, /that mix of warmth and sadness can be so intense/)
-  assert.match(BASE_SYSTEM_PROMPT, /just tell me what to do after a breakup/)
-  assert.match(BASE_SYSTEM_PROMPT, /you said earlier you were miserable/)
-  assert.match(BASE_SYSTEM_PROMPT, /how did you find out she was out/)
+  assert.match(MODE_PROMPTS.emotional, /Comfort is not blind agreement/)
+  assert.match(MODE_PROMPTS.logical, /practical advisor/)
+  assert.match(MODE_PROMPTS.logical, /Do not invent negative facts/)
+  assert.match(MODE_PROMPTS.vent, /Zero questions/)
+  assert.match(MODE_PROMPTS.stop_contact, /Do not invent negative facts/)
 })
 
 test('quality injection is present for completions and think stays private', () => {
@@ -437,5 +448,5 @@ test('cross analysis quality forbids invented motives', () => {
   assert.match(block, /analysis stays with facts/)
   assert.match(block, /what you do not know/)
   assert.match(block, /motive menu/)
-  assert.match(MODE_PROMPTS.cross, /do not invent motives/i)
+  assert.match(MODE_PROMPTS.cross, /Do not invent motives/)
 })

@@ -87,6 +87,25 @@ ALTER TABLE users ADD COLUMN IF NOT EXISTS preferences_reset_at TIMESTAMPTZ;
 ALTER TABLE users ADD COLUMN IF NOT EXISTS onboarding_reason VARCHAR(32);
 ALTER TABLE users ADD COLUMN IF NOT EXISTS onboarding_answered BOOLEAN NOT NULL DEFAULT FALSE;
 ALTER TABLE users ADD COLUMN IF NOT EXISTS image_attach_consent_at TIMESTAMPTZ;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS last_session_summary_rev INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS memory_generation INTEGER NOT NULL DEFAULT 0;
+
+CREATE OR REPLACE FUNCTION parle_bump_memory_generation()
+RETURNS trigger AS $$
+BEGIN
+  IF NEW.memory_enabled IS DISTINCT FROM OLD.memory_enabled
+     OR NEW.personalisation_enabled IS DISTINCT FROM OLD.personalisation_enabled THEN
+    NEW.memory_generation := COALESCE(OLD.memory_generation, 0) + 1;
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_users_memory_generation ON users;
+CREATE TRIGGER trg_users_memory_generation
+  BEFORE UPDATE ON users
+  FOR EACH ROW
+  EXECUTE PROCEDURE parle_bump_memory_generation();
 
 CREATE TABLE IF NOT EXISTS session_signals (
   session_id UUID PRIMARY KEY,
@@ -249,6 +268,40 @@ CREATE TABLE IF NOT EXISTS product_events (
   message_count INTEGER,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+CREATE TABLE IF NOT EXISTS generation_usage (
+  request_id TEXT PRIMARY KEY,
+  actor_kind TEXT NOT NULL CHECK (actor_kind IN ('user', 'guest')),
+  user_id UUID REFERENCES users(id) ON DELETE SET NULL,
+  guest_ref TEXT,
+  conversation_id UUID,
+  mode_id TEXT,
+  model TEXT,
+  prompt_tokens INTEGER,
+  completion_tokens INTEGER,
+  total_tokens INTEGER,
+  cached_input_tokens INTEGER,
+  reasoning_tokens INTEGER,
+  usage_source TEXT NOT NULL CHECK (usage_source IN ('provider', 'absent', 'unavailable')),
+  usage_reported BOOLEAN NOT NULL DEFAULT FALSE,
+  generation_status TEXT NOT NULL
+    CHECK (generation_status IN ('completed', 'incomplete', 'interrupted', 'error')),
+  delivery_status TEXT NOT NULL
+    CHECK (delivery_status IN ('delivered', 'not_delivered', 'unknown')),
+  provider_success BOOLEAN NOT NULL DEFAULT FALSE,
+  endpoint TEXT,
+  provider_request_id TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_generation_usage_created
+  ON generation_usage (created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_generation_usage_actor_created
+  ON generation_usage (actor_kind, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_generation_usage_user_created
+  ON generation_usage (user_id, created_at DESC)
+  WHERE user_id IS NOT NULL;
 
 CREATE TABLE IF NOT EXISTS schema_migrations (
   version TEXT PRIMARY KEY,

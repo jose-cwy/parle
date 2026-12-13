@@ -24,7 +24,7 @@ import VerifyNotice from './auth/VerifyNotice'
 const NAV = [
   { href: '/dashboard', label: 'Home', mobileLabel: 'Home', icon: Home, exact: true },
   { href: '/chat', label: 'AI Chatbot', mobileLabel: 'Chat', icon: MessageCircle },
-  { href: '/journal', label: 'Journal', mobileLabel: 'Journal', icon: BookHeart },
+  { href: '/chapters', label: 'Chapters', mobileLabel: 'Chapters', icon: BookHeart },
   { href: '/quotes', label: 'Quotes Book', mobileLabel: 'Quotes', icon: BookOpen, mobileIcon: Bookmark },
 ]
 
@@ -59,9 +59,9 @@ export default function AppShell({ children, hideRail = false }) {
 
   useEffect(() => {
     NAV.forEach((item) => {
-      router.prefetch(item.href)
+      if (item.href !== router.pathname) void router.prefetch(item.href)
     })
-  }, [router])
+  }, [router.pathname])
 
   useEffect(() => {
     let active = true

@@ -86,7 +86,7 @@ export default function LandingMenuSheet({ open, onClose, user, onLogout }) {
                 <>
                   <MenuButton onClick={() => navigate('/dashboard')}>Dashboard</MenuButton>
                   <MenuButton onClick={() => navigate('/chat')}>Chatbot</MenuButton>
-                  <MenuButton onClick={() => navigate('/journal')}>Journal</MenuButton>
+                  <MenuButton onClick={() => navigate('/chapters')}>Chapters</MenuButton>
                   <MenuButton variant="destructive" onClick={onLogout}>Logout</MenuButton>
                 </>
               )}

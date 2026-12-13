@@ -148,7 +148,7 @@ export default function MessageFeedbackActions({
             title="Helpful"
           >
             <ThumbsUp
-              size={14}
+              size={16}
               strokeWidth={1.75}
               fill={rating === 'up' ? 'currentColor' : 'none'}
             />
@@ -165,7 +165,7 @@ export default function MessageFeedbackActions({
             title="Not helpful"
           >
             <ThumbsDown
-              size={14}
+              size={16}
               strokeWidth={1.75}
               fill={rating === 'down' ? 'currentColor' : 'none'}
             />

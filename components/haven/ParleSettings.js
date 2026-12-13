@@ -1,69 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { Moon, Sun, X } from 'lucide-react'
+import { X } from 'lucide-react'
 import { cn } from '../../lib/cn'
 import {
   DEFAULT_SETTINGS_CACHE,
   readSettingsCache,
   writeSettingsCache,
 } from '../../lib/parle/settingsCache'
+import { memoryContractCopy, memoryKindsCopy } from '../../lib/parle/memorySettingsCopy'
 import { fetchAuthUser, getCachedAuthUser, setCachedAuthUser } from '../../lib/authSession'
-import { THEMES } from '../../lib/theme'
-import { useTheme } from '../ThemeProvider'
 import HavenModal from './HavenModal'
-
-function AppearanceToggle({ compact }) {
-  const { theme, setTheme } = useTheme()
-
-  return (
-    <div className={cn('flex items-start justify-between gap-4', compact ? 'mt-0' : 'mt-6')}>
-      <div className="min-w-0">
-        <p className="text-[12px] font-medium text-foreground">Appearance</p>
-        <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
-          Choose light or dark mode for the interface.
-        </p>
-      </div>
-      <div
-        className="flex shrink-0 rounded-full border border-border bg-muted p-0.5"
-        role="group"
-        aria-label="Appearance"
-      >
-        <button
-          type="button"
-          onClick={() => {
-            if (theme !== THEMES.LIGHT) setTheme(THEMES.LIGHT)
-          }}
-          aria-pressed={theme === THEMES.LIGHT}
-          className={cn(
-            'inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-[10px] font-medium transition',
-            theme === THEMES.LIGHT
-              ? 'bg-card text-foreground shadow-sm'
-              : 'text-muted-foreground hover:text-foreground',
-          )}
-        >
-          <Sun size={14} strokeWidth={1.75} aria-hidden />
-          Light
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            if (theme !== THEMES.DARK) setTheme(THEMES.DARK)
-          }}
-          aria-pressed={theme === THEMES.DARK}
-          className={cn(
-            'inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-[10px] font-medium transition',
-            theme === THEMES.DARK
-              ? 'bg-card text-foreground shadow-sm'
-              : 'text-muted-foreground hover:text-foreground',
-          )}
-        >
-          <Moon size={14} strokeWidth={1.75} aria-hidden />
-          Dark
-        </button>
-      </div>
-    </div>
-  )
-}
 
 function PrivacyToggle({ label, description, checked, disabled, onToggle }) {
   return (
@@ -186,6 +132,10 @@ export function useParleSettings(isAuthed = true) {
   const [livingGroups, setLivingGroups] = useState([])
   const [livingLoading, setLivingLoading] = useState(false)
   const [deletingFactId, setDeletingFactId] = useState('')
+  const [lastSessionSummary, setLastSessionSummary] = useState(null)
+  const [summaryLoading, setSummaryLoading] = useState(false)
+  const [confirmClearSummary, setConfirmClearSummary] = useState(false)
+  const [clearingSummary, setClearingSummary] = useState(false)
   const [status, setStatus] = useState('')
   const [statusVisible, setStatusVisible] = useState(false)
   const [saving, setSaving] = useState(false)
@@ -215,6 +165,21 @@ export function useParleSettings(isAuthed = true) {
       setLivingGroups([])
     } finally {
       setLivingLoading(false)
+    }
+  }
+
+  async function loadLastSessionSummary() {
+    if (!isAuthed) return
+    setSummaryLoading(true)
+    try {
+      const res = await fetch('/api/user/last-session-summary')
+      if (!res.ok) return
+      const data = await res.json()
+      setLastSessionSummary(data?.summary ? String(data.summary) : null)
+    } catch {
+      setLastSessionSummary(null)
+    } finally {
+      setSummaryLoading(false)
     }
   }
 
@@ -286,6 +251,7 @@ export function useParleSettings(isAuthed = true) {
 
     void syncFromServer()
     void loadLivingProfile()
+    void loadLastSessionSummary()
 
     return () => {
       if (syncAbortRef.current) syncAbortRef.current.abort()
@@ -429,7 +395,7 @@ export function useParleSettings(isAuthed = true) {
     if (!id || deletingFactId) return
     setDeletingFactId(id)
     try {
-      const res = await fetch('/api/user/living-profile', {
+      const res = await fetch(`/api/user/living-profile?id=${encodeURIComponent(id)}`, {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id }),
@@ -461,6 +427,7 @@ export function useParleSettings(isAuthed = true) {
         showStatus('Preferences reset.')
         setConfirmReset(false)
         setLivingGroups([])
+        await loadLastSessionSummary()
       } else {
         showStatus("couldn't save, try again")
       }
@@ -468,6 +435,25 @@ export function useParleSettings(isAuthed = true) {
       showStatus("couldn't save, try again")
     } finally {
       setResetting(false)
+    }
+  }
+
+  async function clearLastSession() {
+    if (clearingSummary) return
+    setClearingSummary(true)
+    try {
+      const res = await fetch('/api/user/last-session-summary', { method: 'DELETE' })
+      if (res.ok) {
+        setLastSessionSummary(null)
+        setConfirmClearSummary(false)
+        showStatus('Last-session note cleared.')
+      } else {
+        showStatus("couldn't save, try again")
+      }
+    } catch {
+      showStatus("couldn't save, try again")
+    } finally {
+      setClearingSummary(false)
     }
   }
 
@@ -495,14 +481,105 @@ export function useParleSettings(isAuthed = true) {
     livingLoading,
     deletingFactId,
     deleteLivingFact,
+    lastSessionSummary,
+    summaryLoading,
+    confirmClearSummary,
+    setConfirmClearSummary,
+    clearingSummary,
+    clearLastSession,
     refreshSettings: syncFromServer,
   }
+}
+
+function AccountDeleteBlock({ compact }) {
+  const [open, setOpen] = useState(false)
+  const [phrase, setPhrase] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+
+  async function submit() {
+    if (phrase !== 'DELETE MY ACCOUNT') {
+      setError('Type DELETE MY ACCOUNT to confirm.')
+      return
+    }
+    setBusy(true)
+    setError('')
+    try {
+      const res = await fetch('/api/user/account', {
+        method: 'DELETE',
+        credentials: 'same-origin',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ confirm: 'DELETE MY ACCOUNT' }),
+      })
+      const payload = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        setError(payload.error || 'This account could not be fully removed.')
+        setBusy(false)
+        return
+      }
+      window.location.assign('/login')
+    } catch {
+      setError('This account could not be fully removed.')
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className={cn('border-t border-border/70', compact ? 'mt-5 pt-4' : 'mt-6 pt-5')}>
+      {!open ? (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="text-[11px] text-muted-foreground hover:text-foreground transition"
+        >
+          Delete my account
+        </button>
+      ) : (
+        <div className="space-y-3" data-account-delete="confirm">
+          <p className="text-[11px] text-muted-foreground leading-relaxed">
+            This permanently removes your account, private Chapters recordings and stills, written journal pages, and signed-in chats. It cannot be undone.
+          </p>
+          <label className="block text-[11px] text-muted-foreground">
+            Type DELETE MY ACCOUNT
+            <input
+              type="text"
+              value={phrase}
+              onChange={(event) => setPhrase(event.target.value)}
+              className="mt-1 w-full h-8 rounded-lg border border-border bg-transparent px-2 text-[12px] text-foreground"
+              autoComplete="off"
+            />
+          </label>
+          {error ? <p className="text-[11px] text-destructive" role="alert">{error}</p> : null}
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={submit}
+              disabled={busy}
+              className="h-8 px-3.5 rounded-lg bg-primary text-primary-foreground text-[11px] hover:opacity-90 disabled:opacity-50"
+            >
+              {busy ? 'Removing…' : 'Delete forever'}
+            </button>
+            <button
+              type="button"
+              onClick={() => { setOpen(false); setPhrase(''); setError('') }}
+              className="h-8 px-3.5 rounded-lg border border-border text-[11px] text-muted-foreground hover:text-foreground"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  )
 }
 
 export function ParleSettingsPanel({
   compact = false,
   isAuthed = true,
   settings: settingsProp,
+  guestImportAvailable = false,
+  guestConversationCount = 0,
+  onImportGuestConversations,
 }) {
   const internalSettings = useParleSettings(isAuthed && !settingsProp)
   const settings = settingsProp || internalSettings
@@ -529,6 +606,12 @@ export function ParleSettingsPanel({
     livingLoading,
     deletingFactId,
     deleteLivingFact,
+    lastSessionSummary,
+    summaryLoading,
+    confirmClearSummary,
+    setConfirmClearSummary,
+    clearingSummary,
+    clearLastSession,
   } = settings
 
   const togglesDisabled = !togglesReady || saving || savingName
@@ -543,8 +626,7 @@ export function ParleSettingsPanel({
             <h2 className="mt-2 font-serif text-[22px] text-foreground">Chat preferences</h2>
           </>
         )}
-        <AppearanceToggle compact={compact} />
-        <p className={cn('text-[12px] text-muted-foreground leading-relaxed', compact ? 'mt-5' : 'mt-6')}>
+        <p className={cn('text-[12px] text-muted-foreground leading-relaxed', compact ? 'mt-0' : 'mt-6')}>
           Sign in to manage chat preferences and memory settings.
         </p>
         <Link
@@ -566,9 +648,7 @@ export function ParleSettingsPanel({
         </>
       )}
 
-      <AppearanceToggle compact={compact} />
-
-      <div className={cn(compact ? 'mt-5' : 'mt-6')}>
+      <div className={cn(compact ? 'mt-0' : 'mt-2')}>
         {showSkeleton ? (
           <DisplayNameSkeleton />
         ) : (
@@ -593,18 +673,22 @@ export function ParleSettingsPanel({
           <>
             <PrivacyToggle
               label="Remember my conversations"
-              description="parlé will remember what you talked about last time and open with a personalised message when you return. Stored on your account and used only to support your chats. On by default."
+              description="When on, parlé may keep a last-session note and learn people or situation details you said. Turning this off pauses new remembering. It does not delete chats or notes already stored."
               checked={memoryEnabled}
               disabled={togglesDisabled}
               onToggle={toggleMemory}
             />
             <PrivacyToggle
               label="Personalise my experience"
-              description="parlé quietly attends to how you write and what you share, so replies feel more personal. Turning this off stops using it immediately. What it has is kept encrypted until you reset. Not sold or shared."
+              description="When on, parlé may adjust how replies feel from how you write. With memory off, it will not extract people or relationship facts. Turning this off stops using learned style immediately. Stored notes stay until you remove them."
               checked={personalisationEnabled}
               disabled={togglesDisabled}
               onToggle={togglePersonalisation}
             />
+            <p className="mt-3 text-[11px] text-muted-foreground leading-relaxed">
+              {memoryContractCopy({ memoryEnabled, personalisationEnabled })}
+            </p>
+            <p className="mt-2 text-[11px] text-muted-foreground leading-relaxed">{memoryKindsCopy()}</p>
             {process.env.NEXT_PUBLIC_PARLE_GOOGLE_SIGNIN !== 'false' ? (
             <div className="mt-4">
               <p className="text-[12px] font-medium text-foreground">Google sign-in</p>
@@ -623,11 +707,61 @@ export function ParleSettingsPanel({
         )}
       </div>
 
+      {!showSkeleton ? (
+        <div className={cn('border-t border-border/70', compact ? 'mt-5 pt-4' : 'mt-6 pt-5')}>
+          <p className="text-[12px] font-medium text-foreground">Last-session note</p>
+          <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
+            A short encrypted note from your last remembered chat. Clearing it does not delete the conversation.
+          </p>
+          {summaryLoading ? (
+            <p className="mt-2 text-[11px] text-muted-foreground">Loading…</p>
+          ) : lastSessionSummary ? (
+            <p className="mt-3 text-[12px] text-foreground leading-relaxed whitespace-pre-wrap">{lastSessionSummary}</p>
+          ) : (
+            <p className="mt-3 text-[12px] text-muted-foreground">No last-session note is stored right now.</p>
+          )}
+          {lastSessionSummary ? (
+            !confirmClearSummary ? (
+              <button
+                type="button"
+                onClick={() => setConfirmClearSummary(true)}
+                className="mt-3 text-[11px] text-muted-foreground hover:text-foreground"
+              >
+                Clear last-session note
+              </button>
+            ) : (
+              <div className="mt-3 space-y-2">
+                <p className="text-[11px] text-muted-foreground leading-relaxed">
+                  Remove this note only. Your chats stay in the conversation list.
+                </p>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={clearLastSession}
+                    disabled={clearingSummary}
+                    className="h-8 px-3.5 rounded-lg bg-primary text-primary-foreground text-[11px] hover:opacity-90 disabled:opacity-50"
+                  >
+                    Confirm clear
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmClearSummary(false)}
+                    className="h-8 px-3.5 rounded-lg border border-border text-[11px] text-muted-foreground hover:text-foreground"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            )
+          ) : null}
+        </div>
+      ) : null}
+
       {!showSkeleton && Array.isArray(livingGroups) && livingGroups.length > 0 ? (
         <div className={cn('border-t border-border/70', compact ? 'mt-5 pt-4' : 'mt-6 pt-5')}>
           <p className="text-[12px] font-medium text-foreground">What parlé remembers</p>
           <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
-            Encrypted on your account. You can remove anything, or reset all of it below.
+            Encrypted on your account. Removing a fact keeps it from coming back if it is mentioned again. Resetting learned preferences is how you allow remembering from scratch.
           </p>
           <div className="mt-3 space-y-4">
             {livingGroups.map((group) => (
@@ -657,6 +791,26 @@ export function ParleSettingsPanel({
         </div>
       ) : null}
 
+      {guestImportAvailable && onImportGuestConversations ? (
+        <div className={cn('border-t border-border/70', compact ? 'mt-5 pt-4' : 'mt-6 pt-5')}>
+          <p className="text-[12px] font-medium text-foreground">Conversations on this browser</p>
+          <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
+            {guestConversationCount === 1
+              ? '1 guest conversation is still stored locally. Importing copies it into this account. The local copy stays until you delete it.'
+              : `${guestConversationCount} guest conversations are still stored locally. Importing copies them into this account. Local copies stay until you delete them.`}
+          </p>
+          <button
+            type="button"
+            onClick={onImportGuestConversations}
+            className="mt-3 h-8 px-3.5 rounded-lg border border-border text-[11px] text-foreground hover:bg-secondary/60"
+          >
+            Import conversations
+          </button>
+        </div>
+      ) : null}
+
+      <AccountDeleteBlock compact={compact} />
+
       <div className={cn('border-t border-border/70', compact ? 'mt-5 pt-4' : 'mt-6 pt-5')}>
         {!confirmReset ? (
           <button
@@ -669,7 +823,7 @@ export function ParleSettingsPanel({
         ) : (
           <div className="space-y-3">
             <p className="text-[11px] text-muted-foreground leading-relaxed">
-              This will clear what parlé has learned, including people, patterns, and how you write. Are you sure?
+              This will clear learned people, patterns, and writing style, including deletion protections. It does not delete your conversation list. Are you sure?
             </p>
             <div className="flex gap-2">
               <button
@@ -706,7 +860,14 @@ export function ParleSettingsPanel({
   )
 }
 
-export function ParleSettingsPopup({ open, onClose, isAuthed }) {
+export function ParleSettingsPopup({
+  open,
+  onClose,
+  isAuthed,
+  guestImportAvailable = false,
+  guestConversationCount = 0,
+  onImportGuestConversations,
+}) {
   const settings = useParleSettings(isAuthed)
 
   useEffect(() => {
@@ -737,7 +898,14 @@ export function ParleSettingsPopup({ open, onClose, isAuthed }) {
           </button>
         </div>
         <div className="parle-settings-popup__body">
-          <ParleSettingsPanel compact isAuthed={isAuthed} settings={settings} />
+          <ParleSettingsPanel
+            compact
+            isAuthed={isAuthed}
+            settings={settings}
+            guestImportAvailable={guestImportAvailable}
+            guestConversationCount={guestConversationCount}
+            onImportGuestConversations={onImportGuestConversations}
+          />
         </div>
       </div>
     </HavenModal>

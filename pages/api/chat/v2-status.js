@@ -9,9 +9,11 @@ async function handler(req, res) {
   if (guard.handled) return
 
   try {
-    const rollout = await readV2Rollout()
-    const barrier = await readLegacyWriteStatus()
-    const generation = await publicGenerationSnapshot()
+    const [rollout, barrier, generation] = await Promise.all([
+      readV2Rollout(),
+      readLegacyWriteStatus(),
+      publicGenerationSnapshot(),
+    ])
     return res.status(200).json({
       ui: rollout.ui === true,
       writes: rollout.writes === true,

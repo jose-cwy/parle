@@ -15,6 +15,8 @@ import '../styles/dark-mode.css'
 import '../styles/responsive.css'
 import '../styles/mobile-app.css'
 import '../styles/admin.css'
+import '../styles/parle-canvas.css'
+import '../styles/parle-chapters.css'
 import { useEffect, useLayoutEffect } from 'react'
 import TopProgressProvider from '../components/TopProgressProvider'
 import { ThemeProvider } from '../components/ThemeProvider'
@@ -31,6 +33,7 @@ import { rememberChatReturnPath } from '../lib/parle/chatNavigation'
 import {
   isAppRoute,
   isChatRoute,
+  isCanvasRoute,
   isFullBleedRoute,
   isLandingThemeRoute,
   isMarketingCreamRoute,
@@ -97,10 +100,11 @@ export default function App({ Component, pageProps }) {
   }, [router])
 
   useEffect(() => {
-    ;['/', '/login', '/register', '/chat', '/dashboard', '/journal', '/quotes'].forEach(
-      (path) => router.prefetch(path),
-    )
-  }, [router])
+    const current = router.pathname
+    ;['/', '/login', '/register', '/chat', '/dashboard', '/chapters', '/journal', '/quotes'].forEach((path) => {
+      if (path !== current) router.prefetch(path)
+    })
+  }, [router.pathname])
 
   useEffect(() => {
     if (!appLayout) return undefined
@@ -156,9 +160,9 @@ export default function App({ Component, pageProps }) {
           <Component {...pageProps} key={router.asPath} />
         </AdminShell>
       ) : appLayout ? (
-        <AppShell hideRail={isChatRoute(router.pathname)}>
+        <AppShell hideRail={isCanvasRoute(router.pathname)}>
           <RequireAuth enabled={isProtectedAppRoute(router.pathname)}>
-            <Component {...pageProps} key={router.asPath} />
+            <Component {...pageProps} key={router.pathname} />
           </RequireAuth>
         </AppShell>
       ) : isAuthPage ? (
@@ -188,7 +192,7 @@ export default function App({ Component, pageProps }) {
       )}
 
       {!fullBleed && !appLayout && !adminLayout && !isAuthPage && !isParlerMarketing && <Footer />}
-      <Analytics />
+      {process.env.VERCEL ? <Analytics /> : null}
     </div>
     </TopProgressProvider>
     </ThemeProvider>

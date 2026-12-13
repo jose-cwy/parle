@@ -125,13 +125,11 @@ test('seed account login, privacy combos, journal CRUD, quotes, non-admin 404', 
     headers: { Cookie: cookie },
     body: { content: 'Synthetic journal note about a fictional commute. Not a real person.' },
   })
-  let entryId = created.json()?.id
-  if (created.status === 409) {
-    entryId = created.json()?.id || (listBefore.json() || [])[0]?.id
-  } else {
-    assert.ok([200, 201].includes(created.status))
-  }
+  assert.equal(created.status, 410)
+  assert.equal(created.json()?.code, 'JOURNAL_WRITE_RETIRED')
 
+  const listed = listBefore.json() || []
+  const entryId = listed[0]?.id
   if (entryId) {
     const read = await request(`/api/journal/${entryId}`, { headers: { Cookie: cookie } })
     assert.ok(
@@ -143,24 +141,7 @@ test('seed account login, privacy combos, journal CRUD, quotes, non-admin 404', 
       headers: { Cookie: cookie },
       body: { content: 'Updated synthetic journal note about rain on a bus window.' },
     })
-    if (edited.status === 405) {
-      const patched = await request(`/api/journal/${entryId}`, {
-        method: 'PATCH',
-        headers: { Cookie: cookie },
-        body: { content: 'Updated synthetic journal note about rain on a bus window.' },
-      })
-      assert.ok([200, 204].includes(patched.status))
-    } else {
-      assert.ok([200, 204].includes(edited.status))
-    }
-
-    if (created.status === 200 || created.status === 201) {
-      const deleted = await request(`/api/journal/${entryId}`, {
-        method: 'DELETE',
-        headers: { Cookie: cookie },
-      })
-      assert.ok([200, 204].includes(deleted.status))
-    }
+    assert.equal(edited.status, 410)
   }
 
   const ended = await request('/api/chat/session-end', {

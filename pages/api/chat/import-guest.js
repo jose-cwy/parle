@@ -1,4 +1,4 @@
-import { persistGuestImportToV2, planGuestImport } from '../../../lib/parle/guestImport'
+import { planGuestImport } from '../../../lib/parle/guestImport'
 import { insertChatMessage, listChatMessages } from '../../../lib/chatMemoryDb'
 import { runApiPipeline, handleApiError } from '../../../lib/security/pipeline'
 import { v2WritesAllowed } from '../../../lib/parle/v2Rollout'
@@ -12,8 +12,10 @@ export default async function handler(req, res) {
 
   try {
     if (await v2WritesAllowed()) {
-      const result = await persistGuestImportToV2(guard.payload.id, req.body?.messages)
-      return res.status(200).json(result)
+      return res.status(403).json({
+        error: 'use_consent_import',
+        message: 'Guest history can only be imported with explicit consent.',
+      })
     }
 
     await assertLegacyWritesAdmitted()

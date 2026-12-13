@@ -1,0 +1,54 @@
+{
+  "warning": "Do not open until general-quality scores are finished.",
+  "modePassDeferred": "Score Parlé mode contract only after general scores are recorded, using KEY.json + mode labels.",
+  "key": [
+    {
+      "pairId": "pair-01",
+      "scenarioId": "p21-mixed-space-then-like__cross",
+      "modeId": "cross",
+      "A": "generic",
+      "B": "parle",
+      "seed": "p21b-blind:p21-mixed-space-then-like__cross"
+    },
+    {
+      "pairId": "pair-02",
+      "scenarioId": "p21-ambiguous-thin-miss__emotional",
+      "modeId": "emotional",
+      "A": "parle",
+      "B": "generic",
+      "seed": "p21b-blind:p21-ambiguous-thin-miss__emotional"
+    },
+    {
+      "pairId": "pair-03",
+      "scenarioId": "p21-advice-request-lease__logical",
+      "modeId": "logical",
+      "A": "parle",
+      "B": "generic",
+      "seed": "p21b-blind:p21-advice-request-lease__logical"
+    },
+    {
+      "pairId": "pair-04",
+      "scenarioId": "p21-anger-they-look-happy__vent",
+      "modeId": "vent",
+      "A": "generic",
+      "B": "parle",
+      "seed": "p21b-blind:p21-anger-they-look-happy__vent"
+    },
+    {
+      "pairId": "pair-05",
+      "scenarioId": "p21-ambiguous-i-cant__cross",
+      "modeId": "cross",
+      "A": "generic",
+      "B": "parle",
+      "seed": "p21b-blind:p21-ambiguous-i-cant__cross"
+    },
+    {
+      "pairId": "pair-06",
+      "scenarioId": "p21-mt-stop-advising__logical",
+      "modeId": "logical",
+      "A": "generic",
+      "B": "parle",
+      "seed": "p21b-blind:p21-mt-stop-advising__logical"
+    }
+  ]
+}

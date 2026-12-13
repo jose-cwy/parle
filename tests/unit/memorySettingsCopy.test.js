@@ -1,0 +1,18 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const { memoryContractCopy, memoryKindsCopy } = require('../../lib/parle/memorySettingsCopy')
+
+test('all four memory setting combinations are described', () => {
+  const both = memoryContractCopy({ memoryEnabled: true, personalisationEnabled: true })
+  const memOnly = memoryContractCopy({ memoryEnabled: true, personalisationEnabled: false })
+  const persOnly = memoryContractCopy({ memoryEnabled: false, personalisationEnabled: true })
+  const none = memoryContractCopy({ memoryEnabled: false, personalisationEnabled: false })
+  assert.match(both, /last-session/)
+  assert.match(both, /people/)
+  assert.match(memOnly, /will not extract people/)
+  assert.match(persOnly, /will not remember earlier chats/)
+  assert.match(persOnly, /relationship details/)
+  assert.match(none, /will not keep a last-session note/)
+  assert.match(memoryKindsCopy(), /does not delete the conversation/)
+  assert.match(memoryKindsCopy(), /pauses new remembering/)
+})

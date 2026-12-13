@@ -25,10 +25,11 @@ const {
   PRIMARY_BRANCH_ID,
   EXPECTED_PROJECT_ID,
   SYNTHETIC_LOCAL_BRANCH_ID,
+  CURRENT_REHEARSAL_BRANCH,
 } = require('../../scripts/rehearsalEnv')
 
 const primary = { project_id: EXPECTED_PROJECT_ID, branch_id: PRIMARY_BRANCH_ID }
-const rehearsal = { project_id: EXPECTED_PROJECT_ID, branch_id: 'br-rough-lab-apixtzmm' }
+const rehearsal = { project_id: EXPECTED_PROJECT_ID, branch_id: CURRENT_REHEARSAL_BRANCH }
 const synthetic = { project_id: EXPECTED_PROJECT_ID, branch_id: SYNTHETIC_LOCAL_BRANCH_ID }
 
 function flags(op) {

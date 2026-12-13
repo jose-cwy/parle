@@ -1,0 +1,16 @@
+{
+  "task": "p22b",
+  "verdict": "NEEDS WORK",
+  "candidateId": "p22a-0.2",
+  "developmentPromptSha": "3a8358023c2718fa50637a4fce543d0437843244d04c70f10a7fa8653efbfc94",
+  "productionPromptSha": "f5a3aa98ee9068a185f40031c1d528b79c0c9073804dc6a0dbe16f49cb2cb5e6",
+  "rubric": "p2.1-rubric-2",
+  "shutdownAmendment": "p2.1-shutdown-semantic-1",
+  "jobs": 31,
+  "providerCalls": 29,
+  "detectorCriticalFails": 0,
+  "estimatedUsdListPrice": 0.0066,
+  "productionPromptsChanged": false,
+  "deployed": false,
+  "p22cStarted": false
+}

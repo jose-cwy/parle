@@ -33,6 +33,7 @@ test('resolveTier maps routes to expected tiers', () => {
   )
   assert.equal(resolveTier('/api/conversations'), 'chat')
   assert.equal(resolveTier('/api/user/settings'), 'settings')
+  assert.equal(resolveTier('/api/voice/transcribe'), 'voiceTranscribe')
   assert.equal(resolveTier('/api/journal'), 'default')
 })
 

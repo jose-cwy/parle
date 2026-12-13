@@ -1,0 +1,14 @@
+{
+  "model": "gpt-6-luna",
+  "hiddenThink": false,
+  "maxProviderCalls": 22,
+  "maxInputTokens": 400000,
+  "maxOutputTokens": 20000,
+  "maxSpendUsd": 0.5,
+  "maxConcurrency": 1,
+  "circuitBreakerFailures": 3,
+  "openaiModelConfirmed": false,
+  "hiddenThinkConfirmed": false,
+  "apiKey": "sk-REPLACE-WITH-DEDICATED-EVAL-KEY",
+  "comment": "Copy to eval.local.json. Do not use production OPENAI_API_KEY. Do not set loadDotenv or useProductionEnv."
+}

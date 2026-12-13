@@ -1,12 +1,13 @@
 /** @type {import('next').NextConfig} */
 // OneDrive on Windows can break the default `.next` folder (readlink EINVAL).
-// Keep the alternate distDir for local Windows dev only; Vercel must use `.next`.
-const useWindowsCacheDistDir =
-  process.platform === 'win32' && !process.env.VERCEL
+// Keep an alternate distDir for local Windows only; Vercel must use `.next`.
+// Split dev vs build/start so `next build` cannot clobber a running `next dev`.
+const { resolveWindowsDistDir } = require('./lib/parle/nextDistDir')
+const windowsDistDir = resolveWindowsDistDir()
 
 const nextConfig = {
   reactStrictMode: true,
-  ...(useWindowsCacheDistDir ? { distDir: '.cache/next' } : {}),
+  ...(windowsDistDir ? { distDir: windowsDistDir } : {}),
   async headers() {
     return [
       {

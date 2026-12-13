@@ -1,0 +1,74 @@
+[
+  {
+    "name": "valid-8s",
+    "size": 231084,
+    "probe": 8008,
+    "expected": true,
+    "actual": true,
+    "persist": true
+  },
+  {
+    "name": "audio-6s",
+    "size": 59649,
+    "probe": 6008,
+    "expected": true,
+    "actual": true,
+    "persist": true
+  },
+  {
+    "name": "valid-gt4mib",
+    "size": 4573654,
+    "probe": 20008,
+    "expected": true,
+    "actual": true,
+    "persist": true
+  },
+  {
+    "name": "near-five-min",
+    "size": 7890240,
+    "probe": 290008,
+    "expected": true,
+    "actual": true,
+    "persist": true
+  },
+  {
+    "name": "over-length",
+    "size": 5207239,
+    "probe": 320008,
+    "expected": false,
+    "actual": false,
+    "persist": false
+  },
+  {
+    "name": "misleading-duration",
+    "size": 231084,
+    "probe": 8008,
+    "expected": true,
+    "actual": true,
+    "persist": true
+  },
+  {
+    "name": "truncated",
+    "size": 800,
+    "probe": 8008,
+    "expected": false,
+    "actual": false,
+    "persist": false
+  },
+  {
+    "name": "track-mismatch",
+    "size": 59649,
+    "probe": 6008,
+    "expected": false,
+    "actual": false,
+    "persist": false
+  },
+  {
+    "name": "no-duration-webm",
+    "size": 231084,
+    "probe": 8008,
+    "expected": true,
+    "actual": true,
+    "persist": true
+  }
+]

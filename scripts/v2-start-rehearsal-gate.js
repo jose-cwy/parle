@@ -3,13 +3,16 @@
  * Does not enable PARLE_V2_TEST_STUB on the server. NODE_ENV=production
  * ignores that flag even if a caller sets it.
  */
+const fs = require('fs')
 const http = require('http')
 const path = require('path')
 const { spawn, spawnSync } = require('child_process')
 const { loadEnvLocal } = require('../tests/helpers/loadEnvLocal')
-const { CURRENT_REHEARSAL_BRANCH } = require('./rehearsalEnv')
+const { CURRENT_REHEARSAL_BRANCH, PRIMARY_BRANCH_ID, EXPECTED_PROJECT_ID } = require('./rehearsalEnv')
 const { signToken } = require('../lib/auth')
 const { resolveV2StreamFn } = require('../lib/parle/v2TestStream')
+const { apiKeyStatus, isGpt6Luna, resolveModel } = require('../lib/openai')
+const { resolveWindowsDistDir } = require('../lib/parle/nextDistDir')
 
 loadEnvLocal()
 
@@ -79,6 +82,63 @@ function runPlaywright(args, env) {
   )
 }
 
+function runNodeTests(files, env) {
+  return spawnSync(process.execPath, ['--test', ...files], {
+    cwd: path.join(__dirname, '..'),
+    env,
+    encoding: 'utf8',
+  })
+}
+
+function assertProductionPreflight() {
+  const keyStatus = apiKeyStatus()
+  const model = resolveModel([], null)
+  process.stderr.write(`OPENAI_KEY_STATUS=${keyStatus}\n`)
+  process.stderr.write(`OPENAI_MODEL=${model}\n`)
+  if (keyStatus !== 'present') {
+    throw new Error('OpenAI key is not present for production-mode rehearsal')
+  }
+  if (!isGpt6Luna(model) && !/^gpt-6-luna/i.test(String(model))) {
+    throw new Error(`expected GPT-6 Luna, got ${model}`)
+  }
+  const rehearsalKey = String(process.env.REHEARSAL_DATA_ENCRYPTION_KEY || '').trim()
+  const activeKey = String(process.env.DATA_ENCRYPTION_KEY || '').trim()
+  if (!rehearsalKey) throw new Error('REHEARSAL_DATA_ENCRYPTION_KEY missing')
+  if (activeKey !== rehearsalKey) {
+    throw new Error('active DATA_ENCRYPTION_KEY is not the rehearsal key')
+  }
+  process.stderr.write('REHEARSAL_ENCRYPTION_KEY=active\n')
+  if (String(process.env.PARLE_V2_WRITES || '') !== '1') {
+    throw new Error('PARLE_V2_WRITES must be enabled only on this rehearsal process')
+  }
+}
+
+function walkFiles(dir, acc = []) {
+  if (!fs.existsSync(dir)) return acc
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name)
+    if (entry.isDirectory()) walkFiles(full, acc)
+    else acc.push(full)
+  }
+  return acc
+}
+
+function scanClientBundles() {
+  const distDir = resolveWindowsDistDir(['node', 'next', 'start'], process.env) || '.next'
+  const staticDir = path.join(__dirname, '..', distDir, 'static')
+  const files = walkFiles(staticDir).filter((file) => file.endsWith('.js') && !file.endsWith('.map'))
+  let secretHits = 0
+  for (const file of files) {
+    const text = fs.readFileSync(file, 'utf8')
+    if (/sk-(?:proj-|svcacct-)?[A-Za-z0-9]{20,}/.test(text)) secretHits += 1
+    if (/REHEARSAL_DATA_ENCRYPTION_KEY|DATA_ENCRYPTION_KEY\s*[:=]/.test(text) && /[A-Za-z0-9+/]{24,}/.test(text)) {
+      secretHits += 1
+    }
+  }
+  process.stderr.write(`CLIENT_BUNDLE_SCAN files=${files.length} secret_hits=${secretHits} dist=${distDir}\n`)
+  if (secretHits > 0) throw new Error('client bundle secret scan failed')
+}
+
 async function main() {
   if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL missing')
   const { setV2Rollout } = require('../lib/parle/v2Rollout')
@@ -106,10 +166,19 @@ async function main() {
             current_setting('neon.branch_id', true) AS branch_id`,
   )
   const branchId = ident.rows[0]?.branch_id
+  const projectId = ident.rows[0]?.project_id
   process.stderr.write(`REHEARSAL_IDENTITY=${branchId}\n`)
+  process.stderr.write(`REHEARSAL_PROJECT=${projectId || 'unknown'}\n`)
+  if (projectId && projectId !== EXPECTED_PROJECT_ID) {
+    throw new Error(`unexpected project ${projectId}`)
+  }
+  if (branchId === PRIMARY_BRANCH_ID) {
+    throw new Error('refusing production primary branch')
+  }
   if (branchId !== REQUIRED_BRANCH) {
     throw new Error(`refusing branch ${branchId}`)
   }
+  assertProductionPreflight()
 
   const emails = [
     'testuser_a@parle.test',
@@ -127,6 +196,7 @@ async function main() {
 
   if (process.env.PARLE_V2_SKIP_BUILD === '1') {
     process.stderr.write('NEXT_BUILD skipped\n')
+    scanClientBundles()
   } else {
     process.stderr.write('NEXT_BUILD starting\n')
     const built = spawnSync(
@@ -148,6 +218,7 @@ async function main() {
       throw new Error(`next build failed ${built.status}`)
     }
     process.stderr.write('NEXT_BUILD ok\n')
+    scanClientBundles()
   }
 
   const child = spawn(
@@ -191,6 +262,9 @@ async function main() {
     TEST_PARLE_SESSION_FAIL: token('testuser_persist@parle.test'),
     TEST_PARLE_SESSION_STRANGER: token('testuser_b@parle.test'),
     TEST_PARLE_LEGACY_MARKER: 'v2d3-hist-marker',
+    TEST_PARLE_USER_A: byEmail['testuser_a@parle.test']?.id || '',
+    TEST_PARLE_USER_B: byEmail['testuser_b@parle.test']?.id || '',
+    TEST_PARLE_USER_GUEST_EMPTY: byEmail['testuser_guest_empty@parle.test']?.id || '',
   }
   delete pwEnv.PARLE_V2_TEST_STUB
 
@@ -309,6 +383,92 @@ async function main() {
         '--project=mobile',
       ])
       if (status !== 0) fail(status)
+      process.exit(0)
+    }
+
+    if (PHASE === 'p16d') {
+      const unit = runNodeTests(
+        ['tests/unit/guestUsageLimit.test.js', 'tests/unit/p15ProductionConsistency.test.js'],
+        { ...process.env, NODE_ENV: process.env.NODE_ENV || 'test' },
+      )
+      process.stdout.write(unit.stdout || '')
+      process.stderr.write(unit.stderr || '')
+      if (unit.status !== 0) fail(unit.status == null ? 1 : unit.status)
+      const status = run(['tests/e2e/p16d-triage.spec.js', '--project=chromium'])
+      if (status !== 0) fail(status)
+      const ident = await db.query(
+        `SELECT current_setting('neon.branch_id', true) AS branch_id`,
+      )
+      process.stderr.write(`P16D_SERVER_DB_BRANCH=${ident.rows[0]?.branch_id}\n`)
+      process.exit(0)
+    }
+
+    if (PHASE === 'p16c5') {
+      const unit = runNodeTests(
+        [
+          'tests/unit/p15ProductionConsistency.test.js',
+          'tests/unit/chatStreamAbort.test.js',
+          'tests/unit/p14cIdempotency.int.test.js',
+        ],
+        { ...process.env, NODE_ENV: process.env.NODE_ENV || 'test' },
+      )
+      process.stdout.write(unit.stdout || '')
+      process.stderr.write(unit.stderr || '')
+      if (unit.status !== 0) fail(unit.status == null ? 1 : unit.status)
+
+      const runId = `p16c5-${Date.now()}`
+      pwEnv.P16C5_RUN_ID = runId
+      if (emptyUser?.id) {
+        await db.query('DELETE FROM conversations WHERE user_id = $1', [emptyUser.id])
+      }
+      const p16c5Status = run(['tests/e2e/p16c5-foundation.spec.js', '--project=chromium'])
+      if (p16c5Status !== 0) fail(p16c5Status)
+
+      const leaked = await db.query(
+        `SELECT COUNT(*)::int AS n FROM conversation_messages WHERE position($1 in text_enc) > 0`,
+        [runId],
+      )
+      const recentPlain = await db.query(
+        `SELECT COUNT(*)::int AS n
+         FROM conversation_messages
+         WHERE created_at > NOW() - INTERVAL '45 minutes'
+           AND text_enc NOT LIKE 'enc:v1:%'`,
+      )
+      const recentEnc = await db.query(
+        `SELECT COUNT(*)::int AS n
+         FROM conversation_messages
+         WHERE created_at > NOW() - INTERVAL '45 minutes'
+           AND text_enc LIKE 'enc:v1:%'`,
+      )
+      process.stderr.write(
+        `ENCRYPTION_AT_REST leaked_marker=${leaked.rows[0].n} recent_plain=${recentPlain.rows[0].n} recent_enc=${recentEnc.rows[0].n}\n`,
+      )
+      if (leaked.rows[0].n > 0 || recentPlain.rows[0].n > 0 || recentEnc.rows[0].n < 1) {
+        throw new Error('encryption-at-rest check failed')
+      }
+      process.exit(0)
+    }
+
+    if (PHASE === 'p16c') {
+      const suites = [
+        ['tests/e2e/v2-conversations.spec.js', '--project=chromium'],
+        ['tests/e2e/v2-conversations.spec.js', '-g', 'Chat 1 completes then Chat 2|archive Chat 2', '--project=mobile'],
+        ['tests/e2e/p16-foundation-ui.spec.js', '--project=chromium'],
+        ['tests/e2e/p16b-mobile-chat.spec.js', '--project=mobile'],
+        ['tests/e2e/p14-stream-retry.spec.js', '--project=chromium'],
+        ['tests/e2e/p13-guest-migration.spec.js', '--project=chromium'],
+        ['tests/e2e/p13b-guest-import-gate.spec.js', '--project=chromium'],
+        ['tests/e2e/v2-guest-import.spec.js', '-g', 'empty account persists|legacy-history account imports|failed import retains', '--project=chromium'],
+      ]
+      let p16cStatus = 0
+      for (const args of suites) {
+        if (String(args[0] || '').includes('v2-guest-import') && emptyUser?.id) {
+          await db.query('DELETE FROM conversations WHERE user_id = $1', [emptyUser.id])
+        }
+        const status = run(args)
+        if (status !== 0) p16cStatus = status
+      }
+      if (p16cStatus !== 0) fail(p16cStatus)
       process.exit(0)
     }
 

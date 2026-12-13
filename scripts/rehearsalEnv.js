@@ -2,7 +2,7 @@ const { loadEnvLocal } = require('../tests/helpers/loadEnvLocal')
 
 const PRIMARY_BRANCH_ID = 'br-morning-sun-apghun9g'
 const EXPECTED_PROJECT_ID = 'little-truth-88273418'
-const CURRENT_REHEARSAL_BRANCH = 'br-rough-lab-apixtzmm'
+const CURRENT_REHEARSAL_BRANCH = 'br-shiny-frost-apd5h6ij'
 const SYNTHETIC_LOCAL_BRANCH_ID = 'br-synthetic-local-only'
 // Fail-closed for application runtime and npm scripts. Never set this true.
 // One-shot primary CLI enablement is argv-only: --enable-primary-execute=<op>
@@ -11,6 +11,8 @@ const PRIMARY_CUTOVER_EXECUTE_ENABLED = false
 const EXPIRED_REHEARSAL_BRANCHES = Object.freeze([
   'br-misty-recipe-apcj8oyo',
   'br-square-unit-apbswjj3',
+  'br-rough-lab-apixtzmm',
+  'br-shy-waterfall-ap2w3uy6',
 ])
 
 function isLoopbackDatabaseUrl(connectionString) {
@@ -43,6 +45,15 @@ function resolveRehearsalUrl(env = process.env) {
     throw new Error('REHEARSAL_DATABASE_URL is not set')
   }
   return url
+}
+
+function applyRehearsalEncryptionKey(env = process.env) {
+  const dedicated = String(env.REHEARSAL_DATA_ENCRYPTION_KEY || '').trim()
+  if (!dedicated) {
+    throw new Error('REHEARSAL_DATA_ENCRYPTION_KEY is not set')
+  }
+  env.DATA_ENCRYPTION_KEY = dedicated
+  return dedicated
 }
 
 function parseRehearsalFlags(argv, env = process.env) {
@@ -115,6 +126,7 @@ module.exports = {
   loadEnvLocal,
   publicHost,
   resolveRehearsalUrl,
+  applyRehearsalEncryptionKey,
   parseRehearsalFlags,
   isLoopbackDatabaseUrl,
   syntheticLocalEnabled,

@@ -1,0 +1,1 @@
+{"ok":true,"configured":{"jwt_secret":true,"database_url":true,"data_encryption_key":true,"data_encryption_key_valid":true,"openai_api_key":true},"encryption_key_bytes":32}

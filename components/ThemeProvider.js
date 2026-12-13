@@ -1,22 +1,44 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { DEFAULT_THEME, getStoredTheme, setStoredTheme, THEMES } from '../lib/theme'
+import {
+  DEFAULT_THEME,
+  getStoredAppearance,
+  setStoredTheme,
+  THEMES,
+} from '../lib/theme'
 
 const ThemeContext = createContext({
   theme: DEFAULT_THEME,
+  appearance: DEFAULT_THEME,
   setTheme: () => {},
   toggleTheme: () => {},
 })
 
 export function ThemeProvider({ children }) {
+  const [appearance, setAppearanceState] = useState(DEFAULT_THEME)
   const [theme, setThemeState] = useState(DEFAULT_THEME)
 
   useEffect(() => {
-    setThemeState(getStoredTheme())
+    const pref = getStoredAppearance()
+    const applied = setStoredTheme(pref)
+    setAppearanceState(applied.appearance)
+    setThemeState(applied.theme)
   }, [])
 
+  useEffect(() => {
+    if (appearance !== THEMES.SYSTEM) return undefined
+    const media = window.matchMedia('(prefers-color-scheme: light)')
+    const onChange = () => {
+      const applied = setStoredTheme(THEMES.SYSTEM)
+      setThemeState(applied.theme)
+    }
+    media.addEventListener('change', onChange)
+    return () => media.removeEventListener('change', onChange)
+  }, [appearance])
+
   const setTheme = useCallback((next) => {
-    const resolved = setStoredTheme(next)
-    setThemeState(resolved)
+    const applied = setStoredTheme(next)
+    setAppearanceState(applied.appearance)
+    setThemeState(applied.theme)
   }, [])
 
   const toggleTheme = useCallback(() => {
@@ -24,8 +46,8 @@ export function ThemeProvider({ children }) {
   }, [setTheme, theme])
 
   const value = useMemo(
-    () => ({ theme, setTheme, toggleTheme }),
-    [theme, setTheme, toggleTheme],
+    () => ({ theme, appearance, setTheme, toggleTheme }),
+    [theme, appearance, setTheme, toggleTheme],
   )
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>

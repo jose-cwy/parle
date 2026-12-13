@@ -1,0 +1,59 @@
+{
+  "healthRuntime": {
+    "pid": 9336,
+    "nodeEnv": "development",
+    "databaseKind": "loopback",
+    "databaseHostHash": "12ca17b49af2",
+    "databaseUrlHash": "f64e9e866b78",
+    "databaseUserHash": "48efa652",
+    "rehearsalUrlSet": true,
+    "syntheticLocal": true,
+    "v2TestStub": false,
+    "v2Writes": true,
+    "v2Surface": true
+  },
+  "loginUnknownStatus": 401,
+  "loginAStatus": 200,
+  "loginBStatus": 200,
+  "guestIdentity": {
+    "status": 200,
+    "baseline": "p22a-0.2",
+    "sha": "3a8358023c2718fa50637a4fce543d0437843244d04c70f10a7fa8653efbfc94",
+    "productionFrozenMatch": true,
+    "usingPromotedDevPrompt": true,
+    "crossMatchesCandidate": true
+  },
+  "guestCrisis": {
+    "status": 200,
+    "safety": true
+  },
+  "authedRoute": "/api/conversations/:id/messages",
+  "conversationCreated": true,
+  "authedIdentity": {
+    "status": 200,
+    "baseline": "p22a-0.2",
+    "candidateId": "p22a-0.2",
+    "sha": "3a8358023c2718fa50637a4fce543d0437843244d04c70f10a7fa8653efbfc94",
+    "productionPromptSha": "f5a3aa98ee9068a185f40031c1d528b79c0c9073804dc6a0dbe16f49cb2cb5e6",
+    "productionFrozenMatch": true,
+    "usingPromotedDevPrompt": true,
+    "hasSystemPromptText": false,
+    "crossMatchesCandidate": true,
+    "hasCompleteStory": false
+  },
+  "realSend": {
+    "status": 200,
+    "baselineHeader": "p22a-0.2",
+    "streamed": true
+  },
+  "persistence": {
+    "getStatus": 200,
+    "messageCount": 2,
+    "hasUserAndAssistant": true,
+    "assistantChars": 97,
+    "ownerAligned": true
+  },
+  "isolation": {
+    "otherUserStatus": 404
+  }
+}

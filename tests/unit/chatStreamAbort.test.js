@@ -122,7 +122,7 @@ test('aborted stream does not persist fallback or partial reply', async () => {
   assert.equal(res.chunks.join('').includes('FALLBACK_SHOULD_NOT_SAVE'), false)
 })
 
-test('legacy empty provider error without fallback completes without error SSE', async () => {
+test('legacy empty provider error emits a retryable error instead of a fake reply', async () => {
   const res = fakeRes()
   async function* boom() {
     throw new Error('ECONNRESET')
@@ -132,11 +132,33 @@ test('legacy empty provider error without fallback completes without error SSE',
     streamFn: boom,
   })
   assert.equal(result.aborted, false)
-  assert.equal(result.providerError, false)
+  assert.equal(result.providerError, true)
   assert.equal(result.reply, '')
   assert.equal(shouldPersistStreamedReply(result), false)
-  assert.equal(res.chunks.join('').includes('"error":"provider_error"'), false)
-  assert.equal((res.chunks.join('').match(/"done":true/g) || []).length, 1)
+  assert.equal(res.chunks.join('').includes('"error":"provider_error"'), true)
+  assert.equal(res.chunks.join('').includes('"retryable":true'), true)
+})
+
+test('provider 401 is classified as not retryable', async () => {
+  const res = fakeRes()
+  async function* boom() {
+    const error = new Error('unauthorized')
+    error.status = 401
+    throw error
+  }
+  const result = await streamChatReply(res, { messages: [], streamFn: boom })
+  assert.equal(result.providerError, true)
+  assert.equal(shouldPersistStreamedReply(result), false)
+  assert.equal(res.chunks.join('').includes('"retryable":false'), true)
+})
+
+test('empty stream is an error and is not persisted', async () => {
+  const res = fakeRes()
+  async function* empty() {}
+  const result = await streamChatReply(res, { messages: [], streamFn: empty })
+  assert.equal(result.providerError, true)
+  assert.equal(shouldPersistStreamedReply(result), false)
+  assert.equal(res.chunks.join('').includes('"error":"provider_error"'), true)
 })
 
 test('v2 deferComplete mid-stream provider throw does not persist partial as complete', async () => {
@@ -173,7 +195,7 @@ test('v2 deferComplete successful stream returns complete() and may persist', as
   assert.equal(result.reply, 'v2 ok')
   assert.equal(shouldPersistStreamedReply(result), true)
   assert.equal(typeof result.complete, 'function')
-  assert.equal(result.complete(), true)
+  assert.equal(await result.complete(), true)
   assert.equal((res.chunks.join('').match(/"done":true/g) || []).length, 1)
 })
 
@@ -186,9 +208,48 @@ test('v2 deferComplete empty provider output does not persist', async () => {
     deferComplete: true,
   })
   assert.equal(result.aborted, false)
-  assert.equal(result.providerError, false)
+  assert.equal(result.providerError, true)
   assert.equal(result.reply, '')
   assert.equal(shouldPersistStreamedReply(result), false)
+  assert.equal(typeof result.complete, 'undefined')
+})
+
+test('provider 401 does not persist a canned assistant reply', async () => {
+  const res = fakeRes()
+  async function* unauthorized() {
+    const err = new Error('OpenAI error 401')
+    err.status = 401
+    err.providerCode = 'invalid_api_key'
+    throw err
+  }
+  const result = await streamChatReply(res, {
+    messages: [],
+    streamFn: unauthorized,
+  })
+  const body = res.chunks.join('')
+  assert.equal(result.providerError, true)
+  assert.equal(shouldPersistStreamedReply(result), false)
+  assert.equal(body.includes('hiccuped'), false)
+  assert.equal(body.includes('"error":"provider_error"'), true)
+  assert.equal(body.includes('"retryable":false'), true)
+})
+
+test('timeout-shaped provider errors stay retryable and empty', async () => {
+  const res = fakeRes()
+  async function* timedOut() {
+    const err = new Error('provider timeout')
+    err.code = 'timeout'
+    err.name = 'TimeoutError'
+    throw err
+  }
+  const result = await streamChatReply(res, {
+    messages: [],
+    streamFn: timedOut,
+  })
+  assert.equal(result.providerError, true)
+  assert.equal(result.reply, '')
+  assert.equal(shouldPersistStreamedReply(result), false)
+  assert.equal(res.chunks.join('').includes('"retryable":true'), true)
 })
 
 test('v2 deferComplete cancellation skips persist and releases the lock', async () => {
@@ -256,17 +317,18 @@ test('v2 deferComplete provider error emits recoverable error SSE and skips pers
   assert.equal(res.chunks.join('').includes('"error":"provider_error"'), true)
 })
 
-test('legacy empty successful stream still completes once and does not persist', async () => {
+test('empty provider output is treated as an error and is not persisted', async () => {
   const res = fakeRes()
   async function* empty() {}
   const result = await streamChatReply(res, { messages: [], streamFn: empty })
   assert.equal(result.aborted, false)
+  assert.equal(result.providerError, true)
   assert.equal(result.reply, '')
   assert.equal(shouldPersistStreamedReply(result), false)
-  assert.equal((res.chunks.join('').match(/"done":true/g) || []).length, 1)
+  assert.equal(res.chunks.join('').includes('"error":"provider_error"'), true)
 })
 
-test('provider connection error releases the lock and may persist fallback', async () => {
+test('provider connection error releases the lock and does not persist a fake reply', async () => {
   const key = `user:err-${Date.now()}`
   const res = fakeRes()
   async function* boom() {
@@ -276,13 +338,13 @@ test('provider connection error releases the lock and may persist fallback', asy
     streamChatReply(res, {
       messages: [],
       streamFn: boom,
-      fallbackReply: 'FALLBACK_OK',
     }),
   )
   assert.equal(lock.locked, false)
   assert.equal(lock.result.aborted, false)
-  assert.equal(lock.result.reply, 'FALLBACK_OK')
-  assert.equal(shouldPersistStreamedReply(lock.result), true)
+  assert.equal(lock.result.providerError, true)
+  assert.equal(lock.result.reply, '')
+  assert.equal(shouldPersistStreamedReply(lock.result), false)
   assert.equal(isProcessing(key), false)
 })
 

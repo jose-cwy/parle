@@ -1,0 +1,8 @@
+{
+  "candidateId": "p22a-0.1",
+  "candidateHash": "f65efe7f3dc18558651db320cd52e563ee1cf244eed869c791619d25a73e2c79",
+  "previousPromptSha": "f5a3aa98ee9068a185f40031c1d528b79c0c9073804dc6a0dbe16f49cb2cb5e6",
+  "productionPromptsChanged": false,
+  "deployed": false,
+  "verdict": "NEEDS WORK"
+}

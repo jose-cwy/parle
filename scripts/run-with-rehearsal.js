@@ -12,19 +12,21 @@ const {
   EXPECTED_PROJECT_ID,
   CURRENT_REHEARSAL_BRANCH,
   EXPIRED_REHEARSAL_BRANCHES,
+  applyRehearsalEncryptionKey,
 } = require('./rehearsalEnv')
 
 const REQUIRED_BRANCH = CURRENT_REHEARSAL_BRANCH
 
-function rehearsalUrl() {
+function rehearsalLocalVars() {
   const envPath = path.join(__dirname, '..', '.env.local')
   const raw = fs.readFileSync(envPath, 'utf8')
+  const vars = {}
   for (const line of raw.split(/\r?\n/)) {
     const trimmed = line.trim()
     if (!trimmed || trimmed.startsWith('#')) continue
     const eq = trimmed.indexOf('=')
     if (eq <= 0) continue
-    if (trimmed.slice(0, eq).trim() !== 'REHEARSAL_DATABASE_URL') continue
+    const key = trimmed.slice(0, eq).trim()
     let value = trimmed.slice(eq + 1).trim()
     if (
       (value.startsWith('"') && value.endsWith('"')) ||
@@ -32,9 +34,32 @@ function rehearsalUrl() {
     ) {
       value = value.slice(1, -1)
     }
-    return value
+    vars[key] = value
   }
-  throw new Error('REHEARSAL_DATABASE_URL missing from .env.local')
+  if (!vars.REHEARSAL_DATABASE_URL) {
+    throw new Error('REHEARSAL_DATABASE_URL missing from .env.local')
+  }
+  return vars
+}
+
+function keyLooksPresent(value) {
+  const raw = String(value || '')
+  if (!raw) return false
+  if (/dummy|placeholder|not-used|sk-not/i.test(raw)) return false
+  return true
+}
+
+function overlayLocalRuntimeSecrets(local, env) {
+  if (keyLooksPresent(local.OPENAI_API_KEY)) {
+    env.OPENAI_API_KEY = local.OPENAI_API_KEY
+  }
+  if (local.OPENAI_MODEL) env.OPENAI_MODEL = local.OPENAI_MODEL
+  if (local.OPENAI_VISION_MODEL) env.OPENAI_VISION_MODEL = local.OPENAI_VISION_MODEL
+  if (local.OPENAI_STREAM_TIMEOUT_MS) env.OPENAI_STREAM_TIMEOUT_MS = local.OPENAI_STREAM_TIMEOUT_MS
+}
+
+function rehearsalUrl() {
+  return rehearsalLocalVars().REHEARSAL_DATABASE_URL
 }
 
 async function assertBranch(url) {
@@ -78,11 +103,21 @@ async function main() {
   if (!command.length) {
     throw new Error('usage: node scripts/run-with-rehearsal.js [--env:KEY=val] <cmd>...')
   }
-  const url = rehearsalUrl()
+  const local = rehearsalLocalVars()
+  const url = local.REHEARSAL_DATABASE_URL
   await assertBranch(url)
+  const childEnv = {
+    ...process.env,
+    DATABASE_URL: url,
+    REHEARSAL_DATABASE_URL: url,
+    REHEARSAL_DATA_ENCRYPTION_KEY: local.REHEARSAL_DATA_ENCRYPTION_KEY || process.env.REHEARSAL_DATA_ENCRYPTION_KEY,
+    ...extraEnv,
+  }
+  applyRehearsalEncryptionKey(childEnv)
+  overlayLocalRuntimeSecrets(local, childEnv)
   const child = spawn(command[0], command.slice(1), {
     cwd: path.join(__dirname, '..'),
-    env: { ...process.env, DATABASE_URL: url, ...extraEnv },
+    env: childEnv,
     stdio: 'inherit',
     shell: process.platform === 'win32',
   })

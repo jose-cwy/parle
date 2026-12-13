@@ -152,20 +152,10 @@ async function closeMobileSidebar(page) {
 
 async function newChat(page) {
   await openSidebar(page)
-  const created = page.waitForResponse((res) => {
-    if (res.request().method() !== 'POST') return false
-    try {
-      const path = new URL(res.url()).pathname.replace(/\/$/, '')
-      return path === '/api/conversations'
-    } catch {
-      return false
-    }
-  }, { timeout: 20_000 })
   await page.locator('button.parle-chat-sidebar__new-chat').click()
-  const response = await created
   await closeMobileSidebar(page)
   await expect(composer(page)).toBeEnabled({ timeout: 20_000 })
-  return response
+  await expect(page.getByTestId('conversation-unavailable')).toHaveCount(0)
 }
 
 function conversationIdFromMessagesUrl(url) {
@@ -490,17 +480,13 @@ test.describe('V2 conversation isolation', () => {
     await sendTurn(page, `keep active ${marker1}`)
     await expect(transcriptMarker(page, marker1)).toBeVisible({ timeout: 20_000 })
     const id1 = conversationIdFromUrl(page)
-    const created2 = await newChat(page)
-    const created2Body = await created2.json()
-    const created2Id = created2Body?.conversation?.id
-    expect(created2Id).toBeTruthy()
+    await newChat(page)
     const marker2 = `v2c1-g2-${Date.now()}`
     const posted2 = await sendTurn(page, `will archive ${marker2}`)
     const postId2 = posted2._parleConversationId || conversationIdFromMessagesUrl(posted2.url())
     await expect(transcriptMarker(page, marker2)).toBeVisible({ timeout: 20_000 })
-    await expect.poll(() => conversationIdFromUrl(page)).toBe(created2Id)
+    await expect.poll(() => conversationIdFromUrl(page)).toBe(postId2)
     const id2 = conversationIdFromUrl(page)
-    expect(postId2, 'Chat 2 POST UUID must equal New Chat UUID').toBe(created2Id)
     expect(id2, 'URL UUID must equal Chat 2 POST UUID').toBe(postId2)
     expect(id2).not.toBe(id1)
     const persisted = await page.request.get(`/api/conversations/${id2}`)
@@ -598,10 +584,14 @@ test.describe('V2 conversation isolation', () => {
     await expect(sendButton(page)).toBeEnabled()
   })
 
-  test('guest draft is persisted into a V2 conversation after login', async ({ page }) => {
+  test('guest draft is not imported into a V2 conversation after login', async ({ page }) => {
     test.setTimeout(90_000)
     const marker = `guest-persist-${Date.now()}`
     const emptyEmail = 'testuser_guest_empty@parle.test'
+    const posts = []
+    page.on('request', (req) => {
+      if (req.method() === 'POST' && req.url().includes('/api/chat/import-guest')) posts.push(req.url())
+    })
     await page.goto('/chat')
     await page.evaluate((text) => {
       sessionStorage.setItem(
@@ -616,24 +606,10 @@ test.describe('V2 conversation isolation', () => {
         }),
       )
     }, `synthetic guest note ${marker}`)
-    const imported = page.waitForResponse(
-      (res) => res.request().method() === 'POST' && res.url().includes('/api/chat/import-guest'),
-      { timeout: 30_000 },
-    )
     await login(page, emptyEmail)
-    const importRes = await imported
-    expect(importRes.ok(), `import-guest ${importRes.status()}`).toBe(true)
-    const body = await importRes.json()
-    expect(body.ok).toBe(true)
-    expect(body.conversationId).toBeTruthy()
-    expect(body.origin).toBe('guest_import')
     await openChat(page)
-    await expect(page.getByText(marker).first()).toBeVisible({ timeout: 20_000 })
-    const cleared = await page.evaluate(() => sessionStorage.getItem('parle.chat.guestDraft.v1'))
-    expect(cleared).toBeFalsy()
-    await page.reload()
-    await openChat(page)
-    await expect(page.getByText(marker).first()).toBeVisible({ timeout: 20_000 })
+    expect(posts).toEqual([])
+    await expect(page.getByText(marker)).toHaveCount(0)
   })
 
   test('account B does not see account A conversation markers', async ({ page }) => {

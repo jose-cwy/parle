@@ -1,0 +1,27 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const fs = require('fs')
+const path = require('path')
+
+test('journal HTTP mutations are retired; GET and DELETE remain', () => {
+  const index = fs.readFileSync(path.join(__dirname, '../../pages/api/journal/index.js'), 'utf8')
+  const id = fs.readFileSync(path.join(__dirname, '../../pages/api/journal/[id].js'), 'utf8')
+  assert.match(index, /JOURNAL_WRITE_RETIRED/)
+  assert.match(index, /status\(410\)/)
+  assert.doesNotMatch(index, /createJournalEntry/)
+  assert.match(id, /JOURNAL_WRITE_RETIRED/)
+  assert.match(id, /deleteJournalEntry/)
+  assert.doesNotMatch(id, /updateJournalEntry/)
+})
+
+test('production runtime schema and media root stay gated', () => {
+  const db = fs.readFileSync(path.join(__dirname, '../../lib/parle/chaptersDb.js'), 'utf8')
+  const store = fs.readFileSync(path.join(__dirname, '../../lib/parle/chaptersMediaStore.js'), 'utf8')
+  assert.match(db, /CHAPTERS_ALLOW_RUNTIME_SCHEMA/)
+  assert.match(store, /chapters_media_root_required/)
+  const settings = fs.readFileSync(path.join(__dirname, '../../components/haven/ParleSettings.js'), 'utf8')
+  assert.match(settings, /DELETE MY ACCOUNT/)
+  assert.match(settings, /\/api\/user\/account/)
+  const chaptersUi = fs.readFileSync(path.join(__dirname, '../../components/parle/ParleChapters.js'), 'utf8')
+  assert.doesNotMatch(chaptersUi, /maybeStoreThumbFromPlayback/)
+})

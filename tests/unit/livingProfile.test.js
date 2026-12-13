@@ -120,6 +120,73 @@ test('public items and delete by id', () => {
   assert.equal(toPublicItems(profile).length, 0)
 })
 
+test('deleted person keys are not resurrected by extraction', () => {
+  const { factIdentity, isDeletedIdentity } = require('../../lib/parle/livingProfileCore')
+  let profile = emptyProfile()
+  profile = twice(profile, {
+    category: 'situation',
+    key: 'person:jia',
+    text: 'Someone you talk about as Jia.',
+    confidence: 0.4,
+  })
+  const id = profile.facts[0].id
+  profile = deleteFactById(profile, id)
+  assert.equal(isDeletedIdentity(profile, 'situation', 'person:jia'), true)
+  assert.equal(factIdentity('situation', 'person:jia'), 'situation::person:jia')
+  profile = mergeExtractedFacts(profile, { people: ['Jia'] })
+  assert.equal(profile.facts.some((f) => f.key === 'person:jia'), false)
+  profile = twice(profile, {
+    category: 'situation',
+    key: 'person:mei',
+    text: 'Someone you talk about as Mei.',
+    confidence: 0.4,
+  })
+  assert.equal(profile.facts.some((f) => f.key === 'person:mei'), true)
+})
+
+test('contradicted keys stay inactive on later extraction', () => {
+  let profile = emptyProfile()
+  profile = twice(profile, {
+    category: 'situation',
+    key: 'situation:stage',
+    text: 'still together',
+    confidence: 0.3,
+  })
+  profile = mergeExtractedFacts(profile, { contradictedKeys: ['situation:stage'] })
+  profile = mergeExtractedFacts(profile, { stage: 'still together' })
+  assert.equal(profile.facts.some((f) => f.key === 'situation:stage'), false)
+})
+
+test('explicit replacement for a contradicted key stays active', () => {
+  let profile = emptyProfile()
+  profile = twice(profile, {
+    category: 'situation',
+    key: 'situation:stage',
+    text: 'dating',
+    confidence: 0.3,
+  })
+  profile = mergeExtractedFacts(profile, {
+    stage: 'classmates',
+    contradictedKeys: ['situation:stage'],
+  })
+  const stage = profile.facts.find((f) => f.key === 'situation:stage')
+  assert.ok(stage)
+  assert.match(stage.text, /classmates/i)
+})
+
+test('pattern naming skips deleted keys', () => {
+  let profile = emptyProfile()
+  profile = twice(profile, {
+    category: 'pattern',
+    key: 'pattern:repeat_loop',
+    text: 'The same worry tends to come back in a conversation.',
+    confidence: 0.7,
+  })
+  profile.facts[0].count = 2
+  profile = deleteFactById(profile, profile.facts[0].id)
+  assert.equal(pickPatternToName(profile), undefined)
+})
+
 test('session summary and living payload use enc:v1 encryption', () => {
   const summary = 'They talked about Jia Hui and felt stuck after two weeks.'
   const cipher = encrypt(summary)

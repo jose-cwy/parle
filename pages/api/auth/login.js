@@ -9,7 +9,12 @@ import {
 import { runApiPipeline, handleApiError } from '../../../lib/security/pipeline'
 import { normalizeEmail, findUserByEmail } from '../../../lib/parle/authChallenges'
 import { isEmailVerified, isLegacyUnverified, sessionAllowsApp } from '../../../lib/parle/authAccess'
-import { isAuthSchemaError, loginResponseForSchemaError } from '../../../lib/parle/authSchemaFallback'
+import {
+  isAuthSchemaError,
+  isDatabaseUnavailableError,
+  loginResponseForSchemaError,
+  loginResponseForDatabaseUnavailable,
+} from '../../../lib/parle/authSchemaFallback'
 import { sendOrRefreshVerification } from '../../../lib/parle/sendVerifyMail'
 
 export default async function handler(req, res) {
@@ -95,6 +100,22 @@ export default async function handler(req, res) {
       clearSessionCookie(res)
       const decision = loginResponseForSchemaError()
       return res.status(decision.status).json(decision.body)
+    }
+    if (isDatabaseUnavailableError(error)) {
+      clearSessionCookie(res)
+      const decision = loginResponseForDatabaseUnavailable()
+      if (process.env.NODE_ENV !== 'production') {
+        console.error('login_error', error?.code || error?.name, String(error?.message || '').slice(0, 180))
+        return res.status(decision.status).json({ ...decision.body, code: error?.code || error?.name })
+      }
+      return res.status(decision.status).json(decision.body)
+    }
+    if (process.env.NODE_ENV !== 'production') {
+      console.error('login_error', error?.code || error?.name, String(error?.message || '').slice(0, 180))
+      return res.status(500).json({
+        error: 'Something went wrong',
+        code: error?.code || error?.name || 'Error',
+      })
     }
     return handleApiError(res, error, 'login')
   }

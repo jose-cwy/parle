@@ -10,6 +10,13 @@ const { recordAuthedChatActivity } = require('../../../../lib/parle/productEvent
 const { validateImageDataUrls } = require('../../../../lib/security/images')
 const { attachClientAbort } = require('../../../../lib/parle/chatStreamResponse')
 const { assertV2WritesAllowed } = require('../../../../lib/parle/v2Rollout')
+const { sanitizeRequestedModeId } = require('../../../../lib/parle/modes')
+const {
+  buildRuntimeChatCompletionMessages,
+  isPromptIdentityProbe,
+  buildPromptIdentityPayload,
+} = require('../../../../lib/parle/devPrompt')
+const { isProductionEnv } = require('../../../../lib/parle/devRuntime')
 
 function sendRouteError(res, error, context) {
   if (error?.statusCode) {
@@ -37,6 +44,27 @@ async function handler(req, res) {
   const body = req.body || {}
   const conversationId = req.query.id
   const userId = guard.payload.id
+  const modeId = sanitizeRequestedModeId(body.modeId)
+
+  if (isPromptIdentityProbe(req)) {
+    if (isProductionEnv()) return res.status(404).json({ error: 'not found' })
+    const completionMessages = buildRuntimeChatCompletionMessages({
+      modeId: modeId || 'cross',
+      dontTextStep: body.dontTextStep,
+      dontTextMessageCount: body.dontTextMessageCount,
+      preferenceProfile: null,
+      livingProfileBlock: '',
+      replyFeedback: null,
+      contextRecap: null,
+      crossSessionSummary: null,
+      memoryEnabled: false,
+      hiddenInjections: [],
+      conversationHistory: [],
+      userText: String(body.text || '').trim() || 'identity probe',
+      images: [],
+    })
+    return res.status(200).json(buildPromptIdentityPayload(completionMessages, { modeId: modeId || 'cross' }))
+  }
 
   try {
     const imageCheck = validateImageDataUrls(body.images)
@@ -92,7 +120,7 @@ async function handler(req, res) {
       }
       await recordAuthedChatActivity({
         userId,
-        modeId: body.modeId || 'cross',
+        modeId,
         sessionKey: conversationId,
         isNewSession: false,
       }).catch(() => null)
@@ -123,26 +151,8 @@ async function handler(req, res) {
       })
     }
 
-    const historyAbort = attachClientAbort(req, res)
-    let completion
-    try {
-      const thread = await getConversation(userId, conversationId, { limit: 20 })
-      completion = await buildV2CompletionMessages({
-        userId,
-        userText: decision.userText,
-        modeId: body.modeId || 'cross',
-        dontTextStep: body.dontTextStep,
-        dontTextMessageCount: body.dontTextMessageCount,
-        conversationHistory: (thread.messages || []).slice(0, -1),
-        images: imageCheck.images,
-        clientHiddenInjections: body.hiddenInjections,
-        signal: historyAbort.signal,
-        skipThink: process.env.PARLE_V2_TEST_STUB === '1',
-      })
-    } finally {
-      historyAbort.dispose()
-    }
-
+    const streamFn = resolveV2StreamFn(req)
+    const sendStarted = Date.now()
     const result = await sendConversationMessage(req, res, {
       userId,
       conversationId,
@@ -150,8 +160,38 @@ async function handler(req, res) {
       idempotencyKey: body.idempotencyKey,
       clientMessageId: body.clientMessageId,
       clientMessages: body.messages,
-      completionMessages: completion.messages,
-      streamFn: resolveV2StreamFn(req),
+      streamFn,
+      async prepareCompletion() {
+        const historyAbort = attachClientAbort(req, res)
+        try {
+          const thread = await getConversation(userId, conversationId, { limit: 20 })
+          const completion = await buildV2CompletionMessages({
+            userId,
+            userText: decision.userText,
+            modeId,
+            dontTextStep: body.dontTextStep,
+            dontTextMessageCount: body.dontTextMessageCount,
+            conversationHistory: (thread.messages || []).slice(0, -1),
+            images: imageCheck.images,
+            clientHiddenInjections: body.hiddenInjections,
+            signal: historyAbort.signal,
+            skipThink: Boolean(streamFn) || process.env.PARLE_V2_TEST_STUB === '1',
+          })
+          const thinkMs = Number(completion.thinkMs) || 0
+          const prestreamMs = Date.now() - sendStarted
+          res.setHeader('X-Parle-Think-Ms', String(thinkMs))
+          res.setHeader('X-Parle-Prestream-Ms', String(prestreamMs))
+          console.log('[parle stage]', {
+            event: 'prestream',
+            endpoint: 'conversations',
+            thinkMs,
+            prestreamMs,
+          })
+          return completion.messages
+        } finally {
+          historyAbort.dispose()
+        }
+      },
     })
     if (result?.replay) {
       return res.status(200).json({
@@ -163,7 +203,7 @@ async function handler(req, res) {
     }
     await recordAuthedChatActivity({
       userId,
-      modeId: body.modeId || 'cross',
+      modeId,
       sessionKey: conversationId,
       isNewSession: false,
     }).catch(() => null)

@@ -151,11 +151,11 @@ export default function HeartstringsMenu({ user, open, onOpenChange }) {
         href: safeHref(user, '/quotes'),
       },
       {
-        key: 'journal',
+        key: 'chapters',
         icon: BookOpen,
-        title: 'Journal',
+        title: 'Chapters',
         description: 'Keep what you feel private.',
-        href: safeHref(user, '/journal'),
+        href: safeHref(user, '/chapters'),
       },
     ],
     [user]

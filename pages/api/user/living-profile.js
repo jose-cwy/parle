@@ -16,7 +16,13 @@ export default async function handler(req, res) {
     }
 
     if (req.method === 'DELETE') {
-      const factId = String(req.body?.id || '').trim()
+      let fromUrl = ''
+      try {
+        fromUrl = new URL(req.url || '', 'http://parle.local').searchParams.get('id') || ''
+      } catch {
+        fromUrl = ''
+      }
+      const factId = String(req.body?.id || req.query?.id || fromUrl || '').trim()
       if (!factId) return res.status(400).json({ error: 'Missing id' })
       const data = await deleteLivingProfileFact(payload.id, factId)
       return res.status(200).json(data)

@@ -54,7 +54,7 @@ export default function Login() {
 
     const payload = await res.json().catch(() => null)
     if (res.ok) {
-      clearGuestChatState()
+      await clearGuestChatState()
       const authUser = await fetchAuthUser({ force: true })
       router.replace(postLoginPath(authUser, router.query.next))
       return

@@ -13,9 +13,11 @@ function read(rel) {
   return fs.readFileSync(path.join(__dirname, '../..', rel), 'utf8')
 }
 
-test('HavenChat remains the default when V2 rollout UI is off', async () => {
+test('Canvas is the only /chat UI; writes stay off until rollout flags', async () => {
   const chat = read('pages/chat.js')
-  assert.match(chat, /return ui \? <HavenChatV2 \/> : <HavenChat \/>/)
+  assert.match(chat, /HavenChatV2/)
+  assert.doesNotMatch(chat, /from '\.\.\/components\/haven\/HavenChat'/)
+  assert.doesNotMatch(chat, /<HavenChat \/>/)
   assert.equal(isV2WriteFlagOn({}), false)
   assert.equal(
     await v2UiAllowed({
@@ -66,6 +68,6 @@ test('guest Send and legacy guest import handlers remain present', () => {
   const legacyImport = read('pages/api/chat/import-guest.js')
   const haven = read('components/haven/HavenChat.js')
   assert.match(guest, /export default async function handler/)
-  assert.match(legacyImport, /persistGuestImportToV2|insertChatMessage/)
+  assert.match(legacyImport, /use_consent_import|insertChatMessage/)
   assert.match(haven, /guest-send/)
 })

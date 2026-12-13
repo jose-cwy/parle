@@ -712,8 +712,10 @@ html {
   }
 }
 
-.haven-quotes__saved-mobile {
-  display: none;
+@media (min-width: 768px) {
+  .haven-quotes__saved-mobile {
+    display: none;
+  }
 }
 
 .haven-quotes__drawer-toggle {
@@ -1099,6 +1101,11 @@ html {
 
   .parle-chat-empty-state__greeting {
     display: none;
+  }
+
+  .parle-chat-layout--voice .parle-voice-heading .parle-chat-empty-state__greeting,
+  .parle-chat-layout--voice .parle-voice-review__title {
+    display: block;
   }
 
   .parle-chat-empty-state__quick-prompt:active:not(:disabled) {

@@ -79,46 +79,34 @@ test('account B cannot read or mutate account A journal, history, or settings', 
     headers: { Cookie: cookieA },
     body: { content: 'Synthetic isolation note about a fictional red umbrella.' },
   })
-  let entryId = created.json()?.id
-  if (created.status === 409) {
-    const listed = await request('/api/journal', { headers: { Cookie: cookieA } })
-    entryId = created.json()?.id || (listed.json() || [])[0]?.id
-  } else {
-    assert.ok([200, 201].includes(created.status), `create journal ${created.status}`)
+  assert.equal(created.status, 410)
+  const listedA = await request('/api/journal', { headers: { Cookie: cookieA } })
+  const listedB = await request('/api/journal', { headers: { Cookie: cookieB } })
+  assert.equal(listedA.status, 200)
+  assert.equal(listedB.status, 200)
+  const entryId = (listedA.json() || [])[0]?.id
+  if (entryId) {
+    const stolenRead = await request(`/api/journal/${entryId}`, {
+      headers: { Cookie: cookieB },
+    })
+    assert.ok(
+      stolenRead.status === 403 || stolenRead.status === 404,
+      `B must not read A journal, got ${stolenRead.status}`,
+    )
+    const stolenEdit = await request(`/api/journal/${entryId}`, {
+      method: 'PUT',
+      headers: { Cookie: cookieB },
+      body: { content: 'Cross-user overwrite attempt.' },
+    })
+    assert.ok([403, 404, 410].includes(stolenEdit.status), `B must not edit A journal, got ${stolenEdit.status}`)
+    const stolenDelete = await request(`/api/journal/${entryId}`, {
+      method: 'DELETE',
+      headers: { Cookie: cookieB },
+    })
+    assert.ok([403, 404].includes(stolenDelete.status), `B must not delete A journal, got ${stolenDelete.status}`)
+    const stillA = await request(`/api/journal/${entryId}`, { headers: { Cookie: cookieA } })
+    assert.equal(stillA.status, 200)
   }
-  assert.ok(entryId, 'expected an entry id for account A')
-  const marked = await request(`/api/journal/${entryId}`, {
-    method: 'PUT',
-    headers: { Cookie: cookieA },
-    body: { content: 'Synthetic isolation note about a fictional red umbrella.' },
-  })
-  assert.ok([200, 204].includes(marked.status), `A could not mark journal ${marked.status}`)
-
-  const stolenRead = await request(`/api/journal/${entryId}`, {
-    headers: { Cookie: cookieB },
-  })
-  assert.ok(
-    stolenRead.status === 403 || stolenRead.status === 404,
-    `B must not read A journal, got ${stolenRead.status}`,
-  )
-  assert.doesNotMatch(stolenRead.body || '', /red umbrella/i)
-
-  const stolenEdit = await request(`/api/journal/${entryId}`, {
-    method: 'PUT',
-    headers: { Cookie: cookieB },
-    body: { content: 'Cross-user overwrite attempt.' },
-  })
-  assert.ok([403, 404].includes(stolenEdit.status), `B must not edit A journal, got ${stolenEdit.status}`)
-
-  const stolenDelete = await request(`/api/journal/${entryId}`, {
-    method: 'DELETE',
-    headers: { Cookie: cookieB },
-  })
-  assert.ok([403, 404].includes(stolenDelete.status), `B must not delete A journal, got ${stolenDelete.status}`)
-
-  const stillA = await request(`/api/journal/${entryId}`, { headers: { Cookie: cookieA } })
-  assert.equal(stillA.status, 200)
-  assert.match(JSON.stringify(stillA.json() || {}), /umbrella/i)
 
   const historyB = await request('/api/chat/history', { headers: { Cookie: cookieB } })
   assert.equal(historyB.status, 200)

@@ -89,19 +89,8 @@ function conversationIdFromMessagesUrl(url) {
 
 async function newChat(page) {
   await openSidebar(page)
-  const created = page.waitForResponse((res) => {
-    if (res.request().method() !== 'POST') return false
-    try {
-      const path = new URL(res.url()).pathname.replace(/\/$/, '')
-      return path === '/api/conversations'
-    } catch {
-      return false
-    }
-  }, { timeout: 20_000 })
   await page.locator('button.parle-chat-sidebar__new-chat').click()
-  const response = await created
   await expect(composer(page)).toBeEnabled({ timeout: 20_000 })
-  return response
 }
 
 async function sendTurn(page, text) {
@@ -159,27 +148,26 @@ test.describe('V2 Chat 2 persist trace', () => {
     await openChat(page)
     await setStub(page, 'ok')
 
-    const create1 = await newChat(page)
-    const chat1Id = (await create1.json())?.conversation?.id
-    expect(chat1Id).toMatch(/^[0-9a-f-]{36}$/i)
+    await newChat(page)
     const marker1 = `persist-c1-${Date.now()}`
     const post1 = await sendTurn(page, `synthetic chat one ${marker1}`)
-    expect(conversationIdFromMessagesUrl(post1.url())).toBe(chat1Id)
+    const chat1Id = conversationIdFromMessagesUrl(post1.url())
+    expect(chat1Id).toMatch(/^[0-9a-f-]{36}$/i)
     await expect(page.getByText(marker1)).toBeVisible({ timeout: 20_000 })
     await expect(page.locator('.parle-chat-msg--assistant').last()).toBeVisible({ timeout: 20_000 })
 
     const urlBeforeNewChat = conversationIdFromUrl(page)
     const create2Started = Date.now()
-    const create2 = await newChat(page)
+    await newChat(page)
     const create2Ms = Date.now() - create2Started
-    const chat2Id = (await create2.json())?.conversation?.id
-    expect(chat2Id).toMatch(/^[0-9a-f-]{36}$/i)
-    expect(chat2Id).not.toBe(chat1Id)
-    expect(urlBeforeNewChat === chat1Id || urlBeforeNewChat === chat2Id).toBeTruthy()
+    expect(urlBeforeNewChat === chat1Id || !urlBeforeNewChat).toBeTruthy()
 
     const marker2 = `persist-c2-${Date.now()}`
     const post2 = await sendTurn(page, `synthetic chat two ${marker2}`)
     const post2Id = conversationIdFromMessagesUrl(post2.url())
+    const chat2Id = post2Id
+    expect(chat2Id).toMatch(/^[0-9a-f-]{36}$/i)
+    expect(chat2Id).not.toBe(chat1Id)
     const header2 = post2.headers()['x-parle-conversation-id']
     const urlAtSend = conversationIdFromUrl(page)
     await expect(page.getByText(marker2)).toBeVisible({ timeout: 20_000 })
@@ -213,7 +201,7 @@ test.describe('V2 Chat 2 persist trace', () => {
     }
     console.log(`PERSIST_TRACE ${JSON.stringify(trace)}`)
 
-    expect(post2Id, 'Chat 2 must POST to the New Chat UUID').toBe(chat2Id)
+    expect(post2Id, 'Chat 2 must POST to the conversation created on first send').toBe(chat2Id)
     expect(header2 || post2Id).toBe(chat2Id)
     expect(conversationIdFromUrl(page)).toBe(chat2Id)
     expect(
@@ -235,22 +223,21 @@ test.describe('V2 Chat 2 persist trace', () => {
     await login(page)
     await openChat(page)
     await setStub(page, 'ok')
-    const create1 = await newChat(page)
-    const chat1Id = (await create1.json())?.conversation?.id
-    await sendTurn(page, `synthetic prior ${Date.now()}`)
+    await newChat(page)
+    const prior = await sendTurn(page, `synthetic prior ${Date.now()}`)
+    const chat1Id = conversationIdFromMessagesUrl(prior.url())
     await expect(page.locator('.parle-chat-msg--assistant').last()).toBeVisible({ timeout: 20_000 })
 
     await setStub(page, 'drip')
-    const create2 = await newChat(page)
-    const chat2Id = (await create2.json())?.conversation?.id
-    expect(chat2Id).not.toBe(chat1Id)
+    await newChat(page)
     const marker = `persist-drip-${Date.now()}`
     const posted = await sendTurn(page, `refresh mid stream ${marker}`)
     expect(posted.ok()).toBe(true)
     const postId = conversationIdFromMessagesUrl(posted.url())
+    const chat2Id = postId
     await expect(page.getByText(marker)).toBeVisible({ timeout: 10_000 })
     await expect(page.locator('.parle-chat-msg--assistant').last()).toBeVisible({ timeout: 10_000 })
-    expect(postId).toBe(chat2Id)
+    expect(chat2Id).not.toBe(chat1Id)
     expect(conversationIdFromUrl(page)).toBe(chat2Id)
 
     const before = await inspectConversation(chat2Id)

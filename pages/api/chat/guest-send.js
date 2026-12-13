@@ -5,7 +5,13 @@ import {
   resolveGuestSessionToken,
 } from '../../../lib/parle/guestTrainingDb'
 import { getRecentReplyFeedback } from '../../../lib/parle/feedbackDb'
-import { buildChatCompletionMessages } from '../../../lib/parle/chatComplete'
+import {
+  buildRuntimeChatCompletionMessages,
+  promptIdentityHeaders,
+  isPromptIdentityProbe,
+  buildPromptIdentityPayload,
+} from '../../../lib/parle/devPrompt'
+import { isProductionEnv } from '../../../lib/parle/devRuntime'
 import { runHiddenThink } from '../../../lib/parle/hiddenThink'
 import { buildReplyQualityBlock, getReplyQualitySignals } from '../../../lib/parle/replyQuality'
 import {
@@ -28,6 +34,8 @@ import {
   trimConversationHistory,
   withChatProcessing,
 } from '../../../lib/chatAbuse'
+import { sanitizeRequestedModeId } from '../../../lib/parle/modes'
+import { resolveV2StreamFn } from '../../../lib/parle/v2TestStream'
 
 export const config = {
   api: {
@@ -68,7 +76,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Invalid image attachment' })
     }
     const safeImages = imageCheck.images
-    const safeModeId = modeId || 'cross'
+    const safeModeId = sanitizeRequestedModeId(modeId)
     const trainingSessionToken = resolveGuestSessionToken(req, sessionToken)
 
     const processing = getProcessingBlock(req, { sessionToken: trainingSessionToken })
@@ -94,6 +102,26 @@ export default async function handler(req, res) {
     setGuestUsageHeaders(res, abuse)
 
     const userText = abuse.userText || sanitizeChatMessage(text) || '(See attached image)'
+
+    if (isPromptIdentityProbe(req)) {
+      if (isProductionEnv()) return res.status(404).json({ error: 'not found' })
+      const completionMessages = buildRuntimeChatCompletionMessages({
+        modeId: safeModeId,
+        dontTextStep,
+        dontTextMessageCount,
+        preferenceProfile: null,
+        livingProfileBlock: '',
+        replyFeedback: null,
+        contextRecap: null,
+        crossSessionSummary: null,
+        memoryEnabled: false,
+        hiddenInjections: [],
+        conversationHistory: [],
+        userText,
+        images: [],
+      })
+      return res.status(200).json(buildPromptIdentityPayload(completionMessages, { modeId: safeModeId }))
+    }
 
     if (containsCrisisLanguage(userText)) {
       await logGuestTrainingExchange({
@@ -127,6 +155,7 @@ export default async function handler(req, res) {
     }
 
     const clientAbort = attachClientAbort(req, res)
+    const sendStarted = Date.now()
     const lockResult = await withChatProcessing(abuse.lockKey, async () => {
       const recent = trimConversationHistory(
         Array.isArray(messages)
@@ -148,8 +177,11 @@ export default async function handler(req, res) {
         livingProfile: null,
         modeId: safeModeId,
       })
+      const streamFn = resolveV2StreamFn(req)
       const thinkStarted = Date.now()
-      const thinkBlock = await runHiddenThink({
+      const thinkBlock = streamFn
+        ? null
+        : await runHiddenThink({
         userText,
         history: recent,
         modeId: safeModeId,
@@ -165,7 +197,7 @@ export default async function handler(req, res) {
         clientHiddenInjections: req.body?.hiddenInjections,
       })
 
-      const completionMessages = buildChatCompletionMessages({
+      const completionMessages = buildRuntimeChatCompletionMessages({
         modeId: safeModeId,
         dontTextStep,
         dontTextMessageCount,
@@ -181,20 +213,40 @@ export default async function handler(req, res) {
         images: safeImages,
       })
 
-      const fallbackReply = `Yeah, that's a lot. ${String(userText).slice(0, 120)}. What's sitting heaviest right now?`
-
+      const requestId = `guest-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
       res.setHeader('X-Parle-Guest-Session', trainingSessionToken)
+      res.setHeader('X-Parle-Request-Id', requestId)
 
       if (shouldRecordGuestMessageSent({ kind: 'normal' })) {
         await recordGuestChatActivity({ modeId: safeModeId }).catch(() => null)
       }
 
+      const prestreamMs = Date.now() - sendStarted
+      console.log('[parle stage]', {
+        event: 'prestream',
+        endpoint: 'guest-send',
+        thinkMs,
+        prestreamMs,
+      })
       const streamedReply = await streamChatReply(res, {
         messages: completionMessages,
         temperature: 0.65,
-        fallbackReply,
-        extraHeaders: { 'X-Parle-Think-Ms': String(thinkMs) },
+        extraHeaders: {
+          'X-Parle-Think-Ms': String(thinkMs),
+          'X-Parle-Prestream-Ms': String(prestreamMs),
+          ...promptIdentityHeaders(),
+        },
         signal: clientAbort.signal,
+        streamFn,
+        requestId,
+        endpoint: 'guest-send',
+        modeId: safeModeId,
+        usageContext: {
+          actorKind: 'guest',
+          guestSessionToken: trainingSessionToken,
+          modeId: safeModeId,
+          endpoint: 'guest-send',
+        },
       })
 
       return streamedReply

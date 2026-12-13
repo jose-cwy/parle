@@ -595,6 +595,13 @@ async function main() {
       }
 
       const existing = byVersion.get(migration.version)
+      if (
+        migration.version === '0018_parle_chapters.sql'
+        && process.env.PARLE_SYNTHETIC_LOCAL !== '1'
+      ) {
+        console.log('SKIP_UNAUTHORIZED_CHAPTERS_SCHEMA', migration.version)
+        continue
+      }
       if (existing?.status === 'applied') {
         if (existing.checksum !== migration.checksum) {
           throw new Error(`Checksum mismatch for applied migration ${migration.version}`)

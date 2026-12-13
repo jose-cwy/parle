@@ -11,7 +11,12 @@ export default async function handler(req, res) {
   const payload = guard.payload
 
   const settings = await getUserChatSettings(payload.id)
-  if (!settings.memory_enabled || !settings.last_session_summary) {
+  const { lastSessionSummaryInjectEnabled } = require('../../../lib/parle/relationshipLearning')
+  if (
+    !settings.memory_enabled ||
+    !settings.last_session_summary ||
+    !lastSessionSummaryInjectEnabled()
+  ) {
     return res.status(200).json({ opening: null })
   }
 

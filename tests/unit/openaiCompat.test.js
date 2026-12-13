@@ -5,6 +5,9 @@ const {
   accountedUsage,
   isGpt6Luna,
   resolveModel,
+  apiKeyStatus,
+  resolveApiKey,
+  redactSecrets,
 } = require('../../lib/openai')
 
 test('production default model is gpt-6-luna with think-compatible body', () => {
@@ -22,6 +25,7 @@ test('production default model is gpt-6-luna with think-compatible body', () => 
     })
     assert.equal(body.model, 'gpt-6-luna')
     assert.equal(body.stream, true)
+    assert.equal(body.stream_options?.include_usage, true)
     assert.equal(body.reasoning_effort, 'none')
     assert.equal(body.temperature, 0.65)
   } finally {
@@ -53,6 +57,7 @@ test('gpt-6-luna streaming sets stream true and still uses effort none', () => {
     stream: true,
   })
   assert.equal(body.stream, true)
+  assert.equal(body.stream_options?.include_usage, true)
   assert.equal(body.reasoning_effort, 'none')
   assert.equal(body.temperature, 0.65)
 })
@@ -77,5 +82,56 @@ test('token accounting records reasoning tokens without double-counting completi
   assert.equal(usage.prompt_tokens, 100)
   assert.equal(usage.completion_tokens, 40)
   assert.equal(usage.reasoning_tokens, 12)
+  assert.equal(usage.cached_tokens, 0)
   assert.equal(usage.total_tokens, 140)
+})
+
+test('placeholder and dummy keys are not treated as present credentials', () => {
+  assert.equal(apiKeyStatus(''), 'missing')
+  assert.equal(apiKeyStatus('sk-dummy-local-only'), 'placeholder')
+  assert.equal(apiKeyStatus('sk-not-used'), 'placeholder')
+  assert.equal(apiKeyStatus('placeholder-key'), 'placeholder')
+  assert.equal(apiKeyStatus('sk-proj-abcdefghijklmnopqrstuvwxyz'), 'present')
+})
+
+test('redactSecrets never echoes raw API keys or bearer tokens', () => {
+  const redacted = redactSecrets('key=sk-proj-abcdefghijklmnopqrstuvwxyz Bearer abc.def')
+  assert.equal(redacted.includes('sk-proj-abcdefghijklmnopqrstuvwxyz'), false)
+  assert.match(redacted, /sk-redacted/)
+  assert.match(redacted, /Bearer \[redacted\]/)
+})
+
+test('production resolveApiKey does not read .env.local when process env is a placeholder', () => {
+  const previousNode = process.env.NODE_ENV
+  const previousKey = process.env.OPENAI_API_KEY
+  process.env.NODE_ENV = 'production'
+  process.env.OPENAI_API_KEY = 'sk-dummy-local-only'
+  try {
+    assert.equal(resolveApiKey(), 'sk-dummy-local-only')
+    assert.equal(apiKeyStatus(resolveApiKey()), 'placeholder')
+  } finally {
+    process.env.NODE_ENV = previousNode
+    if (previousKey == null) delete process.env.OPENAI_API_KEY
+    else process.env.OPENAI_API_KEY = previousKey
+  }
+})
+
+test('development skips a placeholder process env in favour of a valid .env.local key when present', () => {
+  const previousNode = process.env.NODE_ENV
+  const previousKey = process.env.OPENAI_API_KEY
+  process.env.NODE_ENV = 'development'
+  process.env.OPENAI_API_KEY = 'sk-dummy-local-only'
+  try {
+    const resolved = resolveApiKey()
+    if (apiKeyStatus(resolved) === 'present') {
+      assert.notEqual(resolved, 'sk-dummy-local-only')
+      assert.equal(resolved.startsWith('sk-'), true)
+    } else {
+      assert.equal(resolved, 'sk-dummy-local-only')
+    }
+  } finally {
+    process.env.NODE_ENV = previousNode
+    if (previousKey == null) delete process.env.OPENAI_API_KEY
+    else process.env.OPENAI_API_KEY = previousKey
+  }
 })

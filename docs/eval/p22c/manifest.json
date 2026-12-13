@@ -1,0 +1,17 @@
+{
+  "task": "p22c",
+  "verdict": "NEEDS WORK",
+  "candidateId": "p22c-0.1",
+  "candidateHash": "92fa4e69d5ef1e1be343d29fc42f53b4b4cf37790f41670a23ad4afc8511b05a",
+  "previousCandidateId": "p22a-0.2",
+  "previousCandidateSha": "3a8358023c2718fa50637a4fce543d0437843244d04c70f10a7fa8653efbfc94",
+  "productionPromptSha": "f5a3aa98ee9068a185f40031c1d528b79c0c9073804dc6a0dbe16f49cb2cb5e6",
+  "promoted": false,
+  "deployed": false,
+  "p22dStarted": false,
+  "providerCalls": 27,
+  "estimatedUsdListPrice": 0.0064,
+  "completeStoryPass": "5/6",
+  "ruminationPass": "5/5",
+  "thinMissPass": "5/5"
+}

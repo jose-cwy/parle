@@ -431,7 +431,8 @@ body.body--app .haven-shell--no-rail:has(.parle-chat-layout) .haven-shell__conte
     transform: none;
     transition: left 0.22s ease;
     box-shadow: 4px 0 24px rgba(61, 53, 48, 0.12);
-    pointer-events: auto;
+    pointer-events: none;
+    visibility: hidden;
     padding-top: env(safe-area-inset-top, 0px);
   }
 
@@ -441,6 +442,8 @@ body.body--app .haven-shell--no-rail:has(.parle-chat-layout) .haven-shell__conte
 
   .parle-chat-sidebar--open {
     left: 0;
+    visibility: visible;
+    pointer-events: auto;
   }
 
   .parle-chat-sidebar__footer {
@@ -1729,6 +1732,18 @@ body.body--app .haven-shell--no-rail:has(.parle-chat-layout) .haven-shell__conte
 
 /* â€”â€”â€” Settings popup â€”â€”â€” */
 
+.parle-settings-popup {
+  display: flex;
+  flex-direction: column;
+  max-height: min(80vh, 40rem);
+}
+
+.parle-settings-popup__body {
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0.15rem;
+}
+
 .parle-settings-popup__header {
   display: flex;
   align-items: center;
@@ -2144,4 +2159,1061 @@ html[data-theme='light'] .parle-msg-feedback__pill {
   color: var(--primary);
   font-size: 0.8125rem;
   cursor: pointer;
+}
+
+.parle-voice-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.35rem 0.5rem 0.15rem;
+  pointer-events: auto;
+}
+
+.parle-voice-hero .parle-chat-input__mode {
+  position: relative;
+}
+
+.parle-voice-hero__mic {
+  width: 4.75rem;
+  height: 4.75rem;
+  border: 1px solid color-mix(in srgb, var(--foreground) 14%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--card) 88%, var(--primary) 8%);
+  color: var(--foreground);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.parle-voice-hero__mic:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--card) 72%, var(--primary) 16%);
+  border-color: color-mix(in srgb, var(--foreground) 28%, var(--border));
+}
+
+.parle-voice-hero__mic:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--primary) 70%, var(--foreground));
+  outline-offset: 3px;
+}
+
+.parle-voice-hero__mic:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.parle-voice-hero__copy,
+.parle-voice-hero__privacy,
+.parle-voice-hero__warn {
+  margin: 0;
+  max-width: 22rem;
+  text-align: center;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+}
+
+.parle-voice-hero__type {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  padding: 0.35rem 0.5rem;
+}
+
+.parle-voice-hero__type:hover {
+  color: var(--primary);
+}
+
+.parle-voice-session {
+  width: 100%;
+  padding: 0.85rem 0.95rem 0.95rem;
+  border-radius: 1.35rem;
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+}
+
+.parle-voice-session__top {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.parle-voice-session__status {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.parle-voice-session__time {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.92rem;
+  color: var(--foreground);
+}
+
+.parle-voice-session__icon-btn,
+.parle-voice-session__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.15rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--foreground) 14%, var(--border));
+  background: transparent;
+  color: var(--foreground);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.parle-voice-session__icon-btn {
+  width: 2.15rem;
+  padding: 0;
+}
+
+.parle-voice-session__btn {
+  padding: 0 0.8rem;
+}
+
+.parle-voice-session__btn:disabled,
+.parle-voice-session__icon-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.parle-voice-session__btn--send {
+  background: color-mix(in srgb, var(--primary) 86%, var(--foreground));
+  color: var(--primary-foreground, #fff9f0);
+  border-color: transparent;
+}
+
+.parle-voice-session__btn--ghost {
+  border-color: transparent;
+}
+
+.parle-voice-wave {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.28rem;
+  min-height: 2.6rem;
+  margin: 0.85rem 0 0.65rem;
+}
+
+.parle-voice-wave__bar {
+  width: 0.22rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--foreground) 28%, var(--primary) 40%);
+  transition: height 120ms ease;
+}
+
+.parle-voice-session__label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.parle-voice-session__transcript {
+  width: 100%;
+  min-height: 6.5rem;
+  resize: vertical;
+  border-radius: 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--border) 90%, transparent);
+  background: color-mix(in srgb, var(--background, var(--card)) 70%, transparent);
+  color: var(--foreground);
+  padding: 0.7rem 0.8rem;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.parle-voice-session__notice,
+.parle-voice-session__privacy,
+.parle-voice-session__limit,
+.parle-voice-session__error {
+  margin: 0.45rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+
+.parle-voice-session__error {
+  color: var(--foreground);
+}
+
+.parle-voice-session__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parle-voice-wave__bar {
+    transition: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .parle-voice-hero__mic {
+    width: 4.25rem;
+    height: 4.25rem;
+  }
+
+  .parle-chat-main__bottom-input--empty-mobile .parle-voice-hero {
+    padding-top: 0.15rem;
+  }
+}
+
+.parle-chat-layout--voice {
+  --parle-voice-bg: #ffffff;
+  --parle-voice-text: #292435;
+  --parle-voice-muted: #6b6473;
+  --parle-voice-accent: #9079b0;
+  --parle-voice-lavender: #f0ebf7;
+  --parle-voice-border: #dfdce3;
+}
+
+.parle-chat-layout--voice .parle-chat-main,
+html[data-theme='dark'] .parle-chat-layout--voice .parle-chat-main {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: var(--parle-voice-text);
+}
+
+.parle-chat-layout--voice .parle-chat-main__bottom-fixed,
+html[data-theme='dark'] .parle-chat-layout--voice .parle-chat-main__bottom-fixed {
+  background: linear-gradient(to top, #ffffff 72%, rgba(255, 255, 255, 0.88) 88%, transparent 100%) !important;
+  padding-bottom: calc(max(0.75rem, env(safe-area-inset-bottom, 0px)) + var(--parle-vv-bottom, 0px));
+}
+
+.parle-chat-layout--voice .parle-chat-empty-state {
+  pointer-events: none;
+  justify-content: center;
+  align-items: stretch;
+  padding: 4.5rem 0 10.75rem;
+}
+
+.parle-chat-layout--voice .parle-chat-empty-state__greeting {
+  font-family: var(--font-haven-sans), Inter, system-ui, sans-serif;
+  font-size: clamp(1.7rem, 3.4vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--parle-voice-text);
+  margin: 0 1.25rem 1.25rem;
+}
+
+.parle-chat-layout--voice .parle-chat-empty-state__input,
+.parle-chat-layout--voice .parle-chat-empty-state__input--center {
+  display: block !important;
+  pointer-events: auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.parle-chat-layout--voice .parle-chat-msg--assistant .parle-chat-msg__paragraph {
+  font-family: var(--font-haven-sans), Inter, system-ui, sans-serif;
+  color: var(--parle-voice-text);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.parle-chat-layout--voice .parle-chat-msg__bubble--user,
+html[data-theme='dark'] .parle-chat-layout--voice .parle-chat-msg__bubble--user {
+  background: #f0ebf7 !important;
+  color: var(--parle-voice-text) !important;
+  box-shadow: none;
+  border-radius: 1.15rem 1.15rem 0.4rem 1.15rem;
+}
+
+.parle-chat-msg__voice-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #9079b0;
+}
+
+.parle-flow-wave {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.parle-flow-wave canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.parle-flow-wave--hero {
+  height: clamp(8.5rem, 22vw, 11.5rem);
+}
+
+.parle-flow-wave--panel {
+  width: 100%;
+  height: 4.75rem;
+}
+
+.parle-flow-wave--mini {
+  width: 84px;
+  height: 42px;
+}
+
+.parle-flow-wave--think {
+  width: 9.5rem;
+  height: 3rem;
+}
+
+.parle-flow-wave--interactive {
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  background: transparent;
+}
+
+.parle-flow-wave--interactive:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.parle-flow-wave--interactive:focus-visible {
+  outline: 2px solid #9079b0;
+  outline-offset: 6px;
+  border-radius: 1rem;
+}
+
+.parle-voice-home,
+.parle-voice-review,
+.parle-voice-thread-listen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  pointer-events: auto;
+}
+
+.parle-voice-home {
+  align-items: stretch;
+}
+
+.parle-voice-live {
+  margin: 0.55rem auto 0;
+  max-width: 28rem;
+  padding: 0 1.25rem;
+  text-align: center;
+  font-family: var(--font-haven-sans), Inter, system-ui, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--parle-voice-text);
+}
+
+.parle-voice-live--thread {
+  max-width: none;
+  text-align: left;
+  padding: 0;
+  font-size: 0.88rem;
+  color: var(--parle-muted, #6b6473);
+}
+
+.parle-voice-home__caption {
+  margin: 0.35rem 0 0;
+  text-align: center;
+  color: var(--parle-voice-muted);
+  font-size: 0.88rem;
+}
+
+.parle-voice-home__wave-wrap {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 clamp(2.25rem, 4.6vw, 3rem);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.parle-voice-home .parle-flow-wave--hero {
+  width: 100%;
+}
+
+.parle-voice-home__controls,
+.parle-voice-home .parle-voice-status,
+.parle-voice-home__error {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.parle-chat-layout--voice-reviewing .parle-chat-empty-state {
+  justify-content: flex-start;
+  padding-top: 4.75rem;
+  padding-bottom: 7.5rem;
+}
+
+.parle-voice-tip {
+  position: absolute;
+  left: 50%;
+  top: 0.15rem;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.7rem 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: #292435;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(41, 36, 53, 0.18);
+}
+
+.parle-voice-tip__close {
+  display: grid;
+  place-items: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.parle-voice-tip__pointer {
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  background: #292435;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.parle-voice-mode,
+.parle-voice-mode__trigger {
+  width: 248px;
+  height: 44px;
+}
+
+.parle-voice-mode .parle-mode-selector__menu,
+.parle-voice-mode .parle-mode-selector__menu--sheet {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+}
+
+.parle-voice-mode__trigger,
+.parle-voice-mode__compact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border: 0;
+  border-radius: 999px;
+  background: #f0ebf7;
+  color: #4f4560;
+  font-family: var(--font-haven-sans), Inter, system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.parle-voice-mode__compact {
+  height: 2rem;
+  padding: 0 0.85rem;
+  width: auto;
+}
+
+.parle-voice-mode__trigger:disabled,
+.parle-voice-mode--locked {
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.parle-voice-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.35rem 0 0.85rem;
+  color: var(--parle-voice-muted);
+  font-size: 0.9rem;
+}
+
+.parle-voice-status__dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: #c4b2e9;
+}
+
+.parle-voice-status__dot--live {
+  background: #9079b0;
+  box-shadow: 0 0 0 4px rgba(144, 121, 176, 0.16);
+}
+
+.parle-voice-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin: 0 0 1.25rem;
+}
+
+.parle-chat-layout--voice .parle-voice-heading .parle-chat-empty-state__greeting {
+  margin: 0 1.25rem;
+}
+
+.parle-voice-heading__time {
+  margin: 0.45rem 0 0;
+  font-family: var(--font-haven-sans), Inter, system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: #6b6473;
+  text-align: center;
+}
+
+.parle-voice-heading__time--thread {
+  margin: 0 0 0.75rem;
+}
+
+.parle-voice-home__controls {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 1.15rem;
+}
+
+.parle-chat-layout--voice-recording .parle-chat-empty-state {
+  padding-bottom: 15rem;
+}
+
+.parle-chat-layout--empty.parle-chat-layout--voice-recording .parle-chat-main__bottom-input,
+.parle-chat-layout--empty.parle-chat-layout--voice-reviewing .parle-chat-main__bottom-input {
+  display: none;
+}
+
+.parle-chat-layout--voice-recording:not(.parle-chat-layout--empty) .parle-chat-main__bottom-fixed,
+.parle-chat-layout--voice-reviewing:not(.parle-chat-layout--empty) .parle-chat-main__bottom-fixed {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  z-index: 5;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.parle-chat-layout--voice-recording .parle-chat__disclaimer,
+.parle-chat-layout--voice-reviewing .parle-chat__disclaimer {
+  position: relative;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.parle-voice-thread-record,
+.parle-voice-thread-review,
+.parle-voice-controls {
+  position: relative;
+  z-index: 6;
+}
+
+@media (max-width: 767px) {
+  .parle-chat-layout--voice-recording:not(.parle-chat-layout--empty) .parle-chat-main__bottom-fixed,
+  .parle-chat-layout--voice-reviewing:not(.parle-chat-layout--empty) .parle-chat-main__bottom-fixed {
+    z-index: 46;
+  }
+}
+
+.parle-chat-layout--voice-recording:not(.parle-chat-layout--empty) .parle-chat-main__scroll,
+.parle-chat-layout--voice-reviewing:not(.parle-chat-layout--empty) .parle-chat-main__scroll {
+  padding-bottom: 1.25rem;
+}
+
+.parle-voice-controls {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1.35rem;
+  touch-action: manipulation;
+}
+
+.parle-voice-controls__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  color: #6b6473;
+}
+
+.parle-voice-controls__item:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.parle-voice-controls__btn {
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 0;
+}
+
+.parle-voice-controls__btn--cancel {
+  width: 48px;
+  height: 48px;
+  background: #eeeaf0;
+  color: #292435;
+}
+
+.parle-voice-controls__btn--pause {
+  width: 58px;
+  height: 58px;
+  background: #f0ebf7;
+  color: #5a4d73;
+}
+
+.parle-voice-controls__btn--done {
+  width: 48px;
+  height: 48px;
+  background: #9079b0;
+  color: #fff;
+}
+
+.parle-voice-controls__label {
+  font-family: var(--font-haven-sans), Inter, system-ui, sans-serif;
+  font-size: 0.72rem;
+  line-height: 1;
+  color: #6b6473;
+}
+
+.parle-voice-controls--thread {
+  gap: 1rem;
+}
+
+.parle-voice-controls--thread .parle-voice-controls__btn--cancel,
+.parle-voice-controls--thread .parle-voice-controls__btn--done {
+  width: 40px;
+  height: 40px;
+}
+
+.parle-voice-controls--thread .parle-voice-controls__btn--pause {
+  width: 48px;
+  height: 48px;
+}
+
+.parle-voice-privacy {
+  margin: 0.55rem 0 0;
+  max-width: 28rem;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--parle-voice-muted);
+}
+
+.parle-voice-composer__mode {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.parle-voice-review {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  align-items: stretch;
+  gap: 0.7rem;
+  padding: 0.35rem 1.5rem 1.25rem;
+  box-sizing: border-box;
+}
+
+.parle-chat-layout--voice .parle-voice-review__title {
+  margin: 0;
+  pointer-events: auto;
+  font-family: var(--font-haven-sans), Inter, system-ui, sans-serif;
+}
+
+.parle-voice-review__lead {
+  margin: 0 0 0.45rem;
+  text-align: center;
+  font-family: var(--font-haven-sans), Inter, system-ui, sans-serif;
+  font-size: 0.95rem;
+  color: #6b6473;
+}
+
+.parle-voice-review__text {
+  width: 100%;
+  min-height: 160px;
+  max-height: 280px;
+  padding: 1.05rem 1.15rem;
+  border: 1px solid #dfdce3;
+  border-radius: 16px;
+  background: #fff;
+  color: #292435;
+  font-family: var(--font-haven-sans), Inter, system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  resize: none;
+  overflow-y: auto;
+}
+
+.parle-voice-review__text:focus {
+  outline: 2px solid rgba(144, 121, 176, 0.35);
+  outline-offset: 1px;
+}
+
+.parle-voice-review__counter,
+.parle-voice-review__note,
+.parle-voice-review__privacy {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: #6b6473;
+}
+
+.parle-voice-review__counter {
+  text-align: right;
+}
+
+.parle-voice-review__note {
+  text-align: center;
+}
+
+.parle-voice-review__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.15rem;
+}
+
+.parle-voice-review__continue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 0;
+  background: transparent;
+  color: #5a4d73;
+  font-family: var(--font-haven-sans), Inter, system-ui, sans-serif;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.parle-voice-review__wave-icon {
+  display: block;
+  width: 42px;
+  height: 20px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.parle-voice-review__wave-icon .parle-flow-wave--mini {
+  width: 42px;
+  height: 20px;
+}
+
+.parle-voice-review__mode {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.35rem;
+}
+
+.parle-voice-review__retry {
+  border: 0;
+  background: transparent;
+  color: #9079b0;
+  font-size: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.parle-voice-review__cancel {
+  margin: 0.15rem auto 0;
+  border: 0;
+  background: transparent;
+  color: #6b6473;
+  font-family: var(--font-haven-sans), Inter, system-ui, sans-serif;
+  font-size: 0.8rem;
+  cursor: pointer;
+  opacity: 0.78;
+}
+
+.parle-voice-review__privacy {
+  text-align: center;
+  max-width: 28rem;
+  margin: 0.35rem auto 0;
+}
+
+.parle-voice-review__send,
+.parle-voice-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border: 0;
+  background: #9079b0;
+  color: #fff;
+  cursor: pointer;
+}
+
+.parle-voice-review__send {
+  min-width: 7.75rem;
+  min-height: 2.7rem;
+  padding: 0 1.45rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.parle-voice-send {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.parle-voice-send:disabled,
+.parle-voice-review__send:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.parle-voice-composer__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  padding: 0.55rem 0.65rem 0.55rem 1rem;
+  border: 1px solid #dfdce3;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.parle-voice-composer__card--voice {
+  padding: 0.85rem 0.95rem 0.9rem;
+  max-height: min(42vh, 22rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.parle-voice-composer__row {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.parle-voice-composer__field {
+  flex: 1;
+  min-width: 0;
+  min-height: 1.75rem;
+  max-height: 120px;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: var(--parle-voice-text);
+  font-family: var(--font-haven-sans), Inter, system-ui, sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.parle-voice-composer__field::placeholder {
+  color: #8a8494;
+}
+
+.parle-voice-composer__tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.parle-voice-composer__attach {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  background: transparent;
+  color: var(--parle-voice-muted);
+  cursor: pointer;
+}
+
+.parle-voice-mini {
+  margin-left: auto;
+  width: 5.6rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.parle-voice-mini:focus-visible {
+  outline: 2px solid #9079b0;
+  outline-offset: 3px;
+  border-radius: 0.75rem;
+}
+
+.parle-voice-thread-listen {
+  margin-bottom: 0.85rem;
+}
+
+.parle-voice-thread-record,
+.parle-voice-thread-review {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.parle-voice-thread-record__status {
+  margin: 0.15rem 0 0;
+  text-align: center;
+  font-family: var(--font-haven-sans), Inter, system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #292435;
+}
+
+.parle-voice-thread-record__time {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-haven-sans), Inter, system-ui, sans-serif;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: #6b6473;
+}
+
+.parle-voice-thread-review__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.parle-voice-thread-review__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-family: var(--font-haven-sans), Inter, system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #5a4d73;
+}
+
+.parle-voice-thread-review__close {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-left: auto;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #6b6473;
+  cursor: pointer;
+}
+
+.parle-voice-thread-review__text {
+  width: 100%;
+  min-height: 72px;
+  max-height: 160px;
+  padding: 0.15rem 0.1rem;
+  border: 0;
+  outline: none;
+  resize: none;
+  overflow-y: auto;
+  background: transparent;
+  color: #292435;
+  font-family: var(--font-haven-sans), Inter, system-ui, sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.parle-voice-thread-review__counter,
+.parle-voice-thread-review__note,
+.parle-voice-thread-review__privacy {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: #6b6473;
+}
+
+.parle-voice-thread-review__counter {
+  text-align: right;
+}
+
+.parle-voice-thread-review__note {
+  text-align: center;
+}
+
+.parle-voice-thread-review__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.parle-voice-thread-review__privacy {
+  text-align: center;
+}
+
+.parle-chat-msg--thinking {
+  gap: 0.2rem;
+}
+
+.parle-think-label {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--parle-voice-muted);
+}
+
+.parle-chat-layout--voice .parle-chat__disclaimer {
+  color: var(--parle-voice-muted);
+}
+
+@media (max-width: 767px) {
+  .parle-chat-layout--voice .parle-chat-empty-state {
+    justify-content: flex-start;
+    padding-top: 5.5rem;
+  }
+
+  .parle-voice-mode,
+  .parle-voice-mode__trigger {
+    width: min(248px, 100%);
+  }
+
+  .parle-voice-review__title {
+    font-size: 1.55rem;
+  }
 }

@@ -3,6 +3,7 @@ const {
   getConversation,
   archiveConversation,
   restoreConversation,
+  deleteConversation,
 } = require('../../../lib/parle/conversations')
 const { assertV2WritesAllowed } = require('../../../lib/parle/v2Rollout')
 
@@ -35,6 +36,12 @@ async function handler(req, res) {
       if (nextStatus === 'active') {
         const conversation = await restoreConversation(guard.payload.id, req.query.id)
         return res.status(200).json({ conversation })
+      }
+      if (nextStatus === 'deleted') {
+        const deleted = await deleteConversation(guard.payload.id, req.query.id, {
+          keepMoments: req.body?.keepMoments === true,
+        })
+        return res.status(200).json(deleted)
       }
       return res.status(400).json({ error: 'invalid_status' })
     }

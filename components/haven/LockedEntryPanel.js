@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Lock, X } from 'lucide-react'
 
-export default function LockedEntryPanel({ dateKey, body, onClose }) {
+export default function LockedEntryPanel({ dateKey, body, onClose, onDelete, pendingDelete, onCancelDelete, deleting }) {
   useEffect(() => {
     function onKeyDown(e) {
       if (e.key === 'Escape') onClose()
@@ -42,6 +42,39 @@ export default function LockedEntryPanel({ dateKey, body, onClose }) {
         </div>
 
         <p className="mt-5 text-[15px] leading-7 text-foreground whitespace-pre-wrap">{body}</p>
+        <div className="mt-6">
+          {pendingDelete ? (
+            <div className="haven-journal__delete-confirm" role="group" aria-label="Confirm delete">
+              <p className="text-sm text-muted-foreground">Remove this page? This cannot be undone.</p>
+              <div className="mt-3 flex gap-2">
+                <button
+                  type="button"
+                  className="px-4 h-10 rounded-xl bg-destructive text-destructive-foreground text-sm"
+                  onClick={onDelete}
+                  disabled={deleting}
+                >
+                  {deleting ? 'Removing…' : 'Remove page'}
+                </button>
+                <button
+                  type="button"
+                  className="px-4 h-10 rounded-xl border border-border text-sm"
+                  onClick={onCancelDelete}
+                  disabled={deleting}
+                >
+                  Keep
+                </button>
+              </div>
+            </div>
+          ) : (
+            <button
+              type="button"
+              className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
+              onClick={onDelete}
+            >
+              Remove this page
+            </button>
+          )}
+        </div>
       </div>
     </div>
   )

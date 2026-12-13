@@ -51,8 +51,8 @@ export default function ParleNavSidebar({ open, onClose, user, onLogout }) {
           <button type="button" className="parle-sidebar__link" onClick={() => handleProtected('/quotes')}>
             Quotes
           </button>
-          <button type="button" className="parle-sidebar__link" onClick={() => handleProtected('/journal')}>
-            Journal
+          <button type="button" className="parle-sidebar__link" onClick={() => handleProtected('/chapters')}>
+            Chapters
           </button>
 
           <hr className="parle-sidebar__divider" />

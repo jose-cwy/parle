@@ -6,6 +6,9 @@ const {
   shouldApplyBootstrappedConversation,
   resolveActiveConversationRef,
   mergeLegacyPages,
+  sidebarConversationTitle,
+  isPersistedConversationRow,
+  shouldShowUnavailableConversation,
 } = require('../../lib/parle/conversationClient')
 
 const chatC = { id: 'chat-c', status: 'active' }
@@ -94,6 +97,7 @@ test('readConversationIdFromUrl reads c and ignores other params', () => {
   assert.equal(readConversationIdFromUrl('?foo=1&c=chat-d'), 'chat-d')
   assert.equal(readConversationIdFromUrl('http://127.0.0.1:3075/chat?c=chat-d'), 'chat-d')
   assert.equal(readConversationIdFromUrl('/chat'), null)
+  assert.equal(readConversationIdFromUrl('?conversation=chat-legacy'), 'chat-legacy')
 })
 
 test('stale bootstrap cannot apply Chat C after New Chat selected Chat D', () => {
@@ -131,6 +135,18 @@ test('New Chat in flight keeps the created UUID when React state is still Chat 1
   )
 })
 
+test('guest remember keeps the UUID before React state flushes', () => {
+  assert.equal(
+    resolveActiveConversationRef({
+      creating: false,
+      createPending: false,
+      renderedId: null,
+      rememberedId: 'guest-uuid',
+    }),
+    'guest-uuid',
+  )
+})
+
 test('after New Chat settles, React state is the source of truth', () => {
   assert.equal(
     resolveActiveConversationRef({
@@ -154,6 +170,49 @@ test('bootstrap applies only the requested conversation', () => {
     }),
     true,
   )
+})
+
+test('sidebar titles do not copy the live title onto other conversations', () => {
+  const live = 'Late night spiral'
+  assert.equal(
+    sidebarConversationTitle({
+      row: { id: 'a', title: '' },
+      activeSessionId: 'a',
+      liveSessionTitle: live,
+      conversationTitles: {},
+    }),
+    live,
+  )
+  assert.equal(
+    sidebarConversationTitle({
+      row: { id: 'b', title: '' },
+      activeSessionId: 'a',
+      liveSessionTitle: live,
+      conversationTitles: {},
+    }),
+    'New Chat',
+  )
+  assert.equal(
+    sidebarConversationTitle({
+      row: { id: 'b', title: 'Earlier chat' },
+      activeSessionId: 'a',
+      liveSessionTitle: live,
+      conversationTitles: { b: 'Saved name' },
+    }),
+    'Saved name',
+  )
+})
+
+test('empty untitled conversations stay out of persisted history', () => {
+  assert.equal(isPersistedConversationRow({ id: 'empty', title: 'New Chat' }), false)
+  assert.equal(isPersistedConversationRow({ id: 'named', title: 'Tuesday' }), true)
+  assert.equal(isPersistedConversationRow({ id: 'used', title: '', last_message_at: '2026-01-01' }), true)
+})
+
+test('missing URL conversations are unavailable instead of a silent new chat', () => {
+  assert.equal(shouldShowUnavailableConversation({ source: 'url', payload: null }), true)
+  assert.equal(shouldShowUnavailableConversation({ source: 'stored', payload: null }), false)
+  assert.equal(shouldShowUnavailableConversation({ source: 'url', payload: { conversation: { id: 'ok' } } }), false)
 })
 
 test('legacy page merge keeps original order and drops duplicate ids', () => {

@@ -125,7 +125,7 @@ export default function MarketingNav({ user = null, ready = true, onLogout }) {
             <nav className="pss-nav-drawer__links" aria-label="Site">
               <PrimaryMenuItem href="/chat" icon={MessageCircle} label="Start talking" onClick={close} />
               <PrimaryMenuItem href="/quotes" icon={BookOpen} label="Quotes" onClick={close} />
-              <PrimaryMenuItem href="/journal" icon={BookHeart} label="Journal" onClick={close} />
+              <PrimaryMenuItem href="/chapters" icon={BookHeart} label="Chapters" onClick={close} />
 
               <DrawerDivider />
 

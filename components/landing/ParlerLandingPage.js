@@ -11,8 +11,6 @@ import {
   Lock,
   Moon,
   Brain,
-  Coffee,
-  PhoneOff,
   GitBranch,
   Volume2,
 } from 'lucide-react'
@@ -454,30 +452,6 @@ const COMPANION_MODES = [
     messages: [
       { role: 'user', text: "I'm so angry I could scream and I hate that I still miss them." },
       { role: 'assistant', text: "Both can be true at once. You don't have to pick one feeling to be valid." },
-    ],
-  },
-  {
-    id: 'talk',
-    label: 'Just talking',
-    icon: Coffee,
-    blurb: 'Casual conversation to say whatever is on your mind',
-    modeTag: 'Just talking',
-    messages: [
-      { role: 'assistant', text: 'the thing about rewatching comfort shows after a breakup is they hit different every time.' },
-      { role: 'user', text: 'yeah i put on the same movie three nights in a row' },
-      { role: 'assistant', text: "some nights you need the plot you already know. what did you put on?" },
-    ],
-  },
-  {
-    id: 'stop_contact',
-    label: 'Stop me from texting them',
-    icon: PhoneOff,
-    blurb: "Hand me your phone. I'll talk you off the ledge.",
-    modeTag: 'Stop-contact mode',
-    messages: [
-      { role: 'assistant', text: 'Good call coming here first. What were you going to say to them?' },
-      { role: 'user', text: 'I just wanted to know if they think about me at all.' },
-      { role: 'assistant', text: "What do you think you'd feel if they answered — honestly?" },
     ],
   },
   {

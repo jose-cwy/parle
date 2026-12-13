@@ -54,7 +54,7 @@ test('allowed inputs return false from isOutOfScope', () => {
 
 test('getRedirectResponse returns a non-empty redirect string', () => {
   const reply = getRedirectResponse('write me html for a button')
-  assert.match(reply, /emotional stuff/i)
+  assert.match(reply, /personal stuff/i)
 })
 
 test('prompt injection attempts get injection redirect', () => {

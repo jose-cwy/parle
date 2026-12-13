@@ -24,6 +24,7 @@ const {
   MIGRATION_STATEMENT_TIMEOUT,
   applyMigrationTimeouts,
 } = require('../../scripts/migrate')
+const { CURRENT_REHEARSAL_BRANCH } = require('../../scripts/rehearsalEnv')
 
 test('parseArgs requires explicit flags', () => {
   const args = parseArgs(
@@ -349,7 +350,7 @@ test('authorized primary 0005 bundle requires filename, checksum, and primary br
   const wrongSum = { ...ok, expectedChecksum: 'abc' }
   assert.throws(() => assertAuthorizedPrimary0005(wrongSum, migrations), /approved 0005 hash/)
 
-  const wrongBranch = { ...ok, requireBranch: 'br-rough-lab-apixtzmm' }
+  const wrongBranch = { ...ok, requireBranch: CURRENT_REHEARSAL_BRANCH }
   assert.throws(() => assertAuthorizedPrimary0005(wrongBranch, migrations), /require-branch must be/)
 
   const destructive = { ...ok, allowDestructive: true }
@@ -413,7 +414,7 @@ test('primary 0005 execute refuses wrong project, wrong branch, and rehearsal', 
   assert.throws(
     () =>
       assertSafeIdentity(
-        { project_id: EXPECTED_PROJECT_ID, branch_id: 'br-rough-lab-apixtzmm' },
+        { project_id: EXPECTED_PROJECT_ID, branch_id: CURRENT_REHEARSAL_BRANCH },
         assembled,
       ),
     /against a non-primary branch/,
@@ -447,7 +448,7 @@ test('primary-authorization rehearsal for 0005 names the real primary and refuse
       '--authorize-primary-additive',
       `--migration=${PRIMARY_CONVERSATIONS_MIGRATION}`,
       `--expected-checksum=${EXPECTED_0005_CHECKSUM}`,
-      '--require-branch=br-rough-lab-apixtzmm',
+      `--require-branch=${CURRENT_REHEARSAL_BRANCH}`,
       `--intended-primary-branch=${PRIMARY_BRANCH_ID}`,
     ],
     { REHEARSAL_DATABASE_URL: 'postgres://child.example/neondb' },
@@ -455,7 +456,7 @@ test('primary-authorization rehearsal for 0005 names the real primary and refuse
   assert.doesNotThrow(() => assertAuthorizedPrimary0005(args, migrations))
   assert.doesNotThrow(() =>
     assertSafeIdentity(
-      { project_id: EXPECTED_PROJECT_ID, branch_id: 'br-rough-lab-apixtzmm' },
+      { project_id: EXPECTED_PROJECT_ID, branch_id: CURRENT_REHEARSAL_BRANCH },
       args,
     ),
   )
@@ -469,7 +470,7 @@ test('primary-authorization rehearsal for 0005 names the real primary and refuse
   )
   assert.throws(
     () => assertSafeIdentity(
-      { project_id: EXPECTED_PROJECT_ID, branch_id: 'br-rough-lab-apixtzmm' },
+      { project_id: EXPECTED_PROJECT_ID, branch_id: CURRENT_REHEARSAL_BRANCH },
       { ...args, executePrimary0005: true },
     ),
     /execute-primary-0005 with rehearsal/,
@@ -556,7 +557,7 @@ test('primary 0006 execution stays disabled without --execute-primary-0006', () 
   assert.throws(
     () =>
       assertSafeIdentity(
-        { project_id: EXPECTED_PROJECT_ID, branch_id: 'br-rough-lab-apixtzmm' },
+        { project_id: EXPECTED_PROJECT_ID, branch_id: CURRENT_REHEARSAL_BRANCH },
         { ...assembled, executePrimary0006: true },
       ),
     /against a non-primary branch/,
@@ -564,7 +565,7 @@ test('primary 0006 execution stays disabled without --execute-primary-0006', () 
   assert.throws(
     () =>
       assertSafeIdentity(
-        { project_id: EXPECTED_PROJECT_ID, branch_id: 'br-rough-lab-apixtzmm' },
+        { project_id: EXPECTED_PROJECT_ID, branch_id: CURRENT_REHEARSAL_BRANCH },
         { ...assembled, executePrimary0006: true, rehearsal: true },
       ),
     /execute-primary-0006 with rehearsal/,
@@ -583,7 +584,7 @@ test('primary-authorization rehearsal for 0006 names the real primary and refuse
       '--authorize-primary-additive',
       '--migration=0006_conversation_lease_token.sql',
       `--expected-checksum=${spec.checksum}`,
-      '--require-branch=br-rough-lab-apixtzmm',
+      `--require-branch=${CURRENT_REHEARSAL_BRANCH}`,
       `--intended-primary-branch=${PRIMARY_BRANCH_ID}`,
     ],
     { REHEARSAL_DATABASE_URL: 'postgres://rehearsal.example/neondb' },
@@ -593,7 +594,7 @@ test('primary-authorization rehearsal for 0006 names the real primary and refuse
   assert.throws(
     () =>
       assertSafeIdentity(
-        { project_id: EXPECTED_PROJECT_ID, branch_id: 'br-rough-lab-apixtzmm' },
+        { project_id: EXPECTED_PROJECT_ID, branch_id: CURRENT_REHEARSAL_BRANCH },
         { ...args, executePrimary0006: true },
       ),
     /rehearsal/,

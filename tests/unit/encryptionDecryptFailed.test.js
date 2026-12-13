@@ -49,6 +49,20 @@ test('decrypt_failed is GCM auth mismatch from the wrong key, not a wrap regress
   }
 })
 
+test('encryptBytes round-trips and does not log plaintext', () => {
+  const key = crypto.randomBytes(32).toString('base64')
+  const loaded = loadEncryption(key)
+  try {
+    const secret = Buffer.from('synthetic-chapter-bytes')
+    const stored = loaded.mod.encryptBytes(secret)
+    assert.equal(stored.subarray(0, 8).equals(Buffer.from('encb:v1:')), true)
+    assert.equal(loaded.mod.decryptBytes(stored).equals(secret), true)
+    assert.equal(stored.includes(secret), false)
+  } finally {
+    loaded.restore()
+  }
+})
+
 test('existing enc:v1 ciphertext is left intact by the wrap copy helper source', () => {
   const src = require('node:fs').readFileSync(
     require('node:path').join(__dirname, '../../lib/parle/legacyWrapCopy.js'),

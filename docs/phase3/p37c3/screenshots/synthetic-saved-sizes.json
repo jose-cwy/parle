@@ -1,0 +1,15 @@
+{
+  "video": {
+    "id": "c9b96b06-7e3e-472f-9a54-fa10443b5f92",
+    "mode": "video",
+    "mime": "video/webm",
+    "durationMs": 1435,
+    "durationSec": 1,
+    "byteSize": 23578,
+    "title": "Quiet evening",
+    "recordedAt": "2026-12-13T05:26:35.775Z",
+    "createdAt": "2026-12-13T05:26:39.994Z",
+    "playable": true
+  },
+  "note": "synthetic canvas/oscillator, not a laptop camera"
+}

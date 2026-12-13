@@ -1,13 +1,16 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
-import { Check, ChevronLeft, ChevronRight, Clock, CloudRain, Copy, Heart, Lock, MessageCircle, MoreHorizontal, Pencil, RotateCcw, X } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, Clock, CloudRain, Copy, Heart, Lock, MessageCircle, Mic, MoreHorizontal, Pencil, RotateCcw, X } from 'lucide-react'
 import { fetchAuthUser } from '../../lib/authSession'
 import { cn } from '../../lib/cn'
 import { pulseWarmth } from '../../lib/warmthPulse'
 import { useTopProgress } from '../../lib/hooks/useTopProgress'
 import { track } from '../../lib/events'
-import ChatInputBar, { ChatComposerProvider } from './ChatInputBar'
+import { voiceConversationKey } from '../../lib/parle/voiceSession'
+import ChatInputBar, { ChatSessionProviders, ModeSelect } from './ChatInputBar'
+import { VoiceEmptyHeading, VoiceHomeStage, VoiceLayoutShell } from './VoiceListenSession'
+import ReplyGeneratingDots from './canvas/ReplyGeneratingDots'
 import GuestConsentBanner from './GuestConsentBanner'
 import MessageFeedbackActions from './MessageFeedbackActions'
 import ProductPulseCard, {
@@ -29,8 +32,8 @@ import {
   MODE_SWITCH_ACK,
   STOP_CONTACT_OPENING,
   getModeLabel,
-  getModeById,
-  resolveModeId,
+  getSelectableModeById,
+  resolveSelectableModeId,
 } from '../../lib/parle/modes'
 import {
   getChatArchives,
@@ -120,8 +123,8 @@ function toApiHistory(messages) {
     .map((m) => ({ role: m.role, text: m.text }))
 }
 
-function createUserMessage(text, at = Date.now()) {
-  return { id: createMessageId(), role: 'user', text, at }
+function createUserMessage(text, at = Date.now(), extras = {}) {
+  return { id: createMessageId(), role: 'user', text, at, ...extras }
 }
 
 function createAssistantMessage(text, { ephemeral = false, at = Date.now(), modeId, id } = {}) {
@@ -131,7 +134,7 @@ function createAssistantMessage(text, { ephemeral = false, at = Date.now(), mode
     text,
     at,
     ...(ephemeral ? { ephemeral: true } : {}),
-    ...(modeId ? { modeId: resolveModeId(modeId) } : {}),
+    ...(modeId ? { modeId: resolveSelectableModeId(modeId) } : {}),
   }
 }
 
@@ -156,6 +159,12 @@ function getGreetingDisplayName(user) {
 
 function pickGreetingVariant(variants) {
   return variants[Math.floor(Math.random() * variants.length)]
+}
+
+function buildHomeGreeting(user, isAuthed) {
+  const displayName = isAuthed ? getGreetingDisplayName(user) : null
+  if (displayName) return `${displayName}, how are you doing?`
+  return 'How are you doing?'
 }
 
 function buildTimeGreeting(user, isAuthed) {
@@ -371,6 +380,12 @@ async function consumeChatStream(res, onUpdate, signal) {
           continue
         }
 
+        if (payload.error && !payload.delta) {
+          const error = new Error(String(payload.error))
+          error.code = payload.error
+          error.recoverable = payload.retryable !== false
+          throw error
+        }
         if (payload.delta) {
           reply += payload.delta
           onUpdate(reply)
@@ -561,7 +576,15 @@ function UserMessageBubble({
 
   return (
     <article className="parle-chat-msg parle-chat-msg--user">
-      <div className="parle-chat-msg__bubble parle-chat-msg__bubble--user">{msg.text}</div>
+      <div className="parle-chat-msg__bubble parle-chat-msg__bubble--user">
+        {msg.origin === 'voice' ? (
+          <p className="parle-chat-msg__voice-label">
+            <Mic size={12} strokeWidth={2} aria-hidden />
+            Voice message
+          </p>
+        ) : null}
+        {msg.text}
+      </div>
       <div className="parle-chat-msg__user-actions">
         {compactActions && !showBranchNav ? (
           <button
@@ -748,20 +771,7 @@ function OlderAssistantActions({ messageId, modeId, isAuthed, disabled }) {
 }
 
 function TypingIndicator() {
-  return (
-    <div
-      className="parle-chat-msg parle-chat-msg--assistant parle-chat-msg--typing"
-      role="status"
-      aria-live="polite"
-      aria-label="Thinking of a response"
-    >
-      <div className="parle-chat-msg__typing-dots">
-        <span className="parle-chat-msg__typing-dot" />
-        <span className="parle-chat-msg__typing-dot" />
-        <span className="parle-chat-msg__typing-dot" />
-      </div>
-    </div>
-  )
+  return <ReplyGeneratingDots />
 }
 
 function EmptyStateQuickPrompts({ onSelect, disabled, exiting }) {
@@ -1033,7 +1043,7 @@ export default function HavenChat() {
     if (greetingPickRef.current) return
     if (isAuthed && !user) return
     greetingPickRef.current = true
-    setEmptyGreeting(buildTimeGreeting(user, isAuthed))
+    setEmptyGreeting(buildHomeGreeting(user, isAuthed))
   }, [messages, user, isAuthed, historyLoading])
 
   useEffect(() => {
@@ -1089,9 +1099,6 @@ export default function HavenChat() {
       ? Math.round(userMsgs.reduce((a, m) => a + (m.replyGapSeconds || 0), 0) / userMsgs.length)
       : 0
     const durationMin = Math.max(1, Math.round((Date.now() - session.startedAt) / 60000))
-    const transcript = currentMessages
-      .map((m) => `${m.role === 'user' ? 'User' : 'Assistant'}: ${m.text}`)
-      .join('\n')
 
     fetch('/api/chat/session-end', {
       method: 'POST',
@@ -1108,7 +1115,6 @@ export default function HavenChat() {
         silence_after_response_count: session.silenceAfterResponseCount,
         repeat_sentiment_detected: session.repeatSentimentDetected,
         session_length_minutes: durationMin,
-        transcript,
       }),
     }).catch(() => null)
   }, [isAuthed, chatMode?.id])
@@ -1169,31 +1175,6 @@ export default function HavenChat() {
             return
           }
 
-          const guestDraft = loadGuestChatDraft()
-          if (guestDraftHasUserMessages(guestDraft) && !pendingReplyRef.current) {
-            const importRes = await fetch('/api/chat/import-guest', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ messages: guestDraft.messages }),
-            }).catch(() => null)
-            const imported = importRes?.ok ? await importRes.json().catch(() => null) : null
-            setMessages(guestDraft.messages)
-            const modeId = guestDraft.chatModeId || guestDraft.pendingModeId
-            if (modeId) {
-              const mode = getModeById(modeId)
-              setChatMode({ id: mode.id, style: mode.style, mood: mode.mood })
-              setPendingModeId(mode.id)
-            }
-            setIsNewSession(false)
-            setActiveSessionId(CURRENT_SESSION_ID)
-            restoreLiveSessionFromMeta(loadLiveSessionMeta(), { history: guestDraft.messages })
-            if (imported?.ok) {
-              clearGuestChatDraft()
-            }
-            setHistoryLoading(false)
-            return
-          }
-
           // Empty account history → always start a fresh live chat
           clearLiveSessionMeta()
           clearGuestChatDraft()
@@ -1231,7 +1212,7 @@ export default function HavenChat() {
           setMessages(guestDraft.messages)
           const modeId = guestDraft.chatModeId || guestDraft.pendingModeId
           if (modeId) {
-            const mode = getModeById(modeId)
+                const mode = getSelectableModeById(modeId)
             setChatMode({ id: mode.id, style: mode.style, mood: mode.mood })
             setPendingModeId(mode.id)
           }
@@ -1444,14 +1425,14 @@ export default function HavenChat() {
 
   function restoreLiveSessionFromMeta(meta, { history = null } = {}) {
     if (meta?.modeId) {
-      const modeId = resolveModeId(meta.modeId)
-      const mode = getModeById(modeId)
+      const modeId = resolveSelectableModeId(meta.modeId)
+      const mode = getSelectableModeById(modeId)
       setChatMode({ id: mode.id, style: mode.style, mood: mode.mood })
       setPendingModeId(mode.id)
       sessionRef.current.startingMode = mode.label
     } else if (history?.length) {
       const preferredId = getPreferredModeId(DEFAULT_MODE.id)
-      const mode = getModeById(preferredId)
+      const mode = getSelectableModeById(preferredId)
       setChatMode({ id: mode.id, style: mode.style, mood: mode.mood })
       setPendingModeId(mode.id)
       sessionRef.current.startingMode = mode.label
@@ -1995,17 +1976,17 @@ export default function HavenChat() {
     await regenerateUserMessageReply(messageIndex, target.text, { trackEvent: 'chat_resend' })
   }
 
-  async function send({ text: value, images = [] } = {}) {
+  async function send({ text: value, images = [], origin } = {}) {
     const v = String(value || '').trim()
     const imagePayload = Array.isArray(images) ? images.filter(Boolean).slice(0, 2) : []
-    if ((!v && !imagePayload.length) || isActiveSessionLoading() || historyLoading) return
-    if (!isAuthed && guestUsageRemaining === 0) return
-    if (isAuthed && historySaveFrozen) return
+    if ((!v && !imagePayload.length) || (isAuthed && isActiveSessionLoading()) || (historyLoading && isAuthed)) return false
+    if (!isAuthed && guestUsageRemaining === 0) return false
+    if (isAuthed && historySaveFrozen) return false
 
     let mode = resolveMode()
     let activeStopContactPhase = stopContactPhase
     if (!chatMode) {
-      const selectedMode = getModeById(pendingModeId)
+      const selectedMode = getSelectableModeById(pendingModeId)
       mode = { id: selectedMode.id, style: selectedMode.style, mood: selectedMode.mood }
       setChatMode(mode)
       if (isAuthed) {
@@ -2050,7 +2031,10 @@ export default function HavenChat() {
     liveClearedRef.current = false
     if (productPulseVisible) setProductPulseVisible(false)
     const displayText = v || (imagePayload.length ? '[Image attached]' : '')
-    const nextMessages = [...(messages || []), createUserMessage(displayText, now)]
+    const nextMessages = [
+      ...(messages || []),
+      createUserMessage(displayText, now, origin === 'voice' ? { origin: 'voice' } : {}),
+    ]
     followScrollRef.current = true
     setMessages(nextMessages)
     messagesRef.current = nextMessages
@@ -2246,9 +2230,6 @@ export default function HavenChat() {
         ? Math.round(userMessages.reduce((a, m) => a + (m.replyGapSeconds || 0), 0) / userMessages.length)
         : 0
       const durationMin = Math.max(1, Math.round((Date.now() - startedAt) / 60000))
-      const transcript = currentMessages
-        .map((m) => `${m.role === 'user' ? 'User' : 'Assistant'}: ${m.text}`)
-        .join('\n')
 
       await fetch('/api/chat/session-end', {
         method: 'POST',
@@ -2264,7 +2245,6 @@ export default function HavenChat() {
           silence_after_response_count: silenceAfterResponseCount,
           repeat_sentiment_detected: repeatSentimentDetected,
           session_length_minutes: durationMin,
-          transcript,
         }),
       }).catch(() => null)
     }
@@ -2466,7 +2446,7 @@ export default function HavenChat() {
     setMessages(archive.messages)
     setChatMode(
       archive.chatModeId
-        ? { id: archive.chatModeId, ...getModeById(archive.chatModeId) }
+        ? getSelectableModeById(archive.chatModeId)
         : null,
     )
     setActiveSessionId(session.id)
@@ -2525,16 +2505,20 @@ export default function HavenChat() {
   }
 
   return (
-    <ChatComposerProvider
+    <ChatSessionProviders
       restore={composerRestore}
       onOccupied={dismissProductPulse}
       draftRef={composerDraftRef}
+      voiceDisabled={inputDisabled}
+      conversationKey={voiceConversationKey(activeSessionId)}
     >
-    <div
+    <VoiceLayoutShell
       className={cn(
         'parle-chat-layout',
         sidebarCollapsed && 'parle-chat-layout--sidebar-collapsed',
         showEmptyUI && 'parle-chat-layout--empty',
+        'parle-chat-layout--voice',
+        'parle-chat-layout--canvas',
       )}
     >
       <ParleChatSidebar
@@ -2614,36 +2598,29 @@ export default function HavenChat() {
 
         {showEmptyUI && (
           <div className="parle-chat-empty-state">
-            <h1
-              className={cn(
-                'parle-chat-empty-state__greeting',
-                entryExiting && 'parle-chat-empty-state__greeting--exit',
-              )}
-            >
-              {emptyGreeting}
-            </h1>
+            <VoiceEmptyHeading
+              greeting={emptyGreeting || 'How are you doing?'}
+              exiting={entryExiting}
+            />
 
             <div className="parle-chat-empty-state__input parle-chat-empty-state__input--center">
               {guestDailyCapReached ? (
                 <GuestLimitBlock />
               ) : (
-                <ChatInputBar
+                <VoiceHomeStage
+                  disabled={inputDisabled || thinking}
                   onSend={onSendStable}
-                  disabled={inputDisabled}
-                  loading={thinking}
-                  activeModeId={chatMode?.id || pendingModeId}
-                  onModeChange={onModeChangeStable}
-                  isAuthed={isAuthed}
-                  imageConsentFromServer={imageAttachConsent}
+                  modeControl={
+                    <ModeSelect
+                      modeId={chatMode?.id || pendingModeId}
+                      onModeChange={onModeChangeStable}
+                      disabled={inputDisabled}
+                      variant="home"
+                    />
+                  }
                 />
               )}
             </div>
-
-            <EmptyStateQuickPrompts
-              onSelect={(prompt) => send({ text: prompt })}
-              disabled={thinking || historyLoading || guestDailyCapReached || (isAuthed && historySaveFrozen)}
-              exiting={entryExiting}
-            />
           </div>
         )}
 
@@ -2709,12 +2686,7 @@ export default function HavenChat() {
               </p>
             )}
 
-            <div
-              className={cn(
-                'parle-chat-main__bottom-input',
-                showEmptyUI && 'parle-chat-main__bottom-input--empty-mobile',
-              )}
-            >
+            <div className="parle-chat-main__bottom-input">
               {guestDailyCapReached ? (
                 <GuestLimitBlock />
               ) : (
@@ -2726,6 +2698,7 @@ export default function HavenChat() {
                   onModeChange={onModeChangeStable}
                   isAuthed={isAuthed}
                   imageConsentFromServer={imageAttachConsent}
+                  surface={showEmptyUI ? 'home' : 'thread'}
                 />
               )}
             </div>
@@ -2737,7 +2710,7 @@ export default function HavenChat() {
           </div>
         </div>
       </div>
-    </div>
-    </ChatComposerProvider>
+    </VoiceLayoutShell>
+    </ChatSessionProviders>
   )
 }

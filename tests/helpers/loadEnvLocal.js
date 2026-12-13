@@ -15,7 +15,15 @@ function loadEnvLocal() {
     if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
       value = value.slice(1, -1)
     }
-    if (process.env[key] == null) process.env[key] = value
+    if (process.env[key] != null) continue
+    if (
+      key === 'DATABASE_URL' ||
+      key === 'REHEARSAL_DATABASE_URL' ||
+      key === 'DATA_ENCRYPTION_KEY'
+    ) {
+      continue
+    }
+    process.env[key] = value
   }
 }
 

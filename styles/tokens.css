@@ -83,6 +83,30 @@
   --hs-auth-red-deep: #8f3a34;
   --hs-auth-red-focus: rgba(197, 75, 68, 0.28);
   --hs-auth-red-soft: rgba(197, 75, 68, 0.1);
+
+  /* Official Parlé colour system — Lavender + Cream & Gold
+     Apply to Canvas now; reuse across the rest of the site later. */
+  --parle-lavender: #9079b0;
+  --parle-primary: #796397;
+  --parle-primary-hover: #685486;
+  --parle-lilac: #f0ebf7;
+  --parle-cream: #faf8f3;
+  --parle-gold: #c5ad85;
+  --parle-champagne: #f5efe4;
+  --parle-gold-dark: #8a704b;
+  --parle-white: #ffffff;
+  --parle-text: #292435;
+  --parle-muted: #6b6473;
+  --parle-border: #dfdce3;
+  --parle-border-warm: #e2ddd6;
+  --parle-link: #5a4274;
+  --parle-wave-1: #c4b2e9;
+  --parle-wave-2: #b09bdc;
+  --parle-wave-3: #a98bc5;
+  --parle-canvas: var(--parle-white);
+  --parle-sidebar: var(--parle-cream);
+  --parle-accent: var(--parle-lavender);
+  --parle-accent-strong: var(--parle-primary);
 }
 
 /* ── Marketing navbar ── */

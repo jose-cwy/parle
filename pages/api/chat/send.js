@@ -1,7 +1,13 @@
 import { containsCrisisLanguage, CRISIS_SAFETY_REPLY } from '../../../lib/chatSafety'
 import { isOutOfScope, getRedirectResponse } from '../../../lib/chatGuardrails'
 import { insertChatMessage, getRecentChatMessages } from '../../../lib/chatMemoryDb'
-import { buildChatCompletionMessages } from '../../../lib/parle/chatComplete'
+import {
+  buildRuntimeChatCompletionMessages,
+  promptIdentityHeaders,
+  isPromptIdentityProbe,
+  buildPromptIdentityPayload,
+} from '../../../lib/parle/devPrompt'
+import { isProductionEnv } from '../../../lib/parle/devRuntime'
 import {
   attachClientAbort,
   shouldPersistStreamedReply,
@@ -34,6 +40,7 @@ import { runApiPipeline, handleApiError } from '../../../lib/security/pipeline'
 import { checkRateLimit, sendRateLimitResponse } from '../../../lib/rateLimiter'
 import { sanitizeChatMessage } from '../../../lib/security/sanitize'
 import { validateImageDataUrls } from '../../../lib/security/images'
+import { sanitizeRequestedModeId } from '../../../lib/parle/modes'
 import {
   getProcessingBlock,
   runChatAbuseChecks,
@@ -61,7 +68,7 @@ export default async function handler(req, res) {
   try {
     const {
       text,
-      modeId,
+      modeId: requestedModeId,
       dontTextStep,
       dontTextMessageCount,
       isNewSession,
@@ -69,6 +76,7 @@ export default async function handler(req, res) {
       images,
       messages: clientMessages,
     } = req.body || {}
+    const modeId = sanitizeRequestedModeId(requestedModeId)
 
     const imageCheck = validateImageDataUrls(images)
     if (!imageCheck.ok) {
@@ -95,6 +103,26 @@ export default async function handler(req, res) {
     }
 
     const userText = abuse.userText || sanitizeChatMessage(text) || '(See attached image)'
+
+    if (isPromptIdentityProbe(req)) {
+      if (isProductionEnv()) return res.status(404).json({ error: 'not found' })
+      const completionMessages = buildRuntimeChatCompletionMessages({
+        modeId: modeId || 'cross',
+        dontTextStep,
+        dontTextMessageCount,
+        preferenceProfile: null,
+        livingProfileBlock: '',
+        replyFeedback: null,
+        contextRecap: null,
+        crossSessionSummary: null,
+        memoryEnabled: false,
+        hiddenInjections: [],
+        conversationHistory: [],
+        userText,
+        images: [],
+      })
+      return res.status(200).json(buildPromptIdentityPayload(completionMessages, { modeId: modeId || 'cross' }))
+    }
 
     await assertLegacyWritesAdmitted()
 
@@ -191,7 +219,7 @@ export default async function handler(req, res) {
         clientHiddenInjections: req.body?.hiddenInjections,
       })
 
-      const completionMessages = buildChatCompletionMessages({
+      const completionMessages = buildRuntimeChatCompletionMessages({
         modeId: modeId || 'cross',
         dontTextStep,
         dontTextMessageCount,
@@ -218,15 +246,26 @@ export default async function handler(req, res) {
         }),
       )
 
-      const fallbackReply = `Yeah, that's a lot. ${String(userText).slice(0, 120)}. What's sitting heaviest right now?`
-
+      const requestId = `user-${payload.id}-${Date.now().toString(36)}`
       const streamedReply = await streamChatReply(res, {
         messages: completionMessages,
         temperature: 0.65,
-        fallbackReply,
-        extraHeaders: { 'X-Parle-Think-Ms': String(thinkMs) },
+        extraHeaders: {
+          'X-Parle-Think-Ms': String(thinkMs),
+          'X-Parle-Request-Id': requestId,
+          ...promptIdentityHeaders(),
+        },
         signal: clientAbort.signal,
         deferComplete: true,
+        requestId,
+        endpoint: 'send',
+        modeId: modeId || 'cross',
+        usageContext: {
+          actorKind: 'user',
+          userId: payload.id,
+          modeId: modeId || 'cross',
+          endpoint: 'send',
+        },
       })
 
       return { ...streamedReply, thinkMs }
@@ -244,7 +283,7 @@ export default async function handler(req, res) {
         await insertChatMessage(payload.id, 'assistant', streamed.reply)
       } catch (error) {
         if (error?.statusCode === 503 && typeof streamed.complete === 'function') {
-          streamed.complete({
+          await streamed.complete({
             error: 'history_save_in_progress',
             persist: 'user_only',
             message:
@@ -257,7 +296,7 @@ export default async function handler(req, res) {
       }
     }
     if (typeof streamed.complete === 'function') {
-      streamed.complete()
+      await streamed.complete()
     }
     await recordAuthedChatActivity({
       userId: payload.id,

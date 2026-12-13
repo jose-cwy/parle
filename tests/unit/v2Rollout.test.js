@@ -4,6 +4,7 @@ const {
   isV2WriteFlagOn,
   isV2SurfaceEnabled,
   v2WritesAllowed,
+  assertV2WritesAllowed,
   v2UiAllowed,
   readV2Rollout,
   PRIMARY_BRANCH_ID,
@@ -252,18 +253,24 @@ test('wrong project and unreadable identity fail closed', async () => {
     }),
     false,
   )
-  assert.equal(
-    await v2WritesAllowed({
-      env: { PARLE_V2_WRITES: '1' },
-      query: mockQueryKeyed({ branchId: REHEARSAL_BRANCH_ID, writes: true, missing: false }),
-    }).then(async () =>
+  await assert.rejects(
+    () =>
       v2WritesAllowed({
         env: { PARLE_V2_WRITES: '1' },
         query: async () => {
           throw new Error('db down')
         },
       }),
-    ),
-    false,
+    (error) => error.statusCode === 503 && error.body?.error === 'database_unavailable',
+  )
+  await assert.rejects(
+    () =>
+      assertV2WritesAllowed({
+        env: { PARLE_V2_WRITES: '1' },
+        query: async () => {
+          throw new Error('db down')
+        },
+      }),
+    (error) => error.statusCode === 503 && error.body?.error === 'database_unavailable',
   )
 })

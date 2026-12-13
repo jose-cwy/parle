@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 
 const TABS = [
   { label: 'Chat', href: '/chat', primary: true },
-  { label: 'Journal', href: '/journal' },
+  { label: 'Chapters', href: '/chapters' },
   { label: 'Quotes', href: '/quotes' },
 ]
 

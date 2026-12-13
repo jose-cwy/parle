@@ -2,14 +2,50 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
-import { Check, ChevronLeft, ChevronRight, Clock, CloudRain, Copy, Heart, Lock, MessageCircle, MoreHorizontal, Pencil, RotateCcw, X } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, Clock, CloudRain, Copy, Heart, MessageCircle, Mic, MoreHorizontal, Pencil, RotateCcw, X } from 'lucide-react'
 import { fetchAuthUser } from '../../lib/authSession'
 import { cn } from '../../lib/cn'
 import { pulseWarmth } from '../../lib/warmthPulse'
 import { useTopProgress } from '../../lib/hooks/useTopProgress'
 import { track } from '../../lib/events'
-import ChatInputBar, { ChatComposerProvider } from './ChatInputBar'
+import { voiceConversationKey } from '../../lib/parle/voiceSession'
+import ChatInputBar, { ChatSessionProviders, ModeSelect } from './ChatInputBar'
+import { VoiceEmptyHeading, VoiceHomeStage, VoiceLayoutShell } from './VoiceListenSession'
+import ReplyGeneratingDots from './canvas/ReplyGeneratingDots'
+import ParleLogo from '../brand/ParleLogo'
+import CanvasHeader from './canvas/CanvasHeader'
+import CanvasFocus from './canvas/CanvasFocus'
+import CanvasExplore from './canvas/CanvasExplore'
+import CanvasAssistantActions from './canvas/CanvasAssistantActions'
+import DeleteConversationDialog from './canvas/DeleteConversationDialog'
+import {
+  loadViewPreference,
+  saveViewPreference,
+  pairExchanges,
+  isLongText,
+  modeInteractionActions,
+} from '../../lib/parle/canvasView'
+import {
+  applyGuestConversationDelete,
+  countGuestMomentsForConversation,
+  loadGuestMoments,
+  remapGuestMomentConversationIds,
+} from '../../lib/parle/momentsStore'
+import {
+  buildImportPayload,
+  eligibleGuestConversations,
+  markPrompt,
+  promptRecord,
+  shouldAutoOfferImport,
+} from '../../lib/parle/guestImportClient'
+import GuestImportConsentDialog from './canvas/GuestImportConsentDialog'
+import {
+  getDefaultGuestLocalStore,
+  guestStorageErrorMessage,
+} from '../../lib/parle/guestLocalStore'
 import GuestConsentBanner from './GuestConsentBanner'
+import PrivacySpaceNote from './canvas/PrivacySpaceNote'
+import { setStoredTheme, THEMES } from '../../lib/theme'
 import MessageFeedbackActions from './MessageFeedbackActions'
 import ProductPulseCard, {
   markOutcomeSurveyShownToday,
@@ -30,8 +66,8 @@ import {
   MODE_SWITCH_ACK,
   STOP_CONTACT_OPENING,
   getModeLabel,
-  getModeById,
-  resolveModeId,
+  getSelectableModeById,
+  resolveSelectableModeId,
 } from '../../lib/parle/modes'
 import {
   getChatArchives,
@@ -54,6 +90,7 @@ import {
   archiveConversation as archiveConversationRequest,
   restoreConversation as restoreConversationRequest,
   mergeLegacyPages,
+  persistConversationUrl,
   readConversationIdFromUrl,
   loadStoredConversationId,
   resolveConversationSelection,
@@ -63,6 +100,9 @@ import {
   loadConversationTitles,
   saveConversationTitle,
   mapConversationMessages,
+  sidebarConversationTitle,
+  isPersistedConversationRow,
+  shouldShowUnavailableConversation,
 } from '../../lib/parle/conversationClient'
 import {
   clearLiveSessionMeta,
@@ -80,10 +120,7 @@ import {
 } from '../../lib/parle/onboarding'
 import { getGuestSessionToken, setGuestSessionToken, clearGuestSessionToken } from '../../lib/parle/guestSessionToken'
 import {
-  saveGuestChatDraft,
-  loadGuestChatDraft,
   clearGuestChatDraft,
-  guestDraftHasUserMessages,
 } from '../../lib/parle/guestChatDraft'
 import { parseBoldSegments } from '../../lib/parle/renderBoldText'
 import {
@@ -94,8 +131,20 @@ import {
 } from '../../lib/parle/chatUiPerf'
 
 const CURRENT_SESSION_ID = 'current-live'
+const CONVERSATION_UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+function resolvedConversationId(id) {
+  const value = String(id || '').trim()
+  if (!CONVERSATION_UUID_RE.test(value)) return null
+  return value
+}
 const SIDEBAR_COLLAPSED_KEY = 'parle-chat-sidebar-collapsed'
 const LIVE_SESSION_TITLE = 'New Chat'
+const guestLocalStore = typeof window === 'undefined' ? null : getDefaultGuestLocalStore()
+if (typeof window !== 'undefined' && guestLocalStore && process.env.NODE_ENV !== 'production') {
+  window.__parleGuestLocalStore = guestLocalStore
+}
 
 const EMPTY_STATE_QUICK_PROMPTS = [
   { text: 'I miss them', icon: Heart },
@@ -140,8 +189,8 @@ function toApiHistory(messages) {
     .map((m) => ({ role: m.role, text: m.text }))
 }
 
-function createUserMessage(text, at = Date.now()) {
-  return { id: createMessageId(), role: 'user', text, at }
+function createUserMessage(text, at = Date.now(), extras = {}) {
+  return { id: createMessageId(), role: 'user', text, at, ...extras }
 }
 
 function createAssistantMessage(text, { ephemeral = false, at = Date.now(), modeId, id } = {}) {
@@ -151,18 +200,64 @@ function createAssistantMessage(text, { ephemeral = false, at = Date.now(), mode
     text,
     at,
     ...(ephemeral ? { ephemeral: true } : {}),
-    ...(modeId ? { modeId: resolveModeId(modeId) } : {}),
+    ...(modeId ? { modeId: resolveSelectableModeId(modeId) } : {}),
   }
 }
 
-function createSystemNotice(text, at = Date.now()) {
+function createSystemNotice(text, at = Date.now(), extras = {}) {
+  const options = at && typeof at === 'object' ? at : extras
+  const timestamp = at && typeof at === 'object' ? options.at || Date.now() : at
   return {
     id: createMessageId(),
     role: 'system',
     text,
-    at,
+    at: timestamp,
     ephemeral: true,
+    retryable: Boolean(options.retryable),
   }
+}
+
+const PROVIDER_ERROR_COPY = "Couldn't respond just now. Please try again."
+
+function dropStreamingAssistant(list, assistantAt) {
+  const next = [...(list || [])]
+  const last = next[next.length - 1]
+  if (last?.role === 'assistant' && last.at === assistantAt) next.pop()
+  return next
+}
+
+function stripFailedTail(list) {
+  const next = [...(list || [])]
+  while (next.length && next[next.length - 1]?.role === 'system') next.pop()
+  const last = next[next.length - 1]
+  if (last?.role === 'assistant' && !String(last.text || '').trim()) next.pop()
+  return next
+}
+
+function guestTestHeaders() {
+  if (typeof window === 'undefined' || process.env.NODE_ENV === 'production') return {}
+  const stub = window.__PARLE_V2_STUB
+  if (!stub) return {}
+  return { 'x-parle-v2-stub': String(stub) }
+}
+
+const CLIENT_STREAM_WATCHDOG_MS = 45_000
+
+function armReplyWatchdog(controller, ms = CLIENT_STREAM_WATCHDOG_MS) {
+  const state = { timedOut: false, timer: null }
+  state.timer = setTimeout(() => {
+    state.timedOut = true
+    try {
+      controller.abort()
+    } catch {
+      /* ignore */
+    }
+  }, ms)
+  return state
+}
+
+function clearReplyWatchdog(state) {
+  if (state?.timer) clearTimeout(state.timer)
 }
 
 function getGreetingDisplayName(user) {
@@ -176,6 +271,12 @@ function getGreetingDisplayName(user) {
 
 function pickGreetingVariant(variants) {
   return variants[Math.floor(Math.random() * variants.length)]
+}
+
+function buildHomeGreeting(user, isAuthed) {
+  const displayName = isAuthed ? getGreetingDisplayName(user) : null
+  if (displayName) return `${displayName}, how are you doing?`
+  return 'How are you doing?'
 }
 
 function buildTimeGreeting(user, isAuthed) {
@@ -316,43 +417,52 @@ function buildSidebarSessionList({
   isAuthed,
   serverConversations,
   conversationTitles,
+  guestConversations,
 }) {
   if (isAuthed) {
-    return (serverConversations || []).map((row) => ({
+    return (serverConversations || [])
+      .filter((row) => isPersistedConversationRow(row) || row.id === activeSessionId)
+      .map((row) => ({
+        id: row.id,
+        title: sidebarConversationTitle({
+          row,
+          activeSessionId,
+          liveSessionTitle,
+          conversationTitles,
+          fallback: LIVE_SESSION_TITLE,
+        }),
+        loadable: true,
+        deletable: false,
+        archivable: true,
+        renamable: false,
+      }))
+  }
+  const items = (guestConversations || [])
+    .filter((row) => hasUserMessages(row.messages))
+    .map((row) => ({
       id: row.id,
       title:
-        conversationTitles?.[row.id]
-        || row.title
-        || liveSessionTitle
+        (row.id === activeSessionId ? liveSessionTitle : row.title)
         || LIVE_SESSION_TITLE,
-      loadable: true,
-      deletable: false,
-      archivable: true,
-      renamable: false,
-    }))
-  }
-  const archives = []
-  const items = []
-  const hasUserMessageInLiveSession = hasUserMessages(visibleMessages)
-  const viewingArchive = isViewingArchive(activeSessionId)
-  const showLiveEntry =
-    hasUserMessageInLiveSession && isActiveLiveSession(activeSessionId) && !viewingArchive
-
-  archives.forEach((archive) => {
-    if (isArchiveDeleted(archive.id)) return
-    if (!hasUserMessages(archive.messages)) return
-    items.push({
-      id: archive.id,
-      title: archive.title,
       loadable: true,
       deletable: true,
       renamable: true,
-    })
-  })
+      updatedAt: row.updatedAt,
+    }))
+
+  const hasUserMessageInLiveSession = hasUserMessages(visibleMessages)
+  const viewingArchive = isViewingArchive(activeSessionId)
+  const showLiveEntry =
+    hasUserMessageInLiveSession
+    && isActiveLiveSession(activeSessionId)
+    && !viewingArchive
+    && !items.some((row) => row.id === activeSessionId)
 
   if (showLiveEntry) {
     items.unshift({
-      id: CURRENT_SESSION_ID,
+      id: activeSessionId && activeSessionId !== CURRENT_SESSION_ID
+        ? activeSessionId
+        : CURRENT_SESSION_ID,
       title: liveSessionTitle,
       loadable: true,
       deletable: true,
@@ -413,10 +523,12 @@ async function consumeChatStream(res, onUpdate, signal) {
           continue
         }
 
-        if (payload.error && !payload.delta && !payload.reply) {
+        if (payload.error && !payload.delta) {
           const error = new Error(String(payload.error))
           error.code = payload.error
-          error.recoverable = true
+          error.recoverable = payload.retryable !== false
+          error.partial = Boolean(payload.partial)
+          error.retryable = payload.retryable !== false
           throw error
         }
         if (payload.delta) {
@@ -485,11 +597,16 @@ function UserMessageBubble({
   onEdit,
   onResend,
   onBranchChange,
+  presentation = 'chat',
+  selected = false,
+  highlighted = false,
 }) {
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState(msg.text)
   const [copied, setCopied] = useState(false)
   const [actionsOpen, setActionsOpen] = useState(false)
+  const [expanded, setExpanded] = useState(false)
+  const longMessage = isLongText(msg.text)
   const textareaRef = useRef(null)
   const copiedTimerRef = useRef(null)
   const branchCount = msg.branches?.length ?? 0
@@ -607,9 +724,38 @@ function UserMessageBubble({
     )
   }
 
+  const inFocus = presentation === 'focus-short' || presentation === 'focus-long'
+  const focusLabel = presentation === 'focus-short' || msg.origin === 'voice' ? 'You shared' : 'You'
+
   return (
-    <article className="parle-chat-msg parle-chat-msg--user">
-      <div className="parle-chat-msg__bubble parle-chat-msg__bubble--user">{msg.text}</div>
+    <article
+      className={cn(
+        'parle-chat-msg parle-chat-msg--user parle-canvas-user',
+        presentation === 'focus-short' && 'parle-canvas-user--short',
+        presentation === 'focus-long' && 'parle-canvas-user--long',
+        selected && 'is-selected',
+        highlighted && 'is-highlight',
+      )}
+      data-message-id={msg.id}
+    >
+      <p className="parle-canvas-user__label">
+        {focusLabel}
+        {msg.origin === 'voice' ? (
+          <span className="parle-chat-msg__voice-label">
+            <Mic size={12} strokeWidth={2} aria-hidden />
+            Voice
+          </span>
+        ) : null}
+      </p>
+      <div className={cn('parle-canvas-user__panel', longMessage && !expanded && 'is-collapsed')}>
+        {msg.text}
+      </div>
+      {longMessage ? (
+        <button type="button" className="parle-canvas-more" onClick={() => setExpanded((open) => !open)}>
+          {expanded ? 'Show less' : 'Read full message'}
+        </button>
+      ) : null}
+      {inFocus ? null : (
       <div className="parle-chat-msg__user-actions">
         {compactActions && !showBranchNav ? (
           <button
@@ -694,6 +840,7 @@ function UserMessageBubble({
           </>
         )}
       </div>
+      )}
     </article>
   )
 }
@@ -704,9 +851,16 @@ const Bubble = memo(function Bubble({
   thinking,
   isAuthed,
   compactActions = false,
+  conversationId,
+  incomplete = false,
   onEditUserMessage,
   onResendUserMessage,
   onBranchChange,
+  onPreference,
+  onRetryFailedReply,
+  presentation = 'chat',
+  selected = false,
+  highlighted = false,
 }) {
   if (msg.role === 'user') {
     return (
@@ -718,36 +872,48 @@ const Bubble = memo(function Bubble({
         onEdit={onEditUserMessage}
         onResend={onResendUserMessage}
         onBranchChange={onBranchChange}
+        presentation={presentation}
+        selected={selected}
+        highlighted={highlighted}
       />
     )
   }
 
   if (msg.role === 'assistant') {
-    const showFeedback =
-      Boolean(onEditUserMessage) &&
-      !msg.ephemeral &&
-      String(msg.text || '').trim().length > 0
+    const showFeedback = !msg.ephemeral && String(msg.text || '').trim().length > 0
+    const shortFocus = presentation === 'focus-short'
 
     return (
-      <article className="parle-chat-msg parle-chat-msg--assistant">
-        <AssistantBody text={msg.text} />
-        {showFeedback ? (
-          compactActions ? (
-            <OlderAssistantActions
+      <article
+        className={cn(
+          'parle-chat-msg parle-chat-msg--assistant parle-canvas-assistant',
+          shortFocus && 'parle-canvas-assistant--short',
+          presentation === 'focus-long' && 'parle-canvas-assistant--long',
+          selected && 'is-selected',
+          highlighted && 'is-highlight',
+        )}
+        data-message-id={msg.id}
+      >
+        <div className={shortFocus ? 'parle-canvas-assistant__brand-row' : 'parle-canvas-assistant__brand'}>
+          <ParleLogo variant="icon" size="sm" showText={false} />
+          {shortFocus ? <p className="parle-canvas-assistant__name">parlé</p> : null}
+        </div>
+        <div>
+          {shortFocus ? null : <p className="parle-canvas-assistant__name">parlé</p>}
+          <AssistantBody text={msg.text} />
+          {showFeedback ? (
+            <CanvasAssistantActions
               messageId={msg.id}
               modeId={msg.modeId}
               isAuthed={isAuthed}
               disabled={thinking}
+              incomplete={incomplete}
+              text={msg.text}
+              conversationId={conversationId}
+              onPreference={onPreference}
             />
-          ) : (
-            <MessageFeedbackActions
-              messageId={msg.id}
-              modeId={msg.modeId}
-              isAuthed={isAuthed}
-              disabled={thinking}
-            />
-          )
-        ) : null}
+          ) : null}
+        </div>
       </article>
     )
   }
@@ -755,7 +921,12 @@ const Bubble = memo(function Bubble({
   if (msg.role === 'system') {
     return (
       <p className="parle-chat-system-notice" role="status">
-        {msg.text}
+        <span>{msg.text}</span>
+        {msg.retryable && onRetryFailedReply ? (
+          <button type="button" className="parle-chat-retry" onClick={onRetryFailedReply}>
+            Retry
+          </button>
+        ) : null}
       </p>
     )
   }
@@ -765,9 +936,15 @@ const Bubble = memo(function Bubble({
   return (
     prev.msg === next.msg &&
     prev.thinking === next.thinking &&
+    prev.incomplete === next.incomplete &&
     prev.messageIndex === next.messageIndex &&
     prev.compactActions === next.compactActions &&
-    prev.isAuthed === next.isAuthed
+    prev.isAuthed === next.isAuthed &&
+    prev.conversationId === next.conversationId &&
+    prev.presentation === next.presentation &&
+    prev.selected === next.selected &&
+    prev.highlighted === next.highlighted &&
+    prev.onRetryFailedReply === next.onRetryFailedReply
   )
 })
 
@@ -799,18 +976,9 @@ function OlderAssistantActions({ messageId, modeId, isAuthed, disabled }) {
 
 function TypingIndicator() {
   return (
-    <div
-      className="parle-chat-msg parle-chat-msg--assistant parle-chat-msg--typing"
-      role="status"
-      aria-live="polite"
-      aria-label="Thinking of a response"
-    >
-      <div className="parle-chat-msg__typing-dots">
-        <span className="parle-chat-msg__typing-dot" />
-        <span className="parle-chat-msg__typing-dot" />
-        <span className="parle-chat-msg__typing-dot" />
-      </div>
-    </div>
+    <article className="parle-chat-msg parle-chat-msg--assistant parle-canvas-assistant parle-canvas-thinking">
+      <ReplyGeneratingDots />
+    </article>
   )
 }
 
@@ -870,6 +1038,7 @@ export default function HavenChat() {
   const scrollRef = useRef(null)
   const followScrollRef = useRef(true)
   const persistRunnerRef = useRef(null)
+  const guestPersistChainRef = useRef(Promise.resolve())
   const streamBatcherRef = useRef(null)
   const [chatMode, setChatMode] = useState(null)
   const [isAuthed, setIsAuthed] = useState(false)
@@ -877,6 +1046,17 @@ export default function HavenChat() {
   const [returningOpening, setReturningOpening] = useState(null)
   const [guestBannerDismissed, setGuestBannerDismissed] = useState(false)
   const [guestUsageRemaining, setGuestUsageRemaining] = useState(null)
+  const [guestConversations, setGuestConversations] = useState([])
+  const [guestStorageError, setGuestStorageError] = useState('')
+  const [guestPersistenceMode, setGuestPersistenceMode] = useState('idb')
+  const [guestImportOpen, setGuestImportOpen] = useState(false)
+  const [guestImportBusy, setGuestImportBusy] = useState(false)
+  const [guestImportError, setGuestImportError] = useState('')
+  const [guestImportResult, setGuestImportResult] = useState(null)
+  const [guestImportOffer, setGuestImportOffer] = useState({ conversations: [], moments: [] })
+  const guestImportInflightRef = useRef(false)
+  const guestImportChannelRef = useRef(null)
+  const guestRevisionRef = useRef({})
   const [imageAttachConsent, setImageAttachConsent] = useState(false)
   const [stopContactPhase, setStopContactPhase] = useState(null)
   const [isNewSession, setIsNewSession] = useState(true)
@@ -902,12 +1082,25 @@ export default function HavenChat() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [canvasView, setCanvasView] = useState('chat')
+  const [exploreOpen, setExploreOpen] = useState(false)
+  const [focusIndex, setFocusIndex] = useState(0)
+  const [pendingDelete, setPendingDelete] = useState(null)
+  const [deleteMomentsCount, setDeleteMomentsCount] = useState(0)
+  const [threadSelectIds, setThreadSelectIds] = useState([])
+  const [highlightId, setHighlightId] = useState(null)
+  const [headerMenuOpen, setHeaderMenuOpen] = useState(false)
+  const [conversationUnavailable, setConversationUnavailable] = useState(false)
+  const sidebarBeforeFocusRef = useRef(false)
   const [onboardingAnswered, setOnboardingAnswered] = useState(true)
   const [onboardingReason, setOnboardingReason] = useState(null)
   const [onboardingSheetOpen, setOnboardingSheetOpen] = useState(false)
+  const [voiceEpoch, setVoiceEpoch] = useState(0)
   const [productPulseVisible, setProductPulseVisible] = useState(false)
   const lastAssistantDoneAtRef = useRef(0)
   const pendingReplyRef = useRef(null)
+  const sendInflightRef = useRef(false)
+  const lastSendRef = useRef(null)
   const [pendingModeId, setPendingModeId] = useState(DEFAULT_MODE.id)
   const [entryExiting, setEntryExiting] = useState(false)
   const sessionRef = useRef(createSessionState())
@@ -975,6 +1168,105 @@ export default function HavenChat() {
     return listed.conversations
   }
 
+  async function inspectGuestImportOffer() {
+    const store = guestLocalStore || getDefaultGuestLocalStore()
+    const hydrated = await store.hydrate().catch(() => ({ conversations: [] }))
+    const conversations = eligibleGuestConversations(hydrated.conversations || [])
+    const moments = loadGuestMoments()
+    const offer = { conversations, moments }
+    setGuestImportOffer(offer)
+    return offer
+  }
+
+  async function openGuestImportDialog({ auto = false, userId } = {}) {
+    const authUserId = userId || user?.id
+    const offer = await inspectGuestImportOffer()
+    if (!offer) return
+    setGuestImportError('')
+    setGuestImportResult(null)
+    if (auto && !shouldAutoOfferImport(authUserId, offer.conversations)) return
+    if (!offer.conversations.length && !offer.moments.length) return
+    setGuestImportOpen(true)
+  }
+
+  function deferGuestImport() {
+    const authUserId = user?.id
+    if (authUserId) markPrompt(authUserId, { status: 'declined' })
+    setGuestImportOpen(false)
+    setGuestImportResult(null)
+    setGuestImportError('')
+  }
+
+  async function confirmGuestImport() {
+    if (guestImportInflightRef.current) return
+    guestImportInflightRef.current = true
+    setGuestImportBusy(true)
+    setGuestImportError('')
+    try {
+      const offer = await inspectGuestImportOffer()
+      const payload = buildImportPayload({
+        conversations: offer?.conversations || [],
+        moments: offer?.moments || [],
+        consent: true,
+      })
+      const res = await fetch('/api/chat/import-guest-conversations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      const body = await res.json().catch(() => null)
+      if (body?.error === 'write_unconfirmed' || (res.status >= 500 && body?.committed)) {
+        await refreshServerConversations().catch(() => [])
+        setGuestImportError('This screen could not confirm the save. Retry is safe and will not duplicate conversations or Moments.')
+        setGuestImportBusy(false)
+        guestImportInflightRef.current = false
+        return
+      }
+      if (!res.ok || !body?.ok) {
+        if (res.status === 401) {
+          setGuestImportError('You were signed out before the import finished. Nothing was marked complete. Retry is safe if some chats already saved.')
+        } else if (res.status >= 500) {
+          setGuestImportError('Could not confirm a save. Your browser copies are still here. Retry is safe and will not duplicate.')
+        } else {
+          setGuestImportError(body?.error === 'consent_required'
+            ? 'Import needs your confirmation.'
+            : 'Could not import right now. Your browser copies are still here.')
+        }
+        setGuestImportBusy(false)
+        guestImportInflightRef.current = false
+        return
+      }
+      await refreshServerConversations().catch(() => [])
+      const importedIds = (body.mappings || []).map((row) => row.guestId).filter(Boolean)
+      const authUserId = user?.id
+      if (authUserId) {
+        const prior = promptRecord(authUserId)?.importedGuestIds || []
+        markPrompt(authUserId, {
+          status: 'imported',
+          importedGuestIds: [...new Set([...prior, ...importedIds])],
+        })
+      }
+      const firstId = body.mappings?.[0]?.conversationId
+      setGuestImportResult(body)
+      setGuestImportBusy(false)
+      guestImportInflightRef.current = false
+      try {
+        guestImportChannelRef.current?.postMessage({ type: 'done', result: body })
+      } catch {
+        /* ignore */
+      }
+      if (firstId) {
+        rememberSelectedConversation(firstId, authUserId)
+        void handleSelectSession({ id: firstId, loadable: true }).catch(() => {})
+      }
+    } catch {
+      setGuestImportError('Could not confirm a save. Your browser copies are still here. Retry is safe and will not duplicate.')
+      setGuestImportBusy(false)
+    } finally {
+      guestImportInflightRef.current = false
+    }
+  }
+
   async function refreshArchivedConversations() {
     const listed = await listConversations({ status: 'archived' })
     if (listed.unauthorized) return []
@@ -986,9 +1278,124 @@ export default function HavenChat() {
     if (bump && conversationId !== activeSessionIdRef.current) {
       selectGenRef.current += 1
     }
+    if (conversationId) setConversationUnavailable(false)
     if (userId) saveSelectedConversationId(userId, conversationId)
+    else persistConversationUrl(conversationId)
     setActiveSessionId(conversationId)
     activeSessionIdRef.current = conversationId
+  }
+
+  function applyLoadedConversationTitle(payload, conversationId, titles = conversationTitles) {
+    const stored = conversationId ? titles?.[conversationId] : ''
+    const fromServer = payload?.conversation?.title || payload?.title
+    const next = String(stored || fromServer || '').trim()
+    if (next && !isDefaultSessionTitle(next)) setLiveSessionTitle(next)
+    else setLiveSessionTitle(LIVE_SESSION_TITLE)
+  }
+
+  function applyConversationUnavailable() {
+    setConversationUnavailable(true)
+    setMessages([])
+    setChatMode(null)
+    setPendingModeId(getPreferredModeId(DEFAULT_MODE.id))
+    setIsNewSession(false)
+    setActiveSessionId(null)
+    activeSessionIdRef.current = null
+    setLiveSessionTitle(LIVE_SESSION_TITLE)
+    sessionRef.current = createSessionState()
+  }
+
+  function applyGuestConversationRecord(row, { bump = true } = {}) {
+    if (!row) return
+    guestRevisionRef.current[row.id] = row.revision
+    rememberSelectedConversation(row.id, null, { bump })
+    if (!pendingReplyRef.current) {
+      setMessages(row.messages || [])
+      setIsNewSession(!(row.messages || []).length)
+      const modeId = row.modeId || row.pendingModeId
+      if (modeId) {
+        const mode = getSelectableModeById(modeId)
+        setChatMode({ id: mode.id, style: mode.style, mood: mode.mood })
+        setPendingModeId(mode.id)
+      }
+      if (row.title && !isDefaultSessionTitle(row.title)) {
+        setLiveSessionTitle(row.title)
+      }
+      if (row.canvasView === 'focus' || row.canvasView === 'chat') {
+        setCanvasView(row.canvasView)
+      }
+    }
+    void guestLocalStore?.setSelectedId(row.id)
+  }
+
+  async function ensureGuestConversationId(modeId) {
+    const current = activeSessionIdRef.current
+    if (current && current !== CURRENT_SESSION_ID) return current
+    const store = guestLocalStore || getDefaultGuestLocalStore()
+    const created = await store.create({ modeId: modeId || pendingModeIdRef.current || 'cross' })
+    if (!created.ok || !created.conversation) {
+      setGuestStorageError(guestStorageErrorMessage(created.code))
+      const fallbackId = `guest-memory-${Date.now()}`
+      rememberSelectedConversation(fallbackId, null)
+      return fallbackId
+    }
+    guestRevisionRef.current[created.conversation.id] = created.revision
+    rememberSelectedConversation(created.conversation.id, null)
+    await store.setSelectedId(created.conversation.id)
+    setGuestConversations(await store.list())
+    return created.conversation.id
+  }
+
+  async function persistGuestTranscript({ chatModeId, canvasView: nextView } = {}) {
+    const run = async () => {
+      const store = guestLocalStore || getDefaultGuestLocalStore()
+      const current = messagesRef.current || []
+      if (!hasUserMessages(current)) return
+      const id = await ensureGuestConversationId(chatModeId || chatModeRef.current?.id)
+      const live = messagesRef.current || current
+      const expected = guestRevisionRef.current[id]
+      const payload = {
+        id,
+        title: liveSessionTitleRef.current,
+        modeId: chatModeId || chatModeRef.current?.id || null,
+        pendingModeId: pendingModeIdRef.current,
+        messages: live,
+        canvasView: nextView || canvasView,
+      }
+      let result = await store.put(payload, { expectedRevision: expected == null ? null : expected })
+      if (!result.ok && result.code === 'stale' && result.existing) {
+        guestRevisionRef.current[id] = result.existing.revision
+        result = await store.put(
+          { ...payload, messages: messagesRef.current || live },
+          { expectedRevision: result.existing.revision },
+        )
+      }
+      if (!result.ok && result.code === 'stale' && result.existing) {
+        if (pendingReplyRef.current || sendInflightRef.current) {
+          guestRevisionRef.current[id] = result.existing.revision
+          return
+        }
+        applyGuestConversationRecord(result.existing, { bump: false })
+        setGuestStorageError(guestStorageErrorMessage('stale'))
+        return
+      }
+      if (!result.ok) {
+        setGuestStorageError(guestStorageErrorMessage(result.code))
+        if (result.mode) setGuestPersistenceMode(result.mode)
+        return
+      }
+      guestRevisionRef.current[id] = result.revision
+      if (result.mode === 'memory') {
+        setGuestStorageError(guestStorageErrorMessage('unavailable'))
+      } else {
+        setGuestStorageError('')
+      }
+      if (result.mode) setGuestPersistenceMode(result.mode)
+      setGuestConversations(await store.list())
+    }
+    const next = guestPersistChainRef.current.then(run, run)
+    guestPersistChainRef.current = next.catch(() => {})
+    return next
   }
 
   async function ensureActiveConversationId(modeId) {
@@ -1076,14 +1483,7 @@ export default function HavenChat() {
       if (bumpOrder) setArchivesRevision((n) => n + 1)
       return
     }
-    if (!hasUserMessages(current) && guestDraftHasUserMessages(loadGuestChatDraft())) {
-      return
-    }
-    saveGuestChatDraft({
-      messages: current,
-      chatModeId: chatModeRef.current?.id || null,
-      pendingModeId: pendingModeIdRef.current,
-    })
+    void persistGuestTranscript({ chatModeId })
   }
 
   function scheduleTranscriptPersist() {
@@ -1114,31 +1514,21 @@ export default function HavenChat() {
     }
 
     if (persist && !isAuthedRef.current) {
-      const draftMessages = isViewingStorageKey(storageKey)
-        ? next
-        : currentGuestDraftMessages(storageKey, next)
-      if (!hasUserMessages(draftMessages) && guestDraftHasUserMessages(loadGuestChatDraft())) {
-        return next
-      }
-      saveGuestChatDraft({
-        messages: draftMessages,
-        chatModeId: chatModeId || chatModeRef.current?.id || null,
-        pendingModeId: pendingModeIdRef.current,
-      })
+      messagesRef.current = isViewingStorageKey(storageKey) ? next : messagesRef.current
+      void persistGuestTranscript({ chatModeId })
     }
 
     return next
-  }
-
-  function currentGuestDraftMessages(storageKey, next) {
-    if (isViewingStorageKey(storageKey)) return next
-    return messagesRef.current || next
   }
 
   const thinking = isActiveSessionLoading()
   void loadingRevision
 
   useTopProgress(historyLoading)
+
+  useEffect(() => {
+    setStoredTheme(THEMES.DARK)
+  }, [])
 
   useEffect(() => {
     if (typeof window === 'undefined') return undefined
@@ -1170,7 +1560,7 @@ export default function HavenChat() {
     if (greetingPickRef.current) return
     if (isAuthed && !user) return
     greetingPickRef.current = true
-    setEmptyGreeting(buildTimeGreeting(user, isAuthed))
+    setEmptyGreeting(buildHomeGreeting(user, isAuthed))
   }, [messages, user, isAuthed, historyLoading])
 
   useEffect(() => {
@@ -1250,9 +1640,6 @@ export default function HavenChat() {
       ? Math.round(userMsgs.reduce((a, m) => a + (m.replyGapSeconds || 0), 0) / userMsgs.length)
       : 0
     const durationMin = Math.max(1, Math.round((Date.now() - session.startedAt) / 60000))
-    const transcript = currentMessages
-      .map((m) => `${m.role === 'user' ? 'User' : 'Assistant'}: ${m.text}`)
-      .join('\n')
 
     fetch('/api/chat/session-end', {
       method: 'POST',
@@ -1260,6 +1647,7 @@ export default function HavenChat() {
       keepalive: true,
       body: JSON.stringify({
         sessionId: session.sessionId,
+        conversationId: resolvedConversationId(activeSessionIdRef.current),
         message_count: currentMessages.length,
         user_avg_message_length: avgLen,
         avg_reply_gap_seconds: avgGap,
@@ -1269,7 +1657,6 @@ export default function HavenChat() {
         silence_after_response_count: session.silenceAfterResponseCount,
         repeat_sentiment_detected: session.repeatSentimentDetected,
         session_length_minutes: durationMin,
-        transcript,
       }),
     }).catch(() => null)
   }, [isAuthed, chatMode?.id])
@@ -1318,6 +1705,7 @@ export default function HavenChat() {
           setLegacyHistory(legacyListed.unauthorized ? { conversation: null, migration: { state: 'absent' } } : legacyListed)
           applyGenerationState(listed.unauthorized ? null : listed)
           if (!listed.generation) applyGenerationState(legacyListed)
+          void openGuestImportDialog({ auto: true, userId: authUser.id })
 
           const bootGen = (selectGenRef.current += 1)
           const urlId = readConversationIdFromUrl()
@@ -1328,45 +1716,6 @@ export default function HavenChat() {
             conversations,
             archivedConversations: archived,
           })
-
-          const guestDraft = loadGuestChatDraft()
-          if (guestDraftHasUserMessages(guestDraft) && !pendingReplyRef.current) {
-            const importRes = await fetch('/api/chat/import-guest', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ messages: guestDraft.messages }),
-            }).catch(() => null)
-            const imported = importRes?.ok ? await importRes.json().catch(() => null) : null
-            if (imported?.ok && imported.conversationId) {
-              rememberSelectedConversation(imported.conversationId, authUser.id)
-              await refreshServerConversations().catch(() => {})
-              const loaded = await getConversation(imported.conversationId).catch(() => null)
-              const history = loaded?.messages?.length
-                ? mapConversationMessages(loaded)
-                : guestDraft.messages
-              setMessages(history)
-              const modeId = guestDraft.chatModeId || guestDraft.pendingModeId
-              if (modeId) {
-                const mode = getModeById(modeId)
-                setChatMode({ id: mode.id, style: mode.style, mood: mode.mood })
-                setPendingModeId(mode.id)
-              }
-              setIsNewSession(false)
-              clearGuestChatDraft()
-              setHistoryLoading(false)
-              return
-            }
-            setMessages(guestDraft.messages)
-            const modeId = guestDraft.chatModeId || guestDraft.pendingModeId
-            if (modeId) {
-              const mode = getModeById(modeId)
-              setChatMode({ id: mode.id, style: mode.style, mood: mode.mood })
-              setPendingModeId(mode.id)
-            }
-            setIsNewSession(false)
-            setHistoryLoading(false)
-            return
-          }
 
           if (resolved.fetchId) {
             let payload = null
@@ -1389,10 +1738,17 @@ export default function HavenChat() {
               return
             }
             if (!payload) {
+              if (shouldShowUnavailableConversation({ source: resolved.source, payload })) {
+                applyConversationUnavailable()
+                setHistoryLoading(false)
+                return
+              }
+              saveSelectedConversationId(authUser.id, null)
               if (!pendingReplyRef.current) setMessages([])
               setIsNewSession(true)
               setActiveSessionId(null)
               activeSessionIdRef.current = null
+              setLiveSessionTitle(LIVE_SESSION_TITLE)
               setHistoryLoading(false)
               return
             }
@@ -1416,11 +1772,12 @@ export default function HavenChat() {
               return
             }
             rememberSelectedConversation(resolved.fetchId, authUser.id, { bump: false })
+            applyLoadedConversationTitle(payload, resolved.fetchId, loadConversationTitles(authUser.id))
             if (!pendingReplyRef.current) {
               setMessages(history)
               setIsNewSession(history.length === 0)
               if (modeId) {
-                const mode = getModeById(modeId)
+                const mode = getSelectableModeById(modeId)
                 setChatMode({ id: mode.id, style: mode.style, mood: mode.mood })
               }
             }
@@ -1460,19 +1817,42 @@ export default function HavenChat() {
         setUser(null)
         setOnboardingAnswered(isGuestOnboardingAnswered())
         setOnboardingReason(getGuestOnboardingReason())
-        const guestDraft = loadGuestChatDraft()
-        if (guestDraftHasUserMessages(guestDraft) && !pendingReplyRef.current) {
-          setMessages(guestDraft.messages)
-          const modeId = guestDraft.chatModeId || guestDraft.pendingModeId
-          if (modeId) {
-            const mode = getModeById(modeId)
-            setChatMode({ id: mode.id, style: mode.style, mood: mode.mood })
-            setPendingModeId(mode.id)
+        const store = guestLocalStore || getDefaultGuestLocalStore()
+        const hydrated = await store.hydrate()
+        setGuestPersistenceMode(hydrated.mode || 'memory')
+        setGuestConversations(hydrated.conversations || [])
+        ;(hydrated.conversations || []).forEach((row) => {
+          guestRevisionRef.current[row.id] = row.revision
+        })
+        if (!hydrated.ok || hydrated.mode === 'memory') {
+          setGuestStorageError(guestStorageErrorMessage(hydrated.code || 'unavailable'))
+        }
+        if (hydrated.migratedId) {
+          remapGuestMomentConversationIds(getGuestSessionToken(), hydrated.migratedId)
+        }
+        const urlId = readConversationIdFromUrl()
+        const listed = hydrated.conversations || []
+        const urlMissing = Boolean(urlId && !listed.some((row) => row.id === urlId))
+        if (urlMissing) {
+          applyConversationUnavailable()
+        } else {
+          const pickId = [urlId, hydrated.selectedId, listed[0]?.id].find(
+            (id) => id && listed.some((row) => row.id === id),
+          )
+          const liveBusy = pendingReplyRef.current || sendInflightRef.current || hasUserMessages(messagesRef.current)
+          if (liveBusy) {
+            if (pickId && pickId === activeSessionIdRef.current) {
+              const row = listed.find((item) => item.id === pickId)
+              if (row) guestRevisionRef.current[row.id] = row.revision
+            }
+          } else if (pickId) {
+            const row = listed.find((item) => item.id === pickId)
+            applyGuestConversationRecord(row, { bump: false })
+          } else {
+            setConversationUnavailable(false)
+            setMessages([])
+            setPendingModeId(getPreferredModeId(DEFAULT_MODE.id))
           }
-          setIsNewSession(false)
-        } else if (!hasUserMessages(messagesRef.current) && !pendingReplyRef.current) {
-          setMessages([])
-          setPendingModeId(getPreferredModeId(DEFAULT_MODE.id))
         }
         setHistoryLoading(false)
 
@@ -1487,7 +1867,10 @@ export default function HavenChat() {
       } catch {
         if (active) {
           setIsAuthed(false)
-          if (!hasUserMessages(messagesRef.current) && !pendingReplyRef.current) {
+          const urlId = readConversationIdFromUrl()
+          if (urlId && !hasUserMessages(messagesRef.current) && !pendingReplyRef.current) {
+            applyConversationUnavailable()
+          } else if (!hasUserMessages(messagesRef.current) && !pendingReplyRef.current) {
             setMessages([])
           }
           setHistoryLoading(false)
@@ -1509,6 +1892,60 @@ export default function HavenChat() {
       persistRunnerRef.current = null
       streamBatcherRef.current?.cancel()
       streamBatcherRef.current = null
+    }
+  }, [])
+
+  useEffect(() => {
+    const store = guestLocalStore || getDefaultGuestLocalStore()
+    if (typeof window !== 'undefined' && process.env.NODE_ENV !== 'production') {
+      window.__parleGuestLocalStore = store
+    }
+    return store.subscribe((event) => {
+      if (!event) return
+      void store.list().then(setGuestConversations)
+      if (!event.remote) return
+      if (isAuthedRef.current) return
+      if (event.type === 'delete' && event.conversationId === activeSessionIdRef.current) {
+        resetToPreChatSync()
+        return
+      }
+      if (event.type === 'clear') {
+        resetToPreChatSync()
+        return
+      }
+      if (event.type === 'put' && event.conversationId === activeSessionIdRef.current) {
+        if (pendingReplyRef.current || sendInflightRef.current) return
+        const localRev = guestRevisionRef.current[event.conversationId]
+        if (localRev && event.revision && event.revision <= localRev) return
+        void store.get(event.conversationId).then((row) => {
+          if (row) applyGuestConversationRecord(row, { bump: false })
+        })
+      }
+    })
+  }, [])
+
+  useEffect(() => {
+    if (settingsOpen && isAuthed) {
+      void inspectGuestImportOffer()
+    }
+  }, [settingsOpen, isAuthed])
+
+  useEffect(() => {
+    if (typeof BroadcastChannel === 'undefined') return undefined
+    const channel = new BroadcastChannel('parle.guest.import.v1')
+    guestImportChannelRef.current = channel
+    channel.onmessage = (event) => {
+      const data = event?.data
+      if (!data || data.type !== 'done' || !data.result) return
+      if (guestImportInflightRef.current) return
+      setGuestImportResult(data.result)
+      setGuestImportBusy(false)
+      setGuestImportOpen(true)
+      void refreshServerConversations().catch(() => {})
+    }
+    return () => {
+      channel.close()
+      guestImportChannelRef.current = null
     }
   }, [])
 
@@ -1576,6 +2013,13 @@ export default function HavenChat() {
   }, [syncFollowFromScroll, historyLoading])
 
   useEffect(() => {
+    if (canvasView !== 'focus') return
+    followScrollRef.current = false
+    const el = scrollRef.current
+    if (el) el.scrollTo({ top: 0 })
+  }, [canvasView, focusIndex])
+
+  useEffect(() => {
     if (migrateLegacyArchiveTitles()) {
       setArchivesRevision((n) => n + 1)
     }
@@ -1588,6 +2032,7 @@ export default function HavenChat() {
         isAuthed,
         serverConversations,
         conversationTitles,
+        guestConversations,
       }),
     )
   }, [
@@ -1600,6 +2045,7 @@ export default function HavenChat() {
     liveSessionTitle,
     serverConversations,
     conversationTitles,
+    guestConversations,
     historyLoading,
   ])
 
@@ -1681,6 +2127,14 @@ export default function HavenChat() {
         titleAutoGenerated: true,
         titleManuallyRenamed: false,
       })
+      const convId = activeSessionIdRef.current
+      if (isAuthed && user?.id && convId) {
+        saveConversationTitle(user.id, convId, nextTitle)
+        setConversationTitles((prev) => ({ ...prev, [convId]: nextTitle }))
+        setServerConversations((prev) =>
+          (prev || []).map((row) => (row.id === convId ? { ...row, title: nextTitle } : row)),
+        )
+      }
       track('chat_title_auto', { authed: isAuthed })
     } catch {
       session.titleAutoGenerated = false
@@ -1689,14 +2143,14 @@ export default function HavenChat() {
 
   function restoreLiveSessionFromMeta(meta, { history = null } = {}) {
     if (meta?.modeId) {
-      const modeId = resolveModeId(meta.modeId)
-      const mode = getModeById(modeId)
+      const modeId = resolveSelectableModeId(meta.modeId)
+      const mode = getSelectableModeById(modeId)
       setChatMode({ id: mode.id, style: mode.style, mood: mode.mood })
       setPendingModeId(mode.id)
       sessionRef.current.startingMode = mode.label
     } else if (history?.length) {
       const preferredId = getPreferredModeId(DEFAULT_MODE.id)
-      const mode = getModeById(preferredId)
+      const mode = getSelectableModeById(preferredId)
       setChatMode({ id: mode.id, style: mode.style, mood: mode.mood })
       setPendingModeId(mode.id)
       sessionRef.current.startingMode = mode.label
@@ -1714,7 +2168,13 @@ export default function HavenChat() {
   function startWithMode(mode, { isSwitch = false } = {}) {
     setChatMode({ id: mode.id, style: mode.style, mood: mode.mood })
     setIsNewSession(false)
-    if (!isAuthed) setActiveSessionId(CURRENT_SESSION_ID)
+    if (!isAuthed) {
+      const current = activeSessionIdRef.current
+      if (!current || current === CURRENT_SESSION_ID) {
+        setActiveSessionId(CURRENT_SESSION_ID)
+        activeSessionIdRef.current = CURRENT_SESSION_ID
+      }
+    }
 
     if (!sessionRef.current.startingMode) {
       sessionRef.current.startingMode = mode.label
@@ -1811,9 +2271,7 @@ export default function HavenChat() {
     } catch {
       commitMessages(pending.storageKey, (prev) => [
         ...(prev || []),
-        createAssistantMessage('Sorry, something went wrong. Please try again.', {
-          modeId: pending.mode.id,
-        }),
+        createSystemNotice(PROVIDER_ERROR_COPY, { retryable: true }),
       ], { chatModeId: pending.mode.id })
     } finally {
       stopSessionLoading(pending.storageKey)
@@ -1829,12 +2287,15 @@ export default function HavenChat() {
     isEdit = false,
     editMessageIndex,
     storageKey = getActiveStorageKey(),
+    idempotencyKey: requestKey,
   }) {
     const conversationId = await ensureActiveConversationId(mode.id)
     const opGen = sessionOpGenRef.current
     const controller = new AbortController()
     replyAbortRef.current = controller
-    const idempotencyKey = createMessageId()
+    const watchdog = armReplyWatchdog(controller)
+    const idempotencyKey = requestKey || createMessageId()
+    lastSendRef.current = { idempotencyKey, userText, storageKey: conversationId }
     const session = sessionRef.current
 
     let res
@@ -1853,12 +2314,18 @@ export default function HavenChat() {
         { signal: controller.signal },
       )
     } catch (error) {
-      if (error?.name === 'AbortError') return false
+      clearReplyWatchdog(watchdog)
+      if (error?.name === 'AbortError') {
+        if (watchdog.timedOut) {
+          commitMessages(
+            conversationId,
+            (prev) => [...(prev || []), createSystemNotice(PROVIDER_ERROR_COPY, { retryable: true })],
+            { chatModeId: mode.id, opGen },
+          )
+        }
+        return false
+      }
       throw error
-    }
-
-    if (!canCommitMessages(conversationId, opGen) && !canCommitMessages(storageKey, opGen)) {
-      return false
     }
 
     const contentType = res.headers.get('content-type') || ''
@@ -1886,6 +2353,14 @@ export default function HavenChat() {
       const data = await res.json().catch(() => ({}))
       const replyText = data.reply || ''
       if (!replyText && data.replay) return true
+      if (!String(replyText).trim()) {
+        commitMessages(
+          conversationId,
+          (prev) => [...(prev || []), createSystemNotice(PROVIDER_ERROR_COPY, { retryable: true })],
+          { chatModeId: mode.id, opGen },
+        )
+        return false
+      }
       const replyMessage = createAssistantMessage(replyText, { modeId: mode.id })
       commitMessages(
         conversationId,
@@ -1955,10 +2430,9 @@ export default function HavenChat() {
         commitMessages(
           conversationId,
           (prev) => {
-            const list = [...(prev || [])]
-            const last = list[list.length - 1]
-            if (last?.role === 'assistant' && last.at === assistantAt && !String(last.text || '').trim()) {
-              list.pop()
+            const list = dropStreamingAssistant(prev, assistantAt)
+            if (watchdog.timedOut) {
+              return [...list, createSystemNotice(PROVIDER_ERROR_COPY, { retryable: true })]
             }
             return list
           },
@@ -1968,18 +2442,15 @@ export default function HavenChat() {
       }
       commitMessages(
         conversationId,
-        (prev) => {
-          const list = [...(prev || [])]
-          const last = list[list.length - 1]
-          if (last?.role === 'assistant' && last.at === assistantAt && !String(last.text || '').trim()) {
-            list.pop()
-          }
-          return [...list, createSystemNotice('That reply did not come through. Your message is saved — try again.')]
-        },
+        (prev) => [
+          ...dropStreamingAssistant(prev, assistantAt),
+          createSystemNotice(PROVIDER_ERROR_COPY, { retryable: error?.retryable !== false }),
+        ],
         { chatModeId: mode.id, opGen, persist: true },
       )
       return false
     } finally {
+      clearReplyWatchdog(watchdog)
       batcher.flush()
       batcher.cancel()
       if (streamBatcherRef.current === batcher) streamBatcherRef.current = null
@@ -1988,14 +2459,10 @@ export default function HavenChat() {
     if (!String(finalReply || '').trim()) {
       commitMessages(
         conversationId,
-        (prev) => {
-          const list = [...(prev || [])]
-          const last = list[list.length - 1]
-          if (last?.role === 'assistant' && last.at === assistantAt && !String(last.text || '').trim()) {
-            list.pop()
-          }
-          return [...list, createSystemNotice('That reply did not come through. Your message is saved — try again.')]
-        },
+        (prev) => [
+          ...dropStreamingAssistant(prev, assistantAt),
+          createSystemNotice(PROVIDER_ERROR_COPY, { retryable: true }),
+        ],
         { chatModeId: mode.id, opGen, persist: true },
       )
       return false
@@ -2030,6 +2497,7 @@ export default function HavenChat() {
     isEdit = false,
     editMessageIndex,
     storageKey = getActiveStorageKey(),
+    idempotencyKey,
   }) {
     if (isAuthed) {
       return requestV2AssistantReply({
@@ -2041,6 +2509,7 @@ export default function HavenChat() {
         isEdit,
         editMessageIndex,
         storageKey,
+        idempotencyKey,
       })
     }
     const session = sessionRef.current
@@ -2062,17 +2531,30 @@ export default function HavenChat() {
     const opGen = sessionOpGenRef.current
     const controller = new AbortController()
     replyAbortRef.current = controller
+    const watchdog = armReplyWatchdog(controller)
 
+    const stub = process.env.NODE_ENV === 'production' || typeof window === 'undefined'
+      ? null
+      : window.__PARLE_V2_STUB
     let res
     try {
       res = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
+        headers: { 'Content-Type': 'application/json', ...guestTestHeaders() },
+        body: JSON.stringify(stub ? { ...body, testStub: stub } : body),
         signal: controller.signal,
       })
     } catch (error) {
-      if (error?.name === 'AbortError') return
+      clearReplyWatchdog(watchdog)
+      if (error?.name === 'AbortError') {
+        if (watchdog.timedOut) {
+          commitMessages(storageKey, (prev) => [
+            ...(prev || []),
+            createSystemNotice(PROVIDER_ERROR_COPY, { retryable: true }),
+          ], { chatModeId: mode.id, opGen })
+        }
+        return false
+      }
       throw error
     }
 
@@ -2116,9 +2598,7 @@ export default function HavenChat() {
 
       commitMessages(storageKey, (prev) => [
         ...(prev || []),
-        createAssistantMessage('Sorry, something went wrong. Please try again.', {
-          modeId: mode.id,
-        }),
+        createSystemNotice(PROVIDER_ERROR_COPY, { retryable: true }),
       ], { chatModeId: mode.id, opGen })
       return
     }
@@ -2175,32 +2655,47 @@ export default function HavenChat() {
         batcher.flush()
         if (error?.name === 'AbortError') {
           if (!canCommitMessages(storageKey, opGen)) return
-          persistTranscriptNow({ chatModeId: mode.id })
           commitMessages(
             storageKey,
             (prev) => {
-              const list = [...(prev || [])]
-              const last = list[list.length - 1]
-              if (
-                last?.role === 'assistant' &&
-                last.at === assistantAt &&
-                !String(last.text || '').trim()
-              ) {
-                list.pop()
+              const list = dropStreamingAssistant(prev, assistantAt)
+              if (watchdog.timedOut) {
+                return [...list, createSystemNotice(PROVIDER_ERROR_COPY, { retryable: true })]
               }
               return list
             },
             { chatModeId: mode.id, opGen, persist: true },
           )
-          return
+          return false
         }
-        throw error
+        if (!canCommitMessages(storageKey, opGen)) return
+        commitMessages(
+          storageKey,
+          (prev) => [
+            ...dropStreamingAssistant(prev, assistantAt),
+            createSystemNotice(PROVIDER_ERROR_COPY, { retryable: error?.retryable !== false }),
+          ],
+          { chatModeId: mode.id, opGen, persist: true },
+        )
+        return false
       } finally {
+        clearReplyWatchdog(watchdog)
         batcher.flush()
         batcher.cancel()
         if (streamBatcherRef.current === batcher) streamBatcherRef.current = null
       }
 
+      if (!String(finalReply || '').trim()) {
+        commitMessages(
+          storageKey,
+          (prev) => [
+            ...dropStreamingAssistant(prev, assistantAt),
+            createSystemNotice(PROVIDER_ERROR_COPY, { retryable: true }),
+          ],
+          { chatModeId: mode.id, opGen, persist: true },
+        )
+        return false
+      }
       const replyMessage = createAssistantMessage(finalReply || '', {
         at: assistantAt,
         modeId: mode.id,
@@ -2208,27 +2703,17 @@ export default function HavenChat() {
       })
       const withReply = [...nextMessages, replyMessage]
       persistRunnerRef.current?.flush()
-      if (finalReply) {
-        commitMessages(storageKey, (prev) => {
-          const mapped = patchStreamingAssistantMessage(prev, {
-            at: assistantAt,
-            text: finalReply,
-            modeId: mode.id,
-            ...(streamMeta.messageId ? { id: streamMeta.messageId } : {}),
-          })
-          return isEdit && typeof editMessageIndex === 'number'
-            ? syncBranchTail(mapped, editMessageIndex)
-            : mapped
-        }, { chatModeId: mode.id, opGen, persist: true })
-      } else if (isEdit && typeof editMessageIndex === 'number') {
-        commitMessages(storageKey, (prev) => syncBranchTail(prev || [], editMessageIndex), {
-          chatModeId: mode.id,
-          opGen,
-          persist: true,
+      commitMessages(storageKey, (prev) => {
+        const mapped = patchStreamingAssistantMessage(prev, {
+          at: assistantAt,
+          text: finalReply,
+          modeId: mode.id,
+          ...(streamMeta.messageId ? { id: streamMeta.messageId } : {}),
         })
-      } else {
-        persistTranscriptNow({ chatModeId: mode.id })
-      }
+        return isEdit && typeof editMessageIndex === 'number'
+          ? syncBranchTail(mapped, editMessageIndex)
+          : mapped
+      }, { chatModeId: mode.id, opGen, persist: true })
       scrollToBottomIfFollowing('auto')
 
       session.lastAssistantAt = Date.now()
@@ -2244,18 +2729,17 @@ export default function HavenChat() {
         thinkMs: Number.isFinite(thinkMs) ? thinkMs : undefined,
         ttfbMs: streamMeta.ttfbMs,
       })
-
-      if (isAuthed && !isEdit && isViewingStorageKey(storageKey)) {
-        await fetch('/api/gamification/progress', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ deltaChat: 1 }),
-        }).catch(() => null)
-      }
     } else {
       const data = await res.json()
       if (!isAuthed && data?.sessionToken) {
         setGuestSessionToken(data.sessionToken)
+      }
+      if (!String(data?.reply || '').trim()) {
+        commitMessages(storageKey, (prev) => [
+          ...(prev || []),
+          createSystemNotice(PROVIDER_ERROR_COPY, { retryable: true }),
+        ], { chatModeId: mode.id, opGen })
+        return false
       }
       const replyMessage = createAssistantMessage(data.reply, {
         at: Date.now(),
@@ -2276,14 +2760,6 @@ export default function HavenChat() {
       }
       track('chat_reply', { authed: isAuthed, safety: Boolean(data?.safety), edit: isEdit })
       void maybeOfferOutcomeSurvey(withReply, mode.id, isEdit)
-
-      if (isAuthed && !isEdit && isViewingStorageKey(storageKey)) {
-        await fetch('/api/gamification/progress', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ deltaChat: 1 }),
-        }).catch(() => null)
-      }
     }
 
     return true
@@ -2381,9 +2857,7 @@ export default function HavenChat() {
     } catch {
       commitMessages(storageKey, (prev) => [
         ...(prev || []),
-        createAssistantMessage('Sorry, something went wrong. Please try again.', {
-          modeId: mode.id,
-        }),
+        createSystemNotice(PROVIDER_ERROR_COPY, { retryable: true }),
       ], { chatModeId: mode.id })
     } finally {
       stopSessionLoading(storageKey)
@@ -2410,10 +2884,51 @@ export default function HavenChat() {
     await regenerateUserMessageReply(messageIndex, target.text, { trackEvent: 'chat_resend' })
   }
 
-  async function send({ text: value, images = [] } = {}) {
-    if (generationRecovery || generationReadOnly) return
-    if (isAuthed && !v2WritesOn) return
-    if (isLegacyHistoryId(activeSessionIdRef.current)) return
+  const retryFailedReply = useCallback(() => {
+    if (sendInflightRef.current || isActiveSessionLoading()) return
+    const list = stripFailedTail(messagesRef.current || messages || [])
+    const lastUser = [...list].reverse().find((row) => row?.role === 'user')
+    if (!lastUser?.text) return
+    const mode = resolveMode()
+    const storageKey = getActiveStorageKey()
+    const prior = lastSendRef.current
+    const idempotencyKey =
+      prior && prior.userText === lastUser.text && (prior.storageKey === storageKey || prior.storageKey === activeSessionIdRef.current)
+        ? prior.idempotencyKey
+        : createMessageId()
+    lastSendRef.current = { idempotencyKey, userText: lastUser.text, storageKey }
+    messagesRef.current = list
+    setMessages(list)
+    startSessionLoading(storageKey)
+    sendInflightRef.current = true
+    pendingReplyRef.current = true
+    void (async () => {
+      try {
+        await requestAssistantReply({
+          userText: lastUser.text,
+          nextMessages: list,
+          mode,
+          storageKey,
+          idempotencyKey,
+        })
+      } catch (error) {
+        if (error?.name === 'AbortError') return
+        commitMessages(storageKey, (prev) => [
+          ...(prev || []),
+          createSystemNotice(PROVIDER_ERROR_COPY, { retryable: true }),
+        ], { chatModeId: mode.id })
+      } finally {
+        pendingReplyRef.current = false
+        sendInflightRef.current = false
+        stopSessionLoading(storageKey)
+      }
+    })()
+  }, [messages])
+
+  async function send({ text: value, images = [], origin } = {}) {
+    if (generationRecovery || generationReadOnly) return false
+    if (isAuthed && !v2WritesOn) return false
+    if (isLegacyHistoryId(activeSessionIdRef.current)) return false
     const v = String(value || '').trim()
     const imagePayload = Array.isArray(images) ? images.filter(Boolean).slice(0, 2) : []
     if (creatingPromiseRef.current) {
@@ -2426,25 +2941,30 @@ export default function HavenChat() {
     if (
       (!v && !imagePayload.length) ||
       isActiveSessionLoading() ||
-      historyLoading ||
+      (historyLoading && isAuthed) ||
       creatingConversationRef.current
     ) {
-      return
+      return false
     }
-    if (!isAuthed && guestUsageRemaining === 0) return
+    if (!isAuthed && guestUsageRemaining === 0) return false
+    if (sendInflightRef.current) return false
+    sendInflightRef.current = true
 
     let mode = resolveMode()
     let activeStopContactPhase = stopContactPhase
     if (!chatMode) {
-      const selectedMode = getModeById(pendingModeId)
+      const selectedMode = getSelectableModeById(pendingModeId)
       mode = { id: selectedMode.id, style: selectedMode.style, mood: selectedMode.mood }
       setChatMode(mode)
       if (isAuthed) {
         setPreferredModeId(mode.id)
       }
       if (!isAuthed) {
-        setActiveSessionId(CURRENT_SESSION_ID)
-        activeSessionIdRef.current = CURRENT_SESSION_ID
+        const current = activeSessionIdRef.current
+        if (!current || current === CURRENT_SESSION_ID) {
+          setActiveSessionId(CURRENT_SESSION_ID)
+          activeSessionIdRef.current = CURRENT_SESSION_ID
+        }
       }
       if (!sessionRef.current.startingMode) {
         sessionRef.current.startingMode = selectedMode.label
@@ -2483,7 +3003,10 @@ export default function HavenChat() {
     liveClearedRef.current = false
     if (productPulseVisible) setProductPulseVisible(false)
     const displayText = v || (imagePayload.length ? '[Image attached]' : '')
-    const nextMessages = [...(messages || []), createUserMessage(displayText, now)]
+    const nextMessages = [
+      ...(messages || []),
+      createUserMessage(displayText, now, origin === 'voice' ? { origin: 'voice' } : {}),
+    ]
     followScrollRef.current = true
     setMessages(nextMessages)
     messagesRef.current = nextMessages
@@ -2491,6 +3014,7 @@ export default function HavenChat() {
       try {
         await ensureActiveConversationId(mode.id)
       } catch {
+        sendInflightRef.current = false
         commitMessages(getActiveStorageKey(), (prev) => [
           ...(prev || []),
           createSystemNotice('Could not start that chat. Your message is still here — try again.'),
@@ -2498,8 +3022,11 @@ export default function HavenChat() {
         setComposerRestore({ key: Date.now(), text: v })
         return
       }
+    } else {
+      await ensureGuestConversationId(mode.id)
     }
     const storageKey = getActiveStorageKey()
+    pendingReplyRef.current = true
     persistTranscriptNow({ bumpOrder: true, chatModeId: mode.id })
     requestAnimationFrame(() => scrollToBottomIfFollowing('auto'))
 
@@ -2537,7 +3064,10 @@ export default function HavenChat() {
     }
 
     const sendOpGen = sessionOpGenRef.current
+    const idempotencyKey = createMessageId()
+    lastSendRef.current = { idempotencyKey, userText: v, storageKey }
     pendingReplyRef.current = true
+    sendInflightRef.current = true
     try {
       track('chat_send', { authed: isAuthed, mode: mode.id })
       const sent = await requestAssistantReply({
@@ -2547,6 +3077,7 @@ export default function HavenChat() {
         dontTextStep,
         images: imagePayload,
         storageKey,
+        idempotencyKey,
       })
       if (sent === true && shouldShowOnboardingAfterReply) {
         setOnboardingSheetOpen(true)
@@ -2556,11 +3087,13 @@ export default function HavenChat() {
       if (error?.name === 'AbortError') return
       commitMessages(storageKey, (prev) => [
         ...(prev || []),
-        createSystemNotice('That reply did not come through. Your message is saved — try again.'),
+        createSystemNotice(PROVIDER_ERROR_COPY, { retryable: true }),
       ], { chatModeId: mode.id, opGen: sendOpGen })
     } finally {
       pendingReplyRef.current = false
+      sendInflightRef.current = false
       stopSessionLoading(storageKey)
+      stopSessionLoading(getActiveStorageKey())
     }
   }
 
@@ -2583,6 +3116,7 @@ export default function HavenChat() {
   }
 
   function resetToPreChatSync({ preserveActiveConversation = false } = {}) {
+    setVoiceEpoch((n) => n + 1)
     clearGuestChatDraft()
     setMessages([])
     setChatMode(null)
@@ -2667,6 +3201,7 @@ export default function HavenChat() {
       repeatSentimentDetected: session.repeatSentimentDetected,
       messages: currentMessages,
       chatModeId: chatMode?.id,
+      conversationId: resolvedConversationId(activeSessionIdRef.current),
     }
   }
 
@@ -2684,6 +3219,7 @@ export default function HavenChat() {
       repeatSentimentDetected,
       messages: currentMessages,
       chatModeId,
+      conversationId,
     } = snapshot
 
     if (isAuthed && !ended && (userMessages.length || currentMessages.length)) {
@@ -2694,15 +3230,13 @@ export default function HavenChat() {
         ? Math.round(userMessages.reduce((a, m) => a + (m.replyGapSeconds || 0), 0) / userMessages.length)
         : 0
       const durationMin = Math.max(1, Math.round((Date.now() - startedAt) / 60000))
-      const transcript = currentMessages
-        .map((m) => `${m.role === 'user' ? 'User' : 'Assistant'}: ${m.text}`)
-        .join('\n')
 
       await fetch('/api/chat/session-end', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           sessionId,
+          conversationId: resolvedConversationId(conversationId),
           message_count: currentMessages.length,
           user_avg_message_length: avgLen,
           avg_reply_gap_seconds: avgGap,
@@ -2712,7 +3246,6 @@ export default function HavenChat() {
           silence_after_response_count: silenceAfterResponseCount,
           repeat_sentiment_detected: repeatSentimentDetected,
           session_length_minutes: durationMin,
-          transcript,
         }),
       }).catch(() => null)
     }
@@ -2723,79 +3256,21 @@ export default function HavenChat() {
 
   async function clearChat() {
     bumpSessionOpGen()
-    const createGen = sessionOpGenRef.current
     abortInFlightReply()
-
-    if (isAuthed) {
-      const previous = creatingPromiseRef.current
-      creatingConversationRef.current = true
-      const pending = (async () => {
-        try {
-          if (previous) {
-            try {
-              await previous
-            } catch {
-              /* previous New Chat failed or was superseded */
-            }
-          }
-          if (createGen !== sessionOpGenRef.current) return
-          const created = await createConversation(pendingModeIdRef.current || chatMode?.id || 'cross')
-          if (createGen !== sessionOpGenRef.current) return
-          messagesRef.current = []
-          resetToPreChatSync({ preserveActiveConversation: true })
-          rememberSelectedConversation(created.id)
-          await refreshServerConversations().catch(() => {})
-        } catch {
-          if (createGen !== sessionOpGenRef.current) return
-          rememberSelectedConversation(null)
-          resetToPreChatSync()
-        } finally {
-          if (createGen === sessionOpGenRef.current) {
-            creatingConversationRef.current = false
-            setHistoryLoading(false)
-          }
-        }
-      })()
-      creatingPromiseRef.current = pending
-      try {
-        await pending
-      } finally {
-        if (creatingPromiseRef.current === pending) creatingPromiseRef.current = null
-        if (createGen === sessionOpGenRef.current) setHistoryLoading(false)
-      }
-      setArchivesRevision((n) => n + 1)
-      track('chat_deleted', { authed: true, source: 'new_chat' })
-      return
-    }
-
-    const currentMessages = messages || []
-    const shouldArchive = shouldArchiveLiveChat(activeSessionId, currentMessages)
-    const snapshot = shouldArchive ? captureSessionSnapshot() : null
-
-    if (snapshot && isAuthed) {
-      const archiveId = snapshot.sessionId
-      saveChatArchive({
-        id: archiveId,
-        title: uniquifyArchiveTitle(
-          liveSessionTitle.trim() || LIVE_SESSION_TITLE,
-          archiveId,
-        ),
-        messages: currentMessages.map(cloneMessage),
-        chatModeId: chatMode?.id,
-        bumpOrder: sessionRef.current.hasUserActivitySinceOpen,
-      })
-    }
-
+    setConversationUnavailable(false)
+    messagesRef.current = []
     liveClearedRef.current = true
+    rememberSelectedConversation(null, isAuthed ? user?.id : null)
     resetToPreChatSync()
-    setArchivesRevision((n) => n + 1)
-
-    if (snapshot) {
-      void finalizePreviousSession(snapshot)
+    setHistoryLoading(false)
+    if (!isAuthed) {
+      const store = guestLocalStore || getDefaultGuestLocalStore()
+      await store.setSelectedId(null)
+      setGuestConversations(await store.list())
     }
-
-    track('chat_deleted', { authed: isAuthed })
-    await refreshReturningOpening()
+    setArchivesRevision((n) => n + 1)
+    track('chat_deleted', { authed: isAuthed, source: 'new_chat' })
+    if (!isAuthed) await refreshReturningOpening()
   }
 
   async function handleArchiveSession(session, e) {
@@ -2881,14 +3356,41 @@ export default function HavenChat() {
     const trimmed = String(newTitle || '').trim().slice(0, 80)
     if (!trimmed) return false
 
-    if (session.id === CURRENT_SESSION_ID) {
+    if (session.id === CURRENT_SESSION_ID || (!isAuthed && session.id === activeSessionIdRef.current)) {
       sessionRef.current.titleManuallyRenamed = true
       sessionRef.current.titleAutoGenerated = false
       setLiveSessionTitle(trimmed)
-      saveLiveSessionMeta({
-        title: trimmed,
-        titleManuallyRenamed: true,
-        titleAutoGenerated: false,
+      if (!isAuthed && session.id && session.id !== CURRENT_SESSION_ID) {
+        const store = guestLocalStore || getDefaultGuestLocalStore()
+        void store.put(
+          { id: session.id, title: trimmed, messages: messagesRef.current || [] },
+          { expectedRevision: guestRevisionRef.current[session.id] },
+        ).then((result) => {
+          if (result.ok) guestRevisionRef.current[session.id] = result.revision
+        })
+      } else {
+        saveLiveSessionMeta({
+          title: trimmed,
+          titleManuallyRenamed: true,
+          titleAutoGenerated: false,
+        })
+      }
+      return true
+    }
+
+    if (!isAuthed) {
+      const store = guestLocalStore || getDefaultGuestLocalStore()
+      void store.get(session.id).then((row) => {
+        if (!row) return
+        return store.put(
+          { ...row, title: trimmed },
+          { expectedRevision: row.revision },
+        )
+      }).then((result) => {
+        if (result?.ok) {
+          guestRevisionRef.current[session.id] = result.revision
+          void store.list().then(setGuestConversations)
+        }
       })
       return true
     }
@@ -2999,13 +3501,14 @@ export default function HavenChat() {
         return
       }
       rememberSelectedConversation(session.id)
+      applyLoadedConversationTitle(payload, session.id)
       setMessages(mapConversationMessages(payload))
       setIncompleteStream(payload.incompleteStream || null)
       applyGenerationState(payload)
       setIsNewSession(!(payload.messages || []).length)
       setChatMode(
         payload.conversation?.mode_id
-          ? { id: payload.conversation.mode_id, ...getModeById(payload.conversation.mode_id) }
+          ? getSelectableModeById(payload.conversation.mode_id)
           : chatMode,
       )
       setStopContactPhase(null)
@@ -3015,62 +3518,19 @@ export default function HavenChat() {
       return
     }
 
-    const parked = persistSessionBeforeSwitch(session.id)
-    if (parked) {
-      setArchivesRevision((n) => n + 1)
-      if (parked.type === 'live' && parked.snapshot) {
-        void finalizePreviousSession(parked.snapshot)
-      }
-    }
-
-    if (session.id === CURRENT_SESSION_ID) {
-      if (liveClearedRef.current) {
-        if (mySelect !== selectGenRef.current) return
-        setMessages([])
-        setChatMode(null)
-        setActiveSessionId(CURRENT_SESSION_ID)
-        return
-      }
-      if (isAuthed) {
-        const historyRes = await fetch('/api/chat/history')
-        if (mySelect !== selectGenRef.current) return
-        const rows = historyRes.ok ? await historyRes.json() : []
-        const history = mapServerHistory(rows)
-        setMessages(history)
-        if (history.length) {
-          restoreLiveSessionFromMeta(loadLiveSessionMeta(), { history })
-        } else {
-          setChatMode(null)
-        }
-      }
-
-      liveClearedRef.current = false
-      setActiveSessionId(CURRENT_SESSION_ID)
-      return
-    }
-
-    const archive = getChatArchiveById(session.id)
-    if (!archive || isArchiveDeleted(session.id)) {
-      setArchivesRevision((n) => n + 1)
-      return
-    }
+    await persistGuestTranscript()
     if (mySelect !== selectGenRef.current) return
-    liveClearedRef.current = false
-
-    if (parked?.type !== 'live') {
-      await sendSessionEnd()
+    const store = guestLocalStore || getDefaultGuestLocalStore()
+    const row = await store.get(session.id)
+    if (mySelect !== selectGenRef.current) return
+    if (!row) {
+      setGuestConversations(await store.list())
+      return
     }
-
-    setMessages(archive.messages)
-    setChatMode(
-      archive.chatModeId
-        ? { id: archive.chatModeId, ...getModeById(archive.chatModeId) }
-        : null,
-    )
-    setActiveSessionId(session.id)
+    liveClearedRef.current = false
+    applyGuestConversationRecord(row)
     setGuestBannerDismissed(false)
     setStopContactPhase(null)
-    setIsNewSession(false)
     sessionRef.current = createSessionState()
   }
 
@@ -3081,7 +3541,7 @@ export default function HavenChat() {
     (hasLiveUserMessages && isLiveSession ? CURRENT_SESSION_ID : null)
   const viewingLegacy = isLegacyHistoryId(activeSessionId)
   const generationBlocked = generationRecovery || generationReadOnly
-  const chatActive = hasLiveUserMessages || thinking || viewingLegacy || generationBlocked
+  const chatActive = hasLiveUserMessages || thinking || viewingLegacy || generationBlocked || conversationUnavailable
   const guestDailyCapReached = !isAuthed && guestUsageRemaining === 0
   const inputDisabled =
     thinking
@@ -3090,7 +3550,14 @@ export default function HavenChat() {
     || viewingLegacy
     || generationBlocked
     || (isAuthed && !v2WritesOn)
-  const showEmptyUI = !viewingLegacy && !generationBlocked && (entryExiting || (!hasLiveUserMessages && !thinking))
+  const showEmptyUI = !conversationUnavailable && !viewingLegacy && !generationBlocked && (entryExiting || (!hasLiveUserMessages && !thinking))
+  const exchanges = useMemo(() => pairExchanges(messages), [messages])
+  const conversationIdForMoments = isAuthed
+    ? activeSessionId
+    : (activeSessionId && activeSessionId !== CURRENT_SESSION_ID
+      ? activeSessionId
+      : getGuestSessionToken())
+  const modeActions = modeInteractionActions(chatMode?.id || pendingModeId)
   const userMessageCount = visibleMessages.filter((m) => m.role === 'user').length
   const showUsageHint =
     !isAuthed &&
@@ -3119,6 +3586,159 @@ export default function HavenChat() {
   modeChangeRef.current = handleModeChange
   const onModeChangeStable = useCallback((mode) => modeChangeRef.current(mode), [])
 
+  useEffect(() => {
+    setCanvasView(loadViewPreference())
+  }, [])
+
+  useEffect(() => {
+    if (exchanges.length) setFocusIndex(exchanges.length - 1)
+  }, [exchanges.length])
+
+  function handleCanvasView(next) {
+    setCanvasView(next)
+    saveViewPreference(next)
+    if (next === 'focus') {
+      sidebarBeforeFocusRef.current = sidebarCollapsed
+      setSidebarCollapsed(true)
+    } else if (!sidebarBeforeFocusRef.current) {
+      setSidebarCollapsed(false)
+    }
+    if (!isAuthedRef.current) {
+      void persistGuestTranscript({ chatModeId: chatModeRef.current?.id, canvasView: next })
+    }
+  }
+
+  async function handleClearAllGuestConversations() {
+    const store = guestLocalStore || getDefaultGuestLocalStore()
+    const result = await store.clearAll()
+    if (!result.ok) {
+      setGuestStorageError(guestStorageErrorMessage(result.code))
+      return
+    }
+    guestRevisionRef.current = {}
+    setGuestConversations([])
+    liveClearedRef.current = true
+    resetToPreChatSync()
+    persistConversationUrl(null)
+    clearGuestChatDraft()
+  }
+
+  function handlePreference(action) {
+    if (!action?.prompt || inputDisabled) return
+    onSendStable({ text: action.prompt, origin: 'typed' })
+  }
+
+  const onThreadSelectIdsChange = useCallback((ids) => {
+    setThreadSelectIds(Array.isArray(ids) ? ids.map((id) => String(id)) : [])
+  }, [])
+
+  const jumpToMessage = useCallback((target) => {
+    const id = target?.id != null && target.id !== '' ? String(target.id) : ''
+    const index = Number(target?.index)
+    setCanvasView('chat')
+    saveViewPreference('chat')
+    setHighlightId(id || null)
+    window.setTimeout(() => {
+      const el = id
+        ? document.querySelector(`[data-message-id="${id.replace(/"/g, '')}"]`)
+        : document.querySelectorAll('.parle-chat-msg')[index]
+      el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }, 40)
+    window.setTimeout(() => setHighlightId(null), 2400)
+  }, [])
+
+  useEffect(() => {
+    if (!pendingDelete) {
+      setDeleteMomentsCount(0)
+      return undefined
+    }
+    if (!isAuthed) {
+      const key = pendingDelete.id === CURRENT_SESSION_ID
+        ? (activeSessionIdRef.current && activeSessionIdRef.current !== CURRENT_SESSION_ID
+          ? activeSessionIdRef.current
+          : getGuestSessionToken())
+        : pendingDelete.id
+      setDeleteMomentsCount(countGuestMomentsForConversation(key))
+      return undefined
+    }
+    if (!pendingDelete.id || pendingDelete.id === CURRENT_SESSION_ID) {
+      setDeleteMomentsCount(0)
+      return undefined
+    }
+    let cancelled = false
+    fetch(`/api/moments/count?conversationId=${encodeURIComponent(pendingDelete.id)}`)
+      .then((res) => (res.ok ? res.json() : { count: 0 }))
+      .then((data) => {
+        if (!cancelled) setDeleteMomentsCount(Number(data?.count) || 0)
+      })
+      .catch(() => {
+        if (!cancelled) setDeleteMomentsCount(0)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [pendingDelete, isAuthed])
+
+  const pendingDeleteMeta = useMemo(() => {
+    if (!pendingDelete) return ''
+    const live = pendingDelete.id === CURRENT_SESSION_ID || pendingDelete.id === resolvedActiveSessionId
+    const count = live
+      ? (messages || []).filter((msg) => msg.role === 'user' || msg.role === 'assistant').length
+      : Number(pendingDelete.messageCount) || 0
+    const stamp = pendingDelete.updatedAt || pendingDelete.lastMessageAt || pendingDelete.at
+    const parts = []
+    if (stamp) {
+      const date = new Date(Number(stamp) || stamp)
+      if (!Number.isNaN(date.getTime())) {
+        parts.push(date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }))
+      }
+    }
+    if (count) parts.push(`${count} ${count === 1 ? 'message' : 'messages'}`)
+    return parts.join(' · ')
+  }, [pendingDelete, resolvedActiveSessionId, messages])
+
+  async function confirmDeleteConversation(keepMoments) {
+    const session = pendingDelete
+    if (!session) return { ok: false, error: 'Nothing to delete.' }
+    try {
+      if (isAuthed && session.id && session.id !== CURRENT_SESSION_ID) {
+        const res = await fetch(`/api/conversations/${session.id}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: 'deleted', keepMoments }),
+        })
+        if (!res?.ok) {
+          return { ok: false, error: 'Could not delete this conversation. Try again.' }
+        }
+        await refreshServerConversations?.()
+        if (activeSessionId === session.id) clearChat()
+        setPendingDelete(null)
+        return { ok: true }
+      }
+      const momentKey = session.id === CURRENT_SESSION_ID
+        ? (activeSessionIdRef.current && activeSessionIdRef.current !== CURRENT_SESSION_ID
+          ? activeSessionIdRef.current
+          : getGuestSessionToken())
+        : session.id
+      applyGuestConversationDelete(momentKey, keepMoments)
+      const store = guestLocalStore || getDefaultGuestLocalStore()
+      const removed = await store.remove(momentKey)
+      if (!removed.ok) {
+        return { ok: false, error: guestStorageErrorMessage(removed.code) }
+      }
+      setGuestConversations(await store.list())
+      if (activeSessionIdRef.current === momentKey || session.id === CURRENT_SESSION_ID) {
+        liveClearedRef.current = true
+        resetToPreChatSync()
+        persistConversationUrl(null)
+      }
+      setPendingDelete(null)
+      return { ok: true }
+    } catch {
+      return { ok: false, error: 'Could not delete this conversation. Try again.' }
+    }
+  }
+
   let lastUserIndex = -1
   let lastAssistantIndex = -1
   for (let i = 0; i < (messages || []).length; i += 1) {
@@ -3129,16 +3749,21 @@ export default function HavenChat() {
   }
 
   return (
-    <ChatComposerProvider
+    <ChatSessionProviders
       restore={composerRestore}
       onOccupied={dismissProductPulse}
       draftRef={composerDraftRef}
+      voiceDisabled={inputDisabled}
+      conversationKey={`${voiceConversationKey(activeSessionId)}:${voiceEpoch}`}
     >
-    <div
+    <VoiceLayoutShell
+      busy={historyLoading}
       className={cn(
         'parle-chat-layout',
         sidebarCollapsed && 'parle-chat-layout--sidebar-collapsed',
         showEmptyUI && 'parle-chat-layout--empty',
+        'parle-chat-layout--voice',
+        'parle-chat-layout--canvas',
       )}
     >
       <ParleChatSidebar
@@ -3151,7 +3776,11 @@ export default function HavenChat() {
         onToggleCollapse={toggleSidebarCollapsed}
         onNewChat={clearChat}
         onSelectSession={handleSelectSession}
-        onDeleteSession={handleDeleteSession}
+        onDeleteSession={(session, event) => {
+          event?.preventDefault?.()
+          event?.stopPropagation?.()
+          setPendingDelete(session)
+        }}
         onArchiveSession={handleArchiveSession}
         onRestoreSession={handleRestoreSession}
         archivedSessions={(archivedConversations || []).map((row) => ({
@@ -3168,6 +3797,32 @@ export default function HavenChat() {
         open={settingsOpen}
         onClose={() => setSettingsOpen(false)}
         isAuthed={isAuthed}
+        guestImportAvailable={
+          isAuthed && (guestImportOffer.conversations.length > 0 || guestImportOffer.moments.length > 0)
+        }
+        guestConversationCount={guestImportOffer.conversations.length}
+        onImportGuestConversations={() => {
+          setSettingsOpen(false)
+          void openGuestImportDialog({ auto: false, userId: user?.id })
+        }}
+      />
+      <GuestImportConsentDialog
+        open={guestImportOpen}
+        conversationCount={guestImportOffer.conversations.length}
+        momentCount={guestImportOffer.moments.length}
+        busy={guestImportBusy}
+        error={guestImportError}
+        result={guestImportResult}
+        onImport={() => { void confirmGuestImport() }}
+        onDefer={deferGuestImport}
+        onClose={() => {
+          if (guestImportResult?.ok) {
+            setGuestImportOpen(false)
+            setGuestImportResult(null)
+            return
+          }
+          deferGuestImport()
+        }}
       />
 
       <div className="parle-chat-main">
@@ -3175,7 +3830,28 @@ export default function HavenChat() {
         {sidebarCollapsed ? (
           <ParleChatSidebarExpandButton onClick={expandSidebar} />
         ) : null}
-
+        {!showEmptyUI ? (
+          <CanvasHeader
+            title={liveSessionTitle}
+            view={canvasView}
+            onViewChange={handleCanvasView}
+            onOpenSidebar={() => {
+              if (sidebarCollapsed) expandSidebar()
+              else setMobileSidebarOpen(true)
+            }}
+            showSidebarToggle={sidebarCollapsed || true}
+            onOpenExplore={() => setExploreOpen((open) => !open)}
+            onOpenOptions={() => setHeaderMenuOpen((open) => !open)}
+          />
+        ) : null}
+        {headerMenuOpen && !showEmptyUI ? (
+          <div className="parle-canvas-header-menu">
+            <button type="button" onClick={() => { setHeaderMenuOpen(false); setPendingDelete({ id: resolvedActiveSessionId, deletable: true, title: liveSessionTitle, updatedAt: Date.now() }) }}>
+              Delete conversation
+            </button>
+          </div>
+        ) : null}
+        <div className={cn('parle-canvas-stage', exploreOpen && !showEmptyUI && 'has-explore')}>
         <div ref={scrollRef} className="parle-chat-main__scroll">
           <div className="parle-chat-main__scroll-inner">
           {!hasLiveUserMessages && returningOpening ? (
@@ -3192,6 +3868,31 @@ export default function HavenChat() {
             </div>
           ) : chatActive ? (
             <div className="parle-chat__messages">
+              {conversationUnavailable ? (
+                <motion.div
+                  className="parle-chat-history-banner"
+                  role="status"
+                  aria-live="polite"
+                  data-testid="conversation-unavailable"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.28, ease: 'easeOut' }}
+                >
+                  <p className="parle-chat-history-banner__label">Conversation unavailable</p>
+                  <p className="parle-chat-history-banner__text">
+                    This chat is no longer available. It may have been deleted, or the link is not valid for this account.
+                  </p>
+                  <div className="parle-chat-history-banner__actions">
+                    <button
+                      type="button"
+                      className="parle-chat-history-banner__btn parle-chat-history-banner__btn--primary"
+                      onClick={() => clearChat()}
+                    >
+                      Start a new chat
+                    </button>
+                  </div>
+                </motion.div>
+              ) : null}
               {generationBlocked && !viewingLegacy ? (
                 <motion.div
                   className="parle-chat-history-banner"
@@ -3249,7 +3950,54 @@ export default function HavenChat() {
                     : 'No saved history messages were found for this account.'}
                 </p>
               ) : null}
-              {(messages || []).map((m, i) => {
+              {canvasView === 'focus' ? (
+                <CanvasFocus
+                  exchange={exchanges[Math.min(focusIndex, Math.max(exchanges.length - 1, 0))]}
+                  index={Math.min(focusIndex, Math.max(exchanges.length - 1, 0))}
+                  total={exchanges.length || 1}
+                  onPrev={() => setFocusIndex((value) => Math.max(0, value - 1))}
+                  onNext={() => setFocusIndex((value) => Math.min(exchanges.length - 1, value + 1))}
+                  onJumpLatest={() => setFocusIndex(Math.max(0, exchanges.length - 1))}
+                  streaming={thinking}
+                  renderUser={(exchange, presentation) =>
+                    exchange?.user ? (
+                      <Bubble
+                        msg={exchange.user}
+                        messageIndex={exchange.userIndex}
+                        thinking={thinking}
+                        isAuthed={isAuthed}
+                        conversationId={conversationIdForMoments}
+                        presentation={presentation}
+                        selected={threadSelectIds.includes(String(exchange.user.id))}
+                        highlighted={highlightId === String(exchange.user.id)}
+                        onEditUserMessage={viewingLegacy || generationBlocked ? undefined : editUserMessage}
+                        onResendUserMessage={viewingLegacy || generationBlocked ? undefined : resendUserMessage}
+                        onBranchChange={viewingLegacy || generationBlocked ? undefined : switchMessageBranch}
+                      />
+                    ) : null
+                  }
+                  renderAssistant={(exchange, presentation) =>
+                    exchange?.assistant ? (
+                      <Bubble
+                        msg={exchange.assistant}
+                        messageIndex={exchange.assistantIndex}
+                        thinking={thinking}
+                        isAuthed={isAuthed}
+                        conversationId={conversationIdForMoments}
+                        incomplete={thinking && Math.min(focusIndex, Math.max(exchanges.length - 1, 0)) === Math.max(exchanges.length - 1, 0)}
+                        presentation={presentation}
+                        selected={threadSelectIds.includes(String(exchange.assistant.id))}
+                        highlighted={highlightId === String(exchange.assistant.id)}
+                        onPreference={handlePreference}
+                        onRetryFailedReply={retryFailedReply}
+                      />
+                    ) : thinking ? (
+                      <TypingIndicator />
+                    ) : null
+                  }
+                />
+              ) : (
+              (messages || []).map((m, i) => {
                 if (m.role !== 'user' && m.role !== 'assistant' && m.role !== 'system') {
                   return null
                 }
@@ -3267,14 +4015,30 @@ export default function HavenChat() {
                     messageIndex={i}
                     thinking={thinking}
                     isAuthed={isAuthed}
+                    conversationId={conversationIdForMoments}
+                    incomplete={thinking && i === lastAssistantIndex}
                     compactActions={i !== lastUserIndex && i !== lastAssistantIndex}
+                    presentation="chat"
+                    selected={threadSelectIds.includes(String(m.id))}
+                    highlighted={highlightId === String(m.id)}
                     onEditUserMessage={viewingLegacy || generationBlocked ? undefined : editUserMessage}
                     onResendUserMessage={viewingLegacy || generationBlocked ? undefined : resendUserMessage}
                     onBranchChange={viewingLegacy || generationBlocked ? undefined : switchMessageBranch}
+                    onPreference={handlePreference}
+                    onRetryFailedReply={retryFailedReply}
                   />
                 )
-              })}
-              {showTypingIndicator && <TypingIndicator />}
+              })
+              )}
+              {canvasView !== 'focus' && showTypingIndicator ? <TypingIndicator /> : null}
+              {canvasView === 'focus' && lastVisibleMessage?.role === 'system' && lastVisibleMessage.retryable ? (
+                <p className="parle-chat-system-notice" role="status">
+                  <span>{lastVisibleMessage.text}</span>
+                  <button type="button" className="parle-chat-retry" onClick={retryFailedReply}>
+                    Retry
+                  </button>
+                </p>
+              ) : null}
               {viewingLegacy && legacyHasMore ? (
                 <div className="parle-chat-history-banner__actions" style={{ justifyContent: 'center' }}>
                   <button
@@ -3299,39 +4063,45 @@ export default function HavenChat() {
 
           </div>
         </div>
+        <CanvasExplore
+          open={exploreOpen && !showEmptyUI}
+          onClose={() => {
+            setExploreOpen(false)
+            setThreadSelectIds([])
+          }}
+          messages={messages}
+          conversationKey={String(resolvedActiveSessionId || 'live')}
+          selectedIds={threadSelectIds}
+          onSelectedIdsChange={onThreadSelectIdsChange}
+          onJump={jumpToMessage}
+        />
+        </div>
 
         {showEmptyUI && (
           <div className="parle-chat-empty-state">
-            <h1
-              className={cn(
-                'parle-chat-empty-state__greeting',
-                entryExiting && 'parle-chat-empty-state__greeting--exit',
-              )}
-            >
-              {emptyGreeting}
-            </h1>
+            <VoiceEmptyHeading
+              greeting={emptyGreeting || 'How are you doing?'}
+              exiting={entryExiting}
+            />
 
             <div className="parle-chat-empty-state__input parle-chat-empty-state__input--center">
               {guestDailyCapReached ? (
                 <GuestLimitBlock />
               ) : generationBlocked ? null : (
-                <ChatInputBar
+                <VoiceHomeStage
+                  disabled={inputDisabled || thinking}
                   onSend={onSendStable}
-                  disabled={inputDisabled}
-                  loading={thinking}
-                  activeModeId={chatMode?.id || pendingModeId}
-                  onModeChange={onModeChangeStable}
-                  isAuthed={isAuthed}
-                  imageConsentFromServer={imageAttachConsent}
+                  modeControl={
+                    <ModeSelect
+                      modeId={chatMode?.id || pendingModeId}
+                      onModeChange={onModeChangeStable}
+                      disabled={inputDisabled}
+                      variant="compact"
+                    />
+                  }
                 />
               )}
             </div>
-
-            <EmptyStateQuickPrompts
-              onSelect={(prompt) => send({ text: prompt })}
-              disabled={thinking || historyLoading || guestDailyCapReached || generationBlocked || (isAuthed && !v2WritesOn)}
-              exiting={entryExiting}
-            />
           </div>
         )}
 
@@ -3367,11 +4137,18 @@ export default function HavenChat() {
                 </div>
               </div>
             ) : null}
+            {guestStorageError ? (
+              <div className="parle-chat__composer-notice" role="status">
+                <div className="parle-chat__composer-notice-bar">
+                  <p className="parle-chat__composer-notice-text">{guestStorageError}</p>
+                </div>
+              </div>
+            ) : null}
             {!showEmptyUI && showGuestBanner && (
               <div className="parle-chat__composer-notice">
                 <div className="parle-chat__composer-notice-bar">
                   <p className="parle-chat__composer-notice-text">
-                    Your chat disappears when you leave. Create a free account to save it.
+                    Guest chats stay on this browser. Create a free account to keep them across devices.
                   </p>
                   <Link href="/register" className="parle-chat__composer-notice-action">
                     Save
@@ -3393,40 +4170,59 @@ export default function HavenChat() {
             )}
 
             {!showEmptyUI && showStopContactLabel && (
-              <p className="mb-2 text-center text-[10px] text-muted-foreground px-4">
-                Working through the urge to reach out
-              </p>
+              <div className="parle-unsent">
+                <p className="mb-2 text-center text-[10px] text-muted-foreground">
+                  Say it here instead. This stays in parlé and is never sent to anyone else.
+                </p>
+              </div>
             )}
+            {!showEmptyUI && modeActions.length ? (
+              <div className="parle-mode-rail">
+                {modeActions.map((action) => (
+                  <button key={action.id} type="button" disabled={inputDisabled} onClick={() => handlePreference(action)}>
+                    {action.label}
+                  </button>
+                ))}
+              </div>
+            ) : null}
 
-            <div
-              className={cn(
-                'parle-chat-main__bottom-input',
-                showEmptyUI && 'parle-chat-main__bottom-input--empty-mobile',
-              )}
-            >
-              {viewingLegacy || generationBlocked ? null : guestDailyCapReached ? (
-                <GuestLimitBlock />
-              ) : (
-                <ChatInputBar
-                  onSend={onSendStable}
-                  disabled={inputDisabled}
-                  loading={thinking}
-                  activeModeId={chatMode?.id || pendingModeId}
-                  onModeChange={onModeChangeStable}
-                  isAuthed={isAuthed}
-                  imageConsentFromServer={imageAttachConsent}
-                />
+            <div className="parle-chat-main__bottom-input">
+              {viewingLegacy || generationBlocked || conversationUnavailable ? null : (
+                <>
+                  {guestDailyCapReached ? <GuestLimitBlock /> : null}
+                  <ChatInputBar
+                    onSend={onSendStable}
+                    disabled={inputDisabled}
+                    loading={thinking}
+                    usageLocked={guestDailyCapReached}
+                    activeModeId={chatMode?.id || pendingModeId}
+                    onModeChange={onModeChangeStable}
+                    isAuthed={isAuthed}
+                    imageConsentFromServer={imageAttachConsent}
+                    surface={showEmptyUI ? 'home' : 'thread'}
+                  />
+                </>
               )}
             </div>
 
-            <p className="parle-chat__disclaimer">
-              <Lock size={11} strokeWidth={2} aria-hidden />
-              <span>Private · Not a crisis service</span>
-            </p>
+            <div className="parle-chat__disclaimer">
+              <PrivacySpaceNote
+                onClearGuestConversations={isAuthed ? undefined : handleClearAllGuestConversations}
+                guestPersistenceMode={guestPersistenceMode}
+              />
+            </div>
           </div>
         </div>
       </div>
-    </div>
-    </ChatComposerProvider>
+      <DeleteConversationDialog
+        open={Boolean(pendingDelete)}
+        title={pendingDelete?.title || liveSessionTitle}
+        meta={pendingDeleteMeta}
+        momentsCount={deleteMomentsCount}
+        onCancel={() => setPendingDelete(null)}
+        onConfirm={confirmDeleteConversation}
+      />
+    </VoiceLayoutShell>
+    </ChatSessionProviders>
   )
 }

@@ -1,12 +1,8 @@
 import { runApiPipeline } from '../../../lib/security/pipeline'
-import { sanitizeJournalContent } from '../../../lib/security/sanitize'
 import { assertEncryptionConfigured, mapEncryptionError } from '../../../lib/security/encryption'
-import { isRowEditableOnClient } from '../../../lib/journal'
-import { getClientTodayFromReq } from '../../../lib/journalClientDate'
 import {
   deleteJournalEntry,
   getJournalEntryById,
-  updateJournalEntry,
 } from '../../../lib/journalDb'
 
 function dbErrorResponse(res, error, context) {
@@ -32,8 +28,6 @@ export default async function handler(req, res) {
   const { id } = req.query
   if (!id) return res.status(400).json({ error: 'Missing entry id' })
 
-  const clientToday = getClientTodayFromReq(req)
-
   try {
     assertEncryptionConfigured()
 
@@ -43,25 +37,17 @@ export default async function handler(req, res) {
 
     if (req.method === 'GET') return res.status(200).json(row)
 
-    if (!isRowEditableOnClient(row, clientToday)) {
-      return res.status(403).json({
-        error: "Past entries are kept as they were. You can only edit today's page.",
-      })
-    }
-
-    if (req.method === 'PUT') {
-      const content = sanitizeJournalContent(req.body?.content)
-      if (!content) {
-        return res.status(400).json({ error: 'Write something before saving your entry.' })
-      }
-
-      const updated = await updateJournalEntry(id, payload.id, content, clientToday)
-      return res.status(200).json(updated)
-    }
-
     if (req.method === 'DELETE') {
-      await deleteJournalEntry(id, payload.id)
+      const ok = await deleteJournalEntry(id, payload.id)
+      if (!ok) return res.status(404).json({ error: 'Not found' })
       return res.status(200).json({ ok: true })
+    }
+
+    if (req.method === 'PUT' || req.method === 'PATCH') {
+      return res.status(410).json({
+        error: 'Written journaling is no longer active. Past pages remain available to read or delete.',
+        code: 'JOURNAL_WRITE_RETIRED',
+      })
     }
 
     return res.status(405).end()
