@@ -9,7 +9,7 @@ function splitIntoLanes(items, lanes = 3) {
   return result
 }
 
-function TestimonialCard({ quote, name, age }) {
+function TestimonialCard({ quote, name }) {
   return (
     <article className="pss-vtest__card">
       <p className="pss-vtest__quote">&ldquo;{quote}&rdquo;</p>
@@ -19,7 +19,6 @@ function TestimonialCard({ quote, name, age }) {
         </div>
         <div className="pss-vtest__who">
           <span className="pss-vtest__name">{name}</span>
-          <span className="pss-vtest__age">Age {age}</span>
         </div>
       </div>
     </article>
@@ -72,13 +71,13 @@ export default function VerticalTestimonialsSpin() {
   return (
     <section id="voices" className="px-6 md:px-12 py-20 pss-section-voices pss-vtest-section">
       <div className="max-w-6xl mx-auto text-center">
-        <h2 className="font-serif text-4xl md:text-5xl">You&apos;re not alone</h2>
-        <p className="mt-4 text-muted-foreground">Others have been where you are now</p>
+        <h2 className="font-serif text-4xl md:text-5xl">What this space is for</h2>
+        <p className="mt-4 text-muted-foreground">Illustrative scenes — not customer reviews</p>
       </div>
 
       <div
         className="pss-vtest pss-vtest--desktop mt-12 max-w-5xl mx-auto"
-        aria-label="Community testimonials"
+        aria-hidden="true"
       >
         <div className="pss-vtest__fade pss-vtest__fade--top" aria-hidden />
         <div className="pss-vtest__fade pss-vtest__fade--bottom" aria-hidden />
@@ -98,7 +97,7 @@ export default function VerticalTestimonialsSpin() {
 
       <div
         className="pss-vtest-mobile mt-10 max-w-5xl mx-auto"
-        aria-label="Community testimonials"
+        aria-hidden="true"
       >
         <div className="pss-vtest-mobile__fade pss-vtest-mobile__fade--left" aria-hidden />
         <div className="pss-vtest-mobile__fade pss-vtest-mobile__fade--right" aria-hidden />
@@ -108,7 +107,7 @@ export default function VerticalTestimonialsSpin() {
         </div>
       </div>
 
-      <div className="pss-vtest__static max-w-5xl mx-auto mt-8" aria-label="Testimonials">
+      <div className="pss-vtest__static max-w-5xl mx-auto mt-8" aria-label="Illustrative scenes">
         {TESTIMONIALS.map((item) => (
           <TestimonialCard key={item.name} {...item} />
         ))}

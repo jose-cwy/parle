@@ -5,6 +5,7 @@ import {
   MessageCircle,
   Sparkles,
   BookOpen,
+  BookHeart,
   Quote,
   Check,
   X,
@@ -57,7 +58,7 @@ function DictionaryHero() {
           <div className="pss-hero-divider pss-hero-rule" aria-hidden />
 
           <p className="pss-hero-defs pss-hero-definition pss-hero-definition--desktop">
-            Your private place to heal from heartbreak. 
+            A private place to talk through relationships, difficult emotions, and personal uncertainty.
           </p>
           <p className="pss-hero-defs pss-hero-definition pss-hero-definition--mobile">
             A private space to say the things you can&apos;t say out loud.
@@ -78,7 +79,7 @@ function DictionaryHero() {
           </Link>
 
           <p className="pss-hero-footnote">
-           Made for heartbreak. Private by default.
+            A quiet space for hard conversations. You choose what stays.
           </p>
 
           <div className="pss-hero-scroll-hint" aria-hidden>
@@ -97,7 +98,7 @@ const WHAT_CARDS = [
     icon: Heart,
     title: 'What it is',
     description:
-      'Your private space made to deal with the messy feelings of heartbreak - when your thoughts feel too loud and you do not know who to talk to.',
+      'A private space for the messy feelings that come with relationships, grief, and not knowing what to do next — when your thoughts feel too loud and you do not know who to talk to.',
   },
   {
     icon: MessageCircle,
@@ -109,7 +110,7 @@ const WHAT_CARDS = [
     icon: Sparkles,
     title: 'Why use it',
     description:
-      'Parlé is built specifically for heartbreak and the emotions that come with it - not as another generic AI. It is made with you in mind.',
+      'Parlé is built for relationship strain and difficult emotion — four conversation tones, plus optional recording and saved lines. It is not therapy, and it does not promise that you will feel better.',
   },
 ]
 
@@ -122,7 +123,7 @@ function WhatIsParle() {
           A quiet place for the <span className="italic text-primary">loud</span> feelings.
         </h2>
         <p className="pss-what-section__intro mt-5 text-muted-foreground text-base md:text-lg max-w-2xl mx-auto">
-          Parlé is a heartbreak companion — built to listen, not to fix you.
+          Parlé is a place to talk things through — built to listen, not to treat you.
         </p>
 
         <MobileCardCarousel trackClassName="pss-mobile-carousel--what">
@@ -154,72 +155,73 @@ function WhatIsParle() {
 
 const PARLE_PROMISE = [
   {
-    title: 'Guest Mode leaves no trace',
-    description: "Chat history isn't saved, so you can talk freely and leave no trace.",
+    title: 'Guest chat stays on this browser',
+    description:
+      'Without an account, conversations stay in this browser on this device until you import them, clear site data, or the browser removes them.',
   },
   {
     title: 'You choose what parlé remembers',
     description:
-      'Choose whether parlé remembers you for personalised support or forgets everything after each session.',
+      'Signed-in memory is optional. You can pause new remembering without deleting chats you already saved.',
   },
   {
-    title: 'Built specifically for heartbreak',
+    title: 'Built for hard conversations',
     description:
-      'Every response is designed around the emotions of a heartbreak, whether you need comfort, perspective, or simply someone to listen.',
+      'Replies are shaped around relationship strain, grief, and uncertainty — comfort, perspective, or simply someone to hear you out.',
   },
   {
-    title: 'Support that adapts to you',
+    title: 'Four tones, one conversation',
     description:
-      'Choose the type of comfort you need, from venting and reassurance to logical perspective, instead of receiving the same style of response every time.',
+      'Choose Cross, Emotional, Logical, or Vent, instead of receiving the same style of response every time.',
   },
   {
     title: 'You stay in control',
     description:
-      "Enable personalised support or keep every conversation separate. You're always in control.",
+      'Save a line to Moments, record a Chapter, or keep the conversation only. Nothing is saved to Moments or Chapters unless you ask.',
   },
 ]
 
 const GENERIC_AI = [
   {
-    title: 'Chats are often linked to your account',
+    title: 'History is often tied to a provider account',
     description:
-      'Users often switch to incognito or manually delete conversations if they want a more anonymous experience.',
+      'Many assistants keep chats on their servers by default. Clearing a local tab does not always clear that history.',
   },
   {
-    title: 'Generic chatbot tone',
+    title: 'One general-purpose tone',
     description:
-      'Responses are generic, emotional support can feel robotic or overly solution-focused.',
+      'A single assistant style may feel too solution-focused when you mainly need to be heard.',
   },
   {
-    title: 'One assistant for every situation',
+    title: 'One assistant for every topic',
     description:
-      "The same assistant handles every topic, which may not always match the emotional support you're looking for.",
+      'The same tool is asked to write code, plan travel, and sit with heartbreak.',
   },
   {
-    title: 'Memory is built for convenience',
+    title: 'Memory is usually a convenience setting',
     description:
-      'not specifically for users who want emotional privacy after sensitive conversations.',
+      'It is not always designed around pausing after a sensitive conversation.',
   },
 ]
 
 const PRIVACY_PILLARS = [
   {
     icon: Lock,
-    title: 'Encrypted and protected',
+    title: 'Signed-in words are stored with care',
     description:
-      'Your chats and journal entries are encrypted before they are stored.',
+      'Account chats and historical written pages are encrypted at rest. Guest chats stay in this browser unless you later import them.',
   },
   {
     icon: Moon,
     title: 'Here when the spiral hits',
     description:
-      'For late-night spirals, sudden reminders, or moments when you need support.',
+      'For late-night spirals, sudden reminders, or moments when you need to talk it through.',
   },
   {
-    icon: BookOpen,
-    title: 'More than just a conversation',
+    icon: BookHeart,
+    title: 'More than a conversation',
     description:
-      'Use journaling and reflection tools to help you process your emotions.',
+      'Save a line, or record a private Chapter in video or audio. Historical Journal remains an archive of older written pages.',
   },
 ]
 
@@ -338,30 +340,30 @@ const LANDING_FEATURES = [
   {
     id: 'chat',
     icon: MessageCircle,
-    title: 'The chatbot',
+    title: 'Chat',
     description:
-      'An AI companion with six modes — emotional, logical, venting, just talking, stop-me-from-texting-them, and cross-mode. Pick the tone that fits the moment, or let it read you and switch.',
+      'Talk it through in Cross, Emotional, Logical, or Vent. Cross reads the room and moves with you. You can use voice when you want to speak instead of type.',
     href: '/chat',
     cta: 'Start a chat',
     primary: true,
   },
   {
-    id: 'journal',
-    icon: BookOpen,
-    title: 'Private journal',
+    id: 'chapters',
+    icon: BookHeart,
+    title: 'Chapters',
     description:
-      'Write entries for yourself. A blank page when you need to get something out of your head and onto something quieter than a notes app.',
-    href: '/register',
-    cta: 'Start writing',
+      'Record a private video or audio-only reflection, save it when you are ready, and revisit earlier recordings. There is no transcription, mood tracking, or automatic interpretation.',
+    href: '/chapters',
+    cta: 'Open Chapters',
     primary: false,
   },
   {
     id: 'quotes',
     icon: Quote,
-    title: 'Quotes book',
+    title: 'Quotes',
     description:
-      'A small library of lines for hard days. Browse, save the ones that hit, and come back when you need the words you couldn\'t find.',
-    href: '/register',
+      'A small library of lines for hard days — some sourced, some written for Parlé. Browse, keep one that lands, and come back when you need the words.',
+    href: '/quotes',
     cta: 'Browse quotes',
     primary: false,
   },
@@ -395,7 +397,7 @@ function Features() {
             Everything in your <span className="italic">private space</span>
           </h2>
           <p className="pss-features-section__intro mt-4 text-muted-foreground text-base md:text-lg">
-            Tools built for heartbreak — comfort first, pressure never.
+            Chat is the centre. Chapters, Quotes, Moments and Focus sit around it.
           </p>
         </div>
 
@@ -445,10 +447,10 @@ const COMPANION_MODES = [
   },
   {
     id: 'vent',
-    label: 'Venting',
+    label: 'Vent',
     icon: Volume2,
-    blurb: 'Let it all out. I’ll match your energy and respond like your supportive bestie.',
-    modeTag: 'Vent mode',
+    blurb: 'Let it all out. In chat this mode is called Just Vent.',
+    modeTag: 'Vent · Just Vent in chat',
     messages: [
       { role: 'user', text: "I'm so angry I could scream and I hate that I still miss them." },
       { role: 'assistant', text: "Both can be true at once. You don't have to pick one feeling to be valid." },
@@ -456,10 +458,10 @@ const COMPANION_MODES = [
   },
   {
     id: 'cross',
-    label: 'Cross-mode',
+    label: 'Cross',
     icon: GitBranch,
-    blurb: 'I read the room and switch as you do. No picking required.',
-    modeTag: 'Cross-mode',
+    blurb: 'Cross reads the room and moves between comfort and clarity as you do. In chat this is Cross-Mode.',
+    modeTag: 'Cross · Cross-Mode in chat',
     messages: [
       { role: 'user', text: "Part of me knows it's over. Part of me still hopes they'll come back." },
       { role: 'assistant', text: "Both parts deserve airtime. You don't have to resolve that tonight — just notice which one is louder right now." },
@@ -587,10 +589,10 @@ function Companion() {
         <div className="text-center max-w-2xl mx-auto">
           <SectionEyebrow>The companion</SectionEyebrow>
           <h2 className="font-serif text-4xl md:text-5xl tracking-tight">
-            One chatbot. <span className="italic text-primary">Six ways</span> to show up for you.
+            One conversation. <span className="italic text-primary">Four tones</span> to show up for you.
           </h2>
           <p className="mt-4 text-muted-foreground text-base md:text-lg">
-            Heartbreak isn&apos;t one feeling. Pick the mode that matches the moment — or let it read you and adapt.
+            Hard feelings are not one note. Pick Emotional, Logical, or Vent — or stay in Cross and let the tone follow you.
           </p>
         </div>
 
@@ -657,7 +659,7 @@ function CTA() {
   )
 }
 
-export default function ndingPage({ signupDeclined = false }) {
+export default function ParlerLandingPage({ signupDeclined = false }) {
   return (
     <main className="parler-landing min-h-screen bg-background text-foreground">
       <MarketingNav />

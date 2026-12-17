@@ -22,9 +22,9 @@ export default function Footer() {
         <p className="eyebrow" style={landingTheme ? undefined : undefined}>
           Still here when you need it
         </p>
-        <p className="mt-3">&copy; {new Date().getFullYear()} Heartstrings Club</p>
+        <p className="mt-3">&copy; {new Date().getFullYear()} parlé</p>
         <p className="mt-2 text-sm max-w-md mx-auto">
-          A warm digital sanctuary for reflection, support, and healing. Like a room you can return to after dark.
+          A private space to talk through hard feelings. Like a room you can return to after dark.
         </p>
       </div>
     </motion.footer>

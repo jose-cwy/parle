@@ -10,7 +10,7 @@ export default async function handler(req,res){
 
   try{
     const user = await db.query(
-      'SELECT id,email,preferred_name,accepted_terms_at,accepted_terms_version,created_at,email_verified_at,email_verification_required FROM users WHERE id=$1',
+      'SELECT id,email,preferred_name,preferred_name_source,accepted_terms_at,accepted_terms_version,created_at,email_verified_at,email_verification_required FROM users WHERE id=$1',
       [payload.id]
     )
 
@@ -27,6 +27,24 @@ export default async function handler(req,res){
     })
   }catch(error){
     const { isAuthSchemaError, meResponseForSchemaError } = require('../../../lib/parle/authSchemaFallback')
+    if (error?.code === '42703' && /preferred_name_source/i.test(String(error.message || ''))) {
+      const fallback = await db.query(
+        'SELECT id,email,preferred_name,accepted_terms_at,accepted_terms_version,created_at,email_verified_at,email_verification_required FROM users WHERE id=$1',
+        [payload.id],
+      )
+      if (!fallback.rows.length) return res.status(200).json({ user: null })
+      const { mustVerifyToUseApp, isEmailVerified, isLegacyUnverified } = require('../../../lib/parle/authAccess')
+      const row = fallback.rows[0]
+      return res.status(200).json({
+        user: withAdminFlag({
+          ...row,
+          preferred_name_source: null,
+          emailVerified: isEmailVerified(row),
+          mustVerify: mustVerifyToUseApp(row),
+          legacyUnverified: isLegacyUnverified(row),
+        }),
+      })
+    }
     if(isAuthSchemaError(error)){
       const decision = meResponseForSchemaError()
       return res.status(decision.status).json(decision.body)

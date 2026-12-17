@@ -8,6 +8,7 @@ import { pulseWarmth } from '../../lib/warmthPulse'
 import { useTopProgress } from '../../lib/hooks/useTopProgress'
 import { track } from '../../lib/events'
 import { voiceConversationKey } from '../../lib/parle/voiceSession'
+import { greetingDisplayName } from '../../lib/parle/displayName'
 import ChatInputBar, { ChatSessionProviders, ModeSelect } from './ChatInputBar'
 import { VoiceEmptyHeading, VoiceHomeStage, VoiceLayoutShell } from './VoiceListenSession'
 import ReplyGeneratingDots from './canvas/ReplyGeneratingDots'
@@ -149,12 +150,7 @@ function createSystemNotice(text, at = Date.now()) {
 }
 
 function getGreetingDisplayName(user) {
-  const raw = String(user?.preferred_name || '').trim()
-  if (!raw) return null
-  return raw
-    .split(/\s+/)
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
-    .join(' ')
+  return greetingDisplayName(user)
 }
 
 function pickGreetingVariant(variants) {

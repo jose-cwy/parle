@@ -32,7 +32,7 @@ function SavedQuoteCard({ saved }) {
             A line you kept close
           </p>
 
-          {saved ? (
+          {saved && !saved.retired ? (
             <>
               <blockquote className="mt-6 font-serif text-2xl md:text-[34px] leading-[1.25] text-foreground max-w-2xl">
                 <span className="font-serif text-clay/40 text-4xl align-[-0.2em] mr-1">&ldquo;</span>
@@ -51,7 +51,7 @@ function SavedQuoteCard({ saved }) {
               </p>
               <Link
                 href="/quotes"
-                className="inline-block mt-4 text-sm text-clay underline underline-offset-4"
+                className="haven-dashboard__quote-author inline-flex items-center mt-4 text-sm text-clay underline underline-offset-4"
               >
                 Browse the Quotes Book →
               </Link>
@@ -126,7 +126,13 @@ export default function HavenDashboard({ user }) {
           {today || '\u00A0'}
         </p>
         <h1 className="haven-dashboard__greeting mt-3 text-4xl md:text-5xl text-foreground leading-[1.05]">
-          {timeGreeting()}, <span className="italic text-clay">{name}.</span>
+          {name ? (
+            <>
+              {timeGreeting()}, <span className="italic text-clay">{name}.</span>
+            </>
+          ) : (
+            <>{timeGreeting()}.</>
+          )}
         </h1>
         <p className="haven-dashboard__sub mt-4 max-w-xl text-base text-muted-foreground leading-relaxed">
           This is your room. No one else is here. Take your time.
@@ -154,7 +160,7 @@ export default function HavenDashboard({ user }) {
       <section className="rise rise-1">
         <div className="haven-dashboard__quote-card md:hidden">
           <div className="haven-dashboard__quote-mark" aria-hidden>&ldquo;</div>
-          {saved ? (
+          {saved && !saved.retired ? (
             <>
               <p className="haven-dashboard__quote-text">{capitalizeQuoteText(saved.text)}</p>
               <p className="haven-dashboard__quote-author">— {saved.author}</p>
@@ -179,7 +185,7 @@ export default function HavenDashboard({ user }) {
           <NoteCard
             href="/chat"
             icon={MessageCircle}
-            kicker="AI Chatbot"
+            kicker="Chat"
             title="Talk it through"
             sub="Continue your private conversation."
             doodle="squiggle"
@@ -199,7 +205,7 @@ export default function HavenDashboard({ user }) {
             icon={BookOpen}
             kicker="Quotes Book"
             title="A line to hold on to"
-            sub="Oscar Wilde lines for when yours won't come."
+            sub="Sourced lines and Parlé originals for when yours won't come."
             doodle="dots"
             delay="rise-4"
           />

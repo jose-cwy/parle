@@ -20,10 +20,11 @@ import HavenMark from './haven/HavenMark'
 import ParleLogo from './brand/ParleLogo'
 import { ParleSettingsPopup } from './haven/ParleSettings'
 import VerifyNotice from './auth/VerifyNotice'
+import { accountInitial } from '../lib/parle/displayName'
 
 const NAV = [
   { href: '/dashboard', label: 'Home', mobileLabel: 'Home', icon: Home, exact: true },
-  { href: '/chat', label: 'AI Chatbot', mobileLabel: 'Chat', icon: MessageCircle },
+  { href: '/chat', label: 'Chat', mobileLabel: 'Chat', icon: MessageCircle },
   { href: '/chapters', label: 'Chapters', mobileLabel: 'Chapters', icon: BookHeart },
   { href: '/quotes', label: 'Quotes Book', mobileLabel: 'Quotes', icon: BookOpen, mobileIcon: Bookmark },
 ]
@@ -34,9 +35,7 @@ function isActive(pathname, item) {
 }
 
 function userInitial(user) {
-  if (user?.preferred_name?.trim()) return user.preferred_name.trim().charAt(0).toUpperCase()
-  const email = user?.email || ''
-  return email.charAt(0).toUpperCase() || '?'
+  return accountInitial(user)
 }
 
 export default function AppShell({ children, hideRail = false }) {
@@ -167,6 +166,8 @@ export default function AppShell({ children, hideRail = false }) {
                     (active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'),
                 )}
                 title={item.label}
+                aria-label={item.label}
+                aria-current={active ? 'page' : undefined}
               >
                 {active && expanded && (
                   <span
@@ -232,6 +233,28 @@ export default function AppShell({ children, hideRail = false }) {
 
             <div className="h-px bg-border/70 my-2" />
 
+            <Link
+              href="/journal"
+              className={cn(
+                'group relative flex items-center h-11 text-muted-foreground hover:text-foreground transition-colors',
+                expanded ? 'rounded-2xl px-2.5 hover:bg-secondary/60' : 'justify-center w-full',
+              )}
+              title="Historical Journal"
+              aria-label="Journal archive"
+            >
+              <span
+                className={cn(
+                  'haven-nav-icon-well shrink-0 grid place-items-center transition-colors duration-200',
+                  expanded ? 'h-9 w-9' : 'h-10 w-10 rounded-full group-hover:bg-secondary/60',
+                )}
+              >
+                <Bookmark size={17} strokeWidth={1.6} />
+              </span>
+              {expanded && (
+                <span className="ml-1 text-[13.5px] font-medium whitespace-nowrap">Journal archive</span>
+              )}
+            </Link>
+
             <button
               type="button"
               onClick={() => setSettingsOpen(true)}
@@ -240,6 +263,7 @@ export default function AppShell({ children, hideRail = false }) {
                 expanded ? 'rounded-2xl px-2.5 hover:bg-secondary/60' : 'justify-center w-full',
               )}
               title="Settings"
+              aria-label="Settings"
             >
               <span
                 className={cn(
@@ -329,6 +353,14 @@ export default function AppShell({ children, hideRail = false }) {
                   >
                     Settings
                   </button>
+                  <Link
+                    href="/journal"
+                    className="haven-shell__mobile-account-item"
+                    role="menuitem"
+                    onClick={closeAccount}
+                  >
+                    Historical Journal
+                  </Link>
                   <button
                     type="button"
                     className="haven-shell__mobile-account-item haven-shell__mobile-account-item--logout"

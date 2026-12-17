@@ -56,6 +56,7 @@ import {
   getChatReturnPath,
   navigateAwayFromChat,
 } from '../../lib/parle/chatNavigation'
+import { greetingDisplayName } from '../../lib/parle/displayName'
 import ParleChatSidebar, {
   ParleChatMobileToolbar,
   ParleChatSidebarExpandButton,
@@ -261,12 +262,7 @@ function clearReplyWatchdog(state) {
 }
 
 function getGreetingDisplayName(user) {
-  const raw = String(user?.preferred_name || '').trim()
-  if (!raw) return null
-  return raw
-    .split(/\s+/)
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
-    .join(' ')
+  return greetingDisplayName(user)
 }
 
 function pickGreetingVariant(variants) {
@@ -1095,6 +1091,17 @@ export default function HavenChat() {
   const [onboardingAnswered, setOnboardingAnswered] = useState(true)
   const [onboardingReason, setOnboardingReason] = useState(null)
   const [onboardingSheetOpen, setOnboardingSheetOpen] = useState(false)
+
+  useEffect(() => {
+    if (!onboardingSheetOpen) return undefined
+    const id = window.requestAnimationFrame(() => {
+      const save = document.querySelector(
+        'button[aria-label="Save to Moments"], button[aria-label^="Save to Moments"]',
+      )
+      save?.scrollIntoView({ block: 'center', inline: 'nearest' })
+    })
+    return () => window.cancelAnimationFrame(id)
+  }, [onboardingSheetOpen])
   const [voiceEpoch, setVoiceEpoch] = useState(0)
   const [productPulseVisible, setProductPulseVisible] = useState(false)
   const lastAssistantDoneAtRef = useRef(0)

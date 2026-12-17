@@ -6,11 +6,11 @@ product
 
 ## Users
 
-Teens and young adults navigating heartbreak, loneliness, or emotional overwhelm after a breakup. They use Heartstrings Club in private moments — often late at night, on their phone or laptop, when they need a calm space to write, reflect, or feel supported without judgment.
+Young adults navigating relationship strain, loneliness, grief, or personal uncertainty. They use Parlé in private moments — often late at night, on a phone or laptop — when they need a calm space to talk, record a reflection, or sit with a line of language.
 
 ## Product Purpose
 
-Heartstrings Club is a private digital sanctuary for heartbreak support. It offers letter writing (to your future self), a private diary with calendar, an emotionally aware AI chat companion, and a chaptered quotes library. Success means users feel safe enough to return regularly, express difficult feelings, and notice small signs of healing over time.
+Parlé is a voice-first emotional-support product centered on Chat. Supporting surfaces are Focus (an alternative conversation presentation), Moments (explicitly saved lines), Chapters (private video or audio-only recordings the user saves and can revisit), Quotes, and a historical written Journal archive. It is not therapy, not a clinical service, and it does not guarantee emotional improvement. Intended benefits are product goals; independent human validation remains Phase 5.
 
 ## Brand Personality
 
@@ -37,7 +37,7 @@ Warm, gentle, and honest. Like a trusted friend who listens without fixing. Voic
 4. **Warmth without infantilizing** — Supportive and soft, but respectful of teen intelligence.
 5. **Show the craft** — Hand-drawn illustration, paper textures, and organic shapes signal human care.
 
-**Public landing note:** The marketing homepage (`/`) opens with a **cinematic sunset ocean** hero (sun sinks on scroll; “Heartstrings Club” types in on enter), then transitions into a tactile **bulletin board** of the four tools, “afterglow letters” testimonials, and a calm closing CTA — designed to feel like a private place to talk, not a SaaS landing.
+**Public landing note:** The marketing homepage (`/`) uses a dictionary-style Parlé hero, four conversation tones (Cross, Emotional, Logical, Vent), Chapters as a private recording space, Quotes, and a Start talking CTA into Chat. Do not market an active written journal, six modes, healing as an outcome, or guest chats as leaving no trace.
 
 ## Accessibility & Inclusion
 

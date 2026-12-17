@@ -16,8 +16,12 @@ const cardVariants = {
   }),
 }
 
-function formatMeta(author) {
-  return `— ${(author || 'Unknown').toUpperCase()}`
+function formatMeta(quote) {
+  const author = String(quote?.author || 'Unattributed')
+  if (author.toLowerCase() === 'parlé') return '— PARLÉ COLLECTION'
+  if (author.toLowerCase() === 'unattributed') return '— UNATTRIBUTED'
+  if (quote?.source) return `— ${author.toUpperCase()}, ${quote.source}`
+  return `— ${author.toUpperCase()}`
 }
 
 function QuoteCard({ quote, chapter, isSaved, onToggle, index = 0, reduceMotion }) {
@@ -57,7 +61,7 @@ function QuoteCard({ quote, chapter, isSaved, onToggle, index = 0, reduceMotion 
       >
         <QuoteTextContent text={quote.text} />
       </blockquote>
-      <p className="haven-quotes__card-meta">{formatMeta(quote.author)}</p>
+      <p className="haven-quotes__card-meta">{formatMeta(quote)}</p>
     </motion.article>
   )
 }
@@ -71,7 +75,7 @@ export default function HavenQuotes() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [chapterDrawerOpen, setChapterDrawerOpen] = useState(false)
-  const { saved, toggleQuote } = useSavedQuote()
+  const { saved, toggleQuote, clearQuote } = useSavedQuote()
 
   useTopProgress(loading)
 
@@ -122,7 +126,7 @@ export default function HavenQuotes() {
     })
   }, [quotes, search])
 
-  const savedCount = saved ? 1 : 0
+  const savedCount = saved && !saved.retired ? 1 : 0
   const chapterNames = Object.keys(chapters || {})
 
   if (loading) {
@@ -159,7 +163,7 @@ export default function HavenQuotes() {
           Quiet words for loud feelings.
         </h1>
         <p className="haven-quotes__subtitle">
-          Wander the chapters. Tap the ribbon to keep the ones that find you.
+          Sourced lines and Parlé originals. Tap the ribbon to keep one.
         </p>
       </section>
 
@@ -253,7 +257,22 @@ export default function HavenQuotes() {
                 <span className="haven-quotes__entry-count">{savedCount} KEPT</span>
               </div>
 
-              {saved ? (
+              {saved?.retired ? (
+                <div className="haven-quotes__empty">
+                  <Bookmark size={22} strokeWidth={1.5} className="text-muted-foreground" />
+                  <p className="font-serif text-lg text-foreground mt-4">That saved line is no longer in the collection.</p>
+                  <p className="mt-2 text-sm text-muted-foreground max-w-sm leading-relaxed">
+                    The favourite on your account was not deleted. You can remove it, or leave it as it is.
+                  </p>
+                  <button
+                    type="button"
+                    className="mt-4 inline-flex min-h-[44px] items-center rounded-lg border border-border px-4 text-sm text-foreground"
+                    onClick={() => clearQuote()}
+                  >
+                    Remove this saved line
+                  </button>
+                </div>
+              ) : saved ? (
                 <div className="haven-quotes__grid haven-quotes__grid--single">
                   <QuoteCard
                     quote={saved}

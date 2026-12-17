@@ -55,6 +55,7 @@ export default function HavenJournal() {
   const [mobileSheetDate, setMobileSheetDate] = useState(null)
   const [pendingDeleteId, setPendingDeleteId] = useState(null)
   const [deleting, setDeleting] = useState(false)
+  const [desktopLayout, setDesktopLayout] = useState(false)
 
   async function fetchEntries() {
     setLoading(true)
@@ -87,6 +88,14 @@ export default function HavenJournal() {
       /* ignore */
     }
     fetchEntries()
+  }, [])
+
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 768px)')
+    const apply = () => setDesktopLayout(media.matches)
+    apply()
+    media.addEventListener('change', apply)
+    return () => media.removeEventListener('change', apply)
   }, [])
 
   useEffect(() => {
@@ -253,7 +262,7 @@ export default function HavenJournal() {
       <div className="haven-journal__layout grid md:grid-cols-[1fr_1.05fr] gap-6 items-start">
         <div className="haven-journal__calendar relative">
           <WallCalendar today={today} entryMap={entryMap} onSelect={handleCalendarSelect} />
-          {viewing ? (
+          {viewing && desktopLayout ? (
             <div className="haven-journal__locked-desktop">
               <LockedEntryPanel
                 dateKey={viewing.date}
@@ -286,7 +295,7 @@ export default function HavenJournal() {
 
       {mobileSheetDate ? (
         <div className="haven-journal__mobile-sheet">
-          <HavenModal onClose={closeMobileSheet}>
+          <HavenModal onClose={closeMobileSheet} labelledBy="haven-journal-mobile-title">
             <div className="haven-journal__mobile-sheet-inner">
               <div className="flex items-start justify-between gap-3">
                 <div>
@@ -294,7 +303,7 @@ export default function HavenJournal() {
                     <Lock size={11} strokeWidth={2} aria-hidden />
                     Written page
                   </p>
-                  <h2 className="font-serif text-2xl text-foreground mt-1">
+                  <h2 id="haven-journal-mobile-title" className="font-serif text-2xl text-foreground mt-1">
                     {formatJournalDate(mobileSheetDate)}
                   </h2>
                 </div>
@@ -313,7 +322,7 @@ export default function HavenJournal() {
                 pendingDeleteId === mobileSheetId ? (
                   <div className="haven-journal__delete-confirm mt-5">
                     <p className="text-sm">Remove this page? This cannot be undone.</p>
-                    <div className="mt-2 flex gap-2">
+                    <div className="mt-2 flex flex-wrap gap-2">
                       <button
                         type="button"
                         onClick={() => confirmDelete(mobileSheetId)}
@@ -343,13 +352,13 @@ export default function HavenJournal() {
       ) : null}
 
       {showPrivacy && (
-        <HavenModal onClose={dismissPrivacy} small>
+        <HavenModal onClose={dismissPrivacy} small labelledBy="haven-journal-privacy-title">
           <div className="flex items-start gap-4">
             <div className="h-11 w-11 shrink-0 rounded-2xl bg-secondary grid place-items-center text-clay">
               <ShieldCheck size={20} strokeWidth={1.7} />
             </div>
             <div>
-              <h3 className="font-serif text-xl text-foreground">
+              <h3 id="haven-journal-privacy-title" className="font-serif text-xl text-foreground">
                 Your written pages stay private.
               </h3>
               <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{PRIVACY_COPY}</p>

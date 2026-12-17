@@ -50,10 +50,11 @@ test('quotes.json chapter inventory and duplication', () => {
     }
   }
   const dupes = texts.filter((t, i) => texts.indexOf(t) !== i)
-  assert.ok(dupes.includes('some cause happiness wherever they go; others whenever they go.'))
-  assert.equal(texts.length, parle + wilde)
-  assert.equal(parle, 40)
-  assert.equal(wilde, 25)
+  assert.equal(dupes.length, 0)
+  assert.equal(parle, 39)
+  assert.equal(wilde, 16)
+  assert.ok(!texts.includes('be yourself; everyone else is already taken.'))
+  assert.ok(!texts.includes('you don\'t miss them. you miss who you were when you were with them.'))
 })
 
 test('Canvas V2 navigation keeps Moments and omits Journal and Quotes', () => {
@@ -63,7 +64,8 @@ test('Canvas V2 navigation keeps Moments and omits Journal and Quotes', () => {
   assert.doesNotMatch(sidebar, /\/quotes/)
   const appShell = read('components/AppShell.js')
   assert.match(appShell, /\/chapters/)
-  assert.doesNotMatch(appShell, /href: '\/journal'/)
+  assert.match(appShell, /label: 'Chat'/)
+  assert.match(appShell, /Journal archive|Historical Journal/)
   assert.match(appShell, /\/quotes/)
   const routes = read('lib/routes.js')
   assert.match(routes, /PROTECTED_APP_ROUTES = \['\/dashboard', '\/chapters', '\/journal', '\/quotes'\]/)

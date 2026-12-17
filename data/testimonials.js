@@ -1,122 +1,47 @@
-/** Landing page testimonials — anonymous @handles */
+/** Illustrative scene cards for landing — not presented as verified customer reviews. */
 export const TESTIMONIALS = [
   {
-    name: '@kelxss',
-    age: 22,
+    name: 'After the ride home',
     quote:
-      'I used it after a long MRT ride home when I didn’t want to text anyone. It helped me say what I was holding in.',
+      'Somewhere to say what you were holding in, without having to text anyone first.',
   },
   {
-    name: '@whoisdis',
-    age: 19,
-    quote:
-      'The chat felt private enough for me to be honest. No pressure, no judgment, just space to breathe.',
+    name: 'A private conversation',
+    quote: 'Space to be honest. No feed, no audience, no pressure to sound okay.',
   },
   {
-    name: '@wns.x',
-    age: 24,
-    quote:
-      'I liked that it didn’t feel like therapy or a lecture. It just helped me sort out my thoughts at my own pace.',
+    name: 'Not a lecture',
+    quote: 'Not therapy and not a pep talk. Room to sort a thought at your own pace.',
   },
   {
-    name: '@navv.in',
-    age: 21,
-    quote:
-      'The journal made it easier to see that I was slowly getting better, even on days when it didn’t feel like it.',
+    name: 'A line to keep',
+    quote: 'Save one line and come back to it when the night feels too quiet.',
   },
   {
-    name: '@ashr.keeps',
-    age: 26,
-    quote:
-      'I saved one quote and kept coming back to it whenever the night felt a bit too quiet.',
+    name: 'Before you send it',
+    quote: 'Write the message you might regret here, instead of sending it.',
   },
   {
-    name: '@ethn.drafts',
-    age: 18,
-    quote:
-      'It gave me somewhere to put my thoughts without having to explain everything to my friends first.',
+    name: 'On the bus, at 2am',
+    quote: 'Gentle enough for a late bus, a bedroom, or the hour you cannot sleep.',
   },
   {
-    name: '@glndn.room',
-    age: 25,
-    quote:
-      'The space feels calm and personal. I could write without feeling like I had to sound okay.',
+    name: 'No performance',
+    quote: 'No audience and no feed. Feelings do not have to be a post.',
   },
   {
-    name: '@wh.23sg',
-    age: 23,
-    quote:
-      'I opened it late at night after supper with friends, when the feelings came back. It helped more than I expected.',
+    name: 'When words are missing',
+    quote: 'A short library of lines for the days you cannot find your own.',
   },
   {
-    name: '@jsh.corner',
-    age: 27,
-    quote:
-      'It feels like a quiet corner online. Simple, private, and there when I need to let things out.',
+    name: 'A small quiet room',
+    quote: 'Come back when you need to slow down, not when you have a story ready.',
   },
   {
-    name: '@eden.starts',
-    age: 20,
-    quote:
-      'I didn’t know what to say at first, but the prompts helped me start with one honest sentence.',
-  },
-  {
-    name: '@ashy.days',
-    age: 21,
-    quote:
-      'The journal felt like mine. I liked that I could look back and see the days I showed up for myself.',
-  },
-  {
-    name: '@vera.unsent',
-    age: 24,
-    quote:
-      'It helped me not send a message I would have regretted. I wrote it here instead and felt lighter.',
-  },
-  {
-    name: '@zy.busride',
-    age: 19,
-    quote:
-      'It feels gentle without being too much. I could use it on the bus, at home, or when I couldn’t sleep.',
-  },
-  {
-    name: '@rchl.private',
-    age: 26,
-    quote:
-      'I liked how private it felt. No audience, no feed, no need to perform my feelings.',
-  },
-  {
-    name: '@riane.lines',
-    age: 23,
-    quote: 'The quotes book gave me words when I really couldn’t find my own.',
-  },
-  {
-    name: '@tzn.one',
-    age: 17,
-    quote: 'It made writing feel less scary. Just one sentence was enough to start.',
-  },
-  {
-    name: '@mgn.calm',
-    age: 25,
-    quote: 'The whole app feels like a small quiet room. I come back when I need to calm down.',
-  },
-  {
-    name: '@shnn.space',
-    age: 20,
-    quote:
-      'I liked that it didn’t try to fix me immediately. It just gave me space to process.',
-  },
-  {
-    name: '@kly.forward',
-    age: 22,
-    quote: 'Seeing my journal calendar fill up made me realise I was actually moving forward.',
-  },
-  {
-    name: '@zln.honest',
-    age: 27,
-    quote:
-      'It feels thoughtful and safe. Like somewhere I can be honest without making it a big thing.',
+    name: 'Without being fixed',
+    quote: 'It does not try to repair you on the first reply. It makes space to talk.',
   },
 ]
 
-export const TESTIMONIALS_ROW_TOP = TESTIMONIALS.slice(0, 10)
-export const TESTIMONIALS_ROW_BOTTOM = TESTIMONIALS.slice(10, 20)
+export const TESTIMONIALS_ROW_TOP = TESTIMONIALS.slice(0, 5)
+export const TESTIMONIALS_ROW_BOTTOM = TESTIMONIALS.slice(5, 10)

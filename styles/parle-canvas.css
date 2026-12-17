@@ -2344,10 +2344,13 @@ html[data-theme='light'] .parle-chat-layout--canvas .parle-voice-send {
 .parle-privacy-space__icon {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.3rem;
   border: 0;
   background: transparent;
-  padding: 0.15rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.35rem 0.45rem;
   color: var(--parle-muted);
   font-size: 0.72rem;
   cursor: pointer;

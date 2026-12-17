@@ -63,7 +63,7 @@ export default function OnboardingSheet({ open, onSelect, onSkip, docked = false
           tabIndex={open ? 0 : -1}
           onClick={onSkip}
         >
-          skip
+          Skip for now
         </button>
       </motion.div>
     </div>

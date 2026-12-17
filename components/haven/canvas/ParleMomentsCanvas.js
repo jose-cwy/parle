@@ -245,6 +245,11 @@ export default function ParleMomentsCanvas() {
             <main className="parle-moments parle-moments--canvas">
               <header className="parle-moments-page__header">
                 <h1>Moments</h1>
+                <p>
+                  <Link href="/chat" className="parle-moments-page__empty-link">
+                    Return to chat
+                  </Link>
+                </p>
                 <p className="parle-moments-page__sub">
                   A private collection of lines that helped — reassurance, a boundary, a realisation.
                 </p>

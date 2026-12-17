@@ -120,6 +120,42 @@ body.body--app .rise-5 { animation-delay: 0.38s; }
   to { opacity: 1; }
 }
 
+.haven-modal-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: color-mix(in srgb, var(--ink, #12100e) 30%, transparent);
+  backdrop-filter: blur(6px);
+  animation: haven-fadeIn 180ms ease;
+}
+
+.haven-modal-dialog {
+  position: relative;
+  width: 100%;
+  max-height: min(88dvh, 40rem);
+  overflow-y: auto;
+  outline: none;
+}
+
+.haven-modal-dialog--small {
+  max-width: 28rem;
+}
+
+.haven-modal-dialog--wide {
+  max-width: 36rem;
+}
+
+a.haven-dashboard__quote-author,
+.haven-dashboard__quote-author.text-primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0;
+}
+
 body.body--app .lift {
   transition: transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 320ms ease;
 }

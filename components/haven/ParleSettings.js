@@ -105,12 +105,14 @@ function PrivacyToggleSkeleton() {
   )
 }
 
-function applySettings(setters, settings) {
+function applySettings(setters, settings, options = {}) {
   setters.setMemoryEnabled(Boolean(settings.memory_enabled))
   setters.setPersonalisationEnabled(Boolean(settings.personalisation_enabled))
   if (settings.preferred_name != null) {
     setters.setPreferredName(String(settings.preferred_name))
-    setters.setPreferredNameDraft(String(settings.preferred_name))
+    if (!options.keepDisplayNameDraft) {
+      setters.setPreferredNameDraft(String(settings.preferred_name))
+    }
   }
 }
 
@@ -124,6 +126,10 @@ export function useParleSettings(isAuthed = true) {
   )
   const [preferredName, setPreferredName] = useState('')
   const [preferredNameDraft, setPreferredNameDraft] = useState('')
+  const preferredNameRef = useRef(preferredName)
+  const preferredNameDraftRef = useRef(preferredNameDraft)
+  preferredNameRef.current = preferredName
+  preferredNameDraftRef.current = preferredNameDraft
   const [savingName, setSavingName] = useState(false)
   const [hydrating, setHydrating] = useState(() => isAuthed && !cached)
   const [hasCache, setHasCache] = useState(() => Boolean(cached))
@@ -209,7 +215,11 @@ export function useParleSettings(isAuthed = true) {
       const data = await res.json()
       if (!data || controller.signal.aborted || patchSeqRef.current > 0) return null
 
-      applySettings(setters, data)
+      const draft = String(preferredNameDraftRef.current || '').trim()
+      const savedName = String(preferredNameRef.current || '').trim()
+      applySettings(setters, data, {
+        keepDisplayNameDraft: draft.length > 0 && draft !== savedName,
+      })
       writeSettingsCache(data)
 
       const cachedUser = getCachedAuthUser()
@@ -293,7 +303,11 @@ export function useParleSettings(isAuthed = true) {
       const data = await res.json()
       if (seq !== patchSeqRef.current) return false
 
-      applySettings(setters, data)
+      const draft = String(preferredNameDraftRef.current || '').trim()
+      const savedName = String(preferredNameRef.current || '').trim()
+      applySettings(setters, data, {
+        keepDisplayNameDraft: draft.length > 0 && draft !== savedName,
+      })
       writeSettingsCache(data)
 
       if (process.env.NODE_ENV === 'development') {
@@ -661,6 +675,13 @@ export function ParleSettingsPanel({
             onSave={saveDisplayName}
           />
         )}
+        <p className="mt-3 text-[11px] text-muted-foreground leading-relaxed">
+          Older written pages live in the{' '}
+          <Link href="/journal" className="underline underline-offset-4">
+            Historical Journal
+          </Link>
+          . It is an archive only — new writing is not offered there.
+        </p>
       </div>
 
       <div className={cn(compact ? 'mt-5' : 'mt-6')}>
@@ -882,7 +903,7 @@ export function ParleSettingsPopup({
   if (!open) return null
 
   return (
-    <HavenModal onClose={onClose} small>
+    <HavenModal onClose={onClose} small labelledBy="parle-settings-title">
       <div className="parle-settings-popup">
         <div className="parle-settings-popup__header">
           <h2 id="parle-settings-title" className="font-serif text-[18px] text-foreground">

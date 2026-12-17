@@ -24,11 +24,10 @@ import {
 import ParleLogo from '../brand/ParleLogo'
 import PrivacySpaceNote from './canvas/PrivacySpaceNote'
 import { groupSessionsByTime } from '../../lib/parle/canvasView'
+import { accountLabel } from '../../lib/parle/displayName'
 
 function userDisplayName(user) {
-  if (!user) return 'Guest'
-  if (user.preferred_name?.trim()) return user.preferred_name.trim()
-  return user.email?.split('@')[0] || 'You'
+  return accountLabel(user)
 }
 
 function userInitial(user) {

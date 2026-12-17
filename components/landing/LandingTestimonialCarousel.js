@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { Heart } from 'lucide-react'
 import { TESTIMONIALS } from '../../data/testimonials'
 
-function TestimonialCard({ quote, name, age }) {
+function TestimonialCard({ quote, name }) {
   const reduceMotion = useReducedMotion()
 
   return (
@@ -30,7 +30,7 @@ function TestimonialCard({ quote, name, age }) {
             {name}
           </p>
           <p className="text-xs" style={{ color: 'var(--muted-foreground)' }}>
-            Age {age}
+            Illustrative scene
           </p>
         </div>
       </div>
@@ -64,15 +64,15 @@ export default function LandingTestimonialCarousel() {
           className="lf-serif text-4xl md:text-5xl text-center mb-4"
           style={{ color: 'var(--foreground)' }}
         >
-          You&apos;re not alone
+          What this space is for
         </h2>
         <p className="text-center text-lg" style={{ color: 'var(--muted-foreground)' }}>
-          Others have been where you are now
+          Illustrative scenes — not customer reviews
         </p>
       </motion.div>
 
       <div className="relative overflow-hidden">
-        <div className={`lf-carousel-track${reduceMotion ? ' lf-carousel-track--paused' : ''}`}>
+        <div className={`lf-carousel-track${reduceMotion ? ' lf-carousel-track--paused' : ''}`} aria-hidden="true">
           {loop.map((item, idx) => (
             <TestimonialCard
               key={`${item.name}-${idx}`}

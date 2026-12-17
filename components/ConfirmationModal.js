@@ -32,7 +32,7 @@ export default function ConfirmationModal({
             exit={{ opacity: 0, y: 12, scale: 0.98, filter: 'blur(4px)' }}
             transition={spring.modal}
           >
-            <p className="text-xs uppercase tracking-[0.18em] text-[#8c6147]">Heartstrings Club</p>
+            <p className="text-xs uppercase tracking-[0.18em] text-[#8c6147]">parlé</p>
             <h3 className="mt-2 text-2xl font-semibold text-[#241e1a]">{title}</h3>
             <p className="mt-3 leading-7 subtle">{description}</p>
             <div className="mt-6 flex flex-wrap justify-end gap-3">

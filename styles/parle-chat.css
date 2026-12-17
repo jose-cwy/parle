@@ -1769,8 +1769,10 @@ body.body--app .haven-shell--no-rail:has(.parle-chat-layout) .haven-shell__conte
 .parle-settings-popup__close {
   display: grid;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 44px;
+  min-height: 44px;
   border: none;
   border-radius: 0.5rem;
   background: transparent;
@@ -1902,9 +1904,11 @@ body.body--app .haven-shell--no-rail:has(.parle-chat-layout) .haven-shell__conte
   border: 0;
   background: transparent;
   color: var(--parle-text, #f0ebe4);
-  font-size: 13px;
-  opacity: 0.5;
+  font-size: 14px;
+  opacity: 0.78;
   cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .parle-onboarding__skip:hover,
@@ -1989,7 +1993,13 @@ html[data-theme='light'] .parle-onboarding__option:active {
 }
 
 .parle-chat-layout:has(.parle-onboarding--docked.parle-onboarding--open) {
-  --parle-chat-bottom-zone: 24rem;
+  --parle-chat-bottom-zone: 28rem;
+}
+
+@media (max-width: 767px) {
+  .parle-chat-layout:has(.parle-onboarding--docked.parle-onboarding--open) {
+    --parle-chat-bottom-zone: 30rem;
+  }
 }
 
 .parle-onboarding__option:focus-visible,

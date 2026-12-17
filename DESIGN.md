@@ -1,6 +1,6 @@
 ---
-name: Heartstrings Club
-description: A cozy hand-drawn sanctuary for teen heartbreak support
+name: Parlé
+description: A charcoal-and-lavender private space to talk through relationships, difficult emotions, and personal uncertainty
 colors:
   bg-deep: "#1f1814"
   bg-elevated: "#2a221c"
@@ -63,13 +63,15 @@ components:
     padding: "1rem"
 ---
 
-# Design System: Heartstrings Club
+# Design System: Parlé
 
 ## 1. Overview
 
-**Creative North Star: "The Golden-Hour Study Nook"**
+**Creative North Star: a charcoal-and-lavender private room**
 
-Heartstrings Club looks and feels like a cozy illustrated room at sunset — warm terracotta walls, sage-green accents, cream paper, soft grain, and hand-drawn SVG environments. The UI is a product surface (diary, chat, letters) wrapped in a nostalgic, lo-fi illustration style. It rejects corporate SaaS polish in favor of lived-in warmth.
+The live product is Parlé: Chat at the centre, with Chapters, Quotes, Moments and Focus around it. Visual identity is charcoal surfaces, lavender accent, distinctive serif display, and a calm emotional atmosphere. Historical Heartstrings Club sunset-nook tokens below describe an earlier illustrated sanctuary and must not be used to revive retired letter-writing or diary marketing.
+
+Parlé looks and feels like a private room at night — dark surfaces, soft lavender, and quiet motion. It rejects corporate SaaS polish without promising clinical healing.
 
 **Key Characteristics:**
 - Warm earthy palette on deep brown backgrounds, never pure black or white

@@ -6,11 +6,11 @@ import {
   TESTIMONIALS_ROW_TOP,
 } from '../../data/testimonials'
 
-function TestimonialCard({ name, age, quote, size = 'md' }) {
+function TestimonialCard({ name, quote, size = 'md' }) {
   return (
     <article
       className={`testimonials-marquee__card testimonials-marquee__card--${size}`}
-      aria-label={`Testimonial from ${name}, ${age}`}
+      aria-label={name}
     >
       <span className="testimonials-marquee__mark" aria-hidden="true">
         &ldquo;
@@ -18,9 +18,6 @@ function TestimonialCard({ name, age, quote, size = 'md' }) {
       <p className="testimonials-marquee__quote">{quote}</p>
       <p className="testimonials-marquee__meta">
         <span className="testimonials-marquee__name">{name}</span>
-        <span className="testimonials-marquee__age" aria-label={`age ${age}`}>
-          {age}
-        </span>
       </p>
     </article>
   )

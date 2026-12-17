@@ -303,12 +303,14 @@
 
 .haven-quotes__card-save {
   position: absolute;
-  top: 0.85rem;
-  right: 0.85rem;
+  top: 0.55rem;
+  right: 0.55rem;
   display: grid;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 44px;
+  min-height: 44px;
   border: none;
   border-radius: 0.55rem;
   background: transparent;

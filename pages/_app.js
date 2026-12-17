@@ -127,9 +127,9 @@ export default function App({ Component, pageProps }) {
       style={isHome ? { scrollBehavior: 'smooth' } : undefined}
     >
       <Head>
-        <title>parlé — A private space for heartbreak</title>
-        <meta name="description" content="A private digital space for young people to share thoughts, feelings, and heartbreak stories safely and anonymously." />
-        <meta name="keywords" content="heartbreak support, private journal, AI companion, safe space, teen support" />
+        <title>parlé — A private space to talk things through</title>
+        <meta name="description" content="Parlé is a private place to talk through relationships, difficult emotions, and personal uncertainty. Chat, Chapters, Quotes, and Moments — not therapy, and not anonymous by default." />
+        <meta name="keywords" content="emotional support, private chat, relationship support, chapters, quotes" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
         <link rel="alternate icon" href="/favicon.svg" />

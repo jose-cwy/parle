@@ -895,6 +895,15 @@ html {
     min-height: 0;
   }
 
+  .haven-journal__delete-confirm {
+    position: sticky;
+    bottom: 0;
+    margin-top: 1.25rem;
+    padding-top: 0.85rem;
+    background: color-mix(in srgb, var(--card, #1c1a20) 94%, transparent);
+    z-index: 2;
+  }
+
   .haven-journal__mobile-sheet-close:active {
     background: color-mix(in srgb, var(--foreground) 8%, transparent);
   }

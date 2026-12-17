@@ -1,0 +1,22 @@
+[
+  {
+    "at": "2026-12-14T15:50:44.715Z",
+    "project": "desktop",
+    "confirmVisible": true
+  },
+  {
+    "at": "2026-12-14T15:53:33.588Z",
+    "project": "mobile",
+    "confirmVisible": false
+  },
+  {
+    "at": "2026-12-14T16:25:05.513Z",
+    "project": "desktop",
+    "confirmVisible": true
+  },
+  {
+    "at": "2026-12-14T16:25:40.468Z",
+    "project": "mobile",
+    "confirmVisible": true
+  }
+]
