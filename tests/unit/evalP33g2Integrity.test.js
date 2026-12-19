@@ -20,6 +20,7 @@ const { cloneProfile } = require('../../lib/parle/eval/p33g/score')
 const { emptyProfile } = require('../../lib/parle/livingProfileCore')
 const { createDurableBudget } = require('../../lib/parle/eval/p33g2/attemptLedger')
 const { runScoredAttempt } = require('../../lib/parle/eval/p33g2/harnessRepair')
+const { requireHistoricalEvidence } = require('../helpers/historicalEvidence')
 
 test('historical P3.3f identity and runtime extract surfaces remain recorded', () => {
   assert.equal(P33F_INTEGRITY_MANIFEST_ID, 'p33f-integrity-1')
@@ -31,6 +32,7 @@ test('historical P3.3f identity and runtime extract surfaces remain recorded', (
 })
 
 test('original P3.3g saved verdict remains FAIL 24/30', () => {
+  requireHistoricalEvidence('eval-results/p33g/extract-eval.full.json')
   const saved = loadSaved()
   assert.equal(saved.candidateId, 'p33g-extract-0.1')
   assert.equal(saved.arms.C.pass, 24)
@@ -40,6 +42,7 @@ test('original P3.3g saved verdict remains FAIL 24/30', () => {
 })
 
 test('adjudicator reproduces documented scoring defects on saved C outputs', () => {
+  requireHistoricalEvidence('eval-results/p33g/extract-eval.full.json')
   const saved = loadSaved()
   const adj = adjudicateSaved(saved)
   const byId = Object.fromEntries(adj.rows.map((r) => [r.id, r.adjudicated.C]))
@@ -143,6 +146,7 @@ test('durable ledger persists usage before scorer crash and cannot reset on reop
 })
 
 test('offline replay of saved outputs does not call a provider', () => {
+  requireHistoricalEvidence('eval-results/p33g/extract-eval.full.json')
   const replay = replayAll()
   assert.equal(replay.originalP33g.verdict, 'FAIL')
   assert.equal(replay.originalP33g.arms.C.pass, 24)

@@ -18,6 +18,7 @@ const {
 } = require('../../lib/parle/eval/p22c9/freeze')
 const { planJobs, buildInventory, MAX_ATTEMPTS, HARD_SPEND_USD } = require('../../lib/parle/eval/p22c9/plan')
 const { EXPECTED_P22C7_DATASET_SHA } = require('../../lib/parle/eval/p22c7/freeze')
+const { requireHistoricalEvidence } = require('../helpers/historicalEvidence')
 
 test('C9 does not enter runtime; historical hashes hold; C8 selector freeze unchanged', () => {
   verifyFrozenRefs()
@@ -31,6 +32,7 @@ test('C9 does not enter runtime; historical hashes hold; C8 selector freeze unch
 })
 
 test('C8 reconciliation distinguishes accounted receipts from unaccounted persist-lost provider call', () => {
+  requireHistoricalEvidence('eval-results/p22c8/attempts')
   const rec = reconcileC8()
   assert.equal(rec.accountedProviderCallsWithUsage, 54)
   assert.equal(rec.persistFailuresLikelyAfterProvider, 1)

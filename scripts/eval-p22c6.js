@@ -34,6 +34,10 @@ const summary = {
   adjudicatedVerdict: 'PROVISIONAL_ORACLE_FEASIBILITY_SUPPORTED',
   freeze: {
     promptSha: freeze.promptSha,
+    historicalPromptSha: freeze.historicalPromptSha,
+    executedPromptSha: freeze.executedPromptSha,
+    executedImplementation: freeze.executedImplementation,
+    historicalExecutionReproducible: freeze.historicalExecutionReproducible,
     datasetSha: freeze.datasetSha,
     refs: FROZEN_REFS,
   },

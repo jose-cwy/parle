@@ -8,6 +8,18 @@ function uuid() {
   return crypto.randomUUID()
 }
 
+function bounded(promise, label, ms = 15000) {
+  let timer
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => {
+      timer = setTimeout(() => {
+        reject(new Error(`${label} did not start within ${ms}ms; lifecycle gate was not exercised`))
+      }, ms)
+    }),
+  ]).finally(() => clearTimeout(timer))
+}
+
 function gated() {
   let release
   let started
@@ -50,6 +62,7 @@ test('P3.3e lifecycle integrity on synthetic Postgres', async (t) => {
   process.env.DATA_ENCRYPTION_KEY = cluster.key
   process.env.DATABASE_SSL = 'false'
   process.env.PARLE_SESSION_END_STUB = '1'
+  process.env.PARLE_RELATIONSHIP_LEARNING = '1'
   process.env.JWT_SECRET = process.env.JWT_SECRET || 'p33e-synthetic-jwt'
 
   t.after(async () => {
@@ -114,7 +127,7 @@ test('P3.3e lifecycle integrity on synthetic Postgres', async (t) => {
     body: { sessionId: uuid(), conversationId: convo },
     completeFn: sumGate.completeFn,
   })
-  await sumGate.startedAt
+  await bounded(sumGate.startedAt, 'initial summary')
   await clearLastSessionSummary(userId)
   sumGate.release()
   const staleNullResult = await staleNull
@@ -138,7 +151,7 @@ test('P3.3e lifecycle integrity on synthetic Postgres', async (t) => {
     body: { sessionId: uuid(), conversationId: convo },
     completeFn: sumGate2.completeFn,
   })
-  await sumGate2.startedAt
+  await bounded(sumGate2.startedAt, 'second summary')
   await clearLastSessionSummary(userId)
   sumGate2.release()
   const clearedResult = await clearing
@@ -157,7 +170,7 @@ test('P3.3e lifecycle integrity on synthetic Postgres', async (t) => {
     body: { sessionId: uuid(), conversationId: convo },
     completeFn: memGate.completeFn,
   })
-  await memGate.startedAt
+  await bounded(memGate.startedAt, 'memory toggle extract')
   await updateUserSettings(userId, { memory_enabled: false })
   await updateUserSettings(userId, { memory_enabled: true })
   memGate.release()
@@ -172,7 +185,7 @@ test('P3.3e lifecycle integrity on synthetic Postgres', async (t) => {
     body: { sessionId: uuid(), conversationId: convo },
     completeFn: persGate.completeFn,
   })
-  await persGate.startedAt
+  await bounded(persGate.startedAt, 'personalisation extract')
   await updateUserSettings(userId, { personalisation_enabled: false })
   await updateUserSettings(userId, { personalisation_enabled: true })
   persGate.release()
@@ -192,7 +205,7 @@ test('P3.3e lifecycle integrity on synthetic Postgres', async (t) => {
     body: { sessionId: uuid(), conversationId: convo },
     completeFn: resetGate.completeFn,
   })
-  await resetGate.startedAt
+  await bounded(resetGate.startedAt, 'reset extract')
   await resetLivingProfile(userId)
   const { serializeProfile, saveLivingProfile } = require('../../lib/parle/livingProfile')
   await saveLivingProfile(userId, {
@@ -235,7 +248,7 @@ test('P3.3e lifecycle integrity on synthetic Postgres', async (t) => {
     body: { sessionId: uuid(), conversationId: convoA },
     completeFn: aGate.completeFn,
   })
-  await aGate.startedAt
+  await bounded(aGate.startedAt, 'concurrent extract')
   await runSessionEnd({
     userId,
     body: { sessionId: uuid(), conversationId: convoB },
@@ -256,7 +269,7 @@ test('P3.3e lifecycle integrity on synthetic Postgres', async (t) => {
     body: { sessionId: uuid(), conversationId: convoA },
     completeFn: oldGate.completeFn,
   })
-  await oldGate.startedAt
+  await bounded(oldGate.startedAt, 'stale extract')
   await runSessionEnd({
     userId,
     body: { sessionId: uuid(), conversationId: convoB },
@@ -284,7 +297,7 @@ test('P3.3e lifecycle integrity on synthetic Postgres', async (t) => {
     body: { sessionId: uuid(), conversationId: delConvo },
     completeFn: delGate.completeFn,
   })
-  await delGate.startedAt
+  await bounded(delGate.startedAt, 'delete extract')
   if (kendraFact) await deleteLivingProfileFact(userId, kendraFact.id)
   delGate.release()
   await deleting
@@ -304,7 +317,7 @@ test('P3.3e lifecycle integrity on synthetic Postgres', async (t) => {
     body: { sessionId: uuid(), conversationId: mut },
     completeFn: mutGate.completeFn,
   })
-  await mutGate.startedAt
+  await bounded(mutGate.startedAt, 'mutation extract')
   await db.query(
     `UPDATE conversation_messages SET text_enc = $1 WHERE conversation_id = $2 AND seq = 1`,
     [encrypt('Please remember Jordan instead'), mut],
@@ -328,7 +341,7 @@ test('P3.3e lifecycle integrity on synthetic Postgres', async (t) => {
     body: { sessionId: uuid(), conversationId: trunc },
     completeFn: truncGate.completeFn,
   })
-  await truncGate.startedAt
+  await bounded(truncGate.startedAt, 'truncation extract')
   await db.query(`DELETE FROM conversation_messages WHERE conversation_id = $1 AND seq = 2`, [trunc])
   truncGate.release()
   const truncResult = await truncating
@@ -347,7 +360,7 @@ test('P3.3e lifecycle integrity on synthetic Postgres', async (t) => {
     body: { sessionId: uuid(), conversationId: gone },
     completeFn: goneGate.completeFn,
   })
-  await goneGate.startedAt
+  await bounded(goneGate.startedAt, 'missing conversation extract')
   await db.query(`UPDATE conversations SET status = 'deleted' WHERE id = $1`, [gone])
   goneGate.release()
   const goneResult = await deletingConvo

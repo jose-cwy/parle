@@ -11,6 +11,7 @@ const {
   reviewCorrectionSemantic1,
 } = require('../../lib/parle/eval/p22c6/correctionSemantic1')
 const { CORRECTION_HISTORY, CORRECTION_USER, collectHistoricalCorrections } = require('../../lib/parle/eval/p22c6/offlineReview')
+const { requireHistoricalEvidence } = require('../helpers/historicalEvidence')
 
 const CELL = {
   userText: CORRECTION_USER,
@@ -99,6 +100,10 @@ test('C5 correction replies fail rubric-2 and pass semantic-1', () => {
 })
 
 test('historical live correction replies still pass; no genuine ignore in saved artifacts', () => {
+  requireHistoricalEvidence('eval-results/p22c5/results.jsonl')
+  requireHistoricalEvidence('eval-results/p22c3-candidate/results.jsonl')
+  requireHistoricalEvidence('eval-results/p22c-candidate/results.jsonl')
+  requireHistoricalEvidence('eval-results/p22b-validation/results.jsonl')
   const rows = collectHistoricalCorrections()
   assert.ok(rows.length >= 7)
   for (const row of rows) {

@@ -26,9 +26,13 @@ test('Chapters is a standalone protected route and Journal remains archive-only'
 
 test('Chapters UI does not claim recordings are saved, and fixtures stay labeled', () => {
   const ui = read('components/parle/ParleChapters.js')
-  assert.match(ui, /not saved to your account/)
+  assert.match(ui, /It was never saved to your account/)
+  assert.match(ui, /It has not been saved to your account/)
+  assert.match(ui, /Review · not saved/)
   assert.match(ui, /Nothing is being recorded yet/)
-  assert.doesNotMatch(ui, /\/api\/chapters/)
+  const recorder = read('lib/parle/useChaptersRecorder.js')
+  assert.doesNotMatch(recorder, /fetch\(/)
+  assert.match(ui, /method: 'POST'/)
   const fixtures = read('lib/parle/chaptersFixtures.js')
   assert.match(fixtures, /development-fixture/)
   assert.match(fixtures, /NODE_ENV !== 'production'/)

@@ -6,8 +6,13 @@ const { waitForChatReady, composer } = require('./helpers/chatReady')
 
 test.skip(/parle\.chat/i.test(process.env.PLAYWRIGHT_BASE_URL || ''), 'P4.2 stays off production')
 
-const EMAIL = process.env.TEST_PARLE_EMAIL_EMPTY || 'testuser_guest_empty@parle.test'
-const LOCAL = EMAIL.split('@')[0]
+const DESKTOP_EMAIL = process.env.TEST_PARLE_EMAIL_EMPTY || 'testuser_guest_empty@parle.test'
+const MOBILE_EMAIL = process.env.TEST_PARLE_EMAIL_B || 'testuser_b@parle.test'
+
+function accountFor(testInfo) {
+  const email = testInfo.project.name === 'mobile' ? MOBILE_EMAIL : DESKTOP_EMAIL
+  return { email, local: email.split('@')[0] }
+}
 const VERIFY_ROOT = process.env.PARLE_VERIFICATION_ROOT
 const SHOT = VERIFY_ROOT
   ? path.join(VERIFY_ROOT, 'p42/screenshots/corrective')
@@ -40,26 +45,26 @@ async function shot(page, name) {
   }).catch(() => {})
 }
 
-async function resetName(source = null) {
+async function resetName(email, local, source = null) {
   const runtime = loadRuntime()
   process.env.DATA_ENCRYPTION_KEY = runtime.encryptionKey
   await withSynthClient(async (client) => {
     await client.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS preferred_name_source VARCHAR(32)`).catch(() => {})
     await client.query(
       `UPDATE users SET preferred_name = $1, preferred_name_source = $2 WHERE lower(email)=lower($3)`,
-      [LOCAL, source, EMAIL],
+      [local, source, email],
     )
   })
 }
 
-async function setPreferredName(name, source) {
+async function setPreferredName(email, name, source) {
   const runtime = loadRuntime()
   process.env.DATA_ENCRYPTION_KEY = runtime.encryptionKey
   await withSynthClient(async (client) => {
     await client.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS preferred_name_source VARCHAR(32)`).catch(() => {})
     await client.query(
       `UPDATE users SET preferred_name = $1, preferred_name_source = $2 WHERE lower(email)=lower($3)`,
-      [name, source, EMAIL],
+      [name, source, email],
     )
   })
 }
@@ -140,7 +145,8 @@ test.describe('P4.2 corrective', () => {
   test('Quotes provenance, saved, retired favourite', async ({ page }, testInfo) => {
     test.setTimeout(120_000)
     const p = prefix(testInfo)
-    await cookieLogin(page, EMAIL)
+    const { email } = accountFor(testInfo)
+    await cookieLogin(page, email)
     await page.goto('/quotes')
     await expect(page.getByText(/Quiet words/i).first()).toBeVisible({ timeout: 30_000 })
     await expect(page.getByText(/Be yourself; everyone else is already taken/i)).toHaveCount(0)
@@ -159,7 +165,7 @@ test.describe('P4.2 corrective', () => {
     const runtime = loadRuntime()
     process.env.DATA_ENCRYPTION_KEY = runtime.encryptionKey
     await withSynthClient(async (client) => {
-      const user = (await client.query('SELECT id FROM users WHERE lower(email)=lower($1)', [EMAIL])).rows[0]
+      const user = (await client.query('SELECT id FROM users WHERE lower(email)=lower($1)', [email])).rows[0]
       await client.query('DELETE FROM quote_favorites WHERE user_id=$1', [user.id])
       await client.query('INSERT INTO quote_favorites (user_id, quote_id) VALUES ($1, $2)', [user.id, 27])
     })
@@ -178,16 +184,17 @@ test.describe('P4.2 corrective', () => {
   test('displayed name matrix via Settings', async ({ page }, testInfo) => {
     test.setTimeout(150_000)
     const p = prefix(testInfo)
-    await setPreferredName(null, null)
-    await cookieLogin(page, EMAIL)
+    const { email, local } = accountFor(testInfo)
+    await setPreferredName(email, null, null)
+    await cookieLogin(page, email)
     await page.goto('/dashboard')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 30_000 })
     const emptyName = await page.getByRole('heading', { level: 1 }).innerText()
-    expect(emptyName).not.toMatch(new RegExp(LOCAL, 'i'))
-    await setPreferredName(LOCAL, null)
+    expect(emptyName).not.toMatch(new RegExp(local, 'i'))
+    await setPreferredName(email, local, null)
     await page.reload()
     const seededDefault = await page.getByRole('heading', { level: 1 }).innerText()
-    expect(seededDefault).not.toMatch(new RegExp(LOCAL, 'i'))
+    expect(seededDefault).not.toMatch(new RegExp(local, 'i'))
     await openSettings(page, p)
     const dialog = page.getByRole('dialog').filter({ hasText: 'Settings' }).first()
     await expect(dialog).toBeVisible({ timeout: 15_000 })
@@ -209,25 +216,25 @@ test.describe('P4.2 corrective', () => {
     await page.goto('/dashboard')
     await openSettings(page, p)
     const again = page.getByRole('dialog').filter({ hasText: 'Settings' }).first()
-    await again.getByLabel('Displayed name').fill(LOCAL)
+    await again.getByLabel('Displayed name').fill(local)
     await again.getByRole('button', { name: /^Save$/i }).click()
     await expect(again.getByText(/Display name updated/i)).toBeVisible({ timeout: 15_000 })
     await page.keyboard.press('Escape')
     await page.reload()
     const afterChosenLocal = await page.getByRole('heading', { level: 1 }).innerText()
-    expect(afterChosenLocal.toLowerCase()).toContain(LOCAL.toLowerCase())
+    expect(afterChosenLocal.toLowerCase()).toContain(local.toLowerCase())
     await shot(page, `${p}-greeting-chosen-local`)
-    await setPreferredName('maya', 'settings')
+    await setPreferredName(email, 'maya', 'settings')
     await page.reload()
     await expect(page.getByRole('heading', { level: 1 })).toContainText(/Maya/i, { timeout: 20_000 })
     record('greeting-matrix', { project: p, emptyName, seededDefault, afterChosenLocal })
-    await resetName(null)
+    await resetName(email, local, null)
   })
 
   test('Settings focus trap, Esc, restore, memory toggle', async ({ page }, testInfo) => {
     test.setTimeout(120_000)
     const p = prefix(testInfo)
-    await cookieLogin(page, EMAIL)
+    await cookieLogin(page, accountFor(testInfo).email)
     await page.goto('/dashboard')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 30_000 })
     const opener = p === 'mobile' ? page.getByRole('button', { name: 'Account menu' }) : page.getByRole('button', { name: 'Settings' }).first()
@@ -288,7 +295,7 @@ test.describe('P4.2 corrective', () => {
   test('remaining P41-025 targets and Vent wording', async ({ page }, testInfo) => {
     test.setTimeout(90_000)
     const p = prefix(testInfo)
-    await cookieLogin(page, EMAIL)
+    await cookieLogin(page, accountFor(testInfo).email)
     await page.goto('/dashboard')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 30_000 })
     const browse = page.getByRole('link', { name: /Browse quotes|Browse the Quotes Book/i }).first()
@@ -327,7 +334,7 @@ test.describe('P4.2 corrective', () => {
     test.setTimeout(90_000)
     const p = prefix(testInfo)
     await installVoice(page)
-    await cookieLogin(page, EMAIL)
+    await cookieLogin(page, accountFor(testInfo).email)
     await page.goto('/chat')
     await waitForChatReady(page, { timeout: 45_000 })
     await composer(page).fill('keep this draft ')
@@ -362,7 +369,7 @@ test.describe('P4.2 corrective', () => {
   test('Chapters synthetic record review save', async ({ page }, testInfo) => {
     test.setTimeout(180_000)
     const p = prefix(testInfo)
-    await cookieLogin(page, EMAIL)
+    await cookieLogin(page, accountFor(testInfo).email)
     await installMedia(page)
     await page.goto('/chapters')
     await expect(page.getByRole('heading', { name: 'Chapters.' })).toBeVisible({ timeout: 30_000 })

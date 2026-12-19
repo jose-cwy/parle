@@ -1,8 +1,12 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
+const fs = require('fs')
 const http = require('http')
-const { inspectChapterMedia, parseWebmDurationMs } = require('../../lib/parle/chaptersMediaValidate')
+const path = require('path')
+const { inspectChapterMedia } = require('../../lib/parle/chaptersMediaValidate')
 const { readRawBody } = require('../../lib/parle/chaptersUpload')
+
+const FIXTURES = path.join(__dirname, '../fixtures/p38b')
 
 function webmMagic(extra = Buffer.alloc(32, 1)) {
   return Buffer.concat([Buffer.from([0x1a, 0x45, 0xdf, 0xa3]), extra])
@@ -20,25 +24,38 @@ function webmWithDurationMs(ms) {
 }
 
 test('inspects webm magic, duration metadata, and rejects spoofed declarations', () => {
-  const ok = inspectChapterMedia(webmMagic(), { mime: 'video/webm', clientDurationMs: 1500 })
+  const valid = fs.readFileSync(path.join(FIXTURES, 'valid-8s.webm'))
+  const ok = inspectChapterMedia(valid, { mime: 'video/webm', clientDurationMs: 1500 })
   assert.equal(ok.ok, true)
-  assert.equal(ok.parsedDuration, false)
-  assert.equal(ok.durationMs, 1500)
+  assert.equal(ok.parsedDuration, true)
+  assert.equal(ok.independent, true)
+  assert.ok(ok.durationMs > 7000 && ok.durationMs < 9500)
+  const spoofedClient = inspectChapterMedia(valid, { mime: 'video/webm', clientDurationMs: 1 })
+  assert.equal(spoofedClient.ok, true)
+  assert.equal(spoofedClient.durationMs, ok.durationMs)
 
-  const parsed = parseWebmDurationMs(webmWithDurationMs(3200))
-  assert.equal(parsed, 3200)
-  const fromMeta = inspectChapterMedia(webmWithDurationMs(3200), {
+  const unreadable = inspectChapterMedia(webmMagic(), { mime: 'video/webm', clientDurationMs: 1500 })
+  assert.equal(unreadable.ok, false)
+  assert.match(unreadable.error || '', /could not be read/)
+
+  const metadataOnly = inspectChapterMedia(webmWithDurationMs(3200), {
     mime: 'video/webm',
     clientDurationMs: 400,
   })
-  assert.equal(fromMeta.ok, true)
-  assert.equal(fromMeta.durationMs, 3200)
+  assert.equal(metadataOnly.ok, false)
 
-  const tooLong = inspectChapterMedia(webmWithDurationMs(8 * 60 * 1000), {
+  const tooLong = inspectChapterMedia(fs.readFileSync(path.join(FIXTURES, 'over-length.webm')), {
     mime: 'video/webm',
     clientDurationMs: 1000,
   })
   assert.equal(tooLong.ok, false)
+  assert.match(tooLong.error || '', /five-minute/)
+
+  const truncated = inspectChapterMedia(fs.readFileSync(path.join(FIXTURES, 'truncated.webm')), {
+    mime: 'video/webm',
+    clientDurationMs: 8000,
+  })
+  assert.equal(truncated.ok, false)
 
   const zip = inspectChapterMedia(Buffer.from('PK\x03\x04nope'), {
     mime: 'video/webm',

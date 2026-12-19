@@ -8,6 +8,18 @@ function uuid() {
   return crypto.randomUUID()
 }
 
+function bounded(promise, label, ms = 15000) {
+  let timer
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => {
+      timer = setTimeout(() => {
+        reject(new Error(`${label} did not start within ${ms}ms; extract gate was not exercised`))
+      }, ms)
+    }),
+  ]).finally(() => clearTimeout(timer))
+}
+
 async function insertUser(db, email) {
   const password = await bcrypt.hash('p33b-pass', 4)
   const row = await db.query(
@@ -38,6 +50,7 @@ test('P3.3b concurrency: clear-null, memory toggle, reset, deleted conversation'
   process.env.DATA_ENCRYPTION_KEY = cluster.key
   process.env.DATABASE_SSL = 'false'
   process.env.PARLE_SESSION_END_STUB = '1'
+  process.env.PARLE_RELATIONSHIP_LEARNING = '1'
   process.env.JWT_SECRET = process.env.JWT_SECRET || 'p33b-synthetic-jwt'
 
   t.after(async () => {
@@ -124,7 +137,7 @@ test('P3.3b concurrency: clear-null, memory toggle, reset, deleted conversation'
     body: { sessionId: uuid(), conversationId: convo },
     completeFn: memGate.completeFn,
   })
-  await memGate.startedAt
+  await bounded(memGate.startedAt, 'memory-off extract')
   await db.query('UPDATE users SET memory_enabled = FALSE WHERE id = $1', [userId])
   memGate.release()
   await memOff
@@ -143,7 +156,7 @@ test('P3.3b concurrency: clear-null, memory toggle, reset, deleted conversation'
     body: { sessionId: uuid(), conversationId: convo },
     completeFn: resetGate.completeFn,
   })
-  await resetGate.startedAt
+  await bounded(resetGate.startedAt, 'reset extract')
   await resetLivingProfile(userId)
   resetGate.release()
   await resetting
@@ -162,7 +175,7 @@ test('P3.3b concurrency: clear-null, memory toggle, reset, deleted conversation'
     body: { sessionId: uuid(), conversationId: convo2 },
     completeFn: delGate.completeFn,
   })
-  await delGate.startedAt
+  await bounded(delGate.startedAt, 'deleted-conversation extract')
   await db.query(`UPDATE conversations SET status = 'deleted', updated_at = now() WHERE id = $1`, [convo2])
   delGate.release()
   const deletedResult = await deleting

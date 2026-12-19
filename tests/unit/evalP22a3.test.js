@@ -11,6 +11,7 @@ const {
 } = require('../../lib/parle/eval/p22a3/semanticShutdown')
 const { rescoreCollapseRecord } = require('../../lib/parle/eval/p22a3/rescoreCollapse')
 const { verifyFreeze, EXPECTED_PROMPT_SHA } = require('../../lib/parle/eval/p21/livePilot')
+const { requireHistoricalEvidence } = require('../helpers/historicalEvidence')
 
 test('semantic amendment is versioned and does not drift production prompts', () => {
   assert.equal(AMENDMENT_ID, 'p2.1-shutdown-semantic-1')
@@ -140,7 +141,7 @@ test('other critical-failure rules remain intact', () => {
 })
 
 test('rescoring frozen p22a-0.2 collapse jsonl does not rewrite it', () => {
-  const jsonl = path.join(__dirname, '../../eval-results/p22a2-candidate/results.jsonl')
+  const jsonl = requireHistoricalEvidence('eval-results/p22a2-candidate/results.jsonl')
   const rows = fs
     .readFileSync(jsonl, 'utf8')
     .trim()

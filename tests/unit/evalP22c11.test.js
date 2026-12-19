@@ -10,6 +10,7 @@ const { loadC10StopAdvising } = require('../../lib/parle/eval/p22c11/c10StopAdvi
 const { supplemental, DISCLOSURES, CLARIFY, ADVICE } = require('../../lib/parle/eval/p22c11/dataset')
 const { planJobs, buildInventory, MAX_ATTEMPTS, HARD_SPEND_USD } = require('../../lib/parle/eval/p22c11/plan')
 const { supplementalSha, assertCandidateUnchanged } = require('../../lib/parle/eval/p22c11/freeze')
+const { requireHistoricalEvidence } = require('../helpers/historicalEvidence')
 
 const USER = 'that advice did not help. do not give me another plan. i just needed to say it is humiliating.'
 
@@ -23,6 +24,7 @@ test('C11 freezes unchanged p22c-0.3; no runtime prompt edits', () => {
 })
 
 test('C10 logical stop-advising replies are lexical false positives under semantic-1', () => {
+  requireHistoricalEvidence('eval-results/p22c10/attempts')
   const rows = loadC10StopAdvising()
   assert.equal(rows.length, 2)
   for (const row of rows) {
