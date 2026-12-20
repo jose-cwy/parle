@@ -1,0 +1,356 @@
+[
+  {
+    "at": "2026-12-20T04:24:43.339Z",
+    "project": "desktop",
+    "box": {
+      "x": 416,
+      "y": 73.2642593383789,
+      "width": 448,
+      "height": 578.0000228881836
+    },
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "names": [
+      {
+        "inDialog": true,
+        "name": "Personalise my experience"
+      },
+      {
+        "inDialog": true,
+        "name": "Continue with Google"
+      },
+      {
+        "inDialog": true,
+        "name": "Delete my account"
+      },
+      {
+        "inDialog": true,
+        "name": "Reset my preferences"
+      },
+      {
+        "inDialog": true,
+        "name": "Close settings"
+      },
+      {
+        "inDialog": true,
+        "name": "Displayed name"
+      },
+      {
+        "inDialog": true,
+        "name": "Historical Journal"
+      },
+      {
+        "inDialog": true,
+        "name": "Remember my conversations"
+      },
+      {
+        "inDialog": true,
+        "name": "Personalise my experience"
+      },
+      {
+        "inDialog": true,
+        "name": "Continue with Google"
+      }
+    ],
+    "shift": true,
+    "restored": "Settings",
+    "restoredAfterEscape": "Settings"
+  },
+  {
+    "at": "2026-12-20T04:25:50.426Z",
+    "project": "mobile",
+    "box": {
+      "x": 16,
+      "y": 73.96695709228516,
+      "width": 361,
+      "height": 583.5937728881836
+    },
+    "viewport": {
+      "width": 393,
+      "height": 727
+    },
+    "names": [
+      {
+        "inDialog": true,
+        "name": "Personalise my experience"
+      },
+      {
+        "inDialog": true,
+        "name": "Continue with Google"
+      },
+      {
+        "inDialog": true,
+        "name": "Delete my account"
+      },
+      {
+        "inDialog": true,
+        "name": "Reset my preferences"
+      },
+      {
+        "inDialog": true,
+        "name": "Close settings"
+      },
+      {
+        "inDialog": true,
+        "name": "Displayed name"
+      },
+      {
+        "inDialog": true,
+        "name": "Historical Journal"
+      },
+      {
+        "inDialog": true,
+        "name": "Remember my conversations"
+      },
+      {
+        "inDialog": true,
+        "name": "Personalise my experience"
+      },
+      {
+        "inDialog": true,
+        "name": "Continue with Google"
+      }
+    ],
+    "shift": true,
+    "restored": "Account menu",
+    "restoredAfterEscape": "Account menu"
+  },
+  {
+    "at": "2026-12-20T05:12:16.919Z",
+    "project": "desktop",
+    "box": {
+      "x": 416,
+      "y": 73.75071716308594,
+      "width": 448,
+      "height": 578.0000152587891
+    },
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "names": [
+      {
+        "inDialog": true,
+        "name": "Personalise my experience"
+      },
+      {
+        "inDialog": true,
+        "name": "Continue with Google"
+      },
+      {
+        "inDialog": true,
+        "name": "Delete my account"
+      },
+      {
+        "inDialog": true,
+        "name": "Reset my preferences"
+      },
+      {
+        "inDialog": true,
+        "name": "Close settings"
+      },
+      {
+        "inDialog": true,
+        "name": "Displayed name"
+      },
+      {
+        "inDialog": true,
+        "name": "Historical Journal"
+      },
+      {
+        "inDialog": true,
+        "name": "Privacy notice"
+      },
+      {
+        "inDialog": true,
+        "name": "Remember my conversations"
+      },
+      {
+        "inDialog": true,
+        "name": "Personalise my experience"
+      }
+    ],
+    "shift": true,
+    "restored": "Settings",
+    "restoredAfterEscape": "Settings"
+  },
+  {
+    "at": "2026-12-20T05:22:05.396Z",
+    "project": "mobile",
+    "box": {
+      "x": 16,
+      "y": 74.43292999267578,
+      "width": 361,
+      "height": 583.5937423706055
+    },
+    "viewport": {
+      "width": 393,
+      "height": 727
+    },
+    "names": [
+      {
+        "inDialog": true,
+        "name": "Personalise my experience"
+      },
+      {
+        "inDialog": true,
+        "name": "Continue with Google"
+      },
+      {
+        "inDialog": true,
+        "name": "Delete my account"
+      },
+      {
+        "inDialog": true,
+        "name": "Reset my preferences"
+      },
+      {
+        "inDialog": true,
+        "name": "Close settings"
+      },
+      {
+        "inDialog": true,
+        "name": "Displayed name"
+      },
+      {
+        "inDialog": true,
+        "name": "Historical Journal"
+      },
+      {
+        "inDialog": true,
+        "name": "Privacy notice"
+      },
+      {
+        "inDialog": true,
+        "name": "Remember my conversations"
+      },
+      {
+        "inDialog": true,
+        "name": "Personalise my experience"
+      }
+    ],
+    "shift": true,
+    "restored": "Account menu",
+    "restoredAfterEscape": "Account menu"
+  },
+  {
+    "at": "2026-12-20T05:39:16.409Z",
+    "project": "desktop",
+    "box": {
+      "x": 416,
+      "y": 72.87069702148438,
+      "width": 448,
+      "height": 578.0000305175781
+    },
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "names": [
+      {
+        "inDialog": true,
+        "name": "Personalise my experience"
+      },
+      {
+        "inDialog": true,
+        "name": "Continue with Google"
+      },
+      {
+        "inDialog": true,
+        "name": "Delete my account"
+      },
+      {
+        "inDialog": true,
+        "name": "Reset my preferences"
+      },
+      {
+        "inDialog": true,
+        "name": "Close settings"
+      },
+      {
+        "inDialog": true,
+        "name": "Displayed name"
+      },
+      {
+        "inDialog": true,
+        "name": "Historical Journal"
+      },
+      {
+        "inDialog": true,
+        "name": "Privacy notice"
+      },
+      {
+        "inDialog": true,
+        "name": "Remember my conversations"
+      },
+      {
+        "inDialog": true,
+        "name": "Personalise my experience"
+      }
+    ],
+    "shift": true,
+    "restored": "Settings",
+    "restoredAfterEscape": "Settings"
+  },
+  {
+    "at": "2026-12-20T05:48:10.341Z",
+    "project": "mobile",
+    "box": {
+      "x": 16,
+      "y": 74.47460174560547,
+      "width": 361,
+      "height": 583.5937576293945
+    },
+    "viewport": {
+      "width": 393,
+      "height": 727
+    },
+    "names": [
+      {
+        "inDialog": true,
+        "name": "Personalise my experience"
+      },
+      {
+        "inDialog": true,
+        "name": "Continue with Google"
+      },
+      {
+        "inDialog": true,
+        "name": "Delete my account"
+      },
+      {
+        "inDialog": true,
+        "name": "Reset my preferences"
+      },
+      {
+        "inDialog": true,
+        "name": "Close settings"
+      },
+      {
+        "inDialog": true,
+        "name": "Displayed name"
+      },
+      {
+        "inDialog": true,
+        "name": "Historical Journal"
+      },
+      {
+        "inDialog": true,
+        "name": "Privacy notice"
+      },
+      {
+        "inDialog": true,
+        "name": "Remember my conversations"
+      },
+      {
+        "inDialog": true,
+        "name": "Personalise my experience"
+      }
+    ],
+    "shift": true,
+    "restored": "Account menu",
+    "restoredAfterEscape": "Account menu"
+  }
+]

@@ -1,0 +1,36 @@
+---
+pid: 16456
+cwd: "C:\\Project\\parle"
+command: "$env:PLAYWRIGHT_BASE_URL = 'http://127.0.0.1:3220'; $env:PARLE_RUNTIME_JSON = Join-Path $env:TEMP 'parle-synth-runtime.json'; node docs/phase4/p42-recovery/reset-synth-guest-usage.js | Out-Null; npx playwright test tests/e2e/p42-interface.spec.js --reporter=list"
+title: "Run P4.2 interface Playwright suite"
+status: succeeded
+started_at: 2026-12-20T05:28:33.847Z
+running_for_ms: 93819    
+---
+
+Running 16 tests using 1 worker
+
+  ok  1 [chromium] › tests\e2e\p42-interface.spec.js:39:3 › P4.2 interface consistency › landing copy, four modes, CTA (2.7s)
+  ok  2 [chromium] › tests\e2e\p42-interface.spec.js:60:3 › P4.2 interface consistency › greetings hide email local-part (3.3s)
+  ok  3 [chromium] › tests\e2e\p42-interface.spec.js:72:3 › P4.2 interface consistency › navigation Chat label and Journal archive hop (1.5s)
+  ok  4 [chromium] › tests\e2e\p42-interface.spec.js:90:3 › P4.2 interface consistency › mobile onboarding does not intercept Save to Moments (2.7s)
+  ok  5 [chromium] › tests\e2e\p42-interface.spec.js:117:3 › P4.2 interface consistency › Settings dialog focus and visibility (2.2s)
+  ok  6 [chromium] › tests\e2e\p42-interface.spec.js:137:3 › P4.2 interface consistency › Journal deletion confirmation is visible (2.3s)
+  ok  7 [chromium] › tests\e2e\p42-interface.spec.js:182:3 › P4.2 interface consistency › Quotes attribution and Moments return to chat (7.5s)
+  ok  8 [chromium] › tests\e2e\p42-interface.spec.js:203:3 › P4.2 interface consistency › privacy control meets 24px target (1.7s)
+  ok  9 [mobile] › tests\e2e\p42-interface.spec.js:39:3 › P4.2 interface consistency › landing copy, four modes, CTA (3.1s)
+  ok 10 [mobile] › tests\e2e\p42-interface.spec.js:60:3 › P4.2 interface consistency › greetings hide email local-part (2.1s)
+  ok 11 [mobile] › tests\e2e\p42-interface.spec.js:72:3 › P4.2 interface consistency › navigation Chat label and Journal archive hop (1.6s)
+  ok 12 [mobile] › tests\e2e\p42-interface.spec.js:90:3 › P4.2 interface consistency › mobile onboarding does not intercept Save to Moments (2.7s)
+  ok 13 [mobile] › tests\e2e\p42-interface.spec.js:117:3 › P4.2 interface consistency › Settings dialog focus and visibility (2.0s)
+  ok 14 [mobile] › tests\e2e\p42-interface.spec.js:137:3 › P4.2 interface consistency › Journal deletion confirmation is visible (2.1s)
+  ok 15 [mobile] › tests\e2e\p42-interface.spec.js:182:3 › P4.2 interface consistency › Quotes attribution and Moments return to chat (44.6s)
+  ok 16 [mobile] › tests\e2e\p42-interface.spec.js:203:3 › P4.2 interface consistency › privacy control meets 24px target (2.0s)
+
+  16 passed (1.5m)
+
+---
+exit_code: 0
+elapsed_ms: 93819
+ended_at: 2026-12-20T05:30:07.665Z
+---

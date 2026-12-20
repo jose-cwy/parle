@@ -172,7 +172,7 @@ test.describe('P4.2 interface consistency', () => {
         break
       }
     }
-    await expect(page.getByText(/cannot be undone/i).last()).toBeVisible({ timeout: 10_000 })
+    await expect(page.getByText(/outside that deletion/i).last()).toBeVisible({ timeout: 10_000 })
     await expect(page.getByRole('button', { name: /^Keep$/i }).last()).toBeVisible()
     await shot(page, `${p}-journal-delete-confirm`)
     await page.getByRole('button', { name: /^Keep$/i }).last().click()

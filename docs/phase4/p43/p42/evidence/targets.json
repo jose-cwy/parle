@@ -1,0 +1,110 @@
+[
+  {
+    "at": "2026-12-20T04:24:48.403Z",
+    "project": "desktop",
+    "browseBox": {
+      "x": 312,
+      "y": 388.874267578125,
+      "width": 179.21875,
+      "height": 44
+    },
+    "privacyBox": {
+      "x": 713.34375,
+      "y": 660,
+      "width": 113.3125,
+      "height": 44
+    },
+    "overflowDash": false,
+    "overflowChat": false
+  },
+  {
+    "at": "2026-12-20T04:25:54.050Z",
+    "project": "mobile",
+    "browseBox": {
+      "x": 37,
+      "y": 560.116455078125,
+      "width": 106.375,
+      "height": 44
+    },
+    "privacyBox": {
+      "x": 139.84375,
+      "y": 667,
+      "width": 113.3125,
+      "height": 44
+    },
+    "overflowDash": false,
+    "overflowChat": false
+  },
+  {
+    "at": "2026-12-20T05:12:20.872Z",
+    "project": "desktop",
+    "browseBox": {
+      "x": 312,
+      "y": 388.8801574707031,
+      "width": 179.21875,
+      "height": 44
+    },
+    "privacyBox": {
+      "x": 713.34375,
+      "y": 660,
+      "width": 113.3125,
+      "height": 44
+    },
+    "overflowDash": false,
+    "overflowChat": false
+  },
+  {
+    "at": "2026-12-20T05:22:09.259Z",
+    "project": "mobile",
+    "browseBox": {
+      "x": 37,
+      "y": 559.2276611328125,
+      "width": 106.375,
+      "height": 44
+    },
+    "privacyBox": {
+      "x": 139.84375,
+      "y": 667,
+      "width": 113.3125,
+      "height": 44
+    },
+    "overflowDash": false,
+    "overflowChat": false
+  },
+  {
+    "at": "2026-12-20T05:39:20.458Z",
+    "project": "desktop",
+    "browseBox": {
+      "x": 312,
+      "y": 388.8797607421875,
+      "width": 179.21875,
+      "height": 44
+    },
+    "privacyBox": {
+      "x": 713.34375,
+      "y": 660,
+      "width": 113.3125,
+      "height": 44
+    },
+    "overflowDash": false,
+    "overflowChat": false
+  },
+  {
+    "at": "2026-12-20T05:48:14.114Z",
+    "project": "mobile",
+    "browseBox": {
+      "x": 37,
+      "y": 559.666748046875,
+      "width": 106.375,
+      "height": 44
+    },
+    "privacyBox": {
+      "x": 139.84375,
+      "y": 667,
+      "width": 113.3125,
+      "height": 44
+    },
+    "overflowDash": false,
+    "overflowChat": false
+  }
+]

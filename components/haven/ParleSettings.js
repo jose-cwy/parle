@@ -682,6 +682,13 @@ export function ParleSettingsPanel({
           </Link>
           . It is an archive only — new writing is not offered there.
         </p>
+        <p className="mt-2 text-[11px] text-muted-foreground leading-relaxed">
+          Storage, AI processing, and deletion limits are in the{' '}
+          <Link href="/privacy" className="underline underline-offset-4">
+            Privacy notice
+          </Link>
+          .
+        </p>
       </div>
 
       <div className={cn(compact ? 'mt-5' : 'mt-6')}>
@@ -710,6 +717,9 @@ export function ParleSettingsPanel({
               {memoryContractCopy({ memoryEnabled, personalisationEnabled })}
             </p>
             <p className="mt-2 text-[11px] text-muted-foreground leading-relaxed">{memoryKindsCopy()}</p>
+            <p className="mt-2 text-[11px] text-muted-foreground leading-relaxed">
+              A removed fact is kept from returning if mentioned again, but the original conversation can still contain it.
+            </p>
             {process.env.NEXT_PUBLIC_PARLE_GOOGLE_SIGNIN !== 'false' ? (
             <div className="mt-4">
               <p className="text-[12px] font-medium text-foreground">Google sign-in</p>
@@ -782,7 +792,7 @@ export function ParleSettingsPanel({
         <div className={cn('border-t border-border/70', compact ? 'mt-5 pt-4' : 'mt-6 pt-5')}>
           <p className="text-[12px] font-medium text-foreground">What parlé remembers</p>
           <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
-            Encrypted on your account. Removing a fact keeps it from coming back if it is mentioned again. Resetting learned preferences is how you allow remembering from scratch.
+            Encrypted on your account. Removing a fact keeps it from coming back if it is mentioned again. The original conversation can still contain that information. Resetting learned preferences is how you allow remembering from scratch.
           </p>
           <div className="mt-3 space-y-4">
             {livingGroups.map((group) => (

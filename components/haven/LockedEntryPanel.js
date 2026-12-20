@@ -45,7 +45,7 @@ export default function LockedEntryPanel({ dateKey, body, onClose, onDelete, pen
         <div className="mt-6">
           {pendingDelete ? (
             <div className="haven-journal__delete-confirm" role="group" aria-label="Confirm delete">
-              <p className="text-sm text-muted-foreground">Remove this page? This cannot be undone.</p>
+              <p className="text-sm text-muted-foreground">Remove this page from your Historical Journal? Backups or host copies, if any, are outside that deletion.</p>
               <div className="mt-3 flex gap-2">
                 <button
                   type="button"

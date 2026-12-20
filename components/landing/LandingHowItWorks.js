@@ -14,7 +14,7 @@ const STEPS = [
   {
     emoji: '🔒',
     title: 'Built for privacy',
-    description: 'No public feed. Never sold for ads or tracked across the web.',
+    description: 'No public feed. Conversations are not posted publicly.',
   },
 ]
 
@@ -72,7 +72,7 @@ export default function LandingHowItWorks() {
             How parlé works for you
           </h2>
           <p className="text-xl" style={{ color: 'var(--muted-foreground)' }}>
-            Support when you need it. Privacy always.
+            Support when you need it. Private, not public.
           </p>
         </motion.div>
 

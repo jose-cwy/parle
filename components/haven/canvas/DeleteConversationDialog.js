@@ -8,6 +8,7 @@ export default function DeleteConversationDialog({
   title,
   meta,
   momentsCount = 0,
+  guest = false,
 }) {
   const [keepMoments, setKeepMoments] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -58,7 +59,9 @@ export default function DeleteConversationDialog({
           {meta ? <span>{meta}</span> : null}
         </div>
         <p className="parle-canvas-dialog__copy">
-          This conversation will be removed from your chat list. Encrypted message records can remain on parlé’s servers until the account is deleted. Remembered notes are not removed.
+          {guest
+            ? 'This conversation will be removed from this browser. Server-side guest records and copies already processed by the AI provider are not deleted.'
+            : 'This conversation will be removed from your chat list. Encrypted message records can remain on parlé’s servers until the account is deleted. Remembered notes are not removed.'}
         </p>
         {hasMoments ? (
           <div className="parle-canvas-dialog__choices">
@@ -71,7 +74,7 @@ export default function DeleteConversationDialog({
               onClick={() => setKeepMoments(false)}
             >
               <strong>Delete conversation and Moments</strong>
-              <span>Permanently remove both.</span>
+              <span>{guest ? 'Remove both from this browser.' : 'Remove both from this account. Conversation records can remain until the account is deleted.'}</span>
             </button>
             <button
               type="button"

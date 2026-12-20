@@ -173,6 +173,7 @@ export default function MarketingNav({ user = null, ready = true, onLogout }) {
 
               <DrawerDivider />
 
+              <SecondaryMenuItem href="/privacy" label="Privacy" onClick={close} />
               <SecondaryMenuItem href="/terms" label="Terms & Conditions" onClick={close} />
               <SecondaryMenuItem href="/contact" label="Contact" onClick={close} />
             </nav>

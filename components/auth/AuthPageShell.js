@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { motion, useReducedMotion } from 'framer-motion'
 
 export default function AuthPageShell({ children }) {
@@ -18,6 +19,11 @@ export default function AuthPageShell({ children }) {
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       >
         {children}
+        <p className="auth-page__privacy">
+          <Link href="/privacy">Privacy</Link>
+          <span aria-hidden="true"> · </span>
+          <Link href="/terms">Terms</Link>
+        </p>
       </motion.div>
     </div>
   )

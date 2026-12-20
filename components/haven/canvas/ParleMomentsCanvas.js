@@ -253,7 +253,7 @@ export default function ParleMomentsCanvas() {
                 <p className="parle-moments-page__sub">
                   A private collection of lines that helped — reassurance, a boundary, a realisation.
                 </p>
-                {!isAuthed ? (
+                {ready && !isAuthed ? (
                   <p className="parle-moments-page__privacy">
                     Guest Moments stay in this browser without application-level encryption. They are not synced unless you later import them.
                   </p>
@@ -388,6 +388,7 @@ export default function ParleMomentsCanvas() {
       <DeleteConversationDialog
         open={Boolean(pendingDelete)}
         title={pendingDelete?.title}
+        guest={!isAuthed}
         onCancel={() => setPendingDelete(null)}
         onConfirm={confirmDeleteConversation}
       />

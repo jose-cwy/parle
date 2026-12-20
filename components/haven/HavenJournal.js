@@ -225,7 +225,7 @@ export default function HavenJournal() {
         </h1>
         <p className="mt-3 max-w-xl text-muted-foreground text-sm leading-relaxed">
           Conventional journaling is no longer the active Parlé experience. These pages remain encrypted
-          to your account. You can read or permanently remove them.{' '}
+          to your account. You can read or delete them.{' '}
           <Link href="/chapters" className="underline underline-offset-4">
             Return to Chapters
           </Link>
@@ -321,7 +321,7 @@ export default function HavenJournal() {
               {mobileSheetId ? (
                 pendingDeleteId === mobileSheetId ? (
                   <div className="haven-journal__delete-confirm mt-5">
-                    <p className="text-sm">Remove this page? This cannot be undone.</p>
+                    <p className="text-sm">Remove this page from your Historical Journal? Backups or host copies, if any, are outside that deletion.</p>
                     <div className="mt-2 flex flex-wrap gap-2">
                       <button
                         type="button"

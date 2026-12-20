@@ -27,6 +27,7 @@ export const privacyNoticeSections = [
       'When you send a guest message, the text is sent to Parlé’s servers and to the conversational AI provider to generate a reply.',
       'Parlé may also store a server-side guest record of the exchange. Emails and phone numbers are replaced before that record is encrypted. Names, relationship details, and other personal content can remain.',
       'Those server records are marked for possible later improvement work. Parlé does not currently run a verified model-training pipeline on them.',
+      'Parlé has not defined an automatic expiry or cleanup period for these server-side guest records.',
       'A hashed IP address is used to enforce guest usage limits.',
       'Clearing guest chats removes the local browser history. It does not delete the server-side guest records, provider processing copies, or usage records.',
       'Private browsing, another browser profile, or clearing site data can remove the local history. There is no recovery for that local copy.',
@@ -116,7 +117,8 @@ export const privacyNoticeSections = [
     id: 'deletion',
     title: 'Deletion and what can remain',
     body: [
-      'Deleting a signed-in conversation removes it from your chat list. Encrypted message records can remain on Parlé’s servers until the account is deleted.',
+      'Deleting a guest conversation removes the local browser copy. Server-side guest records and copies already processed by the AI provider are not deleted.',
+      'Deleting a signed-in conversation removes it from your chat list and it cannot be reopened in the app. Encrypted message records can remain on Parlé’s servers until the account is deleted. Remembered notes extracted earlier are not removed by that conversation deletion.',
       'Deleting a Moment, Chapter, or Historical Journal page removes that item from the account’s active library.',
       'Account deletion removes the account row and the application records that cascade from it, including chats, notes, Moments, Chapters media, and journal pages.',
       'Account deletion does not remove guest chats left in a browser, server-side guest records that were never imported, copies already processed by an AI or email provider, analytics events, or any backups and logs outside the live application database.',

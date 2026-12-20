@@ -155,9 +155,9 @@ function WhatIsParle() {
 
 const PARLE_PROMISE = [
   {
-    title: 'Guest chat stays on this browser',
+    title: 'Guest history stays in this browser',
     description:
-      'Without an account, conversations stay in this browser on this device until you import them, clear site data, or the browser removes them.',
+      'The local copy stays in this browser. Messages are still sent to Parlé and an AI provider so a reply can be generated.',
   },
   {
     title: 'You choose what parlé remembers',
@@ -261,7 +261,7 @@ function WhyParle() {
           Why <span className="italic">parlé</span>, not them
         </h2>
         <p className="mt-4 text-muted-foreground text-base md:text-lg max-w-2xl mx-auto">
-          Generic AI wasn&apos;t built for this. And it definitely wasn&apos;t built to keep what you said to itself.
+          Generic AI wasn&apos;t built for this kind of conversation.
         </p>
 
         <div className="pss-why-compare pss-why-compare--desktop mt-12 md:mt-16">
@@ -366,7 +366,7 @@ const LANDING_FEATURES = [
     icon: Quote,
     title: 'Quotes',
     description:
-      'A small library of lines for hard days — some sourced, some written for Parlé. Browse, keep one that lands, and come back when you need the words.',
+      'A small library of sourced lines for hard days. Browse, keep one that lands, and come back when you need the words.',
     href: '/quotes',
     cta: 'Browse quotes',
     primary: false,

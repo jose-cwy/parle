@@ -506,7 +506,7 @@ test.describe('P4.1 complete audit', () => {
         break
       }
     }
-    const confirmCopy = page.getByText(/cannot be undone/i)
+    const confirmCopy = page.getByText(/outside that deletion/i)
     await expect.poll(async () => {
       const n = await confirmCopy.count()
       for (let i = 0; i < n; i += 1) {

@@ -307,7 +307,10 @@ export default function TermsAgreementModal({
 
           <footer className="terms-agreement-modal__footer">
             <p className="terms-agreement-modal__consent-note">
-              {SAFETY_AGREEMENT_INTRO.signupConsentNote}
+              {SAFETY_AGREEMENT_INTRO.signupConsentNote}{' '}
+              <a href="/privacy" target="_blank" rel="noopener noreferrer">
+                Open Privacy notice
+              </a>
             </p>
             <label
               className={`terms-agreement-modal__checkbox${hasReachedBottom ? '' : ' terms-agreement-modal__checkbox--locked'}`}

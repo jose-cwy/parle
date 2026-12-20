@@ -24,7 +24,7 @@ export default function AuthCard({
   description,
   children,
   footer,
-  privacyNote = 'Your thoughts stay private. No feed. Just you.',
+  privacyNote = 'No public feed. Just you.',
   dimmed = false,
 }) {
   const reduceMotion = useReducedMotion()

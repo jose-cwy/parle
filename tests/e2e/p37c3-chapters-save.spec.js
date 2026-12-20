@@ -187,10 +187,16 @@ test.describe('P3.7c.3 Chapters private save', () => {
     expect(afterAudio.filter((row) => row.mode === 'audio').length).toBeGreaterThanOrEqual(1)
 
     await page.getByRole('button', { name: /Quiet evening/i }).click()
+    await expect(page.locator('.parle-chapters__headline', { hasText: 'Quiet evening' })).toBeVisible()
     await page.getByRole('button', { name: 'Delete' }).click()
     await expect(page.getByText(/Delete this chapter\?/i)).toBeVisible()
     await shot(page, `${prefix}-delete-confirm`)
-    await page.getByRole('button', { name: 'Delete forever' }).click()
+    const deleteWait = page.waitForResponse((res) => (
+      res.url().includes(`/api/chapters/${saved.id}`)
+      && res.request().method() === 'DELETE'
+    ))
+    await page.getByRole('button', { name: 'Delete chapter' }).click()
+    expect((await deleteWait).status()).toBe(200)
     await expect(page.getByRole('button', { name: /Quiet evening/i })).toHaveCount(0)
     await shot(page, `${prefix}-after-delete`)
     await page.reload()

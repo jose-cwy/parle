@@ -1,0 +1,44 @@
+[
+  {
+    "at": "2026-12-20T04:24:41.086Z",
+    "project": "desktop",
+    "emptyName": "What should we call you?",
+    "seededDefault": "Good afternoon.",
+    "afterChosenLocal": "Good afternoon, Testuser_guest_empty."
+  },
+  {
+    "at": "2026-12-20T04:25:48.459Z",
+    "project": "mobile",
+    "emptyName": "What should we call you?",
+    "seededDefault": "Good afternoon.",
+    "afterChosenLocal": "Good afternoon, Testuser_b."
+  },
+  {
+    "at": "2026-12-20T05:12:14.892Z",
+    "project": "desktop",
+    "emptyName": "What should we call you?",
+    "seededDefault": "Good afternoon.",
+    "afterChosenLocal": "Good afternoon, Testuser_guest_empty."
+  },
+  {
+    "at": "2026-12-20T05:22:03.332Z",
+    "project": "mobile",
+    "emptyName": "What should we call you?",
+    "seededDefault": "Good afternoon.",
+    "afterChosenLocal": "Good afternoon, Testuser_b."
+  },
+  {
+    "at": "2026-12-20T05:39:14.351Z",
+    "project": "desktop",
+    "emptyName": "What should we call you?",
+    "seededDefault": "Good afternoon.",
+    "afterChosenLocal": "Good afternoon, Testuser_guest_empty."
+  },
+  {
+    "at": "2026-12-20T05:48:08.444Z",
+    "project": "mobile",
+    "emptyName": "What should we call you?",
+    "seededDefault": "Good afternoon.",
+    "afterChosenLocal": "Good afternoon, Testuser_b."
+  }
+]

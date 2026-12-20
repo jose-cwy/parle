@@ -826,6 +826,12 @@ body.body--landing .auth-page__terms-hint {
   color: var(--hs-text-muted, #6f6760);
 }
 
+.terms-agreement-modal__consent-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .terms-agreement-modal__checkbox {
   display: flex;
   align-items: flex-start;

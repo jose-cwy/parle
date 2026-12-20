@@ -6,7 +6,7 @@ test('safety agreement lists current crisis resources and not retired contacts',
   const { TERMS_VERSION } = require('../../lib/termsVersion')
   const emergency = safetyAgreementSections.find((s) => s.id === 'emergency')
   const body = (emergency?.body || []).join('\n')
-  assert.match(TERMS_VERSION, /v4-2026-11/)
+  assert.match(TERMS_VERSION, /v5-2026-12/)
   assert.match(body, /1767/)
   assert.match(body, /1771/)
   assert.match(body, /6669 1771/)

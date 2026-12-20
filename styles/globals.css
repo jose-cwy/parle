@@ -7677,6 +7677,12 @@ body.body--landing.body--nav-open {
   text-align: center;
 }
 
+.auth-page__privacy a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 @media (max-width: 480px) {
   .auth-page {
     min-height: 0;

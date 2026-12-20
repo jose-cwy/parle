@@ -80,7 +80,7 @@ test('historical Journal retrieve, cancel, confirm delete', async ({ page }, tes
 
   await clickVisible(page.getByRole('button', { name: /Remove this page/i }))
   await expect.poll(async () => {
-    const nodes = page.getByText(/cannot be undone/i)
+    const nodes = page.getByText(/outside that deletion/i)
     const n = await nodes.count()
     for (let i = 0; i < n; i += 1) {
       if (await nodes.nth(i).isVisible()) return true

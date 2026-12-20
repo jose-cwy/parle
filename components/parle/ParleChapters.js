@@ -474,7 +474,7 @@ export default function ParleChapters() {
                             item: selected,
                             title: 'Delete this chapter?',
                             body: 'This recording will be removed from your private library and from parlé’s stored Chapter files. Backups or host copies, if any, are outside that deletion.',
-                            confirmLabel: 'Delete forever',
+                            confirmLabel: 'Delete chapter',
                           })}
                         >
                           Delete

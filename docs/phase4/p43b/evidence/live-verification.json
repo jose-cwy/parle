@@ -1,0 +1,136 @@
+{
+  "generatedAt": "2026-12-20T05:58:46.314Z",
+  "origin": "http://127.0.0.1:3220",
+  "host": "127.0.0.1",
+  "checks": {
+    "memory": {
+      "seededFactsVisible": true,
+      "removedFact": "Kendra",
+      "remainingFact": "Mei",
+      "storedFactsAfterRemove": [
+        "Someone you talk about as Mei."
+      ],
+      "tombstoneIds": [
+        "situation::person:n:kendra"
+      ],
+      "resurrectionBlocked": true,
+      "inMemoryMergeWouldProposeLegacyKey": true,
+      "storedAfterResurrectionAttempt": [
+        "person:n:mei",
+        "person:mei"
+      ],
+      "summaryCleared": true,
+      "summaryRevBefore": 0,
+      "summaryRevAfter": 1,
+      "memoryOffPersisted": true,
+      "factsRetainedWhileMemoryOff": true,
+      "memoryReenabled": true,
+      "livingProfileRowDeletedOnReset": true,
+      "extraction": {
+        "memoryOffSkipped": "memory_off",
+        "priyaExtractedWhileOff": false,
+        "summaryWhileOff": null,
+        "priyaExtractedAfterReenable": true,
+        "summaryAfterReenable": true,
+        "deletedConversationSkipped": "not_found",
+        "jordanExtractedFromDeletedConversation": false,
+        "kendraResurrectedAfterSessionEnd": false,
+        "tombstoneKeptAfterSessionEnd": true
+      }
+    },
+    "deletedConversation": {
+      "beforeDelete": {
+        "status": "active",
+        "messages": 2
+      },
+      "afterDeleteDb": {
+        "status": "deleted",
+        "messages": 2,
+        "rememberedFacts": [
+          "Someone you talk about as Kendra.",
+          "Someone you talk about as Mei."
+        ]
+      },
+      "reopenStatus": 404,
+      "restoreStatus": 404,
+      "sendAgainStatus": 404,
+      "listed": false,
+      "otherUserStatus": 404,
+      "sessionEndSkipped": "not_found",
+      "memoriesRemainAfterConversationDelete": true,
+      "accountDeleteRemovedSoftDeletedRecords": true
+    },
+    "guest": {
+      "guestSendStatus": 200,
+      "session": {
+        "session_token": "p43b-guest-1797746326372",
+        "mode_used": "Cross-Mode",
+        "message_count": 2,
+        "training_eligible": true
+      },
+      "storedUserText": "My name is Avery Chen and my email is [email]",
+      "storedAssistant": true,
+      "trainingEligible": true,
+      "expiryColumns": [],
+      "columns": [
+        {
+          "table_name": "anonymous_messages",
+          "column_name": "id"
+        },
+        {
+          "table_name": "anonymous_messages",
+          "column_name": "session_token"
+        },
+        {
+          "table_name": "anonymous_messages",
+          "column_name": "role"
+        },
+        {
+          "table_name": "anonymous_messages",
+          "column_name": "content"
+        },
+        {
+          "table_name": "anonymous_messages",
+          "column_name": "mode_id"
+        },
+        {
+          "table_name": "anonymous_messages",
+          "column_name": "training_eligible"
+        },
+        {
+          "table_name": "anonymous_messages",
+          "column_name": "reply_kind"
+        },
+        {
+          "table_name": "anonymous_messages",
+          "column_name": "training_content"
+        },
+        {
+          "table_name": "anonymous_messages",
+          "column_name": "created_at"
+        },
+        {
+          "table_name": "anonymous_sessions",
+          "column_name": "session_token"
+        },
+        {
+          "table_name": "anonymous_sessions",
+          "column_name": "mode_used"
+        },
+        {
+          "table_name": "anonymous_sessions",
+          "column_name": "message_count"
+        },
+        {
+          "table_name": "anonymous_sessions",
+          "column_name": "training_eligible"
+        },
+        {
+          "table_name": "anonymous_sessions",
+          "column_name": "created_at"
+        }
+      ]
+    }
+  },
+  "branchId": "br-synthetic-local-only"
+}

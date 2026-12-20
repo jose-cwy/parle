@@ -1,0 +1,50 @@
+---
+pid: 19384
+cwd: "C:\\Project\\parle"
+command: "$env:PLAYWRIGHT_BASE_URL = 'http://127.0.0.1:3220'; $env:PARLE_RUNTIME_JSON = Join-Path $env:TEMP 'parle-synth-runtime.json'; npx playwright test tests/e2e/p38b-journal-quotes.spec.js tests/e2e/p42-interface.spec.js tests/e2e/p43-privacy.spec.js --reporter=list"
+title: "Rerun journal, P4.2 interface, and P4.3 privacy tests"
+status: succeeded
+started_at: 2026-12-20T05:30:22.428Z
+running_for_ms: 94891    
+---
+
+Running 30 tests using 1 worker
+
+  ok  1 [chromium] › tests\e2e\p38b-journal-quotes.spec.js:41:1 › historical Journal retrieve, cancel, confirm delete (5.4s)
+  ok  2 [chromium] › tests\e2e\p38b-journal-quotes.spec.js:141:1 › Quotes favourite lifecycle and retired read tracking (4.7s)
+  ok  3 [chromium] › tests\e2e\p42-interface.spec.js:39:3 › P4.2 interface consistency › landing copy, four modes, CTA (2.8s)
+  ok  4 [chromium] › tests\e2e\p42-interface.spec.js:60:3 › P4.2 interface consistency › greetings hide email local-part (1.9s)
+  ok  5 [chromium] › tests\e2e\p42-interface.spec.js:72:3 › P4.2 interface consistency › navigation Chat label and Journal archive hop (1.5s)
+  ok  6 [chromium] › tests\e2e\p42-interface.spec.js:90:3 › P4.2 interface consistency › mobile onboarding does not intercept Save to Moments (2.6s)
+  ok  7 [chromium] › tests\e2e\p42-interface.spec.js:117:3 › P4.2 interface consistency › Settings dialog focus and visibility (1.6s)
+  ok  8 [chromium] › tests\e2e\p42-interface.spec.js:137:3 › P4.2 interface consistency › Journal deletion confirmation is visible (1.5s)
+  ok  9 [chromium] › tests\e2e\p42-interface.spec.js:182:3 › P4.2 interface consistency › Quotes attribution and Moments return to chat (6.6s)
+  ok 10 [chromium] › tests\e2e\p42-interface.spec.js:203:3 › P4.2 interface consistency › privacy control meets 24px target (1.7s)
+  ok 11 [chromium] › tests\e2e\p43-privacy.spec.js:25:3 › P4.3 privacy journeys › guest consent is accurate and crisis remains reachable (3.0s)
+  ok 12 [chromium] › tests\e2e\p43-privacy.spec.js:55:3 › P4.3 privacy journeys › privacy and terms pages remove unsupported claims (2.6s)
+  ok 13 [chromium] › tests\e2e\p43-privacy.spec.js:70:3 › P4.3 privacy journeys › guest Moments and Chapters privacy copy match storage (5.7s)
+  ok 14 [chromium] › tests\e2e\p43-privacy.spec.js:94:3 › P4.3 privacy journeys › memory settings describe pause rather than deletion (1.9s)
+  ok 15 [chromium] › tests\e2e\p43-privacy.spec.js:143:3 › P4.3 privacy journeys › login and register expose Privacy and Terms (2.8s)
+  ok 16 [mobile] › tests\e2e\p38b-journal-quotes.spec.js:41:1 › historical Journal retrieve, cancel, confirm delete (4.2s)
+  ok 17 [mobile] › tests\e2e\p38b-journal-quotes.spec.js:141:1 › Quotes favourite lifecycle and retired read tracking (3.0s)
+  ok 18 [mobile] › tests\e2e\p42-interface.spec.js:39:3 › P4.2 interface consistency › landing copy, four modes, CTA (1.7s)
+  ok 19 [mobile] › tests\e2e\p42-interface.spec.js:60:3 › P4.2 interface consistency › greetings hide email local-part (1.6s)
+  ok 20 [mobile] › tests\e2e\p42-interface.spec.js:72:3 › P4.2 interface consistency › navigation Chat label and Journal archive hop (1.6s)
+  ok 21 [mobile] › tests\e2e\p42-interface.spec.js:90:3 › P4.2 interface consistency › mobile onboarding does not intercept Save to Moments (2.6s)
+  ok 22 [mobile] › tests\e2e\p42-interface.spec.js:117:3 › P4.2 interface consistency › Settings dialog focus and visibility (1.9s)
+  ok 23 [mobile] › tests\e2e\p42-interface.spec.js:137:3 › P4.2 interface consistency › Journal deletion confirmation is visible (2.0s)
+  ok 24 [mobile] › tests\e2e\p42-interface.spec.js:182:3 › P4.2 interface consistency › Quotes attribution and Moments return to chat (5.8s)
+  ok 25 [mobile] › tests\e2e\p42-interface.spec.js:203:3 › P4.2 interface consistency › privacy control meets 24px target (1.8s)
+  ok 26 [mobile] › tests\e2e\p43-privacy.spec.js:25:3 › P4.3 privacy journeys › guest consent is accurate and crisis remains reachable (2.5s)
+  ok 27 [mobile] › tests\e2e\p43-privacy.spec.js:55:3 › P4.3 privacy journeys › privacy and terms pages remove unsupported claims (1.7s)
+  ok 28 [mobile] › tests\e2e\p43-privacy.spec.js:70:3 › P4.3 privacy journeys › guest Moments and Chapters privacy copy match storage (4.9s)
+  ok 29 [mobile] › tests\e2e\p43-privacy.spec.js:94:3 › P4.3 privacy journeys › memory settings describe pause rather than deletion (1.7s)
+  ok 30 [mobile] › tests\e2e\p43-privacy.spec.js:143:3 › P4.3 privacy journeys › login and register expose Privacy and Terms (1.7s)
+
+  30 passed (1.5m)
+
+---
+exit_code: 0
+elapsed_ms: 94887
+ended_at: 2026-12-20T05:31:57.315Z
+---

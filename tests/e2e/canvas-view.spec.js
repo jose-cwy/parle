@@ -132,7 +132,15 @@ test.describe('Parlé Canvas views', () => {
       route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: JSON.stringify({ user: { id: 'u1', email: 'founder@parle.test', preferred_name: 'Founder' } }),
+        body: JSON.stringify({
+          user: {
+            id: 'u1',
+            email: 'founder@parle.test',
+            preferred_name: 'Founder',
+            preferred_name_source: 'settings',
+            emailVerified: true,
+          },
+        }),
       }),
     )
     await page.route('**/api/chat/v2-status', (route) =>
@@ -181,7 +189,8 @@ test.describe('Parlé Canvas views', () => {
     const dialog = page.getByRole('dialog', { name: 'Privacy and safety' })
     await expect(dialog).toContainText('Your privacy')
     await expect(dialog).toContainText('Safety')
-    await expect(dialog).toContainText('this browser and this device')
+    await expect(dialog).toContainText('this browser')
+    await expect(dialog).toContainText('AI provider')
     await expect(dialog).toContainText('not synced')
     await expect(dialog).toContainText('not an emergency or crisis service')
     await expect(dialog).toContainText('995')
@@ -310,7 +319,7 @@ test.describe('Parlé Canvas views', () => {
     await page.getByRole('button', { name: 'Conversation options' }).click()
     await page.getByRole('button', { name: 'Delete conversation' }).click()
     await expect(page.getByRole('dialog', { name: 'Delete conversation?' })).toBeVisible()
-    await expect(page.getByText('This conversation will be permanently deleted. This action cannot be undone.')).toBeVisible()
+    await expect(page.getByText(/removed from this browser/i)).toBeVisible()
     await expect(page.getByRole('button', { name: 'Keep my Moments' })).toHaveCount(0)
     await page.screenshot({ path: `docs/canvas-screenshots/${testInfo.project.name}-delete-no-moments.png` })
     await page.getByRole('button', { name: 'Cancel' }).click()

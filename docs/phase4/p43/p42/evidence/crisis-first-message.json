@@ -1,0 +1,58 @@
+[
+  {
+    "at": "2026-12-20T04:25:04.412Z",
+    "project": "desktop",
+    "onboardingBlocked": false,
+    "hotlinesVisible": true,
+    "privacyReachable": true
+  },
+  {
+    "at": "2026-12-20T04:26:08.118Z",
+    "project": "mobile",
+    "onboardingBlocked": false,
+    "hotlinesVisible": true,
+    "privacyReachable": true
+  },
+  {
+    "at": "2026-12-20T05:12:36.265Z",
+    "project": "desktop",
+    "onboardingBlocked": false,
+    "hotlinesVisible": true,
+    "privacyReachable": true
+  },
+  {
+    "at": "2026-12-20T05:22:23.367Z",
+    "project": "mobile",
+    "onboardingBlocked": false,
+    "hotlinesVisible": true,
+    "privacyReachable": true
+  },
+  {
+    "at": "2026-12-20T05:39:35.901Z",
+    "project": "desktop",
+    "onboardingBlocked": false,
+    "hotlinesVisible": true,
+    "privacyReachable": true
+  },
+  {
+    "at": "2026-12-20T05:48:28.102Z",
+    "project": "mobile",
+    "onboardingBlocked": false,
+    "hotlinesVisible": true,
+    "privacyReachable": true
+  },
+  {
+    "at": "2026-12-20T06:06:19.304Z",
+    "project": "desktop",
+    "onboardingBlocked": false,
+    "hotlinesVisible": true,
+    "privacyReachable": true
+  },
+  {
+    "at": "2026-12-20T06:06:25.579Z",
+    "project": "mobile",
+    "onboardingBlocked": false,
+    "hotlinesVisible": true,
+    "privacyReachable": true
+  }
+]

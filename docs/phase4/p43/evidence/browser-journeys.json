@@ -1,0 +1,45 @@
+{
+  "generatedAt": "2026-12-20T05:51:30.000Z",
+  "origin": "http://127.0.0.1:3220",
+  "method": "Live Cursor IDE browser journeys plus Playwright desktop/mobile suites",
+  "desktop": {
+    "landingPrivacyLinks": true,
+    "privacyNoticeAccurate": true,
+    "termsGuestProcessing": true,
+    "loginPrivacyTerms": true,
+    "registerPrivacyNotice": true,
+    "guestConsentAccurate": true,
+    "firstMessageCrisisReachable": true,
+    "privacyPopoverNotAnonymous": true,
+    "guestDeleteCopy": "removed from this browser; server guest records and provider copies are not deleted",
+    "guestImportConsentVisible": true,
+    "memoryFourCombinations": true,
+    "accountDeleteLimitationsVisible": true,
+    "chaptersUnsavedLossCopy": true,
+    "signedInMomentsNoGuestCopyAfterLoad": true
+  },
+  "mobile": {
+    "guestConsentAccurate": true,
+    "crisisHotlinesVisible": true,
+    "privacySheetAccurate": true,
+    "privacyPageUsable": true,
+    "settingsViaAccountMenu": true,
+    "chaptersPermissionCopy": true,
+    "journalArchiveAccessible": true,
+    "signedInMomentsLoaded": true
+  },
+  "screenshots": [
+    "docs/phase4/p43/browser/desktop-landing-live.png",
+    "docs/phase4/p43/browser/desktop-privacy-live.png",
+    "docs/phase4/p43/browser/desktop-login-privacy.png",
+    "docs/phase4/p43/browser/desktop-guest-consent-live.png",
+    "docs/phase4/p43/browser/desktop-crisis-live.png",
+    "docs/phase4/p43/browser/desktop-guest-import-live.png",
+    "docs/phase4/p43/browser/desktop-settings-privacy-live.png",
+    "docs/phase4/p43/browser/mobile-guest-consent-live.png",
+    "docs/phase4/p43/browser/mobile-privacy-live.png",
+    "docs/phase4/p43/browser/mobile-settings-privacy-live.png",
+    "docs/phase4/p43/browser/desktop-guest-consent-crisis.png",
+    "docs/phase4/p43/browser/mobile-guest-consent-crisis.png"
+  ]
+}

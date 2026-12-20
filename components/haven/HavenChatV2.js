@@ -4250,6 +4250,7 @@ export default function HavenChat() {
         title={pendingDelete?.title || liveSessionTitle}
         meta={pendingDeleteMeta}
         momentsCount={deleteMomentsCount}
+        guest={!isAuthed}
         onCancel={() => setPendingDelete(null)}
         onConfirm={confirmDeleteConversation}
       />

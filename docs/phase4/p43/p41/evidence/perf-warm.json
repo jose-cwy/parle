@@ -1,0 +1,92 @@
+[
+  {
+    "at": "2026-12-20T04:34:49.436Z",
+    "project": "desktop",
+    "samples": {
+      "/dashboard-dom": 698,
+      "/dashboard-warm": 694,
+      "/chat-dom": 696,
+      "/chat-warm": 630,
+      "/quotes-dom": 615,
+      "/quotes-warm": 588,
+      "/chapters-dom": 624,
+      "/chapters-warm": 594
+    },
+    "mode": "next-dev"
+  },
+  {
+    "at": "2026-12-20T04:42:56.367Z",
+    "project": "mobile",
+    "samples": {
+      "/dashboard-dom": 750,
+      "/dashboard-warm": 679,
+      "/chat-dom": 694,
+      "/chat-warm": 671,
+      "/quotes-dom": 636,
+      "/quotes-warm": 601,
+      "/chapters-dom": 692,
+      "/chapters-warm": 607
+    },
+    "mode": "next-dev"
+  },
+  {
+    "at": "2026-12-20T05:12:00.137Z",
+    "project": "desktop",
+    "samples": {
+      "/dashboard-dom": 698,
+      "/dashboard-warm": 691,
+      "/chat-dom": 648,
+      "/chat-warm": 638,
+      "/quotes-dom": 627,
+      "/quotes-warm": 596,
+      "/chapters-dom": 600,
+      "/chapters-warm": 594
+    },
+    "mode": "next-dev"
+  },
+  {
+    "at": "2026-12-20T05:21:48.718Z",
+    "project": "mobile",
+    "samples": {
+      "/dashboard-dom": 690,
+      "/dashboard-warm": 644,
+      "/chat-dom": 741,
+      "/chat-warm": 647,
+      "/quotes-dom": 641,
+      "/quotes-warm": 604,
+      "/chapters-dom": 678,
+      "/chapters-warm": 629
+    },
+    "mode": "next-dev"
+  },
+  {
+    "at": "2026-12-20T05:39:00.310Z",
+    "project": "desktop",
+    "samples": {
+      "/dashboard-dom": 714,
+      "/dashboard-warm": 713,
+      "/chat-dom": 614,
+      "/chat-warm": 601,
+      "/quotes-dom": 618,
+      "/quotes-warm": 592,
+      "/chapters-dom": 625,
+      "/chapters-warm": 593
+    },
+    "mode": "next-dev"
+  },
+  {
+    "at": "2026-12-20T05:47:53.840Z",
+    "project": "mobile",
+    "samples": {
+      "/dashboard-dom": 686,
+      "/dashboard-warm": 694,
+      "/chat-dom": 622,
+      "/chat-warm": 646,
+      "/quotes-dom": 624,
+      "/quotes-warm": 605,
+      "/chapters-dom": 631,
+      "/chapters-warm": 612
+    },
+    "mode": "next-dev"
+  }
+]

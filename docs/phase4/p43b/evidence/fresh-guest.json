@@ -1,0 +1,30 @@
+{
+  "generatedAt": "2026-12-20T05:59:31.897Z",
+  "origin": "http://127.0.0.1:3221",
+  "schema": {
+    "tables": [
+      "anonymous_messages",
+      "anonymous_sessions"
+    ],
+    "branchId": "br-synthetic-local-only"
+  },
+  "contactedNeon": false,
+  "guestSendStatus": 200,
+  "guestBodyPreview": "data: {\"delta\":\"stub-ok\"}\n\ndata: {\"done\":true,\"reply\":\"stub-ok\",\"ttfbMs\":0}\n\n",
+  "stored": {
+    "session": {
+      "message_count": 2,
+      "training_eligible": true
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Fresh migrate guest check from Riley, phone [phone]"
+      },
+      {
+        "role": "assistant",
+        "content": "stub-ok"
+      }
+    ]
+  }
+}

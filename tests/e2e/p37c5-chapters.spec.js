@@ -32,8 +32,8 @@ async function clearChapters(page) {
 
 const { buildWebm } = require('../../lib/parle/chaptersTestWebm')
 
-function webmBody() {
-  return buildWebm({ durationMs: 1500 })
+function webmBody(mode = 'video') {
+  return buildWebm({ durationMs: 1500, tracks: mode === 'audio' ? 'audio' : 'video' })
 }
 
 async function seed(page, { title, recordedAt, mode = 'video', key }) {
@@ -47,7 +47,7 @@ async function seed(page, { title, recordedAt, mode = 'video', key }) {
     'x-parle-idempotency-key': key,
   }
   for (let attempt = 0; attempt < 8; attempt += 1) {
-    const res = await page.request.post('/api/chapters', { headers, data: webmBody(key) })
+    const res = await page.request.post('/api/chapters', { headers, data: webmBody(mode) })
     if (res.status() === 429) {
       await page.waitForTimeout(3500)
       continue
@@ -171,7 +171,7 @@ test.describe('P3.7c.5 Chapters hardening', () => {
     expect(saved).toBeTruthy()
 
     await page.getByRole('button', { name: /Harbour light/i }).click()
-    await expect(page.getByText(/Saved · private/i)).toBeVisible()
+    await expect(page.locator('.parle-chapters__headline', { hasText: 'Harbour light' })).toBeVisible()
     await page.getByRole('button', { name: 'Delete' }).click()
     await expect(page.getByText(/Delete this chapter\?/i)).toBeVisible()
     await shot(page, `${prefix}-delete-confirm`)
@@ -258,7 +258,7 @@ test.describe('P3.7c.5 Chapters hardening', () => {
     await expect(accountConfirm).toBeVisible()
     await page.locator('.parle-settings-popup__body').evaluate((node) => { node.scrollTop = node.scrollHeight })
     await expect(accountConfirm.getByRole('textbox')).toBeVisible()
-    await expect(accountConfirm.getByRole('button', { name: 'Delete forever' })).toBeVisible()
+    await expect(accountConfirm.getByRole('button', { name: 'Delete account' })).toBeVisible()
     await shot(page, `${prefix}-account-delete-confirm`)
     await page.getByRole('button', { name: 'Cancel' }).click()
   })

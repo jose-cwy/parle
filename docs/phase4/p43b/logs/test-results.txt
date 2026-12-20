@@ -1,0 +1,18 @@
+P4.3b focused verification
+Date: 2026-12-20
+Origin: http://127.0.0.1:3220
+DB: 127.0.0.1 / br-synthetic-local-only
+
+live-verification: pass
+fresh-guest: pass (port 3221, stubbed)
+
+unit p43PrivacyCopy + guestTrainingDb + livingMemoryOps: 30 tests, 30 pass, 0 fail
+int p33MemoryControl + p32SessionEnd: 2 tests, 2 pass, 0 fail
+
+Playwright p43 + p33 + p38b with RUN_P33B_BROWSER=1: 20 tests, 17 pass, 0 fail, 3 skip
+Skips: p33b desktop-only on mobile; p33b mobile-only on chromium; p33 last-session clear desktop-only on mobile
+p33b chromium rerun after reseed: 1 pass
+p42 first-message crisis desktop+mobile: 2 pass
+p41 cross-user isolation desktop+mobile: 2 pass
+
+frozen integrity: allMatch true

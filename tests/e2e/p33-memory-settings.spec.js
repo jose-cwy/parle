@@ -20,12 +20,21 @@ async function mockAuthedSettings(page, { summary = 'They talked about Kendra on
       status: 200,
       contentType: 'application/json',
       body: JSON.stringify({
-        user: { id: '00000000-0000-4000-8000-000000000001', email: 'p33@parle.test', email_verified: true },
+        user: {
+          id: '00000000-0000-4000-8000-000000000001',
+          email: 'p33@parle.test',
+          email_verified: true,
+          emailVerified: true,
+        },
       }),
     }),
   )
   await page.route('**/api/chat/v2-status', (route) =>
-    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ enabled: true }) }),
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ enabled: true, writes: true, generationReadOnly: false }),
+    }),
   )
   await page.route('**/api/chat/context', (route) =>
     route.fulfill({
@@ -90,16 +99,26 @@ async function mockAuthedSettings(page, { summary = 'They talked about Kendra on
   })
 }
 
+async function openMemorySettings(page) {
+  await waitForChatReady(page, { timeout: 45_000 })
+  if ((page.viewportSize()?.width || 1280) < 768) {
+    const toggle = page.getByRole('button', { name: /open sidebar|open chat menu/i }).first()
+    await expect(toggle).toBeVisible({ timeout: 15_000 })
+    await toggle.click()
+  }
+  const settingsBtn = page.getByRole('button', { name: 'Settings', exact: true })
+  await expect(settingsBtn).toBeVisible({ timeout: 15_000 })
+  await settingsBtn.click()
+}
+
 test.describe('P3.3 memory settings', () => {
   test.use({ storageState: { cookies: [], origins: [] } })
-  test.setTimeout(60_000)
+  test.setTimeout(90_000)
 
   test('owner can view last-session note, remove a remembered person, and keep controls reachable', async ({ page }) => {
     await mockAuthedSettings(page)
     await page.goto('/chat')
-    await dismissTips(page)
-    if ((page.viewportSize()?.width || 1280) < 768) await openSidebar(page)
-    await page.getByRole('button', { name: 'Settings' }).click()
+    await openMemorySettings(page)
     await expect(page.getByText('What parlé remembers')).toBeVisible()
     await expect(page.getByText(/Someone you talk about as Kendra/i)).toBeVisible()
     await page.locator('.parle-settings-popup__body').evaluate((el) => {
@@ -117,8 +136,7 @@ test.describe('P3.3 memory settings', () => {
     test.skip(page.viewportSize()?.width < 768, 'desktop settings rail')
     await mockAuthedSettings(page)
     await page.goto('/chat')
-    await dismissTips(page)
-    await page.getByRole('button', { name: 'Settings' }).click()
+    await openMemorySettings(page)
     await expect(page.getByText('Last-session note', { exact: true })).toBeVisible()
     await expect(page.getByText(/Kendra on the rooftop/)).toBeVisible()
     await expect(page.getByText('A short encrypted note from your last remembered chat. Clearing it does not delete the conversation.')).toBeVisible()

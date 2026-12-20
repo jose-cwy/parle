@@ -1,0 +1,9 @@
+﻿{
+  "generatedAt": "2026-12-20T04:24:17.449Z",
+  "host": "127.0.0.1",
+  "local": true,
+  "rowsBefore": 12,
+  "usedBefore": 23,
+  "rowsAfter": 0,
+  "note": "Reset isolated synthetic guest/user usage counters so remaining browser checks were not blocked by earlier audit traffic."
+}
