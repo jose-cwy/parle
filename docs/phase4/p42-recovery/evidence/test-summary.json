@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-12-19T06:17:30.000Z",
+  "classificationHint": "CONTINUE P4.2",
+  "unitNonInt": { "tests": 696, "pass": 687, "fail": 7, "skip": 2 },
+  "unitInt": { "tests": 42, "pass": 19, "fail": 11, "skip": 12 },
+  "unitSynthLocalExtra": { "tests": 2, "pass": 1, "fail": 0, "skip": 1 },
+  "unitFocusedIntegrityDisplayNameDeprecated": { "tests": 15, "pass": 15, "fail": 0, "skip": 0 },
+  "playwrightP42": { "tests": 28, "pass": 28, "fail": 0 },
+  "playwrightP41": { "tests": 40, "pass": 39, "fail": 1 },
+  "playwrightProductSubset": { "tests": 72, "pass": 61, "fail": 11 },
+  "nextBuild": "pass",
+  "routes": { "checked": 13, "http200": 13 },
+  "frozenIntegrity": "MATCH",
+  "notes": [
+    "Seven non-int failures are HISTORICAL_EVIDENCE_UNAVAILABLE because eval-results is absent.",
+    "Eleven int failures require the authorized Neon rehearsal branch and failed closed without DATABASE_URL.",
+    "Release-gate Playwright failures used the obsolete placeholder /say what's on your mind/i; current composer is Or write what's on your mind...",
+    "P4.1 desktop failure was a harness locator matching a background Moments control while Settings was open."
+  ]
+}

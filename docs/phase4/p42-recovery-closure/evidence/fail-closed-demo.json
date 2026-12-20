@@ -1,0 +1,18 @@
+﻿{
+  "generatedAt": "2026-12-19T07:49:46.323Z",
+  "contactedNeon": false,
+  "contactedProduction": false,
+  "dbRefuse": {
+    "label": "development refuses fake Neon before pool connect",
+    "status": 0,
+    "stdout": "ISOLATED_DB_REMOTE",
+    "stderr": ""
+  },
+  "paidRefuse": {
+    "label": "development does not adopt .env.local paid key",
+    "status": 0,
+    "stdout": "{\"localKeyPresent\":true,\"resolvedStatus\":\"missing\",\"leakedLocalPaidKey\":false}",
+    "stderr": ""
+  },
+  "pass": true
+}

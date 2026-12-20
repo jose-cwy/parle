@@ -196,10 +196,8 @@ test.describe('P1.4 streaming and retry', () => {
     await page.getByRole('button', { name: 'Chat', exact: true }).click()
   })
 
-  test('authenticated Luna send, same-key retry, concurrent POST', async ({ browser }) => {
+  test('authenticated Luna send, same-key retry, concurrent POST', async ({ page }) => {
     test.setTimeout(120_000)
-    const context = await browser.newContext()
-    const page = await context.newPage()
     try {
       await cookieLogin(page, EMAIL)
       const live = `p14-auth-live-${Date.now()}`
@@ -212,7 +210,11 @@ test.describe('P1.4 streaming and retry', () => {
         window.__PARLE_V2_STUB = 'fail'
       })
       const failMarker = `p14-auth-fail-${Date.now()}`
-      await sendTurn(page, failMarker)
+      const field = composer(page)
+      await field.fill(failMarker)
+      await expect(field).toHaveValue(failMarker)
+      await sendButton(page).click()
+      await expect(userPanel(page, failMarker)).toBeVisible({ timeout: 20_000 })
       await expect(page.getByText(/couldn't respond just now|did not come through|your message is saved/i).first()).toBeVisible({
         timeout: 20_000,
       })
@@ -261,7 +263,9 @@ test.describe('P1.4 streaming and retry', () => {
         expect(res.ok()).toBe(true)
       }
     } finally {
-      await context.close()
+      await page.evaluate(() => {
+        window.__PARLE_V2_STUB = 'ok'
+      }).catch(() => {})
     }
   })
 })

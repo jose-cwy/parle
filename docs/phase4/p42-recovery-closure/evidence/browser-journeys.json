@@ -1,0 +1,169 @@
+{
+  "generatedAt": "2026-12-19T07:27:22.145Z",
+  "origin": "http://127.0.0.1:3220",
+  "desktop": {
+    "label": "desktop",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "crisis": {
+      "privacyDiscoverableBeforeSend": true,
+      "hotlinesVisible": true,
+      "skipOnboardingVisible": false,
+      "onboardingSheet": {
+        "visibility": "hidden",
+        "opacity": "0",
+        "width": 0,
+        "height": 0
+      },
+      "onboardingObstructs": false,
+      "safetyDialog": true
+    },
+    "settings": {
+      "trapHeld": true,
+      "names": [
+        {
+          "inDialog": true,
+          "name": "Displayed name"
+        },
+        {
+          "inDialog": true,
+          "name": "Historical Journal"
+        },
+        {
+          "inDialog": true,
+          "name": "Remember my conversations"
+        },
+        {
+          "inDialog": true,
+          "name": "Personalise my experience"
+        },
+        {
+          "inDialog": true,
+          "name": "Continue with Google"
+        },
+        {
+          "inDialog": true,
+          "name": "Delete my account"
+        },
+        {
+          "inDialog": true,
+          "name": "Reset my preferences"
+        },
+        {
+          "inDialog": true,
+          "name": "Close settings"
+        },
+        {
+          "inDialog": true,
+          "name": "Displayed name"
+        },
+        {
+          "inDialog": true,
+          "name": "Historical Journal"
+        },
+        {
+          "inDialog": true,
+          "name": "Remember my conversations"
+        },
+        {
+          "inDialog": true,
+          "name": "Personalise my experience"
+        }
+      ],
+      "shiftInDialog": true,
+      "restoredAfterEscape": "Settings",
+      "restoredAfterClose": "Settings",
+      "privacyBox": {
+        "x": 713.34375,
+        "y": 740,
+        "width": 113.3125,
+        "height": 44
+      }
+    }
+  },
+  "mobile": {
+    "label": "mobile",
+    "viewport": {
+      "width": 393,
+      "height": 727
+    },
+    "crisis": {
+      "privacyDiscoverableBeforeSend": true,
+      "hotlinesVisible": true,
+      "skipOnboardingVisible": false,
+      "onboardingSheet": {
+        "visibility": "hidden",
+        "opacity": "0",
+        "width": 0,
+        "height": 0
+      },
+      "onboardingObstructs": false,
+      "safetyDialog": true
+    },
+    "settings": {
+      "trapHeld": true,
+      "names": [
+        {
+          "inDialog": true,
+          "name": "Displayed name"
+        },
+        {
+          "inDialog": true,
+          "name": "Historical Journal"
+        },
+        {
+          "inDialog": true,
+          "name": "Remember my conversations"
+        },
+        {
+          "inDialog": true,
+          "name": "Personalise my experience"
+        },
+        {
+          "inDialog": true,
+          "name": "Continue with Google"
+        },
+        {
+          "inDialog": true,
+          "name": "Delete my account"
+        },
+        {
+          "inDialog": true,
+          "name": "Reset my preferences"
+        },
+        {
+          "inDialog": true,
+          "name": "Close settings"
+        },
+        {
+          "inDialog": true,
+          "name": "Displayed name"
+        },
+        {
+          "inDialog": true,
+          "name": "Historical Journal"
+        },
+        {
+          "inDialog": true,
+          "name": "Remember my conversations"
+        },
+        {
+          "inDialog": true,
+          "name": "Personalise my experience"
+        }
+      ],
+      "shiftInDialog": true,
+      "restoredAfterEscape": "Account menu",
+      "restoredAfterClose": "Account menu",
+      "privacyBox": {
+        "x": 139.84375,
+        "y": 603,
+        "width": 113.3125,
+        "height": 44
+      }
+    }
+  },
+  "pass": true
+}

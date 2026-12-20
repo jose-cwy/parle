@@ -347,7 +347,9 @@ export default function AppShell({ children, hideRail = false }) {
                     className="haven-shell__mobile-account-item"
                     role="menuitem"
                     onClick={() => {
+                      const opener = accountRef.current?.querySelector('button[aria-label="Account menu"]')
                       closeAccount()
+                      opener?.focus()
                       setSettingsOpen(true)
                     }}
                   >

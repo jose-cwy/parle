@@ -116,22 +116,36 @@ test('production resolveApiKey does not read .env.local when process env is a pl
   }
 })
 
-test('development skips a placeholder process env in favour of a valid .env.local key when present', () => {
+test('development does not load a paid .env.local key unless separately authorized', () => {
   const previousNode = process.env.NODE_ENV
   const previousKey = process.env.OPENAI_API_KEY
+  const previousAllow = process.env.PARLE_ALLOW_PAID_PROVIDER
   process.env.NODE_ENV = 'development'
-  process.env.OPENAI_API_KEY = 'sk-dummy-local-only'
+  delete process.env.PARLE_ALLOW_PAID_PROVIDER
   try {
-    const resolved = resolveApiKey()
-    if (apiKeyStatus(resolved) === 'present') {
-      assert.notEqual(resolved, 'sk-dummy-local-only')
-      assert.equal(resolved.startsWith('sk-'), true)
-    } else {
-      assert.equal(resolved, 'sk-dummy-local-only')
+    process.env.OPENAI_API_KEY = 'sk-dummy-local-only'
+    assert.equal(resolveApiKey(), 'sk-dummy-local-only')
+    const fs = require('node:fs')
+    const path = require('node:path')
+    const envPath = path.join(process.cwd(), '.env.local')
+    if (fs.existsSync(envPath)) {
+      const line = fs.readFileSync(envPath, 'utf8').split(/\r?\n/).find((row) => row.startsWith('OPENAI_API_KEY='))
+      if (line) {
+        let local = line.slice('OPENAI_API_KEY='.length).trim()
+        if ((local.startsWith('"') && local.endsWith('"')) || (local.startsWith("'") && local.endsWith("'"))) {
+          local = local.slice(1, -1)
+        }
+        if (local && !/dummy|placeholder|not-used|sk-not/i.test(local)) {
+          process.env.OPENAI_API_KEY = local
+          assert.equal(resolveApiKey(), '')
+        }
+      }
     }
   } finally {
     process.env.NODE_ENV = previousNode
     if (previousKey == null) delete process.env.OPENAI_API_KEY
     else process.env.OPENAI_API_KEY = previousKey
+    if (previousAllow == null) delete process.env.PARLE_ALLOW_PAID_PROVIDER
+    else process.env.PARLE_ALLOW_PAID_PROVIDER = previousAllow
   }
 })

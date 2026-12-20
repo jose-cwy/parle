@@ -1,0 +1,62 @@
+[
+  {
+    "at": "2026-12-19T07:13:36.344Z",
+    "project": "desktop",
+    "samples": {
+      "/dashboard-dom": 640,
+      "/dashboard-warm": 600,
+      "/chat-dom": 693,
+      "/chat-warm": 606,
+      "/quotes-dom": 668,
+      "/quotes-warm": 653,
+      "/chapters-dom": 722,
+      "/chapters-warm": 637
+    },
+    "mode": "next-dev"
+  },
+  {
+    "at": "2026-12-19T07:17:28.261Z",
+    "project": "mobile",
+    "samples": {
+      "/dashboard-dom": 629,
+      "/dashboard-warm": 589,
+      "/chat-dom": 651,
+      "/chat-warm": 614,
+      "/quotes-dom": 711,
+      "/quotes-warm": 710,
+      "/chapters-dom": 720,
+      "/chapters-warm": 721
+    },
+    "mode": "next-dev"
+  },
+  {
+    "at": "2026-12-19T07:20:38.011Z",
+    "project": "desktop",
+    "samples": {
+      "/dashboard-dom": 616,
+      "/dashboard-warm": 616,
+      "/chat-dom": 650,
+      "/chat-warm": 599,
+      "/quotes-dom": 639,
+      "/quotes-warm": 645,
+      "/chapters-dom": 672,
+      "/chapters-warm": 650
+    },
+    "mode": "next-dev"
+  },
+  {
+    "at": "2026-12-19T07:23:10.784Z",
+    "project": "mobile",
+    "samples": {
+      "/dashboard-dom": 627,
+      "/dashboard-warm": 624,
+      "/chat-dom": 633,
+      "/chat-warm": 602,
+      "/quotes-dom": 662,
+      "/quotes-warm": 634,
+      "/chapters-dom": 673,
+      "/chapters-warm": 651
+    },
+    "mode": "next-dev"
+  }
+]

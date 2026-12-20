@@ -1,0 +1,98 @@
+[
+  {
+    "at": "2026-12-19T07:11:25.109Z",
+    "name": "desktop-guest-chat",
+    "vw": 1280,
+    "vh": 720,
+    "overflow": false,
+    "tiny": []
+  },
+  {
+    "at": "2026-12-19T07:12:02.010Z",
+    "name": "desktop-dashboard",
+    "vw": 1280,
+    "vh": 720,
+    "overflow": false,
+    "tiny": []
+  },
+  {
+    "at": "2026-12-19T07:12:51.474Z",
+    "name": "desktop-chat-nav",
+    "vw": 1152,
+    "vh": 720,
+    "overflow": false,
+    "tiny": []
+  },
+  {
+    "at": "2026-12-19T07:13:48.413Z",
+    "name": "mobile-guest-chat",
+    "vw": 393,
+    "vh": 727,
+    "overflow": false,
+    "tiny": []
+  },
+  {
+    "at": "2026-12-19T07:14:23.193Z",
+    "name": "mobile-dashboard",
+    "vw": 393,
+    "vh": 727,
+    "overflow": false,
+    "tiny": []
+  },
+  {
+    "at": "2026-12-19T07:16:04.593Z",
+    "name": "mobile-chat-nav",
+    "vw": 354,
+    "vh": 727,
+    "overflow": false,
+    "tiny": []
+  },
+  {
+    "at": "2026-12-19T07:18:14.798Z",
+    "name": "desktop-guest-chat",
+    "vw": 1280,
+    "vh": 720,
+    "overflow": false,
+    "tiny": []
+  },
+  {
+    "at": "2026-12-19T07:18:48.545Z",
+    "name": "desktop-dashboard",
+    "vw": 1280,
+    "vh": 720,
+    "overflow": false,
+    "tiny": []
+  },
+  {
+    "at": "2026-12-19T07:19:30.947Z",
+    "name": "desktop-chat-nav",
+    "vw": 1152,
+    "vh": 720,
+    "overflow": false,
+    "tiny": []
+  },
+  {
+    "at": "2026-12-19T07:20:52.054Z",
+    "name": "mobile-guest-chat",
+    "vw": 393,
+    "vh": 727,
+    "overflow": false,
+    "tiny": []
+  },
+  {
+    "at": "2026-12-19T07:21:26.935Z",
+    "name": "mobile-dashboard",
+    "vw": 393,
+    "vh": 727,
+    "overflow": false,
+    "tiny": []
+  },
+  {
+    "at": "2026-12-19T07:22:10.998Z",
+    "name": "mobile-chat-nav",
+    "vw": 354,
+    "vh": 727,
+    "overflow": false,
+    "tiny": []
+  }
+]

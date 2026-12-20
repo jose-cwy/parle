@@ -1,0 +1,118 @@
+[
+  {
+    "at": "2026-12-19T04:38:46.357Z",
+    "project": "desktop",
+    "box": {
+      "x": 416,
+      "y": 74.37870788574219,
+      "width": 448,
+      "height": 578.0000152587891
+    },
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "names": [
+      {
+        "inDialog": true,
+        "name": "Personalise my experience"
+      },
+      {
+        "inDialog": true,
+        "name": "Continue with Google"
+      },
+      {
+        "inDialog": true,
+        "name": "Delete my account"
+      },
+      {
+        "inDialog": true,
+        "name": "Reset my preferences"
+      },
+      {
+        "inDialog": true,
+        "name": "Close settings"
+      },
+      {
+        "inDialog": true,
+        "name": "Displayed name"
+      },
+      {
+        "inDialog": true,
+        "name": "Historical Journal"
+      },
+      {
+        "inDialog": true,
+        "name": "Remember my conversations"
+      },
+      {
+        "inDialog": true,
+        "name": "Personalise my experience"
+      },
+      {
+        "inDialog": true,
+        "name": "Continue with Google"
+      }
+    ],
+    "shift": true,
+    "restored": "Settings"
+  },
+  {
+    "at": "2026-12-19T04:39:20.948Z",
+    "project": "mobile",
+    "box": {
+      "x": 16,
+      "y": 74.45824432373047,
+      "width": 361,
+      "height": 583.5937576293945
+    },
+    "viewport": {
+      "width": 393,
+      "height": 727
+    },
+    "names": [
+      {
+        "inDialog": true,
+        "name": "Personalise my experience"
+      },
+      {
+        "inDialog": true,
+        "name": "Continue with Google"
+      },
+      {
+        "inDialog": true,
+        "name": "Delete my account"
+      },
+      {
+        "inDialog": true,
+        "name": "Reset my preferences"
+      },
+      {
+        "inDialog": true,
+        "name": "Close settings"
+      },
+      {
+        "inDialog": true,
+        "name": "Displayed name"
+      },
+      {
+        "inDialog": true,
+        "name": "Historical Journal"
+      },
+      {
+        "inDialog": true,
+        "name": "Remember my conversations"
+      },
+      {
+        "inDialog": true,
+        "name": "Personalise my experience"
+      },
+      {
+        "inDialog": true,
+        "name": "Continue with Google"
+      }
+    ],
+    "shift": true,
+    "restored": "parlé\nT\nHome\nChat\nChapters\nQuotes\n\nSATURDAY, 19 DECEMBER\n\nGood afternoon.\n\nThis is your room. No one else is here. Take your time.\n\nFEATURES\n\ntalk it through\ncapture a chapter\nfind a line\n“\n\nNo line kept yet.\n\nBrowse quotes →"
+  }
+]

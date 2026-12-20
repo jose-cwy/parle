@@ -1,0 +1,200 @@
+[
+  {
+    "at": "2026-12-17T08:36:10.314Z",
+    "project": "desktop",
+    "browseBox": {
+      "x": 312,
+      "y": 389.73486328125,
+      "width": 179.21875,
+      "height": 44
+    },
+    "privacyBox": {
+      "x": 713.34375,
+      "y": 660,
+      "width": 113.3125,
+      "height": 44
+    },
+    "overflowDash": false,
+    "overflowChat": false
+  },
+  {
+    "at": "2026-12-17T08:42:13.366Z",
+    "project": "desktop",
+    "browseBox": {
+      "x": 312,
+      "y": 385.80279541015625,
+      "width": 179.21875,
+      "height": 44
+    },
+    "privacyBox": {
+      "x": 713.34375,
+      "y": 660,
+      "width": 113.3125,
+      "height": 44
+    },
+    "overflowDash": false,
+    "overflowChat": false
+  },
+  {
+    "at": "2026-12-17T08:44:18.734Z",
+    "project": "mobile",
+    "browseBox": {
+      "x": 37,
+      "y": 560.453125,
+      "width": 106.375,
+      "height": 44
+    },
+    "privacyBox": {
+      "x": 139.84375,
+      "y": 667,
+      "width": 113.3125,
+      "height": 44
+    },
+    "overflowDash": false,
+    "overflowChat": false
+  },
+  {
+    "at": "2026-12-17T08:48:50.558Z",
+    "project": "desktop",
+    "browseBox": {
+      "x": 312,
+      "y": 387.4132385253906,
+      "width": 179.21875,
+      "height": 44
+    },
+    "privacyBox": {
+      "x": 713.34375,
+      "y": 660,
+      "width": 113.3125,
+      "height": 44
+    },
+    "overflowDash": false,
+    "overflowChat": false
+  },
+  {
+    "at": "2026-12-17T08:49:44.897Z",
+    "project": "mobile",
+    "browseBox": {
+      "x": 37,
+      "y": 558.3480224609375,
+      "width": 106.375,
+      "height": 44
+    },
+    "privacyBox": {
+      "x": 139.84375,
+      "y": 667,
+      "width": 113.3125,
+      "height": 44
+    },
+    "overflowDash": false,
+    "overflowChat": false
+  },
+  {
+    "at": "2026-12-17T08:55:58.910Z",
+    "project": "desktop",
+    "browseBox": {
+      "x": 312,
+      "y": 390.1742858886719,
+      "width": 167.96875,
+      "height": 44
+    },
+    "privacyBox": {
+      "x": 713.34375,
+      "y": 660,
+      "width": 113.3125,
+      "height": 44
+    },
+    "overflowDash": false,
+    "overflowChat": false
+  },
+  {
+    "at": "2026-12-17T08:56:32.684Z",
+    "project": "mobile",
+    "browseBox": {
+      "x": 37,
+      "y": 560.453125,
+      "width": 106.375,
+      "height": 44
+    },
+    "privacyBox": {
+      "x": 139.84375,
+      "y": 603,
+      "width": 113.3125,
+      "height": 44
+    },
+    "overflowDash": false,
+    "overflowChat": false
+  },
+  {
+    "at": "2026-12-17T08:58:13.992Z",
+    "project": "desktop",
+    "browseBox": {
+      "x": 312,
+      "y": 388.8807373046875,
+      "width": 179.21875,
+      "height": 44
+    },
+    "privacyBox": {
+      "x": 713.34375,
+      "y": 660,
+      "width": 113.3125,
+      "height": 44
+    },
+    "overflowDash": false,
+    "overflowChat": false
+  },
+  {
+    "at": "2026-12-17T08:59:15.702Z",
+    "project": "mobile",
+    "browseBox": {
+      "x": 37,
+      "y": 553.0233154296875,
+      "width": 106.375,
+      "height": 44
+    },
+    "privacyBox": {
+      "x": 139.84375,
+      "y": 603,
+      "width": 113.3125,
+      "height": 44
+    },
+    "overflowDash": false,
+    "overflowChat": false
+  },
+  {
+    "at": "2026-12-17T09:00:56.593Z",
+    "project": "desktop",
+    "browseBox": {
+      "x": 312,
+      "y": 388.4765625,
+      "width": 179.21875,
+      "height": 44
+    },
+    "privacyBox": {
+      "x": 713.34375,
+      "y": 660,
+      "width": 113.3125,
+      "height": 44
+    },
+    "overflowDash": false,
+    "overflowChat": false
+  },
+  {
+    "at": "2026-12-17T09:01:57.748Z",
+    "project": "mobile",
+    "browseBox": {
+      "x": 37,
+      "y": 557.08447265625,
+      "width": 106.375,
+      "height": 44
+    },
+    "privacyBox": {
+      "x": 139.84375,
+      "y": 603,
+      "width": 113.3125,
+      "height": 44
+    },
+    "overflowDash": false,
+    "overflowChat": false
+  }
+]

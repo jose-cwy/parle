@@ -1,0 +1,11 @@
+{
+  "generatedAt": "2026-12-19T07:48:24.833Z",
+  "host": "127.0.0.1",
+  "hostLocal": true,
+  "status": 1,
+  "tests": 13,
+  "pass": 4,
+  "fail": 1,
+  "skip": 8,
+  "contactedNeon": false
+}

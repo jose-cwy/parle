@@ -51,8 +51,9 @@ test('quotes.json chapter inventory and duplication', () => {
   }
   const dupes = texts.filter((t, i) => texts.indexOf(t) !== i)
   assert.equal(dupes.length, 0)
-  assert.equal(parle, 39)
+  assert.equal(parle, 0)
   assert.equal(wilde, 16)
+  assert.equal(texts.length, 16)
   assert.ok(!texts.includes('be yourself; everyone else is already taken.'))
   assert.ok(!texts.includes('you don\'t miss them. you miss who you were when you were with them.'))
 })

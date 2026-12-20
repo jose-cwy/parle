@@ -1,0 +1,14 @@
+[
+  {
+    "at": "2026-12-17T08:51:48.041Z",
+    "project": "desktop",
+    "dialog": true,
+    "url": "http://127.0.0.1:3220/chat?c=5a971f8f-8e05-4f28-b068-9d9ebd615bfc"
+  },
+  {
+    "at": "2026-12-17T08:54:06.142Z",
+    "project": "mobile",
+    "dialog": true,
+    "url": "http://127.0.0.1:3220/chat?c=5a971f8f-8e05-4f28-b068-9d9ebd615bfc"
+  }
+]

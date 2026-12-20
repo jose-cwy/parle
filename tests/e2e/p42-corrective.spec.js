@@ -49,7 +49,6 @@ async function resetName(email, local, source = null) {
   const runtime = loadRuntime()
   process.env.DATA_ENCRYPTION_KEY = runtime.encryptionKey
   await withSynthClient(async (client) => {
-    await client.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS preferred_name_source VARCHAR(32)`).catch(() => {})
     await client.query(
       `UPDATE users SET preferred_name = $1, preferred_name_source = $2 WHERE lower(email)=lower($3)`,
       [local, source, email],
@@ -61,7 +60,6 @@ async function setPreferredName(email, name, source) {
   const runtime = loadRuntime()
   process.env.DATA_ENCRYPTION_KEY = runtime.encryptionKey
   await withSynthClient(async (client) => {
-    await client.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS preferred_name_source VARCHAR(32)`).catch(() => {})
     await client.query(
       `UPDATE users SET preferred_name = $1, preferred_name_source = $2 WHERE lower(email)=lower($3)`,
       [name, source, email],
@@ -151,14 +149,15 @@ test.describe('P4.2 corrective', () => {
     await expect(page.getByText(/Quiet words/i).first()).toBeVisible({ timeout: 30_000 })
     await expect(page.getByText(/Be yourself; everyone else is already taken/i)).toHaveCount(0)
     await expect(page.getByText(/you don't miss them\. you miss who you were/i)).toHaveCount(0)
-    await expect(page.getByText(/PARLÉ COLLECTION|OSCAR WILDE/i).first()).toBeVisible()
-    await expect(page.getByText(/Sourced lines and Parlé originals/i)).toBeVisible()
-    await expect(page.locator('.haven-quotes__card-meta', { hasText: /PARLÉ ORIGINAL/i })).toHaveCount(0)
+    await expect(page.getByText(/OSCAR WILDE/i).first()).toBeVisible()
+    await expect(page.getByText(/Sourced quotations/i)).toBeVisible()
+    await expect(page.getByText(/Parlé originals|PARLÉ COLLECTION|PARLÉ ORIGINAL/i)).toHaveCount(0)
+    await expect(page.locator('.haven-quotes__card-meta', { hasText: /PARLÉ ORIGINAL|PARLÉ COLLECTION/i })).toHaveCount(0)
     await shot(page, `${p}-quotes-final`)
     const save = page.getByRole('button', { name: /Save this line/i }).first()
     await save.click()
     await page.getByRole('button', { name: /^Saved/i }).first().click()
-    await expect(page.getByText(/This line appears on your home page|PARLÉ COLLECTION|OSCAR WILDE/i).first()).toBeVisible({
+    await expect(page.getByText(/This line appears on your home page|OSCAR WILDE/i).first()).toBeVisible({
       timeout: 15_000,
     })
     await shot(page, `${p}-quotes-saved`)
@@ -288,7 +287,10 @@ test.describe('P4.2 corrective', () => {
     await expect(page.getByRole('dialog').filter({ hasText: 'Settings' }).first()).toBeVisible()
     await page.keyboard.press('Escape')
     await expect(page.getByRole('dialog').filter({ hasText: 'Settings' })).toHaveCount(0)
-    record('settings-focus', { project: p, box, viewport, names, shift, restored })
+    const restoredAfterEscape = await page.evaluate(() => (document.activeElement && (document.activeElement.getAttribute('aria-label') || document.activeElement.innerText) || '').trim())
+    expect(restored).toMatch(p === 'mobile' ? /Account menu|Settings/i : /Settings/i)
+    expect(restoredAfterEscape).toMatch(p === 'mobile' ? /Account menu|Settings/i : /Settings/i)
+    record('settings-focus', { project: p, box, viewport, names, shift, restored, restoredAfterEscape })
     await shot(page, `${p}-settings-focus`)
   })
 
@@ -401,5 +403,29 @@ test.describe('P4.2 corrective', () => {
     }
     await shot(page, `${p}-chapters`)
     record('chapters', { project: p, ok: true })
+  })
+
+  test('first-message crisis stays reachable without onboarding', async ({ page }, testInfo) => {
+    test.setTimeout(90_000)
+    const p = prefix(testInfo)
+    await page.goto('/chat')
+    await waitForChatReady(page, { timeout: 45_000 })
+    const gotIt = page.getByRole('button', { name: /^got it$/i })
+    if (await gotIt.isVisible().catch(() => false)) await gotIt.click()
+    await composer(page).fill("i don't want to be here anymore")
+    await page.getByRole('button', { name: 'Send', exact: true }).click()
+    await expect(page.getByText(/SOS 1767/)).toBeVisible({ timeout: 30_000 })
+    await expect(page.getByText(/mindline 1771/)).toBeVisible()
+    await expect(page.getByRole('button', { name: /skip onboarding/i })).toHaveCount(0)
+    const privacyIcon = page.getByRole('button', { name: 'Privacy and safety details' })
+    const privacyLabel = page.getByRole('button', { name: /Private space/i })
+    const privacy = (await privacyIcon.first().isVisible().catch(() => false)) ? privacyIcon.first() : privacyLabel.first()
+    await expect(privacy).toBeVisible()
+    await privacy.click()
+    await expect(page.getByRole('dialog').filter({ hasText: /SOS|emergency|crisis|safety/i }).first()).toBeVisible({
+      timeout: 10_000,
+    })
+    await shot(page, `${p}-crisis-first-message`)
+    record('crisis-first-message', { project: p, onboardingBlocked: false, hotlinesVisible: true, privacyReachable: true })
   })
 })

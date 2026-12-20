@@ -1106,6 +1106,8 @@ export default function HavenChat() {
   const [productPulseVisible, setProductPulseVisible] = useState(false)
   const lastAssistantDoneAtRef = useRef(0)
   const pendingReplyRef = useRef(null)
+  const lastReplySafetyRef = useRef(false)
+  const pendingOnboardingAfterCrisisRef = useRef(false)
   const sendInflightRef = useRef(false)
   const lastSendRef = useRef(null)
   const [pendingModeId, setPendingModeId] = useState(DEFAULT_MODE.id)
@@ -1356,9 +1358,11 @@ export default function HavenChat() {
   async function persistGuestTranscript({ chatModeId, canvasView: nextView } = {}) {
     const run = async () => {
       const store = guestLocalStore || getDefaultGuestLocalStore()
+      if (liveClearedRef.current) return
       const current = messagesRef.current || []
       if (!hasUserMessages(current)) return
       const id = await ensureGuestConversationId(chatModeId || chatModeRef.current?.id)
+      if (liveClearedRef.current) return
       const live = messagesRef.current || current
       const expected = guestRevisionRef.current[id]
       const payload = {
@@ -1843,7 +1847,9 @@ export default function HavenChat() {
         if (urlMissing) {
           applyConversationUnavailable()
         } else {
-          const pickId = [urlId, hydrated.selectedId, listed[0]?.id].find(
+          // Honour an explicit New Chat (selectedId null). Do not reopen the last
+          // guest thread on refresh after the live conversation was cleared.
+          const pickId = [urlId, hydrated.selectedId].find(
             (id) => id && listed.some((row) => row.id === id),
           )
           const liveBusy = pendingReplyRef.current || sendInflightRef.current || hasUserMessages(messagesRef.current)
@@ -2380,11 +2386,15 @@ export default function HavenChat() {
         { chatModeId: mode.id, opGen },
       )
       session.lastAssistantAt = Date.now()
+      lastReplySafetyRef.current = Boolean(data?.safety) || /SOS 1767/.test(replyText)
       if (isViewingStorageKey(conversationId)) {
         setIsNewSession(false)
         pulseWarmth(1, 1600)
         maybeAutoTitleSession([...(nextMessages || []), replyMessage])
         if (user?.id) saveConversationTitle(user.id, conversationId, liveSessionTitleRef.current)
+      }
+      if (lastReplySafetyRef.current) {
+        requestAnimationFrame(() => scrollToBottomIfFollowing('auto'))
       }
       return true
     }
@@ -2486,6 +2496,7 @@ export default function HavenChat() {
       { chatModeId: mode.id, opGen, persist: true },
     )
     session.lastAssistantAt = Date.now()
+    lastReplySafetyRef.current = /SOS 1767/.test(String(finalReply || ''))
     if (isViewingStorageKey(conversationId)) {
       setIsNewSession(false)
       pulseWarmth(1, 1600)
@@ -2729,7 +2740,8 @@ export default function HavenChat() {
         pulseWarmth(1, 1600)
         maybeAutoTitleSession(withReply)
       }
-      track('chat_reply', { authed: isAuthed, safety: false, edit: isEdit })
+      lastReplySafetyRef.current = /SOS 1767/.test(String(finalReply || ''))
+      track('chat_reply', { authed: isAuthed, safety: lastReplySafetyRef.current, edit: isEdit })
       void maybeOfferOutcomeSurvey(withReply, mode.id, isEdit)
       track('chat_perf', {
         authed: isAuthed,
@@ -2765,8 +2777,12 @@ export default function HavenChat() {
         pulseWarmth(1, 1600)
         maybeAutoTitleSession(withReply)
       }
-      track('chat_reply', { authed: isAuthed, safety: Boolean(data?.safety), edit: isEdit })
+      lastReplySafetyRef.current = Boolean(data?.safety) || /SOS 1767/.test(String(data?.reply || ''))
+      track('chat_reply', { authed: isAuthed, safety: lastReplySafetyRef.current, edit: isEdit })
       void maybeOfferOutcomeSurvey(withReply, mode.id, isEdit)
+      if (lastReplySafetyRef.current) {
+        requestAnimationFrame(() => scrollToBottomIfFollowing('auto'))
+      }
     }
 
     return true
@@ -3049,8 +3065,11 @@ export default function HavenChat() {
       }
     }
 
+    const firstGuestTurn = !hasUserMessages(messages || [])
     const shouldShowOnboardingAfterReply =
-      !onboardingAnswered && !hasUserMessages(messages || [])
+      !isAuthed
+      && !onboardingAnswered
+      && (firstGuestTurn || pendingOnboardingAfterCrisisRef.current)
 
     startSessionLoading(storageKey)
 
@@ -3075,6 +3094,7 @@ export default function HavenChat() {
     lastSendRef.current = { idempotencyKey, userText: v, storageKey }
     pendingReplyRef.current = true
     sendInflightRef.current = true
+    lastReplySafetyRef.current = false
     try {
       track('chat_send', { authed: isAuthed, mode: mode.id })
       const sent = await requestAssistantReply({
@@ -3086,7 +3106,11 @@ export default function HavenChat() {
         storageKey,
         idempotencyKey,
       })
-      if (sent === true && shouldShowOnboardingAfterReply) {
+      if (sent === true && lastReplySafetyRef.current) {
+        if (shouldShowOnboardingAfterReply) pendingOnboardingAfterCrisisRef.current = true
+        requestAnimationFrame(() => scrollToBottomIfFollowing('auto'))
+      } else if (sent === true && shouldShowOnboardingAfterReply) {
+        pendingOnboardingAfterCrisisRef.current = false
         setOnboardingSheetOpen(true)
         requestAnimationFrame(() => scrollToBottomIfFollowing('auto'))
       }

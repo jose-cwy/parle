@@ -16,9 +16,6 @@ export default async function handler(req, res) {
   }
 
   try {
-    await db.query(
-      `ALTER TABLE users ADD COLUMN IF NOT EXISTS preferred_name_source VARCHAR(32)`,
-    ).catch(() => {})
     const result = await db.query(
       `UPDATE users
        SET preferred_name = $1, preferred_name_source = 'settings', updated_at = now()

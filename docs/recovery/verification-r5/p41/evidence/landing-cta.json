@@ -1,0 +1,40 @@
+[
+  {
+    "at": "2026-12-19T04:33:58.255Z",
+    "href": "/chat",
+    "box": {
+      "x": 480.625,
+      "y": 484.125,
+      "width": 134.515625,
+      "height": 48.78125
+    },
+    "hit": {
+      "href": "/chat",
+      "tag": "SPAN",
+      "text": "Start talking",
+      "pointer": "auto"
+    },
+    "landed": "http://127.0.0.1:3220/chat",
+    "coldMs": 1323,
+    "project": "desktop"
+  },
+  {
+    "at": "2026-12-19T04:36:12.220Z",
+    "href": "/chat",
+    "box": {
+      "x": 48,
+      "y": 487.3125,
+      "width": 297,
+      "height": 52
+    },
+    "hit": {
+      "href": "/chat",
+      "tag": "SPAN",
+      "text": "Start talking",
+      "pointer": "auto"
+    },
+    "landed": "http://127.0.0.1:3220/chat",
+    "coldMs": 1145,
+    "project": "mobile"
+  }
+]

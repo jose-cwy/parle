@@ -1,0 +1,16 @@
+{
+  "generatedAt": "2026-12-19T05:08:41.542Z",
+  "productionConservativeMemory": false,
+  "developmentConservativeDefault": false,
+  "developmentConservativeOn": true,
+  "productionRelationshipLearning": true,
+  "developmentSummaryGenerateDefault": false,
+  "developmentSummaryInjectDefault": false,
+  "productionSummaryGenerate": true,
+  "isolationDefaultDev": false,
+  "isolationSynthetic": true,
+  "isolationTest": true,
+  "nextDevWouldLoadEnvLocalNeon": true,
+  "neonRejected": "ISOLATED_DB_REMOTE",
+  "localAccepted": true
+}

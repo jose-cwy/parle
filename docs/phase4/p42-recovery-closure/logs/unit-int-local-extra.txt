@@ -1,0 +1,96 @@
+TAP version 13
+# Subtest: edit/resend no-op keeps unrelated conversation markers and row ids
+ok 1 - edit/resend no-op keeps unrelated conversation markers and row ids # SKIP requires rehearsal child br-shiny-frost-apd5h6ij
+  ---
+  duration_ms: 55.6961
+  ...
+# Subtest: V2-C.1 scoped archive isolates conversations and preserves rows
+not ok 2 - V2-C.1 scoped archive isolates conversations and preserves rows
+  ---
+  duration_ms: 54.2882
+  location: 'C:\\Project\\parle\\tests\\unit\\conversationsArchive.int.test.js:76:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'br-synthetic-local-only'
+    - 'br-shiny-frost-apd5h6ij'
+           ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'br-shiny-frost-apd5h6ij'
+  actual: 'br-synthetic-local-only'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Project\parle\tests\unit\conversationsArchive.int.test.js:86:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:932:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: V2-B.1 conversation APIs, constraints, isolation, and leases
+ok 3 - V2-B.1 conversation APIs, constraints, isolation, and leases # SKIP requires rehearsal child br-shiny-frost-apd5h6ij
+  ---
+  duration_ms: 54.2842
+  ...
+# Subtest: production Next cannot enable the provider stub
+ok 4 - production Next cannot enable the provider stub
+  ---
+  duration_ms: 1.7472
+  ...
+# Subtest: Journey H injected provider failures keep the user row and skip assistant persist
+ok 5 - Journey H injected provider failures keep the user row and skip assistant persist # SKIP requires rehearsal child br-shiny-frost-apd5h6ij
+  ---
+  duration_ms: 52.5892
+  ...
+# Subtest: V2-D.3 wrap pagination, isolation, and read-only enforcement
+ok 6 - V2-D.3 wrap pagination, isolation, and read-only enforcement # SKIP not rehearsal branch br-shiny-frost-apd5h6ij
+  ---
+  duration_ms: 55.3777
+  ...
+# Subtest: V2-D.1–D.2 synthetic wrap-copy, constraints, idempotency, and recovery
+ok 7 - V2-D.1–D.2 synthetic wrap-copy, constraints, idempotency, and recovery # SKIP not rehearsal branch br-shiny-frost-apd5h6ij
+  ---
+  duration_ms: 53.9339
+  ...
+# {"synthOperatorThroughputMs":223,"note":"includes freeze, failed wrap, owner wrap, reconcile, writes, ui, disable"}
+# Subtest: synthetic operator runbook: refusals, freeze/wrap/activate, recovery without unfreeze
+ok 8 - synthetic operator runbook: refusals, freeze/wrap/activate, recovery without unfreeze
+  ---
+  duration_ms: 640.0751
+  ...
+# Subtest: synthetic-only cluster reaches global historyReady and fails closed on one corrupt owner
+ok 9 - synthetic-only cluster reaches global historyReady and fails closed on one corrupt owner
+  ---
+  duration_ms: 706.5673
+  ...
+# Subtest: synthetic recovery keeps histories readable without unfreeze or destructive restore
+ok 10 - synthetic recovery keeps histories readable without unfreeze or destructive restore
+  ---
+  duration_ms: 89.7021
+  ...
+# Subtest: V2-F generation control live, read_only, sticky failure, concurrency, in-flight, re-enable
+ok 11 - V2-F generation control live, read_only, sticky failure, concurrency, in-flight, re-enable # SKIP not rehearsal branch br-shiny-frost-apd5h6ij
+  ---
+  duration_ms: 53.4415
+  ...
+# Subtest: stale live cache in another process cannot authorize a new send after read_only
+ok 12 - stale live cache in another process cannot authorize a new send after read_only # SKIP not rehearsal branch br-shiny-frost-apd5h6ij
+  ---
+  duration_ms: 54.6473
+  ...
+# Subtest: V2-D.4 recovery reads, isolation, wrap idempotency, and revision stale
+ok 13 - V2-D.4 recovery reads, isolation, wrap idempotency, and revision stale # SKIP not rehearsal branch br-shiny-frost-apd5h6ij
+  ---
+  duration_ms: 63.8284
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 8
+# todo 0
+# duration_ms 114905.1233

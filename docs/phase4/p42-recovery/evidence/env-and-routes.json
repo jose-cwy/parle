@@ -1,0 +1,84 @@
+{
+  "generatedAt": "2026-12-19T06:01:07.880Z",
+  "origin": "http://127.0.0.1:3220",
+  "runtimeHostLocal": true,
+  "runtimeHost": "127.0.0.1",
+  "runtimeStub": true,
+  "shouldEnforceWithoutFlags": false,
+  "shouldEnforceSynthetic": true,
+  "shouldEnforceTest": true,
+  "neonRejected": "ISOLATED_DB_REMOTE",
+  "remoteRejected": "ISOLATED_DB_NON_LOCAL",
+  "landingStatus": 200,
+  "landingAnonymousMeta": true,
+  "landingMetaTags": [
+    "<meta name=\"description\" content=\"A private digital space for young people to share thoughts, feelings, and heartbreak stories safely and anonymously.\"/>"
+  ],
+  "routes": [
+    {
+      "route": "/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/chat",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/login",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/register",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/welcome",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/dashboard",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/quotes",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/moments",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/chapters",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/journal",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/terms",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/verify-email",
+      "status": 200,
+      "location": null
+    },
+    {
+      "route": "/api/health",
+      "status": 200,
+      "location": null
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "predev": "node scripts/clean-next.js",
-    "dev": "next dev",
+    "dev": "node scripts/local-dev-serve.js",
     "dev:reset": "node scripts/free-port.js && npm run dev",
     "build": "next build",
     "start": "next start",

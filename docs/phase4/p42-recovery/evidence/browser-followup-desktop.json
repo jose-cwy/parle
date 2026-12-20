@@ -1,0 +1,112 @@
+{
+  "project": "desktop",
+  "landing": {
+    "hasCross": true,
+    "hasEmotional": true,
+    "hasLogical": true,
+    "hasVent": true,
+    "hasChapters": true,
+    "healClaim": false,
+    "anonymousBody": false,
+    "startBox": {
+      "x": 480.625,
+      "y": 484.125,
+      "width": 134.515625,
+      "height": 48.78125
+    },
+    "startMeets44": true,
+    "ctaUrl": "http://127.0.0.1:3220/chat"
+  },
+  "crisis": {
+    "cannedVisible": true,
+    "hotline1767": 1,
+    "hotline1771": 1,
+    "stubOk": 0,
+    "userTurn": 1,
+    "reloadKeepsUserTurn": 1
+  },
+  "guestPersistence": {
+    "markerAfterReload": 1,
+    "stubAfterReload": 1
+  },
+  "authedSend": {
+    "marker": 1,
+    "stub": 20
+  },
+  "rename": {
+    "visible": false,
+    "saved": false
+  },
+  "switch": {
+    "previousHidden": true,
+    "restored": false
+  },
+  "settings": {
+    "trapHeld": true,
+    "names": [
+      {
+        "inDialog": true,
+        "name": "Displayed name"
+      },
+      {
+        "inDialog": true,
+        "name": "Historical Journal"
+      },
+      {
+        "inDialog": true,
+        "name": "Remember my conversations"
+      },
+      {
+        "inDialog": true,
+        "name": "Personalise my experience"
+      },
+      {
+        "inDialog": true,
+        "name": "Continue with Google"
+      },
+      {
+        "inDialog": true,
+        "name": "Delete my account"
+      },
+      {
+        "inDialog": true,
+        "name": "Reset my preferences"
+      },
+      {
+        "inDialog": true,
+        "name": "Close settings"
+      },
+      {
+        "inDialog": true,
+        "name": "Displayed name"
+      },
+      {
+        "inDialog": true,
+        "name": "Historical Journal"
+      },
+      {
+        "inDialog": true,
+        "name": "Remember my conversations"
+      },
+      {
+        "inDialog": true,
+        "name": "Personalise my experience"
+      }
+    ],
+    "restored": "Settings",
+    "restoredLooksLikeOpener": true,
+    "closeBox": null
+  },
+  "quotes": {
+    "originalsClaim": true,
+    "collectionLabel": true,
+    "wilde": true,
+    "saveBox": {
+      "x": 742.40625,
+      "y": 367.578125,
+      "width": 44,
+      "height": 44
+    },
+    "saveMeets44": true
+  }
+}

@@ -2,6 +2,7 @@ const test = require('node:test')
 const assert = require('node:assert/strict')
 const http = require('http')
 const { randomInt } = require('crypto')
+const { LIMITS } = require('../../lib/security/sanitize')
 
 function isolatedIp() {
   return `198.51.100.${randomInt(1, 254)}-${process.pid}-${randomInt(1e9)}`
@@ -104,7 +105,7 @@ test('oversized guest message returns 400', { skip: !RUN_API }, async () => {
   const res = await request('/api/chat/guest-send', {
     method: 'POST',
     headers: { 'x-forwarded-for': isolatedIp() },
-    body: guestBody('x'.repeat(2001)),
+    body: guestBody('x'.repeat(LIMITS.chatMessage + 1)),
   })
   assert.equal(res.status, 400)
   assert.equal(res.json()?.error, 'message_too_long')

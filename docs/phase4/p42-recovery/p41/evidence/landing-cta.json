@@ -1,0 +1,78 @@
+[
+  {
+    "at": "2026-12-19T05:33:02.237Z",
+    "href": "/chat",
+    "box": {
+      "x": 480.625,
+      "y": 484.125,
+      "width": 134.515625,
+      "height": 48.78125
+    },
+    "hit": {
+      "href": "/chat",
+      "tag": "SPAN",
+      "text": "Start talking",
+      "pointer": "auto"
+    },
+    "landed": "http://127.0.0.1:3220/chat",
+    "coldMs": 1188,
+    "project": "desktop"
+  },
+  {
+    "at": "2026-12-19T05:37:50.425Z",
+    "href": "/chat",
+    "box": {
+      "x": 48,
+      "y": 487.3125,
+      "width": 297,
+      "height": 52
+    },
+    "hit": {
+      "href": "/chat",
+      "tag": "SPAN",
+      "text": "Start talking",
+      "pointer": "auto"
+    },
+    "landed": "http://127.0.0.1:3220/chat",
+    "coldMs": 1249,
+    "project": "mobile"
+  },
+  {
+    "at": "2026-12-19T06:45:51.361Z",
+    "href": "/chat",
+    "box": {
+      "x": 480.625,
+      "y": 484.125,
+      "width": 134.515625,
+      "height": 48.78125
+    },
+    "hit": {
+      "href": "/chat",
+      "tag": "SPAN",
+      "text": "Start talking",
+      "pointer": "auto"
+    },
+    "landed": "http://127.0.0.1:3220/chat",
+    "coldMs": 1250,
+    "project": "desktop"
+  },
+  {
+    "at": "2026-12-19T06:48:10.429Z",
+    "href": "/chat",
+    "box": {
+      "x": 48,
+      "y": 487.3125,
+      "width": 297,
+      "height": 52
+    },
+    "hit": {
+      "href": "/chat",
+      "tag": "SPAN",
+      "text": "Start talking",
+      "pointer": "auto"
+    },
+    "landed": "http://127.0.0.1:3220/chat",
+    "coldMs": 1192,
+    "project": "mobile"
+  }
+]

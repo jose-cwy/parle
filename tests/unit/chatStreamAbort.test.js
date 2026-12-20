@@ -491,7 +491,7 @@ test('provider timeout defaults stay bounded', () => {
 })
 
 test('openai stream aborts a hanging fetch via caller signal', async () => {
-  process.env.OPENAI_API_KEY = process.env.OPENAI_API_KEY || 'sk-test-not-real'
+  process.env.OPENAI_API_KEY = 'sk-unit-abort-stream-key'
   const origFetch = global.fetch
   const controller = new AbortController()
   global.fetch = (_url, opts) =>
@@ -518,7 +518,7 @@ test('openai stream aborts a hanging fetch via caller signal', async () => {
 })
 
 test('openai complete aborts a hanging fetch via caller signal', async () => {
-  process.env.OPENAI_API_KEY = process.env.OPENAI_API_KEY || 'sk-test-not-real'
+  process.env.OPENAI_API_KEY = 'sk-unit-abort-complete-key'
   const origFetch = global.fetch
   const controller = new AbortController()
   global.fetch = (_url, opts) =>

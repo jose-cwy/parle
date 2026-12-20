@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-12-19T06:15:29.435Z",
+  "desktop": {
+    "project": "desktop",
+    "guestPersistence": {
+      "markerAfterReload": 1,
+      "stubAfterReload": 1
+    },
+    "newChatClicked": true,
+    "newChatClearedMarker": true,
+    "loginUrl": "http://127.0.0.1:3220/dashboard",
+    "logoutVisible": true,
+    "logoutClearedUser": true,
+    "renameVisible": false,
+    "newChatAfterRename": true,
+    "switchedAway": true,
+    "historyVisible": false,
+    "switchRestored": false,
+    "settingsRestored": "Settings"
+  },
+  "mobile": {
+    "project": "mobile",
+    "guestPersistence": {
+      "markerAfterReload": 1,
+      "stubAfterReload": 1
+    },
+    "newChatClicked": false,
+    "newChatClearedMarker": false,
+    "loginUrl": "http://127.0.0.1:3220/dashboard",
+    "logoutVisible": false,
+    "logoutClearedUser": false,
+    "renameVisible": false,
+    "newChatAfterRename": false,
+    "switchedAway": false,
+    "historyVisible": true,
+    "switchRestored": true,
+    "settingsRestored": "parlé\nT\nHome\nChat\nChapters\nQuotes\n\nSATURDAY, 19 DECEMBER\n\nGood afternoon.\n\nThis "
+  }
+}

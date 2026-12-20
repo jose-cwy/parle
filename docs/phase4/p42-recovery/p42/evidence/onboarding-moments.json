@@ -1,0 +1,32 @@
+[
+  {
+    "at": "2026-12-19T05:31:09.746Z",
+    "project": "desktop",
+    "skipVisible": true
+  },
+  {
+    "at": "2026-12-19T05:31:59.160Z",
+    "project": "mobile",
+    "skipVisible": true
+  },
+  {
+    "at": "2026-12-19T06:41:55.761Z",
+    "project": "desktop",
+    "skipVisible": true
+  },
+  {
+    "at": "2026-12-19T06:43:06.207Z",
+    "project": "mobile",
+    "skipVisible": true
+  },
+  {
+    "at": "2026-12-19T06:44:25.330Z",
+    "project": "desktop",
+    "skipVisible": true
+  },
+  {
+    "at": "2026-12-19T06:45:20.238Z",
+    "project": "mobile",
+    "skipVisible": true
+  }
+]

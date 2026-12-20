@@ -1,0 +1,18 @@
+{
+  "project": "desktop",
+  "guestPersistence": {
+    "markerAfterReload": 1,
+    "stubAfterReload": 1
+  },
+  "newChatClicked": true,
+  "newChatClearedMarker": true,
+  "loginUrl": "http://127.0.0.1:3220/dashboard",
+  "logoutVisible": true,
+  "logoutClearedUser": true,
+  "renameVisible": false,
+  "newChatAfterRename": true,
+  "switchedAway": true,
+  "historyVisible": false,
+  "switchRestored": false,
+  "settingsRestored": "Settings"
+}

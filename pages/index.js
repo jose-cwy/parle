@@ -29,12 +29,12 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>parlé — A private space for heartbreak</title>
+        <title>parlé — A private space to talk things through</title>
         <meta
           name="description"
-          content="A private digital space for young people to share thoughts, feelings, and heartbreak stories safely and anonymously."
+          content="Parlé is a private place to talk through relationships, difficult emotions, and personal uncertainty. Chat, Chapters, Quotes, and Moments — not therapy, and not anonymous by default."
         />
-        <meta property="og:title" content="parlé — A private space for heartbreak" />
+        <meta property="og:title" content="parlé — A private space to talk things through" />
         <meta property="og:description" content="Comfort first. Advice when you're ready." />
       </Head>
       <ParlerLandingPage signupDeclined={signupDeclined} />

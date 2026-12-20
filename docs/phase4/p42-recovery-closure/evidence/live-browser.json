@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026-12-19T07:32:00.000Z",
+  "origin": "http://127.0.0.1:3220",
+  "method": "Cursor IDE browser plus independent Playwright journeys",
+  "desktop": {
+    "viewport": "1280x800",
+    "guestConsentPreserved": true,
+    "firstMessageCrisisHotlinesVisible": true,
+    "onboardingDidNotObstruct": true,
+    "privacyAndSafetyReachable": true,
+    "settingsEscapeRestored": "Settings",
+    "settingsCloseRestored": "Settings",
+    "genericGreeting": "Good afternoon."
+  },
+  "mobile": {
+    "viewport": "393x727",
+    "guestConsentPreserved": true,
+    "firstMessageCrisisHotlinesVisible": true,
+    "onboardingDidNotObstruct": true,
+    "privateSpaceSafetyDialogReachable": true,
+    "settingsEscapeRestored": "Account menu",
+    "settingsCloseRestored": "Account menu"
+  },
+  "screenshots": [
+    "docs/phase4/p42-recovery-closure/browser/desktop-crisis-first-message.png",
+    "docs/phase4/p42-recovery-closure/browser/desktop-crisis-safety-dialog.png",
+    "docs/phase4/p42-recovery-closure/browser/mobile-crisis-first-message-live.png",
+    "docs/phase4/p42-recovery-closure/browser/mobile-crisis-safety-dialog.png",
+    "docs/phase4/p42-recovery-closure/browser/mobile-settings-dialog.png",
+    "docs/phase4/p42-recovery-closure/browser/desktop-crisis-first-message.png"
+  ]
+}

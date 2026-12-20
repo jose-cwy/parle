@@ -163,7 +163,7 @@ export default function HavenQuotes() {
           Quiet words for loud feelings.
         </h1>
         <p className="haven-quotes__subtitle">
-          Sourced lines and Parlé originals. Tap the ribbon to keep one.
+          Sourced quotations. Tap the ribbon to keep one.
         </p>
       </section>
 

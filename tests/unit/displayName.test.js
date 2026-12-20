@@ -33,3 +33,12 @@ test('email-derived preferred names are not used as greetings', () => {
     'Maya',
   )
 })
+
+test('preferred-name API does not mutate schema during ordinary requests', () => {
+  const fs = require('node:fs')
+  const path = require('node:path')
+  const source = fs.readFileSync(path.join(__dirname, '../../pages/api/auth/preferred-name.js'), 'utf8')
+  assert.equal(/ALTER TABLE/i.test(source), false)
+  const migration = fs.readFileSync(path.join(__dirname, '../../database/migrations/0019_preferred_name_source.sql'), 'utf8')
+  assert.match(migration, /preferred_name_source/)
+})

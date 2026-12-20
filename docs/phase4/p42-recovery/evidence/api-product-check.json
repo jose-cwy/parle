@@ -1,0 +1,77 @@
+{
+  "generatedAt": "2026-12-19T05:57:41.086Z",
+  "origin": "http://127.0.0.1:3220",
+  "checks": {
+    "health": {
+      "status": 200
+    },
+    "badLogin": {
+      "status": 401
+    },
+    "loginA": {
+      "status": 200,
+      "hasCookie": true
+    },
+    "loginB": {
+      "status": 200,
+      "hasCookie": true
+    },
+    "me": {
+      "status": 200,
+      "email": "testuser_a@parle.test",
+      "hasPreferredNameSource": true
+    },
+    "createConversation": {
+      "status": 201,
+      "hasId": true
+    },
+    "listConversations": {
+      "status": 200,
+      "count": 2
+    },
+    "modeSends": {
+      "cross": {
+        "status": 200,
+        "reply": null
+      },
+      "emotional": {
+        "status": 200,
+        "reply": null
+      },
+      "logical": {
+        "status": 200,
+        "reply": null
+      },
+      "vent": {
+        "status": 200,
+        "reply": null
+      }
+    },
+    "guestCrisis": {
+      "status": 200,
+      "safety": true,
+      "hasHotline": true,
+      "detector": true,
+      "stubbed": false
+    },
+    "accountIsolation": {
+      "otherUserStatus": 404,
+      "otherConversationCreated": true
+    },
+    "rename": {
+      "status": 400,
+      "title": null
+    },
+    "deleteConversation": {
+      "status": 200
+    },
+    "quotesApi": {
+      "status": 401,
+      "count": 0
+    },
+    "logout": {
+      "status": 200,
+      "meUser": null
+    }
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "at": "2026-12-17T08:52:38.163Z",
+    "project": "desktop",
+    "samples": {
+      "/dashboard-dom": 640,
+      "/dashboard-warm": 569,
+      "/chat-dom": 677,
+      "/chat-warm": 609,
+      "/quotes-dom": 614,
+      "/quotes-warm": 608,
+      "/chapters-dom": 615,
+      "/chapters-warm": 573
+    },
+    "mode": "next-dev"
+  },
+  {
+    "at": "2026-12-17T08:54:53.176Z",
+    "project": "mobile",
+    "samples": {
+      "/dashboard-dom": 613,
+      "/dashboard-warm": 541,
+      "/chat-dom": 631,
+      "/chat-warm": 626,
+      "/quotes-dom": 566,
+      "/quotes-warm": 536,
+      "/chapters-dom": 581,
+      "/chapters-warm": 553
+    },
+    "mode": "next-dev"
+  }
+]

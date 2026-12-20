@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-12-19T07:59:00.000Z",
+  "unitNonInt": { "tests": 698, "pass": 697, "fail": 0, "skip": 1, "skipReason": "personalization skipped without DATABASE_URL; rerun separately on isolated local DB: 1/1 pass" },
+  "unitPersonalizationLocal": { "tests": 1, "pass": 1, "fail": 0, "skip": 0 },
+  "unitChaptersHttpLocal": { "tests": 1, "pass": 1, "fail": 0, "skip": 0 },
+  "unitFocused": { "tests": 22, "pass": 22, "fail": 0, "skip": 0 },
+  "unitHistoricalRecovered": { "tests": 32, "pass": 32, "fail": 0, "skip": 0 },
+  "unitIntNoRemoteUrl": { "tests": 42, "pass": 19, "fail": 14, "skip": 9, "note": "11 rehearsal identity tests fail closed without authorized rehearsal URL; 3 synthetic cutover tests failed only because DATABASE_URL was unset while PARLE_SYNTHETIC_LOCAL leaked; those 3 later passed on a separate synthetic cluster" },
+  "unitIntLocalExtra": { "tests": 13, "pass": 4, "fail": 1, "skip": 8, "note": "synthetic cutover 3/3 pass; production stub pass; remaining tests require authorized rehearsal child identity" },
+  "apiIsolatedDefault": { "tests": 21, "pass": 10, "fail": 0, "skip": 11 },
+  "apiIsolatedRunApi": { "tests": 21, "pass": 20, "fail": 1, "skip": 0, "failReason": "edit/resend integrity requires authorized rehearsal child" },
+  "playwrightP41": { "tests": 40, "pass": 40, "fail": 0, "skip": 0 },
+  "playwrightP42": { "tests": 30, "pass": 30, "fail": 0, "skip": 0 },
+  "playwrightProductAndJourneys": { "tests": 98, "pass": 97, "fail": 0, "skip": 1, "skipReason": "mobile project skips desktop-only Chapters screenshots" },
+  "playwrightReleaseGateRerun": { "tests": 10, "pass": 10, "fail": 0, "skip": 0 },
+  "independentBrowserJourneys": { "pass": true },
+  "nextBuild": { "compiled": true, "host": "127.0.0.1", "contactedNeon": false },
+  "frozenIntegrity": "MATCH",
+  "failClosedDemo": "pass"
+}

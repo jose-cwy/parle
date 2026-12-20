@@ -1,0 +1,12 @@
+{
+  "generatedAt": "2026-12-19T07:57:39.091Z",
+  "origin": "http://127.0.0.1:3220",
+  "host": "127.0.0.1",
+  "hostLocal": true,
+  "branchId": "br-synthetic-local-only",
+  "syntheticBranchMatch": true,
+  "userCols": [
+    "preferred_name",
+    "preferred_name_source"
+  ]
+}

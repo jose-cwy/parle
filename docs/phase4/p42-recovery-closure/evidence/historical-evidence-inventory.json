@@ -1,0 +1,70 @@
+{
+    "generatedAt":  "2026-12-19T07:10:57.6541490Z",
+    "gitTracked":  false,
+    "gitHistoryEmpty":  true,
+    "recoveredFrom":  "local sibling project copy, gitignored eval-results",
+    "gitRecoverable":  false,
+    "requiredFiles":  [
+                          {
+                              "path":  "eval-results/p33g/extract-eval.full.json",
+                              "exists":  true,
+                              "bytes":  154133,
+                              "sha256":  "39B81A7EBE2ACD806C323E2BCDE33D30E66B4E02B3714256120940658366943D"
+                          },
+                          {
+                              "path":  "eval-results/p33g/extract-eval.json",
+                              "exists":  true,
+                              "bytes":  56795,
+                              "sha256":  "9BC1DFC1A642F014325DFFEA32515545469CA7C373D1D7B0BEB483F4375EC8C3"
+                          },
+                          {
+                              "path":  "eval-results/p33g/integrity.json",
+                              "exists":  true,
+                              "bytes":  2818,
+                              "sha256":  "3A0C6B58FE92A8684DD793734B305CE76F859A218EF2267715896C7BC48C74CD"
+                          },
+                          {
+                              "path":  "eval-results/p22c5/results.jsonl",
+                              "exists":  true,
+                              "bytes":  83642,
+                              "sha256":  "CBD9FD77FC51C549F3949D4151829D1CE3D42ED601CC8B975C18F2742D907EE1"
+                          },
+                          {
+                              "path":  "eval-results/p22c3-candidate/results.jsonl",
+                              "exists":  true,
+                              "bytes":  73562,
+                              "sha256":  "5A2149DFB822C0C7ED481D612880FE058D0C131EEBDCE8EE4033FFF8934CCB12"
+                          },
+                          {
+                              "path":  "eval-results/p22c-candidate/results.jsonl",
+                              "exists":  true,
+                              "bytes":  61144,
+                              "sha256":  "A18A6AE0B1AB76D70590D2A8601D1B8348CAAEFBCDA189576E50D986F6706EC3"
+                          },
+                          {
+                              "path":  "eval-results/p22b-validation/results.jsonl",
+                              "exists":  true,
+                              "bytes":  92626,
+                              "sha256":  "3158AB5F03E6FAD2D768B12402CF4F6E4BF90CFDA80C9FBE2C3218C3365B6ACE"
+                          },
+                          {
+                              "path":  "eval-results/p22a2-candidate/results.jsonl",
+                              "exists":  true,
+                              "bytes":  34172,
+                              "sha256":  "45648D1BBD4B23F536E748652ABF085985FCBF00F0F874AFA4BDA2441FCFD2D2"
+                          }
+                      ],
+    "requiredDirs":  [
+                         {
+                             "path":  "eval-results/p22c8/attempts",
+                             "exists":  true,
+                             "fileCount":  61
+                         },
+                         {
+                             "path":  "eval-results/p22c10/attempts",
+                             "exists":  true,
+                             "fileCount":  88
+                         }
+                     ],
+    "note":  "Artifacts were absent from this repository and Git history. They were restored locally from an existing safe sibling copy. Historical freeze identities were not rebaselined. No paid evaluation was rerun."
+}

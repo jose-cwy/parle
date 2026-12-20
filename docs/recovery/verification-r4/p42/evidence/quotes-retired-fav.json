@@ -1,0 +1,30 @@
+[
+  {
+    "at": "2026-12-17T09:13:28.617Z",
+    "project": "desktop",
+    "quoteId": 27,
+    "removed": true,
+    "persisted": true
+  },
+  {
+    "at": "2026-12-17T09:14:22.154Z",
+    "project": "mobile",
+    "quoteId": 27,
+    "removed": true,
+    "persisted": true
+  },
+  {
+    "at": "2026-12-17T09:14:56.246Z",
+    "project": "desktop",
+    "quoteId": 27,
+    "removed": true,
+    "persisted": true
+  },
+  {
+    "at": "2026-12-17T09:15:29.280Z",
+    "project": "mobile",
+    "quoteId": 27,
+    "removed": true,
+    "persisted": true
+  }
+]

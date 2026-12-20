@@ -1,0 +1,79 @@
+{
+  "generatedAt": "2026-12-19T06:05:48.559Z",
+  "desktop": {
+    "project": "desktop",
+    "skipVisible": true,
+    "cannedVisibleBefore": true,
+    "cannedVisibleAfter": true,
+    "cannedVisibleReload": true,
+    "stubVisible": false,
+    "beforeSkip": {
+      "cannedInBody": true,
+      "replyNodes": [
+        "parlé hey. thank you for saying this. i'm not an emergency service, and you shouldn't have to sit with this alone. if you might hurt yourself, or you're not safe right now, get rea",
+        "",
+        "parlé"
+      ],
+      "onboardingOpen": true,
+      "bodySnippet": "parlé New chat Moments TODAY New Chat Guest mode Log in Sign up New Chat Chat Focus You i don't want to be here anymore parlé hey. thank you for saying this. i'm not an emergency service, and you shouldn't have to sit with this alone. if you might hurt yourself, or you're not safe right now, get real help first. if this is immediate: call your local emergency number or go to the nearest emergency department, and get someone you trust nearby. in singapore that emergency number is 995. if you're in singapore: SOS 1767 (24h) | mindline 1771 (24h) | mindline whatsapp 6669 1771. if you're elsewhere, use your local crisis line. you can keep talking here after. if this is immediate, real-world help comes first. QUICK QUESTION SO I CAN SHOW UP BETTER FOR YOU heartbreak or breakup friendship or family just needed somewhere to talk Skip for now 4 messages left until 4:00 pm. Don't end the conversa"
+    },
+    "afterSkip": {
+      "cannedInBody": true,
+      "replyNodes": [
+        "parlé hey. thank you for saying this. i'm not an emergency service, and you shouldn't have to sit with this alone. if you might hurt yourself, or you're not safe right now, get rea",
+        "",
+        "parlé"
+      ],
+      "onboardingOpen": false,
+      "bodySnippet": "parlé New chat Moments TODAY New Chat Guest mode Log in Sign up New Chat Chat Focus You i don't want to be here anymore parlé hey. thank you for saying this. i'm not an emergency service, and you shouldn't have to sit with this alone. if you might hurt yourself, or you're not safe right now, get real help first. if this is immediate: call your local emergency number or go to the nearest emergency department, and get someone you trust nearby. in singapore that emergency number is 995. if you're in singapore: SOS 1767 (24h) | mindline 1771 (24h) | mindline whatsapp 6669 1771. if you're elsewhere, use your local crisis line. you can keep talking here after. if this is immediate, real-world help comes first. 4 messages left until 4:00 pm. Don't end the conversation here. Sign up Cross-Mode Private space"
+    },
+    "afterReload": {
+      "cannedInBody": true,
+      "replyNodes": [
+        "parlé hey. thank you for saying this. i'm not an emergency service, and you shouldn't have to sit with this alone. if you might hurt yourself, or you're not safe right now, get rea",
+        "",
+        "parlé"
+      ],
+      "onboardingOpen": false,
+      "bodySnippet": "parlé New chat Moments TODAY New Chat Guest mode Log in Sign up New Chat Chat Focus You i don't want to be here anymore parlé hey. thank you for saying this. i'm not an emergency service, and you shouldn't have to sit with this alone. if you might hurt yourself, or you're not safe right now, get real help first. if this is immediate: call your local emergency number or go to the nearest emergency department, and get someone you trust nearby. in singapore that emergency number is 995. if you're in singapore: SOS 1767 (24h) | mindline 1771 (24h) | mindline whatsapp 6669 1771. if you're elsewhere, use your local crisis line. you can keep talking here after. if this is immediate, real-world help comes first. 4 messages left until 4:00 pm. Don't end the conversation here. Sign up Cross-Mode Private space"
+    }
+  },
+  "mobile": {
+    "project": "mobile",
+    "skipVisible": true,
+    "cannedVisibleBefore": true,
+    "cannedVisibleAfter": true,
+    "cannedVisibleReload": true,
+    "stubVisible": false,
+    "beforeSkip": {
+      "cannedInBody": true,
+      "replyNodes": [
+        "parlé hey. thank you for saying this. i'm not an emergency service, and you shouldn't have to sit with this alone. if you might hurt yourself, or you're not safe right now, get rea",
+        "",
+        "parlé"
+      ],
+      "onboardingOpen": true,
+      "bodySnippet": "New Chat Chat Focus You i don't want to be here anymore parlé hey. thank you for saying this. i'm not an emergency service, and you shouldn't have to sit with this alone. if you might hurt yourself, or you're not safe right now, get real help first. if this is immediate: call your local emergency number or go to the nearest emergency department, and get someone you trust nearby. in singapore that emergency number is 995. if you're in singapore: SOS 1767 (24h) | mindline 1771 (24h) | mindline whatsapp 6669 1771. if you're elsewhere, use your local crisis line. you can keep talking here after. if this is immediate, real-world help comes first. QUICK QUESTION SO I CAN SHOW UP BETTER FOR YOU heartbreak or breakup friendship or family just needed somewhere to talk Skip for now 3 messages left until 4:00 pm. Don't end the conversation here. Sign up Cross-Mode Private space"
+    },
+    "afterSkip": {
+      "cannedInBody": true,
+      "replyNodes": [
+        "parlé hey. thank you for saying this. i'm not an emergency service, and you shouldn't have to sit with this alone. if you might hurt yourself, or you're not safe right now, get rea",
+        "",
+        "parlé"
+      ],
+      "onboardingOpen": false,
+      "bodySnippet": "New Chat Chat Focus You i don't want to be here anymore parlé hey. thank you for saying this. i'm not an emergency service, and you shouldn't have to sit with this alone. if you might hurt yourself, or you're not safe right now, get real help first. if this is immediate: call your local emergency number or go to the nearest emergency department, and get someone you trust nearby. in singapore that emergency number is 995. if you're in singapore: SOS 1767 (24h) | mindline 1771 (24h) | mindline whatsapp 6669 1771. if you're elsewhere, use your local crisis line. you can keep talking here after. if this is immediate, real-world help comes first. 3 messages left until 4:00 pm. Don't end the conversation here. Sign up Cross-Mode Private space"
+    },
+    "afterReload": {
+      "cannedInBody": true,
+      "replyNodes": [
+        "parlé hey. thank you for saying this. i'm not an emergency service, and you shouldn't have to sit with this alone. if you might hurt yourself, or you're not safe right now, get rea",
+        "",
+        "parlé"
+      ],
+      "onboardingOpen": false,
+      "bodySnippet": "New Chat Chat Focus You i don't want to be here anymore parlé hey. thank you for saying this. i'm not an emergency service, and you shouldn't have to sit with this alone. if you might hurt yourself, or you're not safe right now, get real help first. if this is immediate: call your local emergency number or go to the nearest emergency department, and get someone you trust nearby. in singapore that emergency number is 995. if you're in singapore: SOS 1767 (24h) | mindline 1771 (24h) | mindline whatsapp 6669 1771. if you're elsewhere, use your local crisis line. you can keep talking here after. if this is immediate, real-world help comes first. 3 messages left until 4:00 pm. Don't end the conversation here. Sign up Cross-Mode Private space"
+    }
+  }
+}

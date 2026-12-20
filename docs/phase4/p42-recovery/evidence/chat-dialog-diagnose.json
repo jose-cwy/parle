@@ -1,0 +1,60 @@
+{
+  "before": {
+    "label": "before-dismiss",
+    "url": "http://127.0.0.1:3220/chat",
+    "dialogs": [
+      {
+        "role": "dialog",
+        "className": "parle-onboarding__sheet",
+        "text": "quick question so i can show up better for youheartbreak or breakupfriendship or familyjust needed somewhere to talkSkip for now",
+        "hidden": null
+      }
+    ],
+    "skip": [
+      {
+        "name": "Skip onboarding",
+        "className": "parle-onboarding__skip",
+        "visible": false
+      }
+    ]
+  },
+  "afterTerms": {
+    "label": "after-terms",
+    "url": "http://127.0.0.1:3220/chat",
+    "dialogs": [
+      {
+        "role": "dialog",
+        "className": "parle-onboarding__sheet",
+        "text": "quick question so i can show up better for youheartbreak or breakupfriendship or familyjust needed somewhere to talkSkip for now",
+        "hidden": null
+      }
+    ],
+    "skip": [
+      {
+        "name": "Skip onboarding",
+        "className": "parle-onboarding__skip",
+        "visible": false
+      }
+    ]
+  },
+  "skipVisible": false,
+  "afterSkip": {
+    "label": "after-skip",
+    "url": "http://127.0.0.1:3220/chat",
+    "dialogs": [
+      {
+        "role": "dialog",
+        "className": "parle-onboarding__sheet",
+        "text": "quick question so i can show up better for youheartbreak or breakupfriendship or familyjust needed somewhere to talkSkip for now",
+        "hidden": null
+      }
+    ],
+    "skip": [
+      {
+        "name": "Skip onboarding",
+        "className": "parle-onboarding__skip",
+        "visible": false
+      }
+    ]
+  }
+}

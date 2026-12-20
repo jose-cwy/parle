@@ -205,7 +205,7 @@ export default function HavenDashboard({ user }) {
             icon={BookOpen}
             kicker="Quotes Book"
             title="A line to hold on to"
-            sub="Sourced lines and Parlé originals for when yours won't come."
+            sub="Sourced quotations for when yours won't come."
             doodle="dots"
             delay="rise-4"
           />

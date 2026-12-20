@@ -50,7 +50,14 @@ export default function HavenModal({ children, onClose, small, labelledBy }) {
       window.removeEventListener('keydown', onKey)
       document.body.style.overflow = previousOverflow
       const restore = restoreRef.current
-      if (restore && typeof restore.focus === 'function') restore.focus()
+      if (restore && document.contains(restore) && typeof restore.focus === 'function') {
+        restore.focus()
+        return
+      }
+      const fallback =
+        document.querySelector('[aria-label="Account menu"]')
+        || document.querySelector('button[aria-label="Settings"]')
+      if (fallback && typeof fallback.focus === 'function') fallback.focus()
     }
   }, [onClose])
 

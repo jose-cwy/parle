@@ -87,7 +87,14 @@ async function startSyntheticCluster({ persistRoot, keepOnStop } = {}) {
     { encoding: 'utf8', windowsHide: true, timeout: 20000, env: pgEnv },
   )
   if (started.status !== 0) {
-    throw new Error('pg_ctl start failed')
+    const status = spawnSync(
+      pgctl,
+      ['-D', dataDir, 'status'],
+      { encoding: 'utf8', windowsHide: true, timeout: 10000, env: pgEnv },
+    )
+    if (status.status !== 0) {
+      throw new Error('pg_ctl start failed')
+    }
   }
   async function stop() {
     spawnSync(pgctl, ['-D', dataDir, '-m', 'fast', 'stop'], {
@@ -153,6 +160,7 @@ async function startSyntheticCluster({ persistRoot, keepOnStop } = {}) {
       '0016_guest_import_moments.sql',
       '0017_memory_lifecycle.sql',
       '0018_parle_chapters.sql',
+      '0019_preferred_name_source.sql',
     ]
     for (const name of migrations) {
       await applySql(client, path.join(repo, 'database', 'migrations', name))
@@ -170,6 +178,7 @@ async function startSyntheticCluster({ persistRoot, keepOnStop } = {}) {
        WHERE key IN ('writes', 'ui')`,
     )
     }
+    await applySql(client, path.join(__dirname, '..', '..', 'database', 'migrations', '0019_preferred_name_source.sql'))
   } finally {
     await client.end()
   }

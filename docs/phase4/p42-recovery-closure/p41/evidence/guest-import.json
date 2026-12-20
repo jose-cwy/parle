@@ -1,0 +1,26 @@
+[
+  {
+    "at": "2026-12-19T07:12:47.438Z",
+    "project": "desktop",
+    "dialog": true,
+    "url": "http://127.0.0.1:3220/chat?c=5a971f8f-8e05-4f28-b068-9d9ebd615bfc"
+  },
+  {
+    "at": "2026-12-19T07:16:00.861Z",
+    "project": "mobile",
+    "dialog": true,
+    "url": "http://127.0.0.1:3220/chat?c=5a971f8f-8e05-4f28-b068-9d9ebd615bfc"
+  },
+  {
+    "at": "2026-12-19T07:19:27.678Z",
+    "project": "desktop",
+    "dialog": true,
+    "url": "http://127.0.0.1:3220/chat?c=5a971f8f-8e05-4f28-b068-9d9ebd615bfc"
+  },
+  {
+    "at": "2026-12-19T07:22:07.517Z",
+    "project": "mobile",
+    "dialog": true,
+    "url": "http://127.0.0.1:3220/chat?c=5a971f8f-8e05-4f28-b068-9d9ebd615bfc"
+  }
+]

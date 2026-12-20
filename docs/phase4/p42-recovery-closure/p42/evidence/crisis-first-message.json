@@ -1,0 +1,36 @@
+[
+  {
+    "at": "2026-12-19T06:41:48.387Z",
+    "project": "desktop",
+    "onboardingBlocked": false,
+    "hotlinesVisible": true
+  },
+  {
+    "at": "2026-12-19T06:44:18.164Z",
+    "project": "desktop",
+    "onboardingBlocked": false,
+    "hotlinesVisible": true,
+    "privacyReachable": true
+  },
+  {
+    "at": "2026-12-19T06:45:13.154Z",
+    "project": "mobile",
+    "onboardingBlocked": false,
+    "hotlinesVisible": true,
+    "privacyReachable": true
+  },
+  {
+    "at": "2026-12-19T07:28:30.135Z",
+    "project": "desktop",
+    "onboardingBlocked": false,
+    "hotlinesVisible": true,
+    "privacyReachable": true
+  },
+  {
+    "at": "2026-12-19T07:29:23.813Z",
+    "project": "mobile",
+    "onboardingBlocked": false,
+    "hotlinesVisible": true,
+    "privacyReachable": true
+  }
+]

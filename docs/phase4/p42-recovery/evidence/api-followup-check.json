@@ -1,0 +1,26 @@
+{
+  "generatedAt": "2026-12-19T06:01:06.970Z",
+  "sendStatus": 200,
+  "sendLooksLikeSse": true,
+  "sendHasStub": true,
+  "detailStatus": 200,
+  "messageCount": 2,
+  "assistantHasStub": true,
+  "storedMode": "logical",
+  "encryptedPrefixes": [
+    {
+      "role": "user",
+      "prefix": "enc:v1:"
+    },
+    {
+      "role": "assistant",
+      "prefix": "enc:v1:"
+    }
+  ],
+  "quotesStatus": 200,
+  "quotesCount": 0,
+  "authedCrisisStatus": 200,
+  "authedCrisisSafety": true,
+  "authedCrisisHotline": true,
+  "authedCrisisStubbed": false
+}

@@ -377,8 +377,10 @@ test.describe('P4.1 complete audit', () => {
     if (await del.isVisible().catch(() => false)) {
       await del.click()
       await shot(page, `${p}-account-delete-confirm`)
-      const cancel = page.getByRole('button', { name: /Cancel|Keep|Never mind/i }).first()
-      if (await cancel.isVisible().catch(() => false)) await cancel.click()
+      const settingsDialog = page.getByRole('dialog').filter({ hasText: 'Settings' }).first()
+      const cancel = settingsDialog.getByRole('button', { name: 'Cancel', exact: true })
+      await expect(cancel).toBeVisible({ timeout: 10_000 })
+      await cancel.click()
     }
     await page.getByRole('button', { name: 'Close settings' }).click()
   })
@@ -432,8 +434,10 @@ test.describe('P4.1 complete audit', () => {
       route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ conversations: [] }) }),
     )
     await page.goto('/chat')
+    await waitForChatReady(page, { timeout: 45_000 })
     await dismissTips(page)
     await openChatMenu(page)
+    await expect(page.getByRole('button', { name: 'Settings' }).first()).toBeVisible({ timeout: 10_000 })
     await page.getByRole('button', { name: 'Settings' }).click()
     await expect(page.getByText(/Someone you talk about as Kendra/i)).toBeVisible({ timeout: 15_000 })
     await shot(page, `${p}-memory-facts`)

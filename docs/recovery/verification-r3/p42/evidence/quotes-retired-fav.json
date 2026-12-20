@@ -1,0 +1,65 @@
+[
+  {
+    "at": "2026-12-17T08:35:50.287Z",
+    "project": "desktop",
+    "quoteId": 27,
+    "removed": true,
+    "persisted": true
+  },
+  {
+    "at": "2026-12-17T08:38:16.807Z",
+    "project": "mobile",
+    "quoteId": 27,
+    "removed": true,
+    "persisted": true
+  },
+  {
+    "at": "2026-12-17T08:48:30.163Z",
+    "project": "desktop",
+    "quoteId": 27,
+    "removed": true,
+    "persisted": true
+  },
+  {
+    "at": "2026-12-17T08:49:30.974Z",
+    "project": "mobile",
+    "quoteId": 27,
+    "removed": true,
+    "persisted": true
+  },
+  {
+    "at": "2026-12-17T08:55:40.609Z",
+    "project": "desktop",
+    "quoteId": 27,
+    "removed": true,
+    "persisted": true
+  },
+  {
+    "at": "2026-12-17T08:56:18.012Z",
+    "project": "mobile",
+    "quoteId": 27,
+    "removed": true,
+    "persisted": true
+  },
+  {
+    "at": "2026-12-17T08:57:59.867Z",
+    "project": "desktop",
+    "quoteId": 27,
+    "removed": true,
+    "persisted": true
+  },
+  {
+    "at": "2026-12-17T09:00:17.900Z",
+    "project": "mobile",
+    "quoteId": 27,
+    "removed": true,
+    "persisted": true
+  },
+  {
+    "at": "2026-12-17T09:00:43.214Z",
+    "project": "desktop",
+    "quoteId": 27,
+    "removed": true,
+    "persisted": true
+  }
+]

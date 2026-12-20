@@ -1,0 +1,50 @@
+[
+  {
+    "at": "2026-12-19T04:34:04.535Z",
+    "name": "desktop-guest-chat",
+    "vw": 1280,
+    "vh": 720,
+    "overflow": false,
+    "tiny": []
+  },
+  {
+    "at": "2026-12-19T04:34:39.984Z",
+    "name": "desktop-dashboard",
+    "vw": 1280,
+    "vh": 720,
+    "overflow": false,
+    "tiny": []
+  },
+  {
+    "at": "2026-12-19T04:35:25.204Z",
+    "name": "desktop-chat-nav",
+    "vw": 1152,
+    "vh": 720,
+    "overflow": false,
+    "tiny": []
+  },
+  {
+    "at": "2026-12-19T04:36:19.432Z",
+    "name": "mobile-guest-chat",
+    "vw": 393,
+    "vh": 727,
+    "overflow": false,
+    "tiny": []
+  },
+  {
+    "at": "2026-12-19T04:36:55.366Z",
+    "name": "mobile-dashboard",
+    "vw": 393,
+    "vh": 727,
+    "overflow": false,
+    "tiny": []
+  },
+  {
+    "at": "2026-12-19T04:37:39.092Z",
+    "name": "mobile-chat-nav",
+    "vw": 354,
+    "vh": 727,
+    "overflow": false,
+    "tiny": []
+  }
+]
