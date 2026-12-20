@@ -42,10 +42,19 @@ export default function GuestConsentBanner({ visible }) {
     <div className="parle-guest-consent" role="region" aria-label="Terms and data use notice">
       <div className="parle-guest-consent__inner">
         <p className="parle-guest-consent__text">
-          By using parlé, you agree to our Terms. Anonymised chats may be used to improve our AI.
-          We never sell your data.
+          By using parlé, you agree to our Terms. Guest chats stay in this browser, and messages
+          are also sent to Parlé and an AI provider to generate replies. Clearing chats here does
+          not remove every server record.
         </p>
         <div className="parle-guest-consent__actions">
+          <Link
+            href="/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="parle-guest-consent__link"
+          >
+            Privacy
+          </Link>
           <Link
             href="/terms"
             target="_blank"

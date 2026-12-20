@@ -19,7 +19,7 @@ export default function LandingTrustSection() {
           <div>
             <p className="landing-v2-trust__label">Privacy-first</p>
             <p className="landing-v2-trust__body">
-              No public posts. No feed. Start talking without an account. Clear your chat anytime; signed-in history is encrypted at rest.
+              No public posts. No feed. Start talking without an account. Guest history stays in this browser; messages are still processed to generate replies. Signed-in history is encrypted at rest.
             </p>
           </div>
           <div>
@@ -29,8 +29,10 @@ export default function LandingTrustSection() {
               please contact local emergency services or a trusted person.
             </p>
             <p className="landing-v2-trust__terms">
-              You can read the full Terms &amp; Safety Agreement on the{' '}
-              <Link href="/terms">terms page</Link>.
+              You can read the{' '}
+              <Link href="/privacy">privacy notice</Link>
+              {' '}and the{' '}
+              <Link href="/terms">Terms &amp; Safety Agreement</Link>.
             </p>
           </div>
         </div>

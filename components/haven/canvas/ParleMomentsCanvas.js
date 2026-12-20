@@ -255,7 +255,7 @@ export default function ParleMomentsCanvas() {
                 </p>
                 {!isAuthed ? (
                   <p className="parle-moments-page__privacy">
-                    Guest Moments stay on this browser and this device. They are not encrypted in the cloud.
+                    Guest Moments stay in this browser without application-level encryption. They are not synced unless you later import them.
                   </p>
                 ) : null}
               </header>

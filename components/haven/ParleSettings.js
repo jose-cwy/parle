@@ -551,7 +551,7 @@ function AccountDeleteBlock({ compact }) {
       ) : (
         <div className="space-y-3" data-account-delete="confirm">
           <p className="text-[11px] text-muted-foreground leading-relaxed">
-            This permanently removes your account, private Chapters recordings and stills, written journal pages, and signed-in chats. It cannot be undone.
+            This removes your account and the signed-in records parlé stores for it, including chats, notes, Moments, Chapters recordings and stills, and Historical Journal pages. Guest chats left in a browser, provider copies, and any backups or logs outside the live application are not removed.
           </p>
           <label className="block text-[11px] text-muted-foreground">
             Type DELETE MY ACCOUNT
@@ -571,7 +571,7 @@ function AccountDeleteBlock({ compact }) {
               disabled={busy}
               className="h-8 px-3.5 rounded-lg bg-primary text-primary-foreground text-[11px] hover:opacity-90 disabled:opacity-50"
             >
-              {busy ? 'Removing…' : 'Delete forever'}
+              {busy ? 'Removing…' : 'Delete account'}
             </button>
             <button
               type="button"

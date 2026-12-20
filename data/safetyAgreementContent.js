@@ -9,7 +9,7 @@ export const SAFETY_AGREEMENT_INTRO = {
   checkboxLabel: 'I have read and agree to the Terms & Safety Agreement.',
   acceptLabel: 'I Accept',
   signupConsentNote:
-    "By creating an account you agree to parlé's Terms and Conditions, including the use of anonymised conversation data to improve our AI.",
+    "By creating an account you agree to parlé's Terms and Conditions. Conversations are processed to provide replies. Read the Privacy notice for storage, AI processing, and deletion details.",
 }
 
 export const safetyAgreementSections = [
@@ -18,7 +18,7 @@ export const safetyAgreementSections = [
     title: 'parlé is not therapy',
     body: [
       'parlé is not a therapist, counsellor, mental health clinic, emergency service, or substitute for professional help.',
-      'It is a supportive tool to help you process heartbreak, write your thoughts, reflect, and feel less alone — not a medical or clinical service.',
+      'It is a supportive tool to help you talk through difficult feelings and feel less alone — not a medical or clinical service.',
     ],
   },
   {
@@ -52,10 +52,10 @@ export const safetyAgreementSections = [
   },
   {
     id: 'journal-privacy',
-    title: 'Journal privacy',
+    title: 'Chapters and Historical Journal',
     body: [
-      'Your journal is designed as your private writing space and is not shown in the admin interface.',
-      'Entries are only accessible through your logged-in account and are meant for your personal reflection.',
+      'Chapters is your private video or audio reflection space. Recordings stay on this device until you save them to your account.',
+      'Historical Journal is an archive of earlier written pages. Those pages stay on your logged-in account and are not shown in the admin interface.',
     ],
   },
   {
@@ -85,24 +85,24 @@ export const safetyAgreementSections = [
     id: 'what-we-collect',
     title: 'What we collect',
     body: [
-      'Guests: You can chat without an account. Chats are not saved to a parlé profile, but messages are processed by our servers and AI provider to generate replies. Anonymised excerpts may be used to improve parlé. A hashed IP address is also used to enforce daily limits.',
-      'Logged-in users: We store your account details, chat history, journal entries, and saved quotes so the service works. Anonymised conversation excerpts may also be used to improve parlé.',
+      'Guests: You can chat without an account. Local chat history stays in this browser. Messages are also sent to Parlé’s servers and an AI provider to generate replies. Parlé may keep an encrypted server-side guest record after replacing emails and phone numbers. A hashed IP address is used to enforce usage limits.',
+      'Logged-in users: We store account details, chat history, Moments, Chapters, Historical Journal pages, and saved quotes so the service works. Signed-in chats and journal pages are encrypted at rest.',
     ],
   },
   {
     id: 'how-we-use-conversations',
     title: 'How we use your conversations',
     body: [
-      'We may use anonymised conversation excerpts to improve Parlé’s AI and make its responses more supportive.',
-      'Trusted service providers may process data to run the platform, including AI replies, email, and hosting. We never sell your data or share it with advertisers.',
+      'Conversations are used to generate replies, keep the history you asked to save, apply safety checks, and operate the service.',
+      'Parlé does not currently run a verified pipeline that trains its own models on your chats. Server records may still be stored for service operation. Provider retention depends on the AI account settings, which are not fully verified here.',
+      'Trusted service providers may process data to run the platform, including AI replies, email, analytics, and hosting.',
       'What we do:',
-      '- Remove common identifying details',
-      '- Encrypt saved chats and journal entries',
-      '- Never sell your data',
-      '- Never share data with advertisers',
-      '- Use providers only to operate Parlé',
+      '- Keep chats off any public feed',
+      '- Encrypt signed-in chats, journal pages, Moments, and saved Chapter files at rest',
+      '- Replace emails and phone numbers in certain stored guest and training-copy fields',
+      '- Use providers to operate Parlé',
       'What this means for you:',
-      'By using Parlé, you agree that anonymised excerpts may be used to improve the service. You can clear chat history anytime or request account deletion through the contact page.',
+      'Read the Privacy notice for guest storage, AI processing, memory controls, and deletion limits. Clearing a chat on this device does not erase every server or provider copy.',
     ],
   },
   {
@@ -110,9 +110,9 @@ export const safetyAgreementSections = [
     title: 'Your choices',
     body: [
       'You can manage your privacy settings at any time:',
-      '1. Conversation memory - lets Parlé remember your previous session',
-      '2. Personalisation - lets Parlé learn how you prefer to communicate',
-      'Turning personalisation off stops further preference learning immediately.',
+      '1. Remember my conversations - controls last-session notes and, when learning is active, people or situation details you said',
+      '2. Personalise my experience - controls reply-style adjustments from how you write',
+      'Turning a setting off pauses that kind of new learning. It does not delete notes or chats already stored.',
     ],
   },
 ]

@@ -4179,7 +4179,7 @@ export default function HavenChat() {
               <div className="parle-chat__composer-notice">
                 <div className="parle-chat__composer-notice-bar">
                   <p className="parle-chat__composer-notice-text">
-                    Guest chats stay on this browser. Create a free account to keep them across devices.
+                    Guest history stays in this browser. Messages are still processed to generate replies. Create a free account to keep chats across devices.
                   </p>
                   <Link href="/register" className="parle-chat__composer-notice-action">
                     Save

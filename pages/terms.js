@@ -132,6 +132,8 @@ export default function TermsPage() {
           <span aria-hidden="true">·</span>
           <Link href="/">Home</Link>
           <span aria-hidden="true">·</span>
+          <Link href="/privacy">Privacy</Link>
+          <span aria-hidden="true">·</span>
           <Link href="/contact">Contact</Link>
         </footer>
       </main>

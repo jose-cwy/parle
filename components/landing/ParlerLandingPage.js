@@ -209,7 +209,7 @@ const PRIVACY_PILLARS = [
     icon: Lock,
     title: 'Signed-in words are stored with care',
     description:
-      'Account chats and historical written pages are encrypted at rest. Guest chats stay in this browser unless you later import them.',
+      'Account chats and historical written pages are encrypted at rest. Guest history stays in this browser, and messages are also processed on Parlé’s servers and by an AI provider.',
   },
   {
     icon: Moon,
@@ -327,8 +327,12 @@ function WhyParle() {
         <p className="pss-why-terms-link">
           How parlé protects you
           <span aria-hidden="true"> • </span>
+          <Link href="/privacy" className="text-primary hover:underline underline-offset-2">
+            Privacy
+          </Link>
+          <span aria-hidden="true"> • </span>
           <Link href="/terms" className="text-primary hover:underline underline-offset-2">
-            Privacy &amp; Terms &amp; Safety
+            Terms &amp; Safety
           </Link>
         </p>
       </div>
@@ -687,6 +691,10 @@ export default function ParlerLandingPage({ signupDeclined = false }) {
           {' · '}A quiet space, always open.
         </p>
         <p className="pss-landing-footer__links">
+          <Link href="/privacy" className="text-primary hover:underline">
+            Privacy
+          </Link>
+          {' · '}
           <Link href="/terms" className="text-primary hover:underline">
             Terms &amp; Safety
           </Link>

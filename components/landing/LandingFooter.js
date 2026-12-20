@@ -24,6 +24,7 @@ export default function LandingFooter() {
           </div>
 
           <div className="flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm" style={{ color: 'var(--muted-foreground)' }}>
+            <Link href="/privacy" className="hover:opacity-80 transition-opacity">Privacy</Link>
             <Link href="/terms" className="hover:opacity-80 transition-opacity">Terms</Link>
             <Link href="/login" className="hover:opacity-80 transition-opacity">Login</Link>
             <Link href="/chat" className="hover:opacity-80 transition-opacity">Talk</Link>

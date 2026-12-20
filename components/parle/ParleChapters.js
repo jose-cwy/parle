@@ -473,7 +473,7 @@ export default function ParleChapters() {
                             kind: 'delete',
                             item: selected,
                             title: 'Delete this chapter?',
-                            body: 'This recording will be permanently removed from your private library.',
+                            body: 'This recording will be removed from your private library and from parlé’s stored Chapter files. Backups or host copies, if any, are outside that deletion.',
                             confirmLabel: 'Delete forever',
                           })}
                         >
@@ -653,7 +653,7 @@ export default function ParleChapters() {
                     <p className="parle-chapters__whisper">No need to find the right words. Just be yourself.</p>
                     <p className="parle-chapters__notice parle-chapters__notice--quiet" role="status">
                       {recorder.supported
-                        ? 'Your camera or microphone is used only after you tap. Nothing is uploaded until you choose Save.'
+                        ? 'Your camera or microphone is used only after you tap. Nothing is uploaded until you choose Save. If the browser closes before a successful save, the unsaved recording can be lost.'
                         : 'This browser cannot record here. Try a recent Chrome, Edge, or Safari.'}
                     </p>
                   </motion.div>

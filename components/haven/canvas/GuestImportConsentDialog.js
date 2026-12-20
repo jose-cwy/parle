@@ -86,7 +86,8 @@ export default function GuestImportConsentDialog({
                     : `${chats} conversations are stored on this browser.`}
                   {' '}
                   Importing saves them to your account so you can open them on this login.
-                  They are not uploaded unless you choose Import conversations.
+                  The local copies are not added to the account unless you choose Import conversations.
+                  Earlier guest messages were already processed to generate replies.
                 </p>
                 {moments > 0 ? (
                   <p className="parle-canvas-dialog__copy">

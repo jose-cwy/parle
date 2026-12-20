@@ -34,9 +34,9 @@ export default function GuestPrivacyNote() {
       </button>
       {open ? (
         <div className="parle-chat-sidebar__privacy-pop" role="dialog" aria-label="Guest privacy">
-          <p>Guest conversations stay on this browser and this device. They are not uploaded unless you later choose to import them.</p>
-          <p>Guest Moments stay on this device only and are not synced.</p>
-          <p>Clearing site data, another profile, or private browsing may remove them. There is no public feed.</p>
+          <p>Guest chat history stays in this browser. Sending a message also sends it to parlé and an AI provider so a reply can be generated.</p>
+          <p>Guest Moments stay in this browser without application-level encryption and are not synced.</p>
+          <p>Clearing chats here removes the local history. It does not delete every server record. There is no public feed.</p>
         </div>
       ) : null}
     </div>

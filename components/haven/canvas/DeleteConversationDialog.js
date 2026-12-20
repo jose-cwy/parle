@@ -58,7 +58,7 @@ export default function DeleteConversationDialog({
           {meta ? <span>{meta}</span> : null}
         </div>
         <p className="parle-canvas-dialog__copy">
-          This conversation will be permanently deleted. This action cannot be undone.
+          This conversation will be removed from your chat list. Encrypted message records can remain on parlé’s servers until the account is deleted. Remembered notes are not removed.
         </p>
         {hasMoments ? (
           <div className="parle-canvas-dialog__choices">
