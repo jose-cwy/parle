@@ -19,6 +19,7 @@ function buildContentSecurityPolicy() {
     "img-src 'self' data: https:",
     "font-src 'self' data: https://fonts.gstatic.com",
     `connect-src ${connectSrc.join(' ')}`,
+    "media-src 'self' blob:",
     "frame-ancestors 'none'",
     "base-uri 'self'",
     "form-action 'self'",

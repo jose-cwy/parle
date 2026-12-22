@@ -1,0 +1,975 @@
+{
+  "generatedAt": "2026-12-20T09:46:14.226Z",
+  "origin": "http://127.0.0.1:3220",
+  "note": "Playwright engine automation and viewport emulation only. Not physical-device or real Safari evidence.",
+  "matrix": [
+    {
+      "engine": "chromium",
+      "viewport": "desktop",
+      "journeys": {
+        "landing": {
+          "textLen": 6441,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé Start freeLog in parlé / par.leɪ / noun A private place to talk through relationships, difficult emotions, and per"
+        },
+        "chat": {
+          "textLen": 223,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé New chat Moments Guest mode Log in Sign up How are you doing? Tap to speak. You can edit before sending. Microphon"
+        },
+        "composer": {
+          "visible": true,
+          "y": 565.453125,
+          "height": 28
+        },
+        "keyboardFocus": {
+          "composerStillVisible": true,
+          "value": "p45a keyboard check"
+        },
+        "guestSend": {
+          "stubbed": true,
+          "markerVisible": true
+        },
+        "focus": {
+          "markerVisible": true
+        },
+        "crisis": {
+          "hotline": true
+        },
+        "settings": {
+          "guestSettingsExpected": false,
+          "opened": false
+        },
+        "rotation": {
+          "composerVisible": true
+        },
+        "moments": {
+          "textLen": 397,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé New chat Moments Guest mode Log in Sign up Moments Return to chat A private collection of lines that helped — reas",
+          "matched": true
+        },
+        "chapters": {
+          "textLen": 25,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé Opening your space…",
+          "matched": false
+        },
+        "journal": {
+          "textLen": 238,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé Start free WELCOME BACK Log in Continue where you left your thoughts. Continue with Google OR EMAIL PASSWORD Log i",
+          "matched": false
+        },
+        "chaptersFallback": {
+          "unsupportedCopy": false,
+          "tapToRecord": false,
+          "loginGate": true
+        },
+        "voice": {
+          "controlVisible": true,
+          "typingAvailable": true
+        },
+        "voiceStatus": {
+          "status": 200,
+          "enabled": false,
+          "provider": "browser"
+        }
+      },
+      "features": {
+        "speechRecognition": true,
+        "mediaRecorder": true,
+        "getUserMedia": true,
+        "visualViewport": true,
+        "videoWebm": true,
+        "videoMp4": true,
+        "audioWebm": true,
+        "audioMp4": true,
+        "secureContext": true
+      },
+      "defects": [],
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "viewport": "tablet",
+      "journeys": {
+        "landing": {
+          "textLen": 12613,
+          "branded": true,
+          "overflowX": false,
+          "sample": "(function(){try{var t=localStorage.getItem('parle.theme');var resolved='dark';if(t==='light')resolved='light';else if(t="
+        },
+        "chat": {
+          "textLen": 223,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé New chat Moments Guest mode Log in Sign up How are you doing? Tap to speak. You can edit before sending. Microphon"
+        },
+        "composer": {
+          "visible": true,
+          "y": 869.453125,
+          "height": 28
+        },
+        "keyboardFocus": {
+          "composerStillVisible": true,
+          "value": "p45a keyboard check"
+        },
+        "guestSend": {
+          "stubbed": true,
+          "markerVisible": true
+        },
+        "focus": {
+          "markerVisible": true
+        },
+        "crisis": {
+          "hotline": true
+        },
+        "settings": {
+          "guestSettingsExpected": false,
+          "opened": false
+        },
+        "rotation": {
+          "composerVisible": true
+        },
+        "moments": {
+          "textLen": 397,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé New chat Moments Guest mode Log in Sign up Moments Return to chat A private collection of lines that helped — reas",
+          "matched": true
+        },
+        "chapters": {
+          "textLen": 238,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé Start free WELCOME BACK Log in Continue where you left your thoughts. Continue with Google OR EMAIL PASSWORD Log i",
+          "matched": false
+        },
+        "journal": {
+          "textLen": 238,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé Start free WELCOME BACK Log in Continue where you left your thoughts. Continue with Google OR EMAIL PASSWORD Log i",
+          "matched": false
+        },
+        "chaptersFallback": {
+          "unsupportedCopy": false,
+          "tapToRecord": false,
+          "loginGate": true
+        },
+        "voice": {
+          "controlVisible": true,
+          "typingAvailable": true
+        },
+        "voiceStatus": {
+          "status": 200,
+          "enabled": false,
+          "provider": "browser"
+        }
+      },
+      "features": {
+        "speechRecognition": true,
+        "mediaRecorder": true,
+        "getUserMedia": true,
+        "visualViewport": true,
+        "videoWebm": true,
+        "videoMp4": true,
+        "audioWebm": true,
+        "audioMp4": true,
+        "secureContext": true
+      },
+      "defects": [],
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "viewport": "mobile",
+      "journeys": {
+        "landing": {
+          "textLen": 6456,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé Start free Log in parlé / par.leɪ / noun A private space to say the things you can't say out loud. Start talking W"
+        },
+        "chat": {
+          "textLen": 174,
+          "branded": true,
+          "overflowX": false,
+          "sample": "How are you doing? Tap to speak. You can edit before sending. Microphone is off 3 messages left until 20:00. Don't end t"
+        },
+        "composer": {
+          "visible": true,
+          "y": 691.03125,
+          "height": 28
+        },
+        "keyboardFocus": {
+          "composerStillVisible": true,
+          "value": "p45a keyboard check"
+        },
+        "guestSend": {
+          "stubbed": true,
+          "markerVisible": true
+        },
+        "focus": {
+          "markerVisible": true
+        },
+        "crisis": {
+          "hotline": true
+        },
+        "settings": {
+          "guestSettingsExpected": false,
+          "opened": false
+        },
+        "rotation": {
+          "composerVisible": true
+        },
+        "moments": {
+          "textLen": 348,
+          "branded": true,
+          "overflowX": false,
+          "sample": "Moments Return to chat A private collection of lines that helped — reassurance, a boundary, a realisation. Guest Moments",
+          "matched": true
+        },
+        "chapters": {
+          "textLen": 238,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé Start free WELCOME BACK Log in Continue where you left your thoughts. Continue with Google OR EMAIL PASSWORD Log i",
+          "matched": false
+        },
+        "journal": {
+          "textLen": 238,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé Start free WELCOME BACK Log in Continue where you left your thoughts. Continue with Google OR EMAIL PASSWORD Log i",
+          "matched": false
+        },
+        "chaptersFallback": {
+          "unsupportedCopy": false,
+          "tapToRecord": false,
+          "loginGate": true
+        },
+        "voice": {
+          "controlVisible": true,
+          "typingAvailable": true
+        },
+        "voiceStatus": {
+          "status": 200,
+          "enabled": false,
+          "provider": "browser"
+        }
+      },
+      "features": {
+        "speechRecognition": true,
+        "mediaRecorder": true,
+        "getUserMedia": true,
+        "visualViewport": true,
+        "videoWebm": true,
+        "videoMp4": true,
+        "audioWebm": true,
+        "audioMp4": true,
+        "secureContext": true
+      },
+      "defects": [],
+      "pass": true
+    },
+    {
+      "engine": "firefox",
+      "viewport": "desktop",
+      "journeys": {
+        "landing": {
+          "textLen": 12613,
+          "branded": true,
+          "overflowX": false,
+          "sample": "(function(){try{var t=localStorage.getItem('parle.theme');var resolved='dark';if(t==='light')resolved='light';else if(t="
+        },
+        "chat": {
+          "textLen": 324,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé New chat Moments Guest mode Log in Sign up How are you doing? Voice needs Chrome, Edge, or Safari on this device. "
+        },
+        "composer": {
+          "visible": true,
+          "y": 540.816650390625,
+          "height": 28
+        },
+        "keyboardFocus": {
+          "composerStillVisible": true,
+          "value": "p45a keyboard check"
+        },
+        "guestSend": {
+          "stubbed": true,
+          "markerVisible": true
+        },
+        "focus": {
+          "markerVisible": true
+        },
+        "crisis": {
+          "hotline": true
+        },
+        "settings": {
+          "guestSettingsExpected": false,
+          "opened": false
+        },
+        "rotation": {
+          "composerVisible": true
+        },
+        "moments": {
+          "textLen": 397,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé New chat Moments Guest mode Log in Sign up Moments Return to chat A private collection of lines that helped — reas",
+          "matched": true
+        },
+        "chapters": {
+          "textLen": 238,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé Start free WELCOME BACK Log in Continue where you left your thoughts. Continue with Google OR EMAIL PASSWORD Log i",
+          "matched": false
+        },
+        "journal": {
+          "textLen": 238,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé Start free WELCOME BACK Log in Continue where you left your thoughts. Continue with Google OR EMAIL PASSWORD Log i",
+          "matched": false
+        },
+        "chaptersFallback": {
+          "unsupportedCopy": false,
+          "tapToRecord": false,
+          "loginGate": true
+        },
+        "voice": {
+          "controlVisible": true,
+          "typingAvailable": true
+        },
+        "voiceStatus": {
+          "status": 200,
+          "enabled": false,
+          "provider": "browser"
+        }
+      },
+      "features": {
+        "speechRecognition": false,
+        "mediaRecorder": true,
+        "getUserMedia": true,
+        "visualViewport": true,
+        "videoWebm": true,
+        "videoMp4": false,
+        "audioWebm": true,
+        "audioMp4": false,
+        "secureContext": true
+      },
+      "defects": [],
+      "pass": true
+    },
+    {
+      "engine": "firefox",
+      "viewport": "tablet",
+      "journeys": {
+        "landing": {
+          "textLen": 5682,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé Start free Log in parlé / par.leɪ / noun A private place to talk through relationships, difficult emotions, and pe"
+        },
+        "chat": {
+          "textLen": 323,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé New chat Moments Guest mode Log in Sign up How are you doing? Voice needs Chrome, Edge, or Safari on this device. "
+        },
+        "composer": {
+          "visible": true,
+          "y": 844.816650390625,
+          "height": 28
+        },
+        "keyboardFocus": {
+          "composerStillVisible": true,
+          "value": "p45a keyboard check"
+        },
+        "guestSend": {
+          "stubbed": true,
+          "markerVisible": true
+        },
+        "focus": {
+          "markerVisible": true
+        },
+        "crisis": {
+          "hotline": true
+        },
+        "settings": {
+          "guestSettingsExpected": false,
+          "opened": false
+        },
+        "rotation": {
+          "composerVisible": true
+        },
+        "moments": {
+          "textLen": 397,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé New chat Moments Guest mode Log in Sign up Moments Return to chat A private collection of lines that helped — reas",
+          "matched": true
+        },
+        "chapters": {
+          "textLen": 238,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé Start free WELCOME BACK Log in Continue where you left your thoughts. Continue with Google OR EMAIL PASSWORD Log i",
+          "matched": false
+        },
+        "journal": {
+          "textLen": 238,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé Start free WELCOME BACK Log in Continue where you left your thoughts. Continue with Google OR EMAIL PASSWORD Log i",
+          "matched": false
+        },
+        "chaptersFallback": {
+          "unsupportedCopy": false,
+          "tapToRecord": false,
+          "loginGate": true
+        },
+        "voice": {
+          "controlVisible": true,
+          "typingAvailable": true
+        },
+        "voiceStatus": {
+          "status": 200,
+          "enabled": false,
+          "provider": "browser"
+        }
+      },
+      "features": {
+        "speechRecognition": false,
+        "mediaRecorder": true,
+        "getUserMedia": true,
+        "visualViewport": true,
+        "videoWebm": true,
+        "videoMp4": false,
+        "audioWebm": true,
+        "audioMp4": false,
+        "secureContext": true
+      },
+      "defects": [],
+      "pass": true
+    },
+    {
+      "engine": "firefox",
+      "viewport": "mobile",
+      "journeys": {
+        "landing": {
+          "textLen": 6456,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé Start free Log in parlé / par.leɪ / noun A private space to say the things you can't say out loud. Start talking W"
+        },
+        "chat": {
+          "textLen": 293,
+          "branded": true,
+          "overflowX": false,
+          "sample": "How are you doing? Your free messages return at 20:00. Sign up Voice needs Chrome, Edge, or Safari on this device. You c"
+        },
+        "composer": {
+          "visible": true,
+          "y": 650.6333618164062,
+          "height": 28
+        },
+        "keyboardFocus": {
+          "composerStillVisible": true,
+          "value": "p45a keyboard check"
+        },
+        "guestSend": {
+          "stubbed": false,
+          "markerVisible": true
+        },
+        "focus": {
+          "skipped": true
+        },
+        "crisis": {
+          "hotline": true
+        },
+        "settings": {
+          "guestSettingsExpected": false,
+          "opened": false
+        },
+        "rotation": {
+          "composerVisible": true
+        },
+        "moments": {
+          "textLen": 348,
+          "branded": true,
+          "overflowX": false,
+          "sample": "Moments Return to chat A private collection of lines that helped — reassurance, a boundary, a realisation. Guest Moments",
+          "matched": true
+        },
+        "chapters": {
+          "textLen": 238,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé Start free WELCOME BACK Log in Continue where you left your thoughts. Continue with Google OR EMAIL PASSWORD Log i",
+          "matched": false
+        },
+        "journal": {
+          "textLen": 238,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé Start free WELCOME BACK Log in Continue where you left your thoughts. Continue with Google OR EMAIL PASSWORD Log i",
+          "matched": false
+        },
+        "chaptersFallback": {
+          "unsupportedCopy": false,
+          "tapToRecord": false,
+          "loginGate": true
+        },
+        "voice": {
+          "controlVisible": true,
+          "typingAvailable": true
+        },
+        "voiceStatus": {
+          "status": 200,
+          "enabled": false,
+          "provider": "browser"
+        }
+      },
+      "features": {
+        "speechRecognition": false,
+        "mediaRecorder": true,
+        "getUserMedia": true,
+        "visualViewport": true,
+        "videoWebm": true,
+        "videoMp4": false,
+        "audioWebm": true,
+        "audioMp4": false,
+        "secureContext": true
+      },
+      "defects": [
+        "guest_send_failed"
+      ],
+      "pass": false
+    },
+    {
+      "engine": "webkit",
+      "viewport": "desktop",
+      "journeys": {
+        "landing": {
+          "textLen": 6441,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé Start freeLog in parlé / par.leɪ / noun A private place to talk through relationships, difficult emotions, and per"
+        },
+        "chat": {
+          "textLen": 346,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé New chat Moments Guest mode Log in Sign up How are you doing? Your free messages return at 8:00 PM. Sign up Voice "
+        },
+        "composer": {
+          "visible": true,
+          "y": 540.890625,
+          "height": 28
+        },
+        "keyboardFocus": {
+          "composerStillVisible": true,
+          "value": "p45a keyboard check"
+        },
+        "guestSend": {
+          "stubbed": false,
+          "markerVisible": true
+        },
+        "focus": {
+          "skipped": true
+        },
+        "crisis": {
+          "hotline": true
+        },
+        "settings": {
+          "guestSettingsExpected": false,
+          "opened": false
+        },
+        "rotation": {
+          "composerVisible": true
+        },
+        "moments": {
+          "textLen": 397,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé New chat Moments Guest mode Log in Sign up Moments Return to chat A private collection of lines that helped — reas",
+          "matched": true
+        },
+        "chapters": {
+          "textLen": 238,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé Start free WELCOME BACK Log in Continue where you left your thoughts. Continue with Google OR EMAIL PASSWORD Log i",
+          "matched": false
+        },
+        "journal": {
+          "textLen": 238,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé Start free WELCOME BACK Log in Continue where you left your thoughts. Continue with Google OR EMAIL PASSWORD Log i",
+          "matched": false
+        },
+        "chaptersFallback": {
+          "unsupportedCopy": false,
+          "tapToRecord": false,
+          "loginGate": true
+        },
+        "voice": {
+          "controlVisible": true,
+          "typingAvailable": true
+        },
+        "voiceStatus": {
+          "status": 200,
+          "enabled": false,
+          "provider": "browser"
+        }
+      },
+      "features": {
+        "speechRecognition": false,
+        "mediaRecorder": false,
+        "getUserMedia": false,
+        "visualViewport": true,
+        "videoWebm": false,
+        "videoMp4": false,
+        "audioWebm": false,
+        "audioMp4": false,
+        "secureContext": true
+      },
+      "defects": [
+        "guest_send_failed"
+      ],
+      "pass": false
+    },
+    {
+      "engine": "webkit",
+      "viewport": "tablet",
+      "journeys": {
+        "landing": {
+          "textLen": 5763,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé Start freeLog in parlé / par.leɪ / noun A private place to talk through relationships, difficult emotions, and per"
+        },
+        "chat": {
+          "textLen": 346,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé New chat Moments Guest mode Log in Sign up How are you doing? Your free messages return at 8:00 PM. Sign up Voice "
+        },
+        "composer": {
+          "visible": true,
+          "y": 844.890625,
+          "height": 28
+        },
+        "keyboardFocus": {
+          "composerStillVisible": true,
+          "value": "p45a keyboard check"
+        },
+        "guestSend": {
+          "stubbed": false,
+          "markerVisible": true
+        },
+        "focus": {
+          "skipped": true
+        },
+        "crisis": {
+          "hotline": true
+        },
+        "settings": {
+          "guestSettingsExpected": false,
+          "opened": false
+        },
+        "rotation": {
+          "composerVisible": true
+        },
+        "moments": {
+          "textLen": 397,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé New chat Moments Guest mode Log in Sign up Moments Return to chat A private collection of lines that helped — reas",
+          "matched": true
+        },
+        "chapters": {
+          "textLen": 238,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé Start free WELCOME BACK Log in Continue where you left your thoughts. Continue with Google OR EMAIL PASSWORD Log i",
+          "matched": false
+        },
+        "journal": {
+          "textLen": 238,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé Start free WELCOME BACK Log in Continue where you left your thoughts. Continue with Google OR EMAIL PASSWORD Log i",
+          "matched": false
+        },
+        "chaptersFallback": {
+          "unsupportedCopy": false,
+          "tapToRecord": false,
+          "loginGate": true
+        },
+        "voice": {
+          "controlVisible": true,
+          "typingAvailable": true
+        },
+        "voiceStatus": {
+          "status": 200,
+          "enabled": false,
+          "provider": "browser"
+        }
+      },
+      "features": {
+        "speechRecognition": false,
+        "mediaRecorder": false,
+        "getUserMedia": false,
+        "visualViewport": true,
+        "videoWebm": false,
+        "videoMp4": false,
+        "audioWebm": false,
+        "audioMp4": false,
+        "secureContext": true
+      },
+      "defects": [
+        "guest_send_failed"
+      ],
+      "pass": false
+    },
+    {
+      "engine": "webkit",
+      "viewport": "mobile",
+      "journeys": {
+        "landing": {
+          "textLen": 6650,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé Start freeLog in parlé / par.leɪ / noun A private place to talk through relationships, difficult emotions, and per"
+        },
+        "chat": {
+          "textLen": 297,
+          "branded": true,
+          "overflowX": false,
+          "sample": "How are you doing? Your free messages return at 8:00 PM. Sign up Voice needs Chrome, Edge, or Safari on this device. You"
+        },
+        "composer": {
+          "visible": true,
+          "y": 650.6875,
+          "height": 28
+        },
+        "keyboardFocus": {
+          "composerStillVisible": true,
+          "value": "p45a keyboard check"
+        },
+        "guestSend": {
+          "stubbed": false,
+          "markerVisible": true
+        },
+        "focus": {
+          "skipped": true
+        },
+        "crisis": {
+          "hotline": true
+        },
+        "settings": {
+          "guestSettingsExpected": false,
+          "opened": false
+        },
+        "rotation": {
+          "composerVisible": true
+        },
+        "moments": {
+          "textLen": 348,
+          "branded": true,
+          "overflowX": false,
+          "sample": "Moments Return to chat A private collection of lines that helped — reassurance, a boundary, a realisation. Guest Moments",
+          "matched": true
+        },
+        "chapters": {
+          "textLen": 238,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé Start free WELCOME BACK Log in Continue where you left your thoughts. Continue with Google OR EMAIL PASSWORD Log i",
+          "matched": false
+        },
+        "journal": {
+          "textLen": 238,
+          "branded": true,
+          "overflowX": false,
+          "sample": "parlé Start free WELCOME BACK Log in Continue where you left your thoughts. Continue with Google OR EMAIL PASSWORD Log i",
+          "matched": false
+        },
+        "chaptersFallback": {
+          "unsupportedCopy": false,
+          "tapToRecord": false,
+          "loginGate": true
+        },
+        "voice": {
+          "controlVisible": true,
+          "typingAvailable": true
+        },
+        "voiceStatus": {
+          "status": 200,
+          "enabled": false,
+          "provider": "browser"
+        }
+      },
+      "features": {
+        "speechRecognition": false,
+        "mediaRecorder": false,
+        "getUserMedia": false,
+        "visualViewport": true,
+        "videoWebm": false,
+        "videoMp4": false,
+        "audioWebm": false,
+        "audioMp4": false,
+        "secureContext": true
+      },
+      "defects": [
+        "guest_send_failed"
+      ],
+      "pass": false
+    }
+  ],
+  "authenticated": [
+    {
+      "engine": "chromium",
+      "defects": [],
+      "loginStatus": 200,
+      "settingsOpened": true,
+      "stubbed": true,
+      "chaptersHeading": true,
+      "isolation": {
+        "otherLogin": 200,
+        "otherListStatus": 200
+      },
+      "pass": true
+    },
+    {
+      "engine": "firefox",
+      "defects": [],
+      "loginStatus": 200,
+      "settingsOpened": true,
+      "stubbed": true,
+      "chaptersHeading": true,
+      "isolation": {
+        "otherLogin": 200,
+        "otherListStatus": 200
+      },
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "defects": [],
+      "loginStatus": 200,
+      "settingsOpened": true,
+      "stubbed": true,
+      "chaptersHeading": true,
+      "isolation": {
+        "otherLogin": 200,
+        "otherListStatus": 200
+      },
+      "pass": true
+    }
+  ],
+  "chapters": [
+    {
+      "engine": "chromium",
+      "defects": [],
+      "features": {
+        "speechRecognition": true,
+        "mediaRecorder": true,
+        "getUserMedia": true,
+        "visualViewport": true,
+        "videoWebm": true,
+        "videoMp4": true,
+        "audioWebm": true,
+        "audioMp4": true,
+        "secureContext": true
+      },
+      "preview": {
+        "available": true
+      },
+      "review": false,
+      "playback": {
+        "present": true,
+        "canSeek": true
+      },
+      "afterHidden": {
+        "reviewStillVisible": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "defects": [],
+      "features": {
+        "speechRecognition": false,
+        "mediaRecorder": true,
+        "getUserMedia": true,
+        "visualViewport": true,
+        "videoWebm": true,
+        "videoMp4": false,
+        "audioWebm": true,
+        "audioMp4": false,
+        "secureContext": true
+      },
+      "preview": {
+        "available": true
+      },
+      "review": false,
+      "playback": {
+        "present": true,
+        "canSeek": true
+      },
+      "afterHidden": {
+        "reviewStillVisible": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "defects": [],
+      "features": {
+        "speechRecognition": false,
+        "mediaRecorder": false,
+        "getUserMedia": false,
+        "visualViewport": true,
+        "videoWebm": false,
+        "videoMp4": false,
+        "audioWebm": false,
+        "audioMp4": false,
+        "secureContext": true
+      },
+      "preview": {
+        "available": true
+      },
+      "review": false,
+      "playback": {
+        "present": false,
+        "canSeek": false
+      },
+      "afterHidden": {
+        "reviewStillVisible": false
+      }
+    }
+  ],
+  "summary": {
+    "matrixPass": 5,
+    "matrixTotal": 9,
+    "authPass": 3,
+    "defects": [
+      "firefox/mobile:guest_send_failed",
+      "webkit/desktop:guest_send_failed",
+      "webkit/tablet:guest_send_failed",
+      "webkit/mobile:guest_send_failed"
+    ]
+  }
+}

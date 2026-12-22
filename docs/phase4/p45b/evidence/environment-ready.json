@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-12-20T10:21:00.000Z",
+  "note": "Isolated environment verification only. Not physical-device evidence.",
+  "httpsLocal": "https://127.0.0.1:3243",
+  "httpsLan": "https://172.20.10.3:3243",
+  "httpInternal": "http://127.0.0.1:3240",
+  "localHealth": 200,
+  "lanHealth": 200,
+  "syntheticLoginEmpty": 200,
+  "syntheticLoginB": 200,
+  "voiceServerTranscriptionEnabled": false,
+  "paidProvider": false,
+  "database": "isolated-local-synthetic",
+  "certificateThumbprint": "014735E1D14EB1D4A537526E5346E1880FA38B5E",
+  "certificateSan": ["localhost", "127.0.0.1", "172.20.10.3"],
+  "httpsBinds": ["127.0.0.1:3243", "172.20.10.3:3243"],
+  "windowsCamerasPresent": ["USB2.0 FHD UVC WebCam", "USB2.0 IR UVC WebCam"],
+  "windowsMicrophonePresent": true,
+  "usbPhoneAttached": false,
+  "desktopSafariInstalled": false
+}

@@ -6,6 +6,7 @@ import { cn } from '../../lib/cn'
 import { QuoteTextContent, quoteSizeClass } from '../../lib/haven/bookQuotesUi'
 import { useSavedQuote } from '../../lib/hooks/useSavedQuote'
 import { useTopProgress } from '../../lib/hooks/useTopProgress'
+import ParleRouteShell from '../ParleRouteShell'
 
 const cardVariants = {
   hidden: { opacity: 0, y: 10 },
@@ -76,6 +77,7 @@ export default function HavenQuotes() {
   const [error, setError] = useState('')
   const [chapterDrawerOpen, setChapterDrawerOpen] = useState(false)
   const { saved, toggleQuote, clearQuote } = useSavedQuote()
+  const [saveError, setSaveError] = useState('')
 
   useTopProgress(loading)
 
@@ -115,6 +117,14 @@ export default function HavenQuotes() {
     setChapterDrawerOpen(false)
   }, [])
 
+  const handleToggleQuote = useCallback(async (quote, chapter) => {
+    setSaveError('')
+    const ok = await toggleQuote(quote, chapter)
+    if (ok === false) {
+      setSaveError('Could not update that saved line. It was not changed.')
+    }
+  }, [toggleQuote])
+
   const quotes = chapters?.[active] || []
 
   const filteredQuotes = useMemo(() => {
@@ -130,7 +140,7 @@ export default function HavenQuotes() {
   const chapterNames = Object.keys(chapters || {})
 
   if (loading) {
-    return null
+    return <ParleRouteShell message="Opening quotes…" />
   }
 
   if (error) {
@@ -250,6 +260,7 @@ export default function HavenQuotes() {
         </aside>
 
         <main className="haven-quotes__main">
+          {saveError ? <p className="paper p-3 text-sm text-destructive" role="alert">{saveError}</p> : null}
           {view === 'saved' ? (
             <>
               <div className="haven-quotes__main-head">
@@ -278,7 +289,7 @@ export default function HavenQuotes() {
                     quote={saved}
                     chapter={saved.chapter}
                     isSaved
-                    onToggle={toggleQuote}
+                    onToggle={handleToggleQuote}
                     index={0}
                     reduceMotion={reduceMotion}
                   />
@@ -324,7 +335,7 @@ export default function HavenQuotes() {
                       quote={quote}
                       chapter={active}
                       isSaved={saved?.id === quote.id}
-                      onToggle={toggleQuote}
+                      onToggle={handleToggleQuote}
                       index={index}
                       reduceMotion={reduceMotion}
                     />

@@ -1,0 +1,23 @@
+{
+  "generatedAt": "2026-12-20T09:28:18.442Z",
+  "email": "testuser_p33b@parle.test",
+  "userId": "2c5e64ac-7448-4458-8209-dc22c84c463c",
+  "facts": [
+    {
+      "key": "person:n:mei",
+      "text": "Someone you talk about as Mei."
+    },
+    {
+      "key": "person:mei",
+      "text": "Someone you talk about as Mei."
+    }
+  ],
+  "deletedKeys": [
+    {
+      "id": "situation::person:n:kendra"
+    }
+  ],
+  "kendraPresent": false,
+  "meiPresent": true,
+  "kendraTombstone": true
+}

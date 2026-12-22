@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-12-20T10:03:00.000Z",
+  "origin": "https://127.0.0.1:3243",
+  "note": "HTTPS isolated origin smoke on this Windows machine. Self-signed certificate ignored for automation only. Not physical-device evidence.",
+  "health": 200,
+  "chatBranded": true,
+  "secureContext": true,
+  "loginStatus": 200,
+  "voice": {
+    "enabled": false,
+    "provider": "browser",
+    "maxSeconds": 900,
+    "maxBytes": 6291456
+  },
+  "lanHealth": 200,
+  "bind": {
+    "next": "127.0.0.1:3240",
+    "httpsLocal": "127.0.0.1:3243",
+    "httpsLan": "172.20.10.3:3243"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "capturedAt": "2026-12-20T17:43:36.241Z",
+  "origin": "http://127.0.0.1:3240",
+  "surfaces": [
+    {
+      "viewport": "320",
+      "surface": "landing",
+      "overflowX": 0,
+      "clientWidth": 320,
+      "scrollWidth": 320
+    },
+    {
+      "viewport": "320",
+      "surface": "dashboard",
+      "overflowX": 0,
+      "clientWidth": 320,
+      "scrollWidth": 320
+    },
+    {
+      "viewport": "320",
+      "surface": "chat",
+      "overflowX": 0,
+      "clientWidth": 320,
+      "scrollWidth": 320,
+      "modeLabel": "Cross-Mode",
+      "title": "New Chat"
+    },
+    {
+      "viewport": "375",
+      "surface": "landing",
+      "overflowX": 0,
+      "clientWidth": 375,
+      "scrollWidth": 375
+    },
+    {
+      "viewport": "375",
+      "surface": "dashboard",
+      "overflowX": 0,
+      "clientWidth": 375,
+      "scrollWidth": 375
+    },
+    {
+      "viewport": "375",
+      "surface": "chat",
+      "overflowX": 0,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "modeLabel": "Cross-Mode",
+      "title": "New Chat"
+    },
+    {
+      "viewport": "390",
+      "surface": "landing",
+      "overflowX": 0,
+      "clientWidth": 390,
+      "scrollWidth": 390
+    },
+    {
+      "viewport": "390",
+      "surface": "dashboard",
+      "overflowX": 0,
+      "clientWidth": 390,
+      "scrollWidth": 390
+    },
+    {
+      "viewport": "390",
+      "surface": "chat",
+      "overflowX": 0,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "modeLabel": "Cross-Mode",
+      "title": "New Chat"
+    },
+    {
+      "viewport": "430",
+      "surface": "landing",
+      "overflowX": 0,
+      "clientWidth": 430,
+      "scrollWidth": 430
+    },
+    {
+      "viewport": "430",
+      "surface": "dashboard",
+      "overflowX": 0,
+      "clientWidth": 430,
+      "scrollWidth": 430
+    },
+    {
+      "viewport": "430",
+      "surface": "chat",
+      "overflowX": 0,
+      "clientWidth": 430,
+      "scrollWidth": 430,
+      "modeLabel": "Cross-Mode",
+      "title": "New Chat"
+    },
+    {
+      "viewport": "tablet",
+      "surface": "landing",
+      "overflowX": 0,
+      "clientWidth": 768,
+      "scrollWidth": 768
+    },
+    {
+      "viewport": "tablet",
+      "surface": "dashboard",
+      "overflowX": 0,
+      "clientWidth": 768,
+      "scrollWidth": 768
+    },
+    {
+      "viewport": "tablet",
+      "surface": "chat",
+      "overflowX": 0,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "modeLabel": "Cross-Mode",
+      "title": "New Chat"
+    },
+    {
+      "viewport": "desktop",
+      "surface": "landing",
+      "overflowX": 0,
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "viewport": "desktop",
+      "surface": "dashboard",
+      "overflowX": 0,
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "viewport": "desktop",
+      "surface": "chat",
+      "overflowX": 0,
+      "clientWidth": 1280,
+      "scrollWidth": 1280,
+      "modeLabel": "Cross-Mode",
+      "title": "New Chat"
+    }
+  ]
+}

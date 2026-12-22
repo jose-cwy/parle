@@ -37,6 +37,8 @@ function userInitial(user) {
 
 export default function ParleChatSidebar({
   isAuthed,
+  authResolved = true,
+  sessionEnded = false,
   user,
   sessions,
   activeSessionId,
@@ -384,7 +386,7 @@ export default function ParleChatSidebar({
         </div>
 
         <div className="parle-chat-sidebar__footer">
-          {!isAuthed ? (
+          {authResolved && !isAuthed && !sessionEnded ? (
             <div className="parle-chat-sidebar__guest-bar">
               <span className="parle-chat-sidebar__guest-mode">Guest mode</span>
               <PrivacySpaceNote iconOnly />
@@ -412,7 +414,7 @@ export default function ParleChatSidebar({
                 <Settings size={15} strokeWidth={1.75} />
               </button>
             </div>
-          ) : (
+          ) : authResolved ? (
             <div className="parle-chat-sidebar__auth-links">
               <button
                 type="button"
@@ -429,7 +431,7 @@ export default function ParleChatSidebar({
                 Sign up
               </button>
             </div>
-          )}
+          ) : null}
         </div>
       </aside>
     </>

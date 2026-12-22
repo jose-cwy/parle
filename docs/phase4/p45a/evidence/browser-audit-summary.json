@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-12-20T10:03:00.000Z",
+  "note": "Playwright engine automation and viewport emulation only. Not physical-device or real Safari evidence.",
+  "firstMatrix": {
+    "matrixPass": 5,
+    "matrixTotal": 9,
+    "authPass": 3,
+    "authTotal": 3,
+    "failures": [
+      "firefox/mobile guest_send_failed after isolated guest cap",
+      "webkit/desktop guest_send_failed after isolated guest cap",
+      "webkit/tablet guest_send_failed after isolated guest cap",
+      "webkit/mobile guest_send_failed after isolated guest cap"
+    ]
+  },
+  "guestSendRerunAfterCapReset": {
+    "allPassed": true,
+    "rows": 4
+  },
+  "combinedMatrix": {
+    "pass": 9,
+    "total": 9
+  },
+  "engines": {
+    "chromium": {
+      "speechRecognition": true,
+      "mediaRecorder": true,
+      "videoWebm": true,
+      "videoMp4": true,
+      "voiceCopy": "Tap to speak. You can edit before sending."
+    },
+    "firefox": {
+      "speechRecognition": false,
+      "mediaRecorder": true,
+      "videoWebm": true,
+      "videoMp4": false,
+      "voiceCopy": "Voice needs Chrome, Edge, or Safari on this device."
+    },
+    "webkit": {
+      "speechRecognition": false,
+      "mediaRecorder": false,
+      "getUserMedia": false,
+      "note": "Playwright WebKit on Windows does not expose MediaRecorder, getUserMedia, or SpeechRecognition. This is not proof of real Safari behaviour."
+    }
+  },
+  "guestChaptersAndJournal": "login gate",
+  "paidServerTranscription": false
+}

@@ -1,0 +1,1582 @@
+{
+  "beforeNav": {
+    "generatedAt": "2026-12-20T06:19:47.525Z",
+    "samples": 32,
+    "at100Blank": 0,
+    "at200Blank": 0,
+    "at200Unbranded": 0,
+    "at200Loading": 8,
+    "interactiveMin": 230,
+    "interactiveMax": 516,
+    "interactiveMedian": 264,
+    "quotesFail": 0,
+    "rows": [
+      {
+        "project": "desktop",
+        "group": "guest",
+        "kind": "cold",
+        "path": "/",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "parlé Start free Log in parlé / par.leɪ / noun A private place to talk through r",
+        "interactiveMs": 401
+      },
+      {
+        "project": "desktop",
+        "group": "guest",
+        "kind": "warm",
+        "path": "/",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "parlé Start free Log in parlé / par.leɪ / noun A private place to talk through r",
+        "interactiveMs": 267
+      },
+      {
+        "project": "desktop",
+        "group": "guest",
+        "kind": "cold",
+        "path": "/chat",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "parlé New chat Moments Guest mode Log in Sign up How are you doing? Tap to speak",
+        "interactiveMs": 268
+      },
+      {
+        "project": "desktop",
+        "group": "guest",
+        "kind": "warm",
+        "path": "/chat",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "parlé New chat Moments Guest mode Log in Sign up How are you doing? Tap to speak",
+        "interactiveMs": 235
+      },
+      {
+        "project": "desktop",
+        "group": "authed",
+        "kind": "cold",
+        "path": "/dashboard",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take",
+        "interactiveMs": 264
+      },
+      {
+        "project": "desktop",
+        "group": "authed",
+        "kind": "warm",
+        "path": "/dashboard",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take",
+        "interactiveMs": 242
+      },
+      {
+        "project": "desktop",
+        "group": "authed",
+        "kind": "cold",
+        "path": "/chapters",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "‹ Home PRIVATE TO YOU Chapters. A little space for every version of you. Video A",
+        "interactiveMs": 263
+      },
+      {
+        "project": "desktop",
+        "group": "authed",
+        "kind": "warm",
+        "path": "/chapters",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "‹ Home PRIVATE TO YOU Chapters. A little space for every version of you. Video A",
+        "interactiveMs": 247
+      },
+      {
+        "project": "desktop",
+        "group": "authed",
+        "kind": "cold",
+        "path": "/quotes",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "back parlé QUOTES Quiet words for loud feelings. Sourced quotations. Tap the rib",
+        "interactiveMs": 238
+      },
+      {
+        "project": "desktop",
+        "group": "authed",
+        "kind": "warm",
+        "path": "/quotes",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "back parlé QUOTES Quiet words for loud feelings. Sourced quotations. Tap the rib",
+        "interactiveMs": 232
+      },
+      {
+        "project": "desktop",
+        "group": "authed",
+        "kind": "cold",
+        "path": "/journal",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "back parlé PAST WRITING PAST WRITING Pages you already wrote, kept privately. Co",
+        "interactiveMs": 243
+      },
+      {
+        "project": "desktop",
+        "group": "authed",
+        "kind": "warm",
+        "path": "/journal",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "back parlé PAST WRITING PAST WRITING Pages you already wrote, kept privately. Co",
+        "interactiveMs": 233
+      },
+      {
+        "project": "desktop",
+        "group": "hop",
+        "kind": "client",
+        "path": "/dashboard -> /chat",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "parlé New chat Moments TODAY New Chat Y You New Chat Chat Focus You Synthetic au",
+        "interactiveMs": 396
+      },
+      {
+        "project": "desktop",
+        "group": "hop",
+        "kind": "client",
+        "path": "/chat -> /chapters",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "‹ Home PRIVATE TO YOU Chapters. A little space for every version of you. Video A",
+        "interactiveMs": 303
+      },
+      {
+        "project": "desktop",
+        "group": "hop",
+        "kind": "client",
+        "path": "/chapters -> /quotes",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "back parlé QUOTES Quiet words for loud feelings. Sourced quotations. Tap the rib",
+        "interactiveMs": 302
+      },
+      {
+        "project": "desktop",
+        "group": "hop",
+        "kind": "client",
+        "path": "/quotes -> /dashboard",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take",
+        "interactiveMs": 306
+      },
+      {
+        "project": "mobile",
+        "group": "guest",
+        "kind": "cold",
+        "path": "/",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "parlé Start free Log in parlé / par.leɪ / noun A private space to say the things",
+        "interactiveMs": null
+      },
+      {
+        "project": "mobile",
+        "group": "guest",
+        "kind": "warm",
+        "path": "/",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "parlé Start free Log in parlé / par.leɪ / noun A private space to say the things",
+        "interactiveMs": null
+      },
+      {
+        "project": "mobile",
+        "group": "guest",
+        "kind": "cold",
+        "path": "/chat",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "",
+        "interactiveMs": 364
+      },
+      {
+        "project": "mobile",
+        "group": "guest",
+        "kind": "warm",
+        "path": "/chat",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "How are you doing? Tap to speak. You can edit before sending. Microphone is off ",
+        "interactiveMs": 266
+      },
+      {
+        "project": "mobile",
+        "group": "authed",
+        "kind": "cold",
+        "path": "/dashboard",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "parlé T Home Chat Chapters Quotes SUNDAY, 20 DECEMBER Good afternoon. This is yo",
+        "interactiveMs": 264
+      },
+      {
+        "project": "mobile",
+        "group": "authed",
+        "kind": "warm",
+        "path": "/dashboard",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "parlé T Home Chat Chapters Quotes SUNDAY, 20 DECEMBER Good afternoon. This is yo",
+        "interactiveMs": 247
+      },
+      {
+        "project": "mobile",
+        "group": "authed",
+        "kind": "cold",
+        "path": "/chapters",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "parlé T Home Chat Chapters Quotes ‹ Home PRIVATE TO YOU Chapters. A little space",
+        "interactiveMs": 237
+      },
+      {
+        "project": "mobile",
+        "group": "authed",
+        "kind": "warm",
+        "path": "/chapters",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "parlé T Home Chat Chapters Quotes ‹ Home PRIVATE TO YOU Chapters. A little space",
+        "interactiveMs": 236
+      },
+      {
+        "project": "mobile",
+        "group": "authed",
+        "kind": "cold",
+        "path": "/quotes",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "parlé T Home Chat Chapters Quotes Quiet words for loud feelings. Sourced quotati",
+        "interactiveMs": 230
+      },
+      {
+        "project": "mobile",
+        "group": "authed",
+        "kind": "warm",
+        "path": "/quotes",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "parlé T Home Chat Chapters Quotes Quiet words for loud feelings. Sourced quotati",
+        "interactiveMs": 240
+      },
+      {
+        "project": "mobile",
+        "group": "authed",
+        "kind": "cold",
+        "path": "/journal",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "parlé T Home Chat Chapters Quotes Tap a day to read a written page. Your journal",
+        "interactiveMs": null
+      },
+      {
+        "project": "mobile",
+        "group": "authed",
+        "kind": "warm",
+        "path": "/journal",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "parlé T Home Chat Chapters Quotes",
+        "interactiveMs": null
+      },
+      {
+        "project": "mobile",
+        "group": "hop",
+        "kind": "client",
+        "path": "/dashboard -> /chat",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "Home Chat Chapters Quotes How are you doing? Tap to speak. You can edit before s",
+        "interactiveMs": 516
+      },
+      {
+        "project": "mobile",
+        "group": "hop",
+        "kind": "client",
+        "path": "/chat -> /chapters",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "parlé T Home Chat Chapters Quotes ‹ Home PRIVATE TO YOU Chapters. A little space",
+        "interactiveMs": 356
+      },
+      {
+        "project": "mobile",
+        "group": "hop",
+        "kind": "client",
+        "path": "/chapters -> /quotes",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "parlé T Home Chat Chapters Quotes Quiet words for loud feelings. Sourced quotati",
+        "interactiveMs": 304
+      },
+      {
+        "project": "mobile",
+        "group": "hop",
+        "kind": "client",
+        "path": "/quotes -> /dashboard",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "parlé T Home Chat Chapters Quotes SUNDAY, 20 DECEMBER Good afternoon. This is yo",
+        "interactiveMs": 286
+      }
+    ]
+  },
+  "afterNav": {
+    "generatedAt": "2026-12-20T07:21:30.718Z",
+    "samples": 32,
+    "at100Blank": 4,
+    "at200Blank": 0,
+    "at200Unbranded": 0,
+    "at200Loading": 21,
+    "interactiveMin": 227,
+    "interactiveMax": 406,
+    "interactiveMedian": 256,
+    "quotesFail": 0,
+    "rows": [
+      {
+        "project": "desktop",
+        "group": "guest",
+        "kind": "cold",
+        "path": "/",
+        "at100Blank": true,
+        "at100Branded": false,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "parlé Start free Log in parlé / par.leɪ / noun A private place to talk through r",
+        "interactiveMs": 355
+      },
+      {
+        "project": "desktop",
+        "group": "guest",
+        "kind": "warm",
+        "path": "/",
+        "at100Blank": true,
+        "at100Branded": false,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "parlé Start free Log in parlé / par.leɪ / noun A private place to talk through r",
+        "interactiveMs": 406
+      },
+      {
+        "project": "desktop",
+        "group": "guest",
+        "kind": "cold",
+        "path": "/chat",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "parlé New chat Moments Guest mode Log in Sign up How are you doing? Tap to speak",
+        "interactiveMs": 250
+      },
+      {
+        "project": "desktop",
+        "group": "guest",
+        "kind": "warm",
+        "path": "/chat",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "parlé New chat Moments Guest mode Log in Sign up How are you doing? Tap to speak",
+        "interactiveMs": 233
+      },
+      {
+        "project": "desktop",
+        "group": "authed",
+        "kind": "cold",
+        "path": "/dashboard",
+        "at100Blank": true,
+        "at100Branded": false,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take",
+        "interactiveMs": 263
+      },
+      {
+        "project": "desktop",
+        "group": "authed",
+        "kind": "warm",
+        "path": "/dashboard",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take",
+        "interactiveMs": 256
+      },
+      {
+        "project": "desktop",
+        "group": "authed",
+        "kind": "cold",
+        "path": "/chapters",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "‹ Home PRIVATE TO YOU Chapters. A little space for every version of you. Video A",
+        "interactiveMs": 251
+      },
+      {
+        "project": "desktop",
+        "group": "authed",
+        "kind": "warm",
+        "path": "/chapters",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "‹ Home PRIVATE TO YOU Chapters. A little space for every version of you. Video A",
+        "interactiveMs": 231
+      },
+      {
+        "project": "desktop",
+        "group": "authed",
+        "kind": "cold",
+        "path": "/quotes",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "back parlé QUOTES Quiet words for loud feelings. Sourced quotations. Tap the rib",
+        "interactiveMs": 242
+      },
+      {
+        "project": "desktop",
+        "group": "authed",
+        "kind": "warm",
+        "path": "/quotes",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "back parlé QUOTES Quiet words for loud feelings. Sourced quotations. Tap the rib",
+        "interactiveMs": 237
+      },
+      {
+        "project": "desktop",
+        "group": "authed",
+        "kind": "cold",
+        "path": "/journal",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "back parlé PAST WRITING PAST WRITING Pages you already wrote, kept privately. Co",
+        "interactiveMs": 230
+      },
+      {
+        "project": "desktop",
+        "group": "authed",
+        "kind": "warm",
+        "path": "/journal",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "back parlé PAST WRITING PAST WRITING Pages you already wrote, kept privately. Co",
+        "interactiveMs": 228
+      },
+      {
+        "project": "desktop",
+        "group": "hop",
+        "kind": "client",
+        "path": "/dashboard -> /chat",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "parlé New chat Moments TODAY New Chat New Chat Y You How are you doing? Tap to s",
+        "interactiveMs": 296
+      },
+      {
+        "project": "desktop",
+        "group": "hop",
+        "kind": "client",
+        "path": "/chat -> /chapters",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "‹ Home PRIVATE TO YOU Chapters. A little space for every version of you. Video A",
+        "interactiveMs": 286
+      },
+      {
+        "project": "desktop",
+        "group": "hop",
+        "kind": "client",
+        "path": "/chapters -> /quotes",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "back parlé QUOTES Quiet words for loud feelings. Sourced quotations. Tap the rib",
+        "interactiveMs": 287
+      },
+      {
+        "project": "desktop",
+        "group": "hop",
+        "kind": "client",
+        "path": "/quotes -> /dashboard",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take",
+        "interactiveMs": 296
+      },
+      {
+        "project": "mobile",
+        "group": "guest",
+        "kind": "cold",
+        "path": "/",
+        "at100Blank": true,
+        "at100Branded": false,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "parlé Start free Log in parlé / par.leɪ / noun A private space to say the things",
+        "interactiveMs": null
+      },
+      {
+        "project": "mobile",
+        "group": "guest",
+        "kind": "warm",
+        "path": "/",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "parlé Start free Log in parlé / par.leɪ / noun A private space to say the things",
+        "interactiveMs": null
+      },
+      {
+        "project": "mobile",
+        "group": "guest",
+        "kind": "cold",
+        "path": "/chat",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "How are you doing? Tap to speak. You can edit before sending. Microphone is off ",
+        "interactiveMs": 264
+      },
+      {
+        "project": "mobile",
+        "group": "guest",
+        "kind": "warm",
+        "path": "/chat",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "How are you doing? Tap to speak. You can edit before sending. Microphone is off ",
+        "interactiveMs": 235
+      },
+      {
+        "project": "mobile",
+        "group": "authed",
+        "kind": "cold",
+        "path": "/dashboard",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "parlé T Home Chat Chapters Quotes SUNDAY, 20 DECEMBER Good afternoon. This is yo",
+        "interactiveMs": 260
+      },
+      {
+        "project": "mobile",
+        "group": "authed",
+        "kind": "warm",
+        "path": "/dashboard",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "parlé T Home Chat Chapters Quotes SUNDAY, 20 DECEMBER Good afternoon. This is yo",
+        "interactiveMs": 234
+      },
+      {
+        "project": "mobile",
+        "group": "authed",
+        "kind": "cold",
+        "path": "/chapters",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "parlé T Home Chat Chapters Quotes ‹ Home PRIVATE TO YOU Chapters. A little space",
+        "interactiveMs": 250
+      },
+      {
+        "project": "mobile",
+        "group": "authed",
+        "kind": "warm",
+        "path": "/chapters",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "parlé T Home Chat Chapters Quotes ‹ Home PRIVATE TO YOU Chapters. A little space",
+        "interactiveMs": 239
+      },
+      {
+        "project": "mobile",
+        "group": "authed",
+        "kind": "cold",
+        "path": "/quotes",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "parlé T Home Chat Chapters Quotes Quiet words for loud feelings. Sourced quotati",
+        "interactiveMs": 227
+      },
+      {
+        "project": "mobile",
+        "group": "authed",
+        "kind": "warm",
+        "path": "/quotes",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "parlé T Home Chat Chapters Quotes Quiet words for loud feelings. Sourced quotati",
+        "interactiveMs": 244
+      },
+      {
+        "project": "mobile",
+        "group": "authed",
+        "kind": "cold",
+        "path": "/journal",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "parlé T Home Chat Chapters Quotes Tap a day to read a written page. Your journal",
+        "interactiveMs": null
+      },
+      {
+        "project": "mobile",
+        "group": "authed",
+        "kind": "warm",
+        "path": "/journal",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": true,
+        "at200Sample": "parlé T Home Chat Chapters Quotes Tap a day to read a written page. Your journal",
+        "interactiveMs": null
+      },
+      {
+        "project": "mobile",
+        "group": "hop",
+        "kind": "client",
+        "path": "/dashboard -> /chat",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "Home Chat Chapters Quotes How are you doing? Tap to speak. You can edit before s",
+        "interactiveMs": 321
+      },
+      {
+        "project": "mobile",
+        "group": "hop",
+        "kind": "client",
+        "path": "/chat -> /chapters",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": true,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "parlé T Home Chat Chapters Quotes ‹ Home PRIVATE TO YOU Chapters. A little space",
+        "interactiveMs": 287
+      },
+      {
+        "project": "mobile",
+        "group": "hop",
+        "kind": "client",
+        "path": "/chapters -> /quotes",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "parlé T Home Chat Chapters Quotes Quiet words for loud feelings. Sourced quotati",
+        "interactiveMs": 280
+      },
+      {
+        "project": "mobile",
+        "group": "hop",
+        "kind": "client",
+        "path": "/quotes -> /dashboard",
+        "at100Blank": false,
+        "at100Branded": true,
+        "at100Loading": false,
+        "at200Blank": false,
+        "at200Branded": true,
+        "at200Loading": false,
+        "at200Sample": "parlé T Home Chat Chapters Quotes SUNDAY, 20 DECEMBER Good afternoon. This is yo",
+        "interactiveMs": 294
+      }
+    ]
+  },
+  "beforeBlank": {
+    "generatedAt": "2026-12-20T06:21:08.199Z",
+    "hops": [
+      {
+        "project": "desktop",
+        "expectPath": "/chapters",
+        "firstAt": 708,
+        "firstFeedbackAt": null,
+        "firstContentAt": 708,
+        "firstMainLen": 446,
+        "doneFeedback": false
+      },
+      {
+        "project": "desktop",
+        "expectPath": "/quotes",
+        "firstAt": 603,
+        "firstFeedbackAt": null,
+        "firstContentAt": null,
+        "firstMainLen": 0,
+        "doneFeedback": false
+      },
+      {
+        "project": "desktop",
+        "expectPath": "/dashboard",
+        "firstAt": 68,
+        "firstFeedbackAt": null,
+        "firstContentAt": 123,
+        "firstMainLen": 0,
+        "doneFeedback": false
+      },
+      {
+        "project": "desktop",
+        "expectPath": "/chat",
+        "firstAt": 46,
+        "firstFeedbackAt": 46,
+        "firstContentAt": 81,
+        "firstMainLen": 0,
+        "doneFeedback": true
+      },
+      {
+        "project": "desktop",
+        "expectPath": "/dashboard",
+        "firstAt": 47,
+        "firstFeedbackAt": null,
+        "firstContentAt": null,
+        "firstMainLen": 0,
+        "doneFeedback": false
+      },
+      {
+        "project": "mobile",
+        "expectPath": "/chapters",
+        "firstAt": 614,
+        "firstFeedbackAt": null,
+        "firstContentAt": 614,
+        "firstMainLen": 182,
+        "doneFeedback": false
+      },
+      {
+        "project": "mobile",
+        "expectPath": "/quotes",
+        "firstAt": 158,
+        "firstFeedbackAt": null,
+        "firstContentAt": 158,
+        "firstMainLen": 705,
+        "doneFeedback": false
+      },
+      {
+        "project": "mobile",
+        "expectPath": "/dashboard",
+        "firstAt": 117,
+        "firstFeedbackAt": null,
+        "firstContentAt": 117,
+        "firstMainLen": 244,
+        "doneFeedback": false
+      },
+      {
+        "project": "mobile",
+        "expectPath": "/chat",
+        "firstAt": 46,
+        "firstFeedbackAt": 46,
+        "firstContentAt": 84,
+        "firstMainLen": 0,
+        "doneFeedback": true
+      },
+      {
+        "project": "mobile",
+        "expectPath": "/dashboard",
+        "firstAt": 134,
+        "firstFeedbackAt": 134,
+        "firstContentAt": 202,
+        "firstMainLen": 0,
+        "doneFeedback": false
+      }
+    ]
+  },
+  "afterBlank": {
+    "generatedAt": "2026-12-20T07:21:40.115Z",
+    "hops": [
+      {
+        "project": "desktop",
+        "expectPath": "/chapters",
+        "firstAt": 276,
+        "firstFeedbackAt": null,
+        "firstContentAt": 276,
+        "firstMainLen": 446,
+        "doneFeedback": false
+      },
+      {
+        "project": "desktop",
+        "expectPath": "/quotes",
+        "firstAt": 432,
+        "firstFeedbackAt": null,
+        "firstContentAt": 432,
+        "firstMainLen": 1168,
+        "doneFeedback": false
+      },
+      {
+        "project": "desktop",
+        "expectPath": "/dashboard",
+        "firstAt": 560,
+        "firstFeedbackAt": 560,
+        "firstContentAt": 560,
+        "firstMainLen": 446,
+        "doneFeedback": true
+      },
+      {
+        "project": "desktop",
+        "expectPath": "/chat",
+        "firstAt": 361,
+        "firstFeedbackAt": null,
+        "firstContentAt": 361,
+        "firstMainLen": 446,
+        "doneFeedback": false
+      },
+      {
+        "project": "desktop",
+        "expectPath": "/dashboard",
+        "firstAt": 56,
+        "firstFeedbackAt": 56,
+        "firstContentAt": 56,
+        "firstMainLen": 25,
+        "doneFeedback": true
+      },
+      {
+        "project": "mobile",
+        "expectPath": "/chapters",
+        "firstAt": 309,
+        "firstFeedbackAt": 401,
+        "firstContentAt": 309,
+        "firstMainLen": 182,
+        "doneFeedback": true
+      },
+      {
+        "project": "mobile",
+        "expectPath": "/quotes",
+        "firstAt": 229,
+        "firstFeedbackAt": 229,
+        "firstContentAt": 229,
+        "firstMainLen": 21,
+        "doneFeedback": true
+      },
+      {
+        "project": "mobile",
+        "expectPath": "/dashboard",
+        "firstAt": 148,
+        "firstFeedbackAt": 154,
+        "firstContentAt": 148,
+        "firstMainLen": 182,
+        "doneFeedback": true
+      },
+      {
+        "project": "mobile",
+        "expectPath": "/chat",
+        "firstAt": 133,
+        "firstFeedbackAt": 133,
+        "firstContentAt": 133,
+        "firstMainLen": 44,
+        "doneFeedback": false
+      },
+      {
+        "project": "mobile",
+        "expectPath": "/dashboard",
+        "firstAt": 40,
+        "firstFeedbackAt": 40,
+        "firstContentAt": 40,
+        "firstMainLen": 182,
+        "doneFeedback": false
+      }
+    ]
+  },
+  "beforeJourneys": {
+    "generatedAt": "2026-12-20T06:26:53.076Z",
+    "origin": "http://127.0.0.1:3222",
+    "phase": "before",
+    "desktop": {
+      "project": "desktop",
+      "settings": {
+        "at100": {
+          "url": "/dashboard",
+          "textLen": 2687,
+          "sample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take your time",
+          "branded": true,
+          "feedback": false,
+          "blank": false
+        },
+        "at200": {
+          "url": "/dashboard",
+          "textLen": 2687,
+          "sample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take your time",
+          "branded": true,
+          "feedback": false,
+          "blank": false
+        },
+        "elapsedMs": 1562
+      },
+      "moments": {
+        "at100": {
+          "url": "/moments",
+          "textLen": 144,
+          "sample": "parlé New chat Moments Y You Moments Return to chat A private collection of lines that hel",
+          "branded": true,
+          "feedback": false,
+          "blank": false
+        },
+        "at200": {
+          "url": "/moments",
+          "textLen": 305,
+          "sample": "parlé New chat Moments TODAY New Chat New Chat New Chat New Chat New Chat Y You Moments Re",
+          "branded": true,
+          "feedback": false,
+          "blank": false
+        },
+        "elapsedMs": 303
+      },
+      "focus": {
+        "at100": {
+          "url": "/chat?c=c462b5fe-691a-4e38-8070-382c584dc378",
+          "textLen": 157,
+          "sample": "parlé New chat Moments TODAY New Chat New Chat Y You How are you doing? Tap to speak. You ",
+          "branded": true,
+          "feedback": true,
+          "blank": false
+        },
+        "at200": {
+          "url": "/chat?c=c462b5fe-691a-4e38-8070-382c584dc378",
+          "textLen": 157,
+          "sample": "parlé New chat Moments TODAY New Chat New Chat Y You How are you doing? Tap to speak. You ",
+          "branded": true,
+          "feedback": true,
+          "blank": false
+        },
+        "elapsedMs": 279
+      },
+      "chatBack": {
+        "at100": {
+          "url": "/chat?c=c462b5fe-691a-4e38-8070-382c584dc378",
+          "textLen": 157,
+          "sample": "parlé New chat Moments TODAY New Chat New Chat Y You How are you doing? Tap to speak. You ",
+          "branded": true,
+          "feedback": true,
+          "blank": false
+        },
+        "at200": {
+          "url": "/chat?c=c462b5fe-691a-4e38-8070-382c584dc378",
+          "textLen": 157,
+          "sample": "parlé New chat Moments TODAY New Chat New Chat Y You How are you doing? Tap to speak. You ",
+          "branded": true,
+          "feedback": true,
+          "blank": false
+        },
+        "elapsedMs": 277
+      },
+      "conversationSwitch": {
+        "at100": {
+          "url": "/chat?c=c0856b20-a542-43f4-a6d1-c467b545dab3",
+          "textLen": 386,
+          "sample": "parlé New chat Moments Guest mode Log in Sign up How are you doing? Tap to speak. You can ",
+          "branded": true,
+          "feedback": true,
+          "blank": false
+        },
+        "at200": {
+          "url": "/chat?c=c0856b20-a542-43f4-a6d1-c467b545dab3",
+          "textLen": 148,
+          "sample": "parlé New chat Moments TODAY New Chat Y You How are you doing? Tap to speak. You can edit ",
+          "branded": true,
+          "feedback": true,
+          "blank": false
+        },
+        "elapsedMs": 405,
+        "ids": {
+          "a": "f46d4425-b25f-4b6a-89be-b5f29d257864",
+          "b": "c0856b20-a542-43f4-a6d1-c467b545dab3"
+        }
+      },
+      "created": {
+        "a": {
+          "ok": true,
+          "id": "f46d4425-b25f-4b6a-89be-b5f29d257864",
+          "title": "A"
+        },
+        "b": {
+          "ok": true,
+          "id": "c0856b20-a542-43f4-a6d1-c467b545dab3",
+          "title": "B"
+        }
+      }
+    },
+    "mobile": {
+      "project": "mobile",
+      "settings": {
+        "at100": {
+          "url": "/dashboard",
+          "textLen": 2457,
+          "sample": "parlé T Home Chat Chapters Quotes SUNDAY, 20 DECEMBER Good afternoon. This is your room. N",
+          "branded": true,
+          "feedback": false,
+          "blank": false
+        },
+        "at200": {
+          "url": "/dashboard",
+          "textLen": 2457,
+          "sample": "parlé T Home Chat Chapters Quotes SUNDAY, 20 DECEMBER Good afternoon. This is your room. N",
+          "branded": true,
+          "feedback": false,
+          "blank": false
+        },
+        "elapsedMs": 1221
+      },
+      "moments": {
+        "at100": {
+          "url": "/moments",
+          "textLen": 251,
+          "sample": "Home Chat Chapters Quotes Moments Return to chat A private collection of lines that helped",
+          "branded": true,
+          "feedback": false,
+          "blank": false
+        },
+        "at200": {
+          "url": "/moments",
+          "textLen": 251,
+          "sample": "Home Chat Chapters Quotes Moments Return to chat A private collection of lines that helped",
+          "branded": true,
+          "feedback": false,
+          "blank": false
+        },
+        "elapsedMs": 308
+      },
+      "focus": {
+        "at100": {
+          "url": "/chat?c=c0856b20-a542-43f4-a6d1-c467b545dab3",
+          "textLen": 130,
+          "sample": "Home Chat Chapters Quotes How are you doing? Tap to speak. You can edit before sending. Mi",
+          "branded": true,
+          "feedback": true,
+          "blank": false
+        },
+        "at200": {
+          "url": "/chat?c=c0856b20-a542-43f4-a6d1-c467b545dab3",
+          "textLen": 130,
+          "sample": "Home Chat Chapters Quotes How are you doing? Tap to speak. You can edit before sending. Mi",
+          "branded": true,
+          "feedback": true,
+          "blank": false
+        },
+        "elapsedMs": 292
+      },
+      "chatBack": {
+        "at100": {
+          "url": "/chat?c=c0856b20-a542-43f4-a6d1-c467b545dab3",
+          "textLen": 130,
+          "sample": "Home Chat Chapters Quotes How are you doing? Tap to speak. You can edit before sending. Mi",
+          "branded": true,
+          "feedback": true,
+          "blank": false
+        },
+        "at200": {
+          "url": "/chat?c=c0856b20-a542-43f4-a6d1-c467b545dab3",
+          "textLen": 130,
+          "sample": "Home Chat Chapters Quotes How are you doing? Tap to speak. You can edit before sending. Mi",
+          "branded": true,
+          "feedback": true,
+          "blank": false
+        },
+        "elapsedMs": 269
+      },
+      "conversationSwitch": {
+        "at100": {
+          "url": "/chat?c=75e52383-8c31-40fa-84be-0fd301e5ad04",
+          "textLen": 196,
+          "sample": "Home Chat Chapters Quotes How are you doing? Tap to speak. You can edit before sending. Mi",
+          "branded": true,
+          "feedback": true,
+          "blank": false
+        },
+        "at200": {
+          "url": "/chat?c=75e52383-8c31-40fa-84be-0fd301e5ad04",
+          "textLen": 130,
+          "sample": "Home Chat Chapters Quotes How are you doing? Tap to speak. You can edit before sending. Mi",
+          "branded": true,
+          "feedback": true,
+          "blank": false
+        },
+        "elapsedMs": 348,
+        "ids": {
+          "a": "23fe965d-caec-40e5-81f1-f1608ce6797b",
+          "b": "75e52383-8c31-40fa-84be-0fd301e5ad04"
+        }
+      },
+      "created": {
+        "a": {
+          "ok": true,
+          "id": "23fe965d-caec-40e5-81f1-f1608ce6797b",
+          "title": "A"
+        },
+        "b": {
+          "ok": true,
+          "id": "75e52383-8c31-40fa-84be-0fd301e5ad04",
+          "title": "B"
+        }
+      }
+    }
+  },
+  "afterJourneys": {
+    "generatedAt": "2026-12-20T07:21:56.095Z",
+    "origin": "http://127.0.0.1:3222",
+    "phase": "after",
+    "desktop": {
+      "project": "desktop",
+      "settings": {
+        "at100": {
+          "url": "/dashboard",
+          "textLen": 2419,
+          "sample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take your time",
+          "branded": true,
+          "feedback": false,
+          "blank": false
+        },
+        "at200": {
+          "url": "/dashboard",
+          "textLen": 2419,
+          "sample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take your time",
+          "branded": true,
+          "feedback": false,
+          "blank": false
+        },
+        "elapsedMs": 1519
+      },
+      "moments": {
+        "at100": {
+          "url": "/moments",
+          "textLen": 485,
+          "sample": "parlé New chat Moments TODAY New Chat New Chat New Chat New Chat New Chat New Chat New Cha",
+          "branded": true,
+          "feedback": false,
+          "blank": false
+        },
+        "at200": {
+          "url": "/moments",
+          "textLen": 485,
+          "sample": "parlé New chat Moments TODAY New Chat New Chat New Chat New Chat New Chat New Chat New Cha",
+          "branded": true,
+          "feedback": false,
+          "blank": false
+        },
+        "elapsedMs": 308
+      },
+      "focus": {
+        "at100": {
+          "url": "/chat?c=d6123e5f-c92f-4be0-90da-15292af2f858",
+          "textLen": 157,
+          "sample": "parlé New chat Moments TODAY New Chat New Chat Y You How are you doing? Tap to speak. You ",
+          "branded": true,
+          "feedback": false,
+          "blank": false
+        },
+        "at200": {
+          "url": "/chat?c=d6123e5f-c92f-4be0-90da-15292af2f858",
+          "textLen": 157,
+          "sample": "parlé New chat Moments TODAY New Chat New Chat Y You How are you doing? Tap to speak. You ",
+          "branded": true,
+          "feedback": false,
+          "blank": false
+        },
+        "elapsedMs": 3285
+      },
+      "chatBack": {
+        "at100": {
+          "url": "/chat?c=d6123e5f-c92f-4be0-90da-15292af2f858",
+          "textLen": 157,
+          "sample": "parlé New chat Moments TODAY New Chat New Chat Y You How are you doing? Tap to speak. You ",
+          "branded": true,
+          "feedback": false,
+          "blank": false
+        },
+        "at200": {
+          "url": "/chat?c=d6123e5f-c92f-4be0-90da-15292af2f858",
+          "textLen": 157,
+          "sample": "parlé New chat Moments TODAY New Chat New Chat Y You How are you doing? Tap to speak. You ",
+          "branded": true,
+          "feedback": false,
+          "blank": false
+        },
+        "elapsedMs": 276
+      },
+      "conversationSwitch": {
+        "at100": {
+          "url": "/chat?c=6c25f8f2-9585-4780-9a89-67f93ef8ab26",
+          "textLen": 73,
+          "sample": "parlé New chat Moments Y You parlé Opening chat… Cross-Mode Private space",
+          "branded": true,
+          "feedback": true,
+          "blank": false
+        },
+        "at200": {
+          "url": "/chat?c=6c25f8f2-9585-4780-9a89-67f93ef8ab26",
+          "textLen": 157,
+          "sample": "parlé New chat Moments TODAY New Chat New Chat Y You How are you doing? Tap to speak. You ",
+          "branded": true,
+          "feedback": true,
+          "blank": false
+        },
+        "elapsedMs": 364,
+        "ids": {
+          "a": "576c1a74-569f-4f54-82a2-e1db9c893ea7",
+          "b": "6c25f8f2-9585-4780-9a89-67f93ef8ab26"
+        }
+      },
+      "created": {
+        "a": {
+          "ok": true,
+          "id": "576c1a74-569f-4f54-82a2-e1db9c893ea7",
+          "title": "A"
+        },
+        "b": {
+          "ok": true,
+          "id": "6c25f8f2-9585-4780-9a89-67f93ef8ab26",
+          "title": "B"
+        }
+      }
+    },
+    "mobile": {
+      "project": "mobile",
+      "settings": {
+        "at100": {
+          "url": "/dashboard",
+          "textLen": 2189,
+          "sample": "parlé T Home Chat Chapters Quotes SUNDAY, 20 DECEMBER Good afternoon. This is your room. N",
+          "branded": true,
+          "feedback": false,
+          "blank": false
+        },
+        "at200": {
+          "url": "/dashboard",
+          "textLen": 2189,
+          "sample": "parlé T Home Chat Chapters Quotes SUNDAY, 20 DECEMBER Good afternoon. This is your room. N",
+          "branded": true,
+          "feedback": false,
+          "blank": false
+        },
+        "elapsedMs": 1267
+      },
+      "moments": {
+        "at100": {
+          "url": "/moments",
+          "textLen": 251,
+          "sample": "Home Chat Chapters Quotes Moments Return to chat A private collection of lines that helped",
+          "branded": true,
+          "feedback": false,
+          "blank": false
+        },
+        "at200": {
+          "url": "/moments",
+          "textLen": 251,
+          "sample": "Home Chat Chapters Quotes Moments Return to chat A private collection of lines that helped",
+          "branded": true,
+          "feedback": false,
+          "blank": false
+        },
+        "elapsedMs": 301
+      },
+      "focus": {
+        "at100": {
+          "url": "/chat?c=6c25f8f2-9585-4780-9a89-67f93ef8ab26",
+          "textLen": 130,
+          "sample": "Home Chat Chapters Quotes How are you doing? Tap to speak. You can edit before sending. Mi",
+          "branded": true,
+          "feedback": false,
+          "blank": false
+        },
+        "at200": {
+          "url": "/chat?c=6c25f8f2-9585-4780-9a89-67f93ef8ab26",
+          "textLen": 130,
+          "sample": "Home Chat Chapters Quotes How are you doing? Tap to speak. You can edit before sending. Mi",
+          "branded": true,
+          "feedback": false,
+          "blank": false
+        },
+        "elapsedMs": 3292
+      },
+      "chatBack": {
+        "at100": {
+          "url": "/chat?c=6c25f8f2-9585-4780-9a89-67f93ef8ab26",
+          "textLen": 130,
+          "sample": "Home Chat Chapters Quotes How are you doing? Tap to speak. You can edit before sending. Mi",
+          "branded": true,
+          "feedback": false,
+          "blank": false
+        },
+        "at200": {
+          "url": "/chat?c=6c25f8f2-9585-4780-9a89-67f93ef8ab26",
+          "textLen": 130,
+          "sample": "Home Chat Chapters Quotes How are you doing? Tap to speak. You can edit before sending. Mi",
+          "branded": true,
+          "feedback": false,
+          "blank": false
+        },
+        "elapsedMs": 284
+      },
+      "conversationSwitch": {
+        "at100": {
+          "url": "/chat?c=26b37ac4-8a8f-4771-9ef4-4163ea04879f",
+          "textLen": 136,
+          "sample": "Home Chat Chapters Quotes parlé Opening chat… New messages cannot be saved right now. Your",
+          "branded": true,
+          "feedback": true,
+          "blank": false
+        },
+        "at200": {
+          "url": "/chat?c=26b37ac4-8a8f-4771-9ef4-4163ea04879f",
+          "textLen": 130,
+          "sample": "Home Chat Chapters Quotes How are you doing? Tap to speak. You can edit before sending. Mi",
+          "branded": true,
+          "feedback": true,
+          "blank": false
+        },
+        "elapsedMs": 344,
+        "ids": {
+          "a": "0941a578-c0d1-4f29-9953-5e34cdce8ab0",
+          "b": "26b37ac4-8a8f-4771-9ef4-4163ea04879f"
+        }
+      },
+      "created": {
+        "a": {
+          "ok": true,
+          "id": "0941a578-c0d1-4f29-9953-5e34cdce8ab0",
+          "title": "A"
+        },
+        "b": {
+          "ok": true,
+          "id": "26b37ac4-8a8f-4771-9ef4-4163ea04879f",
+          "title": "B"
+        }
+      }
+    }
+  }
+}

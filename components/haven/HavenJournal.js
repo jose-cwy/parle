@@ -9,6 +9,7 @@ import { calendarDateKeyFromEntry } from '../../lib/journal'
 import { journalClientHeaders } from '../../lib/journalClientDate'
 import WallCalendar from './WallCalendar'
 import { useTopProgress } from '../../lib/hooks/useTopProgress'
+import ParleRouteShell from '../ParleRouteShell'
 
 const PRIVACY_KEY = 'hsc.journal.privacy.v1'
 const PRIVACY_KEY_LEGACY = 'hsc.diary.privacy.v1'
@@ -211,7 +212,7 @@ export default function HavenJournal() {
   const mobileSheetId = mobileSheetDate ? entryMap.get(mobileSheetDate)?.id : null
 
   if (loading) {
-    return null
+    return <ParleRouteShell message="Opening past writing…" />
   }
 
   return (

@@ -1,0 +1,60 @@
+{
+  "generatedAt": "2026-12-20T10:30:24.658Z",
+  "channel": "msedge",
+  "origin": "https://127.0.0.1:3243",
+  "reviewPlayback": {
+    "present": true,
+    "afterMeta": {
+      "srcKind": "blob:https://127.0.0.1:3243/31cbff81-adbd-47af-8",
+      "duration": null,
+      "readyState": 4,
+      "networkState": 1,
+      "videoWidth": 720,
+      "videoHeight": 720,
+      "currentTime": 0,
+      "paused": true,
+      "error": null
+    },
+    "afterPlay": {
+      "srcKind": "blob:https://127.0.0.1:3243/31cbff81-adbd-47af-8",
+      "duration": 2.507,
+      "readyState": 4,
+      "networkState": 1,
+      "videoWidth": 720,
+      "videoHeight": 720,
+      "currentTime": 0.714541,
+      "paused": false,
+      "error": null
+    }
+  },
+  "reviewNotice": [
+    "This recording is only on this device until you choose Save.",
+    ""
+  ],
+  "savedPlayback": {
+    "present": true,
+    "afterMeta": {
+      "srcKind": "https://127.0.0.1:3243/api/chapters/e3982d84-b3e",
+      "duration": null,
+      "readyState": 4,
+      "networkState": 1,
+      "videoWidth": 720,
+      "videoHeight": 720,
+      "currentTime": 0,
+      "paused": true,
+      "error": null
+    },
+    "afterPlay": {
+      "srcKind": "https://127.0.0.1:3243/api/chapters/e3982d84-b3e",
+      "duration": 2.507,
+      "readyState": 4,
+      "networkState": 1,
+      "videoWidth": 720,
+      "videoHeight": 720,
+      "currentTime": 0.237808,
+      "paused": false,
+      "error": null
+    }
+  },
+  "savedText": "‹\nHome\n\nPRIVATE TO YOU\n\nChapters.\n\nA little space for every version of you.\n\nVideo\nAudio only\n\nSAVED · PRIVATE\n\nSun, 20 Dec\n\nSun, 20 Dec · 6:30 pm · 0:03 · Video\n\nOnly you can play this. It is not shared and it is not part of Chat.\n\nBack to capture\nDelete\nYour chapters\n\nJust for you. No audience, no judgement.\n\nDECEMBER 2026\n\nSun, 20 Dec\nSun, 20 Dec · 6:30 pm · 0:03 · Video\nSun, 20 Dec\nSun, 20 Dec"
+}

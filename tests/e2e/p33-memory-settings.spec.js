@@ -1,5 +1,12 @@
 const { test, expect } = require('@playwright/test')
 const { waitForChatReady } = require('./helpers/chatReady')
+const {
+  EMAIL: P33B_EMAIL,
+  PASSWORD: P33B_PASSWORD,
+  seedP33bLivingProfile,
+  loadStoredP33bProfile,
+  assertP33bTombstone,
+} = require('./helpers/seedP33bLivingProfile')
 
 test.skip(/parle\.chat/i.test(process.env.PLAYWRIGHT_BASE_URL || ''), 'stay off production')
 
@@ -163,10 +170,10 @@ async function openSidebar(page) {
   }
 }
 
-async function loginTestUser(page) {
+async function loginTestUser(page, { email = 'testuser_a@parle.test', password = 'TestPassword123!' } = {}) {
   await page.goto('/login')
-  await page.getByLabel('Email').fill('testuser_a@parle.test')
-  await page.getByLabel('Password').fill('TestPassword123!')
+  await page.getByLabel('Email').fill(email)
+  await page.getByLabel('Password').fill(password)
   await page.getByRole('button', { name: 'Log in' }).click()
   await page.waitForURL(/\/(chat|dashboard)/, { timeout: 30_000 })
   await page.goto('/chat', { waitUntil: 'domcontentloaded' })
@@ -181,7 +188,11 @@ test.describe('P3.3b real living-profile deletion', () => {
 
   test('owner removes an eligible fact without mocking living-profile', async ({ page }) => {
     test.skip(page.viewportSize()?.width < 768, 'desktop settings rail')
-    await loginTestUser(page)
+    const fixture = await seedP33bLivingProfile()
+    const before = await loadStoredP33bProfile(fixture.userId)
+    expect((before?.facts || []).some((fact) => /Kendra/i.test(fact.text || ''))).toBeTruthy()
+    expect((before?.facts || []).some((fact) => /Mei/i.test(fact.text || ''))).toBeTruthy()
+    await loginTestUser(page, { email: P33B_EMAIL, password: P33B_PASSWORD })
     await page.goto('/chat')
     await dismissTips(page)
     await page.getByRole('button', { name: 'Settings' }).click()
@@ -205,11 +216,17 @@ test.describe('P3.3b real living-profile deletion', () => {
     const body = await listed.json()
     expect(JSON.stringify(body)).not.toMatch(/Kendra/i)
     expect(JSON.stringify(body)).toMatch(/Mei/i)
+    const stored = await loadStoredP33bProfile(fixture.userId)
+    expect((stored?.facts || []).some((fact) => /Kendra/i.test(fact.text || fact.key))).toBeFalsy()
+    expect((stored?.facts || []).some((fact) => /Mei/i.test(fact.text || fact.key))).toBeTruthy()
+    expect((stored?.deletedKeys || []).some((item) => /kendra/i.test(item.id || item))).toBeTruthy()
+    await assertP33bTombstone(fixture.userId)
   })
 
   test('mobile can open memory settings and reach Remove', async ({ page }) => {
     test.skip((page.viewportSize()?.width || 1280) >= 768, 'mobile only')
-    await loginTestUser(page)
+    await seedP33bLivingProfile()
+    await loginTestUser(page, { email: P33B_EMAIL, password: P33B_PASSWORD })
     await page.goto('/chat')
     await dismissTips(page)
     await openSidebar(page)

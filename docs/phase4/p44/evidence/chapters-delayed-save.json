@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-12-20T07:23:58.725Z",
+  "origin": "http://127.0.0.1:3222",
+  "desktop": {
+    "project": "desktop",
+    "leaveMessage": "This recording is only on this device and is not saved yet. Leave and discard it?",
+    "stayed": true,
+    "saved": true,
+    "overlay": 0,
+    "url": "http://127.0.0.1:3222/chapters"
+  },
+  "mobile": {
+    "project": "mobile",
+    "leaveMessage": "This recording is only on this device and is not saved yet. Leave and discard it?",
+    "stayed": true,
+    "saved": true,
+    "overlay": 0,
+    "url": "http://127.0.0.1:3222/chapters"
+  }
+}

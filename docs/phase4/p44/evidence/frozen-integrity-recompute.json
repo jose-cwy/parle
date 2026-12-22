@@ -1,0 +1,69 @@
+{
+  "generatedAt": "2026-12-20T07:22:05.861Z",
+  "expected": {
+    "overlayId": "p22c-0.5",
+    "overlaySha": "bdbbe285ed4333e380a1c216438175dbe447f13c8dbe419a7d07e6034d22b4f2",
+    "conversational": "44e5a12d7f66bac4760d6318141a753e0ff59e7103e58ee4d6e03aac044149a9",
+    "historicalId": "p21-p2.1.0",
+    "historicalCombined": "f5a3aa98ee9068a185f40031c1d528b79c0c9073804dc6a0dbe16f49cb2cb5e6",
+    "safety": "2576927572b9d8a7e27e2034089a317cf5b702a61ca9bc1f1cf32344104161b2",
+    "extractorId": "p33g-extract-0.1",
+    "extractorSha": "58fb7a01bcfc3f3baa972a80a609d6bb094dda825c470af6e311b24cc8de007d",
+    "compilerSha": "ae9069e6bc1c7c4bfba30138daa2ce10c71abf92bb51f6b54924c2ac54b46545",
+    "manifestId": "p38-integrity-1",
+    "memory": "3d282fa498939ecfe29261bae79c9ac6aeaf4f90f4008116852920e37ed5e7e4"
+  },
+  "actual": {
+    "overlayId": "p22c-0.5",
+    "overlaySha": "bdbbe285ed4333e380a1c216438175dbe447f13c8dbe419a7d07e6034d22b4f2",
+    "conversational": "44e5a12d7f66bac4760d6318141a753e0ff59e7103e58ee4d6e03aac044149a9",
+    "historicalId": "p21-p2.1.0",
+    "historicalCombined": "f5a3aa98ee9068a185f40031c1d528b79c0c9073804dc6a0dbe16f49cb2cb5e6",
+    "currentMixedBundle": "ec2f013977b1736fc2cd187b87c2a782f495d8396b90572123696166b83b1fba",
+    "safety": "2576927572b9d8a7e27e2034089a317cf5b702a61ca9bc1f1cf32344104161b2",
+    "extractorId": "p33g-extract-0.1",
+    "extractorSha": "58fb7a01bcfc3f3baa972a80a609d6bb094dda825c470af6e311b24cc8de007d",
+    "compilerSha": "ae9069e6bc1c7c4bfba30138daa2ce10c71abf92bb51f6b54924c2ac54b46545",
+    "compilerAssert": "ae9069e6bc1c7c4bfba30138daa2ce10c71abf92bb51f6b54924c2ac54b46545",
+    "frozenCompilerConstant": "ae9069e6bc1c7c4bfba30138daa2ce10c71abf92bb51f6b54924c2ac54b46545",
+    "manifestId": "p38-integrity-1",
+    "memory": "3d282fa498939ecfe29261bae79c9ac6aeaf4f90f4008116852920e37ed5e7e4",
+    "productionPromptConstant": "f5a3aa98ee9068a185f40031c1d528b79c0c9073804dc6a0dbe16f49cb2cb5e6",
+    "freeze": {
+      "ok": true,
+      "freezeId": "p21-p2.1.0",
+      "promptSha": "f5a3aa98ee9068a185f40031c1d528b79c0c9073804dc6a0dbe16f49cb2cb5e6",
+      "historicalPromptSha": "f5a3aa98ee9068a185f40031c1d528b79c0c9073804dc6a0dbe16f49cb2cb5e6",
+      "executedPromptSha": "ec2f013977b1736fc2cd187b87c2a782f495d8396b90572123696166b83b1fba",
+      "verifiedIdentity": "historical-p21-git-blobs",
+      "executedImplementation": "current-working-tree",
+      "historicalExecutionReproducible": false,
+      "datasetSha": "37fe5d7602f85fbd7bee1d516795aa631aa60b126a938f5aa983abe81c6c3795",
+      "model": "gpt-6-luna",
+      "temperature": 0.65
+    },
+    "activated": {
+      "historicalProductionCombined": "f5a3aa98ee9068a185f40031c1d528b79c0c9073804dc6a0dbe16f49cb2cb5e6",
+      "conversational": "44e5a12d7f66bac4760d6318141a753e0ff59e7103e58ee4d6e03aac044149a9",
+      "developmentOverlay": "bdbbe285ed4333e380a1c216438175dbe447f13c8dbe419a7d07e6034d22b4f2",
+      "extractPrompt": "0ba249a564ad46b593890c5bc394164ff47d4856e225ab4d1edf1c58bd50456a",
+      "sessionSummaryPrompt": "b770e74595ae3f63655a321805ca38b8b991b88cff5d448c0717411f2b1919ff",
+      "memoryProcessing": "3d282fa498939ecfe29261bae79c9ac6aeaf4f90f4008116852920e37ed5e7e4",
+      "safety": "2576927572b9d8a7e27e2034089a317cf5b702a61ca9bc1f1cf32344104161b2"
+    }
+  },
+  "checks": {
+    "overlayId": true,
+    "overlaySha": true,
+    "conversational": true,
+    "historicalId": true,
+    "historicalCombined": true,
+    "safety": true,
+    "extractorId": true,
+    "extractorSha": true,
+    "compilerSha": true,
+    "manifestId": true,
+    "memory": true
+  },
+  "allMatch": true
+}

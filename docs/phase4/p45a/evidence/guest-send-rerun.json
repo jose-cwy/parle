@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-12-20T09:53:38.591Z",
+  "note": "Rerun after resetting isolated guest usage that the first matrix exhausted. Not physical-device evidence.",
+  "rows": [
+    {
+      "engine": "firefox",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "stubbed": true,
+      "limitVisible": false,
+      "crisis": true,
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "stubbed": true,
+      "limitVisible": false,
+      "crisis": true,
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "stubbed": true,
+      "limitVisible": false,
+      "crisis": true,
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "stubbed": true,
+      "limitVisible": false,
+      "crisis": true,
+      "pass": true
+    }
+  ],
+  "allPassed": true
+}

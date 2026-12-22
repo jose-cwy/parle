@@ -1,0 +1,722 @@
+{
+  "generatedAt": "2026-12-20T07:21:30.718Z",
+  "origin": "http://127.0.0.1:3222",
+  "phase": "after",
+  "mode": "next-start",
+  "desktop": {
+    "project": "desktop",
+    "guest": [
+      {
+        "kind": "cold",
+        "path": "/",
+        "at100": {
+          "textLen": 0,
+          "bg": "rgba(0, 0, 0, 0)",
+          "branded": false,
+          "loading": false,
+          "blank": true,
+          "sample": ""
+        },
+        "at200": {
+          "textLen": 6360,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": false,
+          "blank": false,
+          "sample": "parlé Start free Log in parlé / par.leɪ / noun A private place to talk through r"
+        },
+        "afterDom": 311,
+        "interactiveMs": 355
+      },
+      {
+        "kind": "warm",
+        "path": "/",
+        "at100": {
+          "blank": true,
+          "branded": false,
+          "loading": false
+        },
+        "at200": {
+          "textLen": 6360,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": false,
+          "blank": false,
+          "sample": "parlé Start free Log in parlé / par.leɪ / noun A private place to talk through r"
+        },
+        "afterDom": 367,
+        "interactiveMs": 406
+      },
+      {
+        "kind": "cold",
+        "path": "/chat",
+        "at100": {
+          "textLen": 300,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "parlé New chat Moments parlé Opening chat… By using parlé, you agree to our Term"
+        },
+        "at200": {
+          "textLen": 386,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "parlé New chat Moments Guest mode Log in Sign up How are you doing? Tap to speak"
+        },
+        "afterDom": 222,
+        "interactiveMs": 250
+      },
+      {
+        "kind": "warm",
+        "path": "/chat",
+        "at100": {
+          "textLen": 386,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "parlé New chat Moments Guest mode Log in Sign up How are you doing? Tap to speak"
+        },
+        "at200": {
+          "textLen": 386,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "parlé New chat Moments Guest mode Log in Sign up How are you doing? Tap to speak"
+        },
+        "afterDom": 215,
+        "interactiveMs": 233
+      }
+    ],
+    "authed": [
+      {
+        "kind": "cold",
+        "path": "/dashboard",
+        "at100": {
+          "blank": true,
+          "branded": false,
+          "loading": false
+        },
+        "at200": {
+          "textLen": 446,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take"
+        },
+        "afterDom": 236,
+        "interactiveMs": 263
+      },
+      {
+        "kind": "warm",
+        "path": "/dashboard",
+        "at100": {
+          "textLen": 446,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take"
+        },
+        "at200": {
+          "textLen": 446,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take"
+        },
+        "afterDom": 234,
+        "interactiveMs": 256
+      },
+      {
+        "kind": "cold",
+        "path": "/chapters",
+        "at100": {
+          "textLen": 468,
+          "bg": "rgb(25, 25, 29)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "‹ Home PRIVATE TO YOU Chapters. A little space for every version of you. Video A"
+        },
+        "at200": {
+          "textLen": 1097,
+          "bg": "rgb(25, 25, 29)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "‹ Home PRIVATE TO YOU Chapters. A little space for every version of you. Video A"
+        },
+        "afterDom": 232,
+        "interactiveMs": 251
+      },
+      {
+        "kind": "warm",
+        "path": "/chapters",
+        "at100": {
+          "textLen": 468,
+          "bg": "rgb(25, 25, 29)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "‹ Home PRIVATE TO YOU Chapters. A little space for every version of you. Video A"
+        },
+        "at200": {
+          "textLen": 1168,
+          "bg": "rgb(25, 25, 29)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "‹ Home PRIVATE TO YOU Chapters. A little space for every version of you. Video A"
+        },
+        "afterDom": 213,
+        "interactiveMs": 231
+      },
+      {
+        "kind": "cold",
+        "path": "/quotes",
+        "at100": {
+          "textLen": 21,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "parlé Opening quotes…"
+        },
+        "at200": {
+          "textLen": 262,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "back parlé QUOTES Quiet words for loud feelings. Sourced quotations. Tap the rib"
+        },
+        "afterDom": 222,
+        "interactiveMs": 242
+      },
+      {
+        "kind": "warm",
+        "path": "/quotes",
+        "at100": {
+          "textLen": 21,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "parlé Opening quotes…"
+        },
+        "at200": {
+          "textLen": 262,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "back parlé QUOTES Quiet words for loud feelings. Sourced quotations. Tap the rib"
+        },
+        "afterDom": 218,
+        "interactiveMs": 237
+      },
+      {
+        "kind": "cold",
+        "path": "/journal",
+        "at100": {
+          "textLen": 27,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "parlé Opening past writing…"
+        },
+        "at200": {
+          "textLen": 910,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "back parlé PAST WRITING PAST WRITING Pages you already wrote, kept privately. Co"
+        },
+        "afterDom": 211,
+        "interactiveMs": 230
+      },
+      {
+        "kind": "warm",
+        "path": "/journal",
+        "at100": {
+          "textLen": 27,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "parlé Opening past writing…"
+        },
+        "at200": {
+          "textLen": 910,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "back parlé PAST WRITING PAST WRITING Pages you already wrote, kept privately. Co"
+        },
+        "afterDom": 210,
+        "interactiveMs": 228
+      }
+    ],
+    "hops": [
+      {
+        "kind": "client",
+        "fromPath": "/dashboard",
+        "toPath": "/chat",
+        "at100": {
+          "textLen": 120,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "parlé New chat Moments Y You parlé Opening chat… Cross-Mode Private space parlé "
+        },
+        "at200": {
+          "textLen": 204,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": false,
+          "blank": false,
+          "sample": "parlé New chat Moments TODAY New Chat New Chat Y You How are you doing? Tap to s"
+        },
+        "interactiveMs": 296
+      },
+      {
+        "kind": "client",
+        "fromPath": "/chat",
+        "toPath": "/chapters",
+        "at100": {
+          "textLen": 1238,
+          "bg": "rgb(25, 25, 29)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "‹ Home PRIVATE TO YOU Chapters. A little space for every version of you. Video A"
+        },
+        "at200": {
+          "textLen": 1238,
+          "bg": "rgb(25, 25, 29)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "‹ Home PRIVATE TO YOU Chapters. A little space for every version of you. Video A"
+        },
+        "interactiveMs": 286
+      },
+      {
+        "kind": "client",
+        "fromPath": "/chapters",
+        "toPath": "/quotes",
+        "at100": {
+          "textLen": 379,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": false,
+          "blank": false,
+          "sample": "back parlé QUOTES Quiet words for loud feelings. Sourced quotations. Tap the rib"
+        },
+        "at200": {
+          "textLen": 379,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": false,
+          "blank": false,
+          "sample": "back parlé QUOTES Quiet words for loud feelings. Sourced quotations. Tap the rib"
+        },
+        "interactiveMs": 287
+      },
+      {
+        "kind": "client",
+        "fromPath": "/quotes",
+        "toPath": "/dashboard",
+        "at100": {
+          "textLen": 563,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": false,
+          "blank": false,
+          "sample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take"
+        },
+        "at200": {
+          "textLen": 563,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": false,
+          "blank": false,
+          "sample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take"
+        },
+        "interactiveMs": 296
+      }
+    ]
+  },
+  "mobile": {
+    "project": "mobile",
+    "guest": [
+      {
+        "kind": "cold",
+        "path": "/",
+        "at100": {
+          "textLen": 0,
+          "bg": "rgb(18, 16, 14)",
+          "branded": false,
+          "loading": false,
+          "blank": true,
+          "sample": ""
+        },
+        "at200": {
+          "textLen": 6456,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": false,
+          "blank": false,
+          "sample": "parlé Start free Log in parlé / par.leɪ / noun A private space to say the things"
+        },
+        "afterDom": 368,
+        "interactiveMs": null
+      },
+      {
+        "kind": "warm",
+        "path": "/",
+        "at100": {
+          "textLen": 6456,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": false,
+          "blank": false,
+          "sample": "parlé Start free Log in parlé / par.leɪ / noun A private space to say the things"
+        },
+        "at200": {
+          "textLen": 6456,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": false,
+          "blank": false,
+          "sample": "parlé Start free Log in parlé / par.leɪ / noun A private space to say the things"
+        },
+        "afterDom": 268,
+        "interactiveMs": null
+      },
+      {
+        "kind": "cold",
+        "path": "/chat",
+        "at100": {
+          "textLen": 277,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "parlé Opening chat… By using parlé, you agree to our Terms. Guest chats stay in "
+        },
+        "at200": {
+          "textLen": 337,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "How are you doing? Tap to speak. You can edit before sending. Microphone is off "
+        },
+        "afterDom": 241,
+        "interactiveMs": 264
+      },
+      {
+        "kind": "warm",
+        "path": "/chat",
+        "at100": {
+          "textLen": 277,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "parlé Opening chat… By using parlé, you agree to our Terms. Guest chats stay in "
+        },
+        "at200": {
+          "textLen": 337,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "How are you doing? Tap to speak. You can edit before sending. Microphone is off "
+        },
+        "afterDom": 217,
+        "interactiveMs": 235
+      }
+    ],
+    "authed": [
+      {
+        "kind": "cold",
+        "path": "/dashboard",
+        "at100": {
+          "textLen": 216,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "parlé T Home Chat Chapters Quotes SUNDAY, 20 DECEMBER Good afternoon. This is yo"
+        },
+        "at200": {
+          "textLen": 216,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "parlé T Home Chat Chapters Quotes SUNDAY, 20 DECEMBER Good afternoon. This is yo"
+        },
+        "afterDom": 244,
+        "interactiveMs": 260
+      },
+      {
+        "kind": "warm",
+        "path": "/dashboard",
+        "at100": {
+          "textLen": 216,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "parlé T Home Chat Chapters Quotes SUNDAY, 20 DECEMBER Good afternoon. This is yo"
+        },
+        "at200": {
+          "textLen": 216,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "parlé T Home Chat Chapters Quotes SUNDAY, 20 DECEMBER Good afternoon. This is yo"
+        },
+        "afterDom": 218,
+        "interactiveMs": 234
+      },
+      {
+        "kind": "cold",
+        "path": "/chapters",
+        "at100": {
+          "textLen": 502,
+          "bg": "rgb(25, 25, 29)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "parlé T Home Chat Chapters Quotes ‹ Home PRIVATE TO YOU Chapters. A little space"
+        },
+        "at200": {
+          "textLen": 1202,
+          "bg": "rgb(25, 25, 29)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "parlé T Home Chat Chapters Quotes ‹ Home PRIVATE TO YOU Chapters. A little space"
+        },
+        "afterDom": 233,
+        "interactiveMs": 250
+      },
+      {
+        "kind": "warm",
+        "path": "/chapters",
+        "at100": {
+          "textLen": 502,
+          "bg": "rgb(25, 25, 29)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "parlé T Home Chat Chapters Quotes ‹ Home PRIVATE TO YOU Chapters. A little space"
+        },
+        "at200": {
+          "textLen": 1202,
+          "bg": "rgb(25, 25, 29)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "parlé T Home Chat Chapters Quotes ‹ Home PRIVATE TO YOU Chapters. A little space"
+        },
+        "afterDom": 219,
+        "interactiveMs": 239
+      },
+      {
+        "kind": "cold",
+        "path": "/quotes",
+        "at100": {
+          "textLen": 55,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "parlé T Home Chat Chapters Quotes parlé Opening quotes…"
+        },
+        "at200": {
+          "textLen": 278,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "parlé T Home Chat Chapters Quotes Quiet words for loud feelings. Sourced quotati"
+        },
+        "afterDom": 211,
+        "interactiveMs": 227
+      },
+      {
+        "kind": "warm",
+        "path": "/quotes",
+        "at100": {
+          "textLen": 55,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "parlé T Home Chat Chapters Quotes parlé Opening quotes…"
+        },
+        "at200": {
+          "textLen": 278,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "parlé T Home Chat Chapters Quotes Quiet words for loud feelings. Sourced quotati"
+        },
+        "afterDom": 226,
+        "interactiveMs": 244
+      },
+      {
+        "kind": "cold",
+        "path": "/journal",
+        "at100": {
+          "textLen": 61,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "parlé T Home Chat Chapters Quotes parlé Opening past writing…"
+        },
+        "at200": {
+          "textLen": 622,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "parlé T Home Chat Chapters Quotes Tap a day to read a written page. Your journal"
+        },
+        "afterDom": 216,
+        "interactiveMs": null
+      },
+      {
+        "kind": "warm",
+        "path": "/journal",
+        "at100": {
+          "textLen": 25,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "parlé Opening your space…"
+        },
+        "at200": {
+          "textLen": 622,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "parlé T Home Chat Chapters Quotes Tap a day to read a written page. Your journal"
+        },
+        "afterDom": 226,
+        "interactiveMs": null
+      }
+    ],
+    "hops": [
+      {
+        "kind": "client",
+        "fromPath": "/dashboard",
+        "toPath": "/chat",
+        "at100": {
+          "textLen": 177,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": false,
+          "blank": false,
+          "sample": "Home Chat Chapters Quotes How are you doing? Tap to speak. You can edit before s"
+        },
+        "at200": {
+          "textLen": 177,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": false,
+          "blank": false,
+          "sample": "Home Chat Chapters Quotes How are you doing? Tap to speak. You can edit before s"
+        },
+        "interactiveMs": 321
+      },
+      {
+        "kind": "client",
+        "fromPath": "/chat",
+        "toPath": "/chapters",
+        "at100": {
+          "textLen": 1249,
+          "bg": "rgb(25, 25, 29)",
+          "branded": true,
+          "loading": true,
+          "blank": false,
+          "sample": "parlé T Home Chat Chapters Quotes ‹ Home PRIVATE TO YOU Chapters. A little space"
+        },
+        "at200": {
+          "textLen": 1249,
+          "bg": "rgb(25, 25, 29)",
+          "branded": true,
+          "loading": false,
+          "blank": false,
+          "sample": "parlé T Home Chat Chapters Quotes ‹ Home PRIVATE TO YOU Chapters. A little space"
+        },
+        "interactiveMs": 287
+      },
+      {
+        "kind": "client",
+        "fromPath": "/chapters",
+        "toPath": "/quotes",
+        "at100": {
+          "textLen": 325,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": false,
+          "blank": false,
+          "sample": "parlé T Home Chat Chapters Quotes Quiet words for loud feelings. Sourced quotati"
+        },
+        "at200": {
+          "textLen": 325,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": false,
+          "blank": false,
+          "sample": "parlé T Home Chat Chapters Quotes Quiet words for loud feelings. Sourced quotati"
+        },
+        "interactiveMs": 280
+      },
+      {
+        "kind": "client",
+        "fromPath": "/quotes",
+        "toPath": "/dashboard",
+        "at100": {
+          "textLen": 263,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": false,
+          "blank": false,
+          "sample": "parlé T Home Chat Chapters Quotes SUNDAY, 20 DECEMBER Good afternoon. This is yo"
+        },
+        "at200": {
+          "textLen": 263,
+          "bg": "rgb(18, 16, 14)",
+          "branded": true,
+          "loading": false,
+          "blank": false,
+          "sample": "parlé T Home Chat Chapters Quotes SUNDAY, 20 DECEMBER Good afternoon. This is yo"
+        },
+        "interactiveMs": 294
+      }
+    ]
+  }
+}

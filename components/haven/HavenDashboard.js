@@ -140,19 +140,27 @@ export default function HavenDashboard({ user }) {
       </section>
 
       <section className="haven-dashboard__quick rise rise-1">
-        <p className="haven-dashboard__features-heading md:hidden">Features</p>
         <div className="haven-dashboard__quick-scroll md:hidden">
           <Link href="/chat" className="haven-dashboard__quick-card ma-tap">
-            <MessageCircle size={18} strokeWidth={1.6} />
-            <span className="haven-dashboard__quick-label">talk it through</span>
+            <MessageCircle size={20} strokeWidth={1.6} />
+            <span className="haven-dashboard__quick-copy">
+              <span className="haven-dashboard__quick-label">Talk it through</span>
+              <span className="haven-dashboard__quick-sub">Open Chat</span>
+            </span>
           </Link>
           <Link href="/chapters" className="haven-dashboard__quick-card ma-tap">
-            <BookHeart size={18} strokeWidth={1.6} />
-            <span className="haven-dashboard__quick-label">capture a chapter</span>
+            <BookHeart size={20} strokeWidth={1.6} />
+            <span className="haven-dashboard__quick-copy">
+              <span className="haven-dashboard__quick-label">Capture a chapter</span>
+              <span className="haven-dashboard__quick-sub">Private recording</span>
+            </span>
           </Link>
           <Link href="/quotes" className="haven-dashboard__quick-card ma-tap">
-            <BookOpen size={18} strokeWidth={1.6} />
-            <span className="haven-dashboard__quick-label">find a line</span>
+            <BookOpen size={20} strokeWidth={1.6} />
+            <span className="haven-dashboard__quick-copy">
+              <span className="haven-dashboard__quick-label">Find a line</span>
+              <span className="haven-dashboard__quick-sub">Quotes Book</span>
+            </span>
           </Link>
         </div>
       </section>

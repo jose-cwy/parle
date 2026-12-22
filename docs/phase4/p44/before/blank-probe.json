@@ -1,0 +1,569 @@
+{
+  "generatedAt": "2026-12-20T06:21:08.199Z",
+  "origin": "http://127.0.0.1:3222",
+  "phase": "before",
+  "desktop": {
+    "project": "desktop",
+    "hops": [
+      {
+        "clickName": {},
+        "expectPath": "/chapters",
+        "timeline": [
+          {
+            "at": 708,
+            "url": "/chapters",
+            "bodyLen": 446,
+            "mainLen": 446,
+            "mainSample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is ",
+            "feedback": false,
+            "busy": false
+          },
+          {
+            "at": 714,
+            "url": "/chapters",
+            "bodyLen": 446,
+            "mainLen": 446,
+            "mainSample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is ",
+            "feedback": false,
+            "busy": false
+          },
+          {
+            "at": 716,
+            "url": "/chapters",
+            "bodyLen": 446,
+            "mainLen": 446,
+            "mainSample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is ",
+            "feedback": false,
+            "busy": false
+          },
+          {
+            "at": 718,
+            "url": "/chapters",
+            "bodyLen": 446,
+            "mainLen": 446,
+            "mainSample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is ",
+            "feedback": false,
+            "busy": false
+          },
+          {
+            "at": 720,
+            "url": "/chapters",
+            "bodyLen": 446,
+            "mainLen": 446,
+            "mainSample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is ",
+            "feedback": false,
+            "busy": false
+          }
+        ],
+        "done": {
+          "url": "/chapters",
+          "bodyLen": 446,
+          "mainLen": 446,
+          "mainSample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is ",
+          "feedback": false,
+          "busy": false
+        }
+      },
+      {
+        "clickName": {},
+        "expectPath": "/quotes",
+        "timeline": [
+          {
+            "at": 603,
+            "url": "/quotes",
+            "bodyLen": 116,
+            "mainLen": 0,
+            "mainSample": "",
+            "feedback": false,
+            "busy": false
+          },
+          {
+            "at": 606,
+            "url": "/quotes",
+            "bodyLen": 116,
+            "mainLen": 0,
+            "mainSample": "",
+            "feedback": false,
+            "busy": false
+          },
+          {
+            "at": 609,
+            "url": "/quotes",
+            "bodyLen": 116,
+            "mainLen": 0,
+            "mainSample": "",
+            "feedback": false,
+            "busy": false
+          },
+          {
+            "at": 611,
+            "url": "/quotes",
+            "bodyLen": 116,
+            "mainLen": 0,
+            "mainSample": "",
+            "feedback": false,
+            "busy": false
+          },
+          {
+            "at": 613,
+            "url": "/quotes",
+            "bodyLen": 116,
+            "mainLen": 0,
+            "mainSample": "",
+            "feedback": false,
+            "busy": false
+          }
+        ],
+        "done": {
+          "url": "/quotes",
+          "bodyLen": 116,
+          "mainLen": 0,
+          "mainSample": "",
+          "feedback": false,
+          "busy": false
+        }
+      },
+      {
+        "clickName": {},
+        "expectPath": "/dashboard",
+        "timeline": [
+          {
+            "at": 68,
+            "url": "/dashboard",
+            "bodyLen": 116,
+            "mainLen": 0,
+            "mainSample": "",
+            "feedback": false,
+            "busy": false
+          },
+          {
+            "at": 83,
+            "url": "/dashboard",
+            "bodyLen": 116,
+            "mainLen": 0,
+            "mainSample": "",
+            "feedback": false,
+            "busy": false
+          },
+          {
+            "at": 123,
+            "url": "/dashboard",
+            "bodyLen": 563,
+            "mainLen": 446,
+            "mainSample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is ",
+            "feedback": false,
+            "busy": false
+          },
+          {
+            "at": 208,
+            "url": "/dashboard",
+            "bodyLen": 563,
+            "mainLen": 446,
+            "mainSample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is ",
+            "feedback": false,
+            "busy": false
+          },
+          {
+            "at": 401,
+            "url": "/dashboard",
+            "bodyLen": 563,
+            "mainLen": 446,
+            "mainSample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is ",
+            "feedback": false,
+            "busy": false
+          }
+        ],
+        "done": {
+          "url": "/dashboard",
+          "bodyLen": 563,
+          "mainLen": 446,
+          "mainSample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is ",
+          "feedback": false,
+          "busy": false
+        }
+      },
+      {
+        "clickName": {},
+        "expectPath": "/chat",
+        "timeline": [
+          {
+            "at": 46,
+            "url": "/chat",
+            "bodyLen": 46,
+            "mainLen": 0,
+            "mainSample": "",
+            "feedback": false,
+            "busy": true
+          },
+          {
+            "at": 81,
+            "url": "/chat",
+            "bodyLen": 229,
+            "mainLen": 182,
+            "mainSample": "parlé New chat Moments Guest mode Log in Sign up How are you doing? Vo",
+            "feedback": false,
+            "busy": true
+          },
+          {
+            "at": 122,
+            "url": "/chat",
+            "bodyLen": 246,
+            "mainLen": 199,
+            "mainSample": "parlé New chat Moments Y You How are you doing? Tap to speak. You can ",
+            "feedback": false,
+            "busy": true
+          },
+          {
+            "at": 202,
+            "url": "/chat",
+            "bodyLen": 195,
+            "mainLen": 148,
+            "mainSample": "parlé New chat Moments TODAY New Chat Y You How are you doing? Tap to ",
+            "feedback": true,
+            "busy": true
+          },
+          {
+            "at": 402,
+            "url": "/chat?c=5a971f8f-8e05-4f28-b068-9d9ebd615bfc",
+            "bodyLen": 2035,
+            "mainLen": 1988,
+            "mainSample": "parlé New chat Moments TODAY New Chat Y You New Chat Chat Focus You Sy",
+            "feedback": true,
+            "busy": false
+          }
+        ],
+        "done": {
+          "url": "/chat?c=5a971f8f-8e05-4f28-b068-9d9ebd615bfc",
+          "bodyLen": 2035,
+          "mainLen": 1988,
+          "mainSample": "parlé New chat Moments TODAY New Chat Y You New Chat Chat Focus You Sy",
+          "feedback": true,
+          "busy": false
+        }
+      },
+      {
+        "clickName": "goto-dashboard",
+        "expectPath": "/dashboard",
+        "timeline": [
+          {
+            "at": 47,
+            "url": "/dashboard",
+            "bodyLen": 0,
+            "mainLen": 0,
+            "mainSample": "",
+            "feedback": false,
+            "busy": false
+          }
+        ],
+        "done": {
+          "url": "/dashboard",
+          "bodyLen": 0,
+          "mainLen": 0,
+          "mainSample": "",
+          "feedback": false,
+          "busy": false
+        }
+      }
+    ]
+  },
+  "mobile": {
+    "project": "mobile",
+    "hops": [
+      {
+        "clickName": {},
+        "expectPath": "/chapters",
+        "timeline": [
+          {
+            "at": 614,
+            "url": "/dashboard",
+            "bodyLen": 216,
+            "mainLen": 182,
+            "mainSample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is ",
+            "feedback": false,
+            "busy": false
+          },
+          {
+            "at": 617,
+            "url": "/dashboard",
+            "bodyLen": 216,
+            "mainLen": 182,
+            "mainSample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is ",
+            "feedback": false,
+            "busy": false
+          },
+          {
+            "at": 619,
+            "url": "/dashboard",
+            "bodyLen": 216,
+            "mainLen": 182,
+            "mainSample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is ",
+            "feedback": false,
+            "busy": false
+          },
+          {
+            "at": 620,
+            "url": "/dashboard",
+            "bodyLen": 216,
+            "mainLen": 182,
+            "mainSample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is ",
+            "feedback": false,
+            "busy": false
+          },
+          {
+            "at": 621,
+            "url": "/dashboard",
+            "bodyLen": 216,
+            "mainLen": 182,
+            "mainSample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is ",
+            "feedback": false,
+            "busy": false
+          }
+        ],
+        "done": {
+          "url": "/chapters",
+          "bodyLen": 393,
+          "mainLen": 359,
+          "mainSample": "‹ Home PRIVATE TO YOU Chapters. A little space for every version of yo",
+          "feedback": false,
+          "busy": false
+        }
+      },
+      {
+        "clickName": {},
+        "expectPath": "/quotes",
+        "timeline": [
+          {
+            "at": 158,
+            "url": "/chapters",
+            "bodyLen": 786,
+            "mainLen": 705,
+            "mainSample": "‹ Home PRIVATE TO YOU Chapters. A little space for every version of yo",
+            "feedback": false,
+            "busy": false
+          },
+          {
+            "at": 159,
+            "url": "/chapters",
+            "bodyLen": 786,
+            "mainLen": 705,
+            "mainSample": "‹ Home PRIVATE TO YOU Chapters. A little space for every version of yo",
+            "feedback": false,
+            "busy": false
+          },
+          {
+            "at": 161,
+            "url": "/chapters",
+            "bodyLen": 786,
+            "mainLen": 705,
+            "mainSample": "‹ Home PRIVATE TO YOU Chapters. A little space for every version of yo",
+            "feedback": false,
+            "busy": false
+          },
+          {
+            "at": 204,
+            "url": "/chapters",
+            "bodyLen": 786,
+            "mainLen": 705,
+            "mainSample": "‹ Home PRIVATE TO YOU Chapters. A little space for every version of yo",
+            "feedback": false,
+            "busy": false
+          },
+          {
+            "at": 412,
+            "url": "/quotes",
+            "bodyLen": 325,
+            "mainLen": 244,
+            "mainSample": "Quiet words for loud feelings. Sourced quotations. Tap the ribbon to k",
+            "feedback": false,
+            "busy": false
+          }
+        ],
+        "done": {
+          "url": "/quotes",
+          "bodyLen": 325,
+          "mainLen": 244,
+          "mainSample": "Quiet words for loud feelings. Sourced quotations. Tap the ribbon to k",
+          "feedback": false,
+          "busy": false
+        }
+      },
+      {
+        "clickName": {},
+        "expectPath": "/dashboard",
+        "timeline": [
+          {
+            "at": 117,
+            "url": "/dashboard",
+            "bodyLen": 325,
+            "mainLen": 244,
+            "mainSample": "Quiet words for loud feelings. Sourced quotations. Tap the ribbon to k",
+            "feedback": false,
+            "busy": false
+          },
+          {
+            "at": 119,
+            "url": "/dashboard",
+            "bodyLen": 325,
+            "mainLen": 244,
+            "mainSample": "Quiet words for loud feelings. Sourced quotations. Tap the ribbon to k",
+            "feedback": false,
+            "busy": false
+          },
+          {
+            "at": 120,
+            "url": "/dashboard",
+            "bodyLen": 325,
+            "mainLen": 244,
+            "mainSample": "Quiet words for loud feelings. Sourced quotations. Tap the ribbon to k",
+            "feedback": false,
+            "busy": false
+          },
+          {
+            "at": 202,
+            "url": "/dashboard",
+            "bodyLen": 263,
+            "mainLen": 182,
+            "mainSample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is ",
+            "feedback": false,
+            "busy": false
+          },
+          {
+            "at": 404,
+            "url": "/dashboard",
+            "bodyLen": 263,
+            "mainLen": 182,
+            "mainSample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is ",
+            "feedback": false,
+            "busy": false
+          }
+        ],
+        "done": {
+          "url": "/dashboard",
+          "bodyLen": 263,
+          "mainLen": 182,
+          "mainSample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is ",
+          "feedback": false,
+          "busy": false
+        }
+      },
+      {
+        "clickName": {},
+        "expectPath": "/chat",
+        "timeline": [
+          {
+            "at": 46,
+            "url": "/chat",
+            "bodyLen": 72,
+            "mainLen": 0,
+            "mainSample": "",
+            "feedback": false,
+            "busy": true
+          },
+          {
+            "at": 84,
+            "url": "/chat",
+            "bodyLen": 206,
+            "mainLen": 133,
+            "mainSample": "How are you doing? Voice needs Chrome, Edge, or Safari on this device.",
+            "feedback": false,
+            "busy": true
+          },
+          {
+            "at": 125,
+            "url": "/chat",
+            "bodyLen": 177,
+            "mainLen": 104,
+            "mainSample": "How are you doing? Tap to speak. You can edit before sending. Micropho",
+            "feedback": false,
+            "busy": true
+          },
+          {
+            "at": 203,
+            "url": "/chat?c=5a971f8f-8e05-4f28-b068-9d9ebd615bfc",
+            "bodyLen": 2017,
+            "mainLen": 1944,
+            "mainSample": "New Chat Chat Focus You Synthetic authed: I still miss them. parlé stu",
+            "feedback": true,
+            "busy": false
+          },
+          {
+            "at": 401,
+            "url": "/chat?c=5a971f8f-8e05-4f28-b068-9d9ebd615bfc",
+            "bodyLen": 2017,
+            "mainLen": 1944,
+            "mainSample": "New Chat Chat Focus You Synthetic authed: I still miss them. parlé stu",
+            "feedback": true,
+            "busy": false
+          }
+        ],
+        "done": {
+          "url": "/chat?c=5a971f8f-8e05-4f28-b068-9d9ebd615bfc",
+          "bodyLen": 2017,
+          "mainLen": 1944,
+          "mainSample": "New Chat Chat Focus You Synthetic authed: I still miss them. parlé stu",
+          "feedback": true,
+          "busy": false
+        }
+      },
+      {
+        "clickName": {},
+        "expectPath": "/dashboard",
+        "timeline": [
+          {
+            "at": 134,
+            "url": "/dashboard",
+            "bodyLen": 80,
+            "mainLen": 0,
+            "mainSample": "",
+            "feedback": true,
+            "busy": false
+          },
+          {
+            "at": 136,
+            "url": "/dashboard",
+            "bodyLen": 80,
+            "mainLen": 0,
+            "mainSample": "",
+            "feedback": true,
+            "busy": false
+          },
+          {
+            "at": 137,
+            "url": "/dashboard",
+            "bodyLen": 80,
+            "mainLen": 0,
+            "mainSample": "",
+            "feedback": true,
+            "busy": false
+          },
+          {
+            "at": 202,
+            "url": "/dashboard",
+            "bodyLen": 263,
+            "mainLen": 182,
+            "mainSample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is ",
+            "feedback": true,
+            "busy": false
+          },
+          {
+            "at": 415,
+            "url": "/dashboard",
+            "bodyLen": 263,
+            "mainLen": 182,
+            "mainSample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is ",
+            "feedback": false,
+            "busy": false
+          }
+        ],
+        "done": {
+          "url": "/dashboard",
+          "bodyLen": 263,
+          "mainLen": 182,
+          "mainSample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is ",
+          "feedback": false,
+          "busy": false
+        }
+      }
+    ]
+  }
+}

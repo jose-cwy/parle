@@ -39,3 +39,39 @@
     background-position: -100% 0;
   }
 }
+
+.parle-route-shell--inline {
+  min-height: 12rem;
+  padding: 1.5rem 0.25rem;
+  background: transparent;
+}
+
+.parle-route-shell {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 2.5rem 1.5rem;
+  background: var(--parle-canvas, #19191f);
+  color: var(--parle-text, #f1eff5);
+}
+
+.parle-route-shell__brand {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.7rem;
+  letter-spacing: 0.02em;
+  color: var(--parle-lavender, #cbb8e8);
+}
+
+.parle-route-shell__copy {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--parle-muted, #ada9b8);
+}
+
+html[data-theme='light'] .parle-route-shell {
+  background: var(--parle-canvas, #fbfafd);
+  color: var(--parle-text, #292435);
+}

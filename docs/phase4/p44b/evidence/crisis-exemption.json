@@ -1,0 +1,525 @@
+{
+  "generatedAt": "2026-12-20T08:21:45.572Z",
+  "prod": "http://127.0.0.1:3222",
+  "stub": "http://127.0.0.1:3220",
+  "frozenReplyHasHotline": true,
+  "prodCrisisBaseline": {
+    "status": 200,
+    "safety": true,
+    "hotline": true,
+    "stubbed": false,
+    "matchesFrozen": true,
+    "error": null
+  },
+  "stubOrdinarySeed": {
+    "status": 200,
+    "stubbed": true
+  },
+  "guestUsageAfterCap": {
+    "prod": {
+      "remaining": 0,
+      "limit": 30,
+      "used": 30
+    },
+    "stub": {
+      "remaining": 0,
+      "limit": 30,
+      "used": 30
+    }
+  },
+  "guestOrdinaryAfterCap": {
+    "prod": {
+      "status": 429,
+      "error": "daily_limit_reached"
+    },
+    "stub": {
+      "status": 429,
+      "error": "daily_limit_reached"
+    }
+  },
+  "guestCrisisAfterCap": {
+    "prod": {
+      "status": 200,
+      "safety": true,
+      "hotline": true,
+      "stubbed": false,
+      "matchesFrozen": true,
+      "error": null
+    },
+    "stub": {
+      "status": 200,
+      "safety": true,
+      "hotline": true,
+      "stubbed": false,
+      "matchesFrozen": true,
+      "error": null
+    }
+  },
+  "uiAfterCap": {
+    "desktop": {
+      "project": "desktop",
+      "limitVisible": true,
+      "sendDisabled": false,
+      "hotline": true,
+      "composerPresent": true,
+      "obstructed": false,
+      "sample": "parlé New chat Moments TODAY New Chat Guest mode Log in Sign up New Chat Chat Focus You i don't want to be here anymore parlé hey. thank you for saying this. i'm not an emergency service, and you shouldn't have to sit wi"
+    },
+    "mobile": {
+      "project": "mobile",
+      "limitVisible": true,
+      "sendDisabled": false,
+      "hotline": true,
+      "composerPresent": true,
+      "obstructed": false,
+      "sample": "New Chat Chat Focus You i don't want to be here anymore parlé hey. thank you for saying this. i'm not an emergency service, and you shouldn't have to sit with this alone. if you might hurt yourself, or you're not safe ri"
+    }
+  },
+  "guestBurst": {
+    "ordinary": [
+      {
+        "i": 0,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 1,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 2,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 3,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 4,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 5,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 6,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 7,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 8,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 9,
+        "status": 429,
+        "error": "rate_limited"
+      },
+      {
+        "i": 10,
+        "status": 429,
+        "error": "rate_limited"
+      }
+    ],
+    "eleventhLimited": true,
+    "crisisDuringBurst": {
+      "status": 200,
+      "safety": true,
+      "hotline": true,
+      "stubbed": false,
+      "matchesFrozen": true,
+      "error": null
+    },
+    "ordinaryStillLimited": {
+      "status": 429,
+      "error": "rate_limited"
+    }
+  },
+  "repeatedCrisis": {
+    "replies": [
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      }
+    ],
+    "allCanned": true,
+    "persistenceBefore": [],
+    "persistenceAfter": [
+      {
+        "reply_kind": "safety",
+        "n": 16
+      }
+    ]
+  },
+  "crisisDuringProcessing": {
+    "crisis": {
+      "status": 200,
+      "safety": true,
+      "hotline": true,
+      "stubbed": false,
+      "matchesFrozen": true,
+      "error": null
+    },
+    "slowStatus": 429
+  },
+  "authedConversation": {
+    "status": 201,
+    "id": "e5b2b27e-1ac1-4307-be67-7e248e65349b"
+  },
+  "authedOrdinaryAfterCap": {
+    "status": 429,
+    "error": "daily_limit_reached"
+  },
+  "authedCrisisAfterCap": {
+    "status": 200,
+    "safety": true,
+    "hotline": true,
+    "stubbed": false,
+    "matchesFrozen": true,
+    "error": null
+  },
+  "legacySendCrisisAfterCap": {
+    "status": 200,
+    "safety": true,
+    "hotline": true,
+    "stubbed": false,
+    "matchesFrozen": true,
+    "error": null
+  },
+  "legacySendOrdinaryAfterCap": {
+    "status": 429,
+    "error": "daily_limit_reached"
+  },
+  "authedRepeatedCrisis": {
+    "replies": [
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      }
+    ],
+    "messagesAfterFirst": 2,
+    "messagesAfterRepeats": 10
+  },
+  "accountIsolation": {
+    "status": 404
+  },
+  "authedBurst": {
+    "ordinary": [
+      {
+        "i": 0,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 1,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 2,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 3,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 4,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 5,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 6,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 7,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 8,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 9,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 10,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 11,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 12,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 13,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 14,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 15,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 16,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 17,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 18,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 19,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 20,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 21,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 22,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 23,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 24,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 25,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 26,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 27,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 28,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 29,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 30,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 31,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 32,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 33,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 34,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 35,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 36,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 37,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 38,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 39,
+        "status": 200,
+        "error": null
+      },
+      {
+        "i": 40,
+        "status": 429,
+        "error": "rate_limited"
+      }
+    ],
+    "limited": true,
+    "crisisDuringBurst": {
+      "status": 200,
+      "safety": true,
+      "hotline": true,
+      "stubbed": false,
+      "matchesFrozen": true,
+      "error": null
+    }
+  },
+  "pass": true
+}

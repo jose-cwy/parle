@@ -4,6 +4,7 @@ import {
   logGuestTrainingExchange,
   resolveGuestSessionToken,
 } from '../../../lib/parle/guestTrainingDb'
+import { persistGuestCrisisOnce } from '../../../lib/parle/crisisPersist'
 import { getRecentReplyFeedback } from '../../../lib/parle/feedbackDb'
 import {
   buildRuntimeChatCompletionMessages,
@@ -79,6 +80,21 @@ export default async function handler(req, res) {
     const safeModeId = sanitizeRequestedModeId(modeId)
     const trainingSessionToken = resolveGuestSessionToken(req, sessionToken)
 
+    const previewText = sanitizeChatMessage(text) || ''
+    if (containsCrisisLanguage(previewText)) {
+      await persistGuestCrisisOnce({
+        sessionToken: trainingSessionToken,
+        modeId: safeModeId,
+        userText: previewText,
+        assistantText: CRISIS_SAFETY_REPLY,
+      }).catch(() => false)
+      return res.status(200).json({
+        reply: CRISIS_SAFETY_REPLY,
+        safety: true,
+        sessionToken: trainingSessionToken,
+      })
+    }
+
     const processing = getProcessingBlock(req, { sessionToken: trainingSessionToken })
     if (processing.blocked) {
       setGuestUsageHeaders(res, processing.body)
@@ -124,12 +140,11 @@ export default async function handler(req, res) {
     }
 
     if (containsCrisisLanguage(userText)) {
-      await logGuestTrainingExchange({
+      await persistGuestCrisisOnce({
         sessionToken: trainingSessionToken,
         modeId: safeModeId,
         userText,
         assistantText: CRISIS_SAFETY_REPLY,
-        replyKind: 'safety',
       }).catch(() => false)
       return res.status(200).json({
         reply: CRISIS_SAFETY_REPLY,

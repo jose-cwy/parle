@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Bookmark, Copy, SlidersHorizontal } from 'lucide-react'
 import { cn } from '../../../lib/cn'
 import MessageFeedbackActions from '../MessageFeedbackActions'
@@ -21,7 +21,28 @@ export default function CanvasAssistantActions({
   const [status, setStatus] = useState('')
   const [error, setError] = useState('')
   const [prefsOpen, setPrefsOpen] = useState(false)
+  const prefsRef = useRef(null)
   const actions = PREFERENCE_ACTIONS(modeId)
+
+  useEffect(() => {
+    if (!prefsOpen || !prefsRef.current) return undefined
+    const frame = window.requestAnimationFrame(() => {
+      const rail = prefsRef.current
+      const scroller = rail?.closest('.parle-chat-main__scroll')
+      const shell = document.querySelector('.haven-shell__content')
+      if (shell) shell.scrollTop = 0
+      if (!rail || !scroller) return
+      const railBox = rail.getBoundingClientRect()
+      const composer = document.querySelector('.parle-chat-main__bottom-fixed')
+      const visibleBottom = composer
+        ? composer.getBoundingClientRect().top
+        : scroller.getBoundingClientRect().bottom
+      if (railBox.bottom > visibleBottom - 8) {
+        scroller.scrollTop += railBox.bottom - visibleBottom + 16
+      }
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [prefsOpen])
   const value = String(text || '').trim()
   const saveLocked = Boolean(disabled || incomplete || busy || !value)
 
@@ -128,7 +149,7 @@ export default function CanvasAssistantActions({
         </span>
       ) : null}
       {prefsOpen ? (
-        <div className="parle-mode-rail">
+        <div className="parle-mode-rail" ref={prefsRef}>
           {actions.map((action) => (
             <button
               key={action.id}

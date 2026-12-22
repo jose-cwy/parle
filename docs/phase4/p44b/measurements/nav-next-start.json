@@ -1,0 +1,1060 @@
+{
+  "generatedAt": "2026-12-20T08:22:31.057Z",
+  "origin": "http://127.0.0.1:3222",
+  "mode": "next-start",
+  "note": "Newly collected P4.4b evidence. P4.4 before/after files are preserved.",
+  "desktop": {
+    "project": "desktop",
+    "samples": [
+      {
+        "journey": "landing-cold",
+        "kind": "landing",
+        "at100": {
+          "url": "/",
+          "textLen": 6360,
+          "sample": "parlé Start free Log in parlé / par.leɪ / noun A private place to talk through relationships, difficult emotions, and pe",
+          "meaningfulContent": true,
+          "loadingIndicator": false,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/",
+          "textLen": 6360,
+          "sample": "parlé Start free Log in parlé / par.leɪ / noun A private place to talk through relationships, difficult emotions, and pe",
+          "meaningfulContent": true,
+          "loadingIndicator": false,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 646,
+        "neitherAt200": false
+      },
+      {
+        "journey": "landing-warm",
+        "kind": "landing",
+        "at100": {
+          "url": "/",
+          "textLen": 6360,
+          "sample": "parlé Start free Log in parlé / par.leɪ / noun A private place to talk through relationships, difficult emotions, and pe",
+          "meaningfulContent": true,
+          "loadingIndicator": false,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/",
+          "textLen": 6360,
+          "sample": "parlé Start free Log in parlé / par.leɪ / noun A private place to talk through relationships, difficult emotions, and pe",
+          "meaningfulContent": true,
+          "loadingIndicator": false,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 388,
+        "neitherAt200": false
+      },
+      {
+        "journey": "chat-cold",
+        "kind": "chat",
+        "at100": {
+          "url": "/chat",
+          "textLen": 386,
+          "sample": "parlé New chat Moments Guest mode Log in Sign up How are you doing? Tap to speak. You can edit before sending. Microphon",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/chat",
+          "textLen": 386,
+          "sample": "parlé New chat Moments Guest mode Log in Sign up How are you doing? Tap to speak. You can edit before sending. Microphon",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 325,
+        "neitherAt200": false
+      },
+      {
+        "journey": "dashboard-cold",
+        "kind": "dashboard",
+        "at100": {
+          "url": "/dashboard",
+          "textLen": 446,
+          "sample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take your time. A LINE YOU KEPT CLOSE No lin",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/dashboard",
+          "textLen": 446,
+          "sample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take your time. A LINE YOU KEPT CLOSE No lin",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 303,
+        "neitherAt200": false
+      },
+      {
+        "journey": "dashboard-warm",
+        "kind": "dashboard",
+        "at100": {
+          "url": "/dashboard",
+          "textLen": 446,
+          "sample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take your time. A LINE YOU KEPT CLOSE No lin",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/dashboard",
+          "textLen": 446,
+          "sample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take your time. A LINE YOU KEPT CLOSE No lin",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 283,
+        "neitherAt200": false
+      },
+      {
+        "journey": "chapters-cold",
+        "kind": "chapters",
+        "at100": {
+          "url": "/chapters",
+          "textLen": 1315,
+          "sample": "‹ Home PRIVATE TO YOU Chapters. A little space for every version of you. Video Audio only CAPTURE THIS MOMENT. Tap to re",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/chapters",
+          "textLen": 1386,
+          "sample": "‹ Home PRIVATE TO YOU Chapters. A little space for every version of you. Video Audio only CAPTURE THIS MOMENT. Tap to re",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 293,
+        "neitherAt200": false
+      },
+      {
+        "journey": "chapters-warm",
+        "kind": "chapters",
+        "at100": {
+          "url": "/chapters",
+          "textLen": 1386,
+          "sample": "‹ Home PRIVATE TO YOU Chapters. A little space for every version of you. Video Audio only CAPTURE THIS MOMENT. Tap to re",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/chapters",
+          "textLen": 1386,
+          "sample": "‹ Home PRIVATE TO YOU Chapters. A little space for every version of you. Video Audio only CAPTURE THIS MOMENT. Tap to re",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 287,
+        "neitherAt200": false
+      },
+      {
+        "journey": "quotes-cold",
+        "kind": "quotes",
+        "at100": {
+          "url": "/quotes",
+          "textLen": 262,
+          "sample": "back parlé QUOTES Quiet words for loud feelings. Sourced quotations. Tap the ribbon to keep one. CHAPTERS Heartbreak Hea",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/quotes",
+          "textLen": 262,
+          "sample": "back parlé QUOTES Quiet words for loud feelings. Sourced quotations. Tap the ribbon to keep one. CHAPTERS Heartbreak Hea",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 314,
+        "neitherAt200": false
+      },
+      {
+        "journey": "quotes-warm",
+        "kind": "quotes",
+        "at100": {
+          "url": "/quotes",
+          "textLen": 21,
+          "sample": "parlé Opening quotes…",
+          "meaningfulContent": false,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": false,
+          "state": "loading"
+        },
+        "at200": {
+          "url": "/quotes",
+          "textLen": 262,
+          "sample": "back parlé QUOTES Quiet words for loud feelings. Sourced quotations. Tap the ribbon to keep one. CHAPTERS Heartbreak Hea",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 294,
+        "neitherAt200": false
+      },
+      {
+        "journey": "journal-cold",
+        "kind": "journal",
+        "at100": {
+          "url": "/journal",
+          "textLen": 910,
+          "sample": "back parlé PAST WRITING PAST WRITING Pages you already wrote, kept privately. Conventional journaling is no longer the a",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/journal",
+          "textLen": 910,
+          "sample": "back parlé PAST WRITING PAST WRITING Pages you already wrote, kept privately. Conventional journaling is no longer the a",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 339,
+        "neitherAt200": false
+      },
+      {
+        "journey": "journal-warm",
+        "kind": "journal",
+        "at100": {
+          "url": "/journal",
+          "textLen": 910,
+          "sample": "back parlé PAST WRITING PAST WRITING Pages you already wrote, kept privately. Conventional journaling is no longer the a",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/journal",
+          "textLen": 910,
+          "sample": "back parlé PAST WRITING PAST WRITING Pages you already wrote, kept privately. Conventional journaling is no longer the a",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 296,
+        "neitherAt200": false
+      },
+      {
+        "journey": "moments-cold",
+        "kind": "moments",
+        "at100": {
+          "url": "/moments",
+          "textLen": 144,
+          "sample": "parlé New chat Moments Y You Moments Return to chat A private collection of lines that helped — reassurance, a boundary,",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/moments",
+          "textLen": 683,
+          "sample": "parlé New chat Moments TODAY New Chat New Chat New Chat New Chat New Chat New Chat New Chat New Chat New Chat New Chat N",
+          "meaningfulContent": true,
+          "loadingIndicator": false,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 305,
+        "neitherAt200": false
+      },
+      {
+        "journey": "moments-warm",
+        "kind": "moments",
+        "at100": {
+          "url": "/moments",
+          "textLen": 144,
+          "sample": "parlé New chat Moments Y You Moments Return to chat A private collection of lines that helped — reassurance, a boundary,",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/moments",
+          "textLen": 683,
+          "sample": "parlé New chat Moments TODAY New Chat New Chat New Chat New Chat New Chat New Chat New Chat New Chat New Chat New Chat N",
+          "meaningfulContent": true,
+          "loadingIndicator": false,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 273,
+        "neitherAt200": false
+      },
+      {
+        "journey": "client-chat",
+        "kind": "chat",
+        "at100": {
+          "url": "/chat",
+          "textLen": 120,
+          "sample": "parlé New chat Moments Y You parlé Opening chat… Cross-Mode Private space parlé — A private space to talk things through",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/chat?c=f65ba7ec-b386-4722-b6a3-33508fea2545",
+          "textLen": 2859,
+          "sample": "parlé New chat Moments TODAY New Chat New Chat New Chat New Chat New Chat Y You New Chat Chat Focus You having a rough d",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 385,
+        "neitherAt200": false
+      },
+      {
+        "journey": "client-chapters",
+        "kind": "chapters",
+        "at100": {
+          "url": "/chapters",
+          "textLen": 538,
+          "sample": "‹ Home PRIVATE TO YOU Chapters. A little space for every version of you. Video Audio only CAPTURE THIS MOMENT. Tap to re",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/chapters",
+          "textLen": 1456,
+          "sample": "‹ Home PRIVATE TO YOU Chapters. A little space for every version of you. Video Audio only CAPTURE THIS MOMENT. Tap to re",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 331,
+        "neitherAt200": false
+      },
+      {
+        "journey": "client-quotes",
+        "kind": "quotes",
+        "at100": {
+          "url": "/quotes",
+          "textLen": 379,
+          "sample": "back parlé QUOTES Quiet words for loud feelings. Sourced quotations. Tap the ribbon to keep one. CHAPTERS Heartbreak Hea",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/quotes",
+          "textLen": 379,
+          "sample": "back parlé QUOTES Quiet words for loud feelings. Sourced quotations. Tap the ribbon to keep one. CHAPTERS Heartbreak Hea",
+          "meaningfulContent": true,
+          "loadingIndicator": false,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 372,
+        "neitherAt200": false
+      },
+      {
+        "journey": "client-dashboard",
+        "kind": "dashboard",
+        "at100": {
+          "url": "/dashboard",
+          "textLen": 563,
+          "sample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take your time. A LINE YOU KEPT CLOSE No lin",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/dashboard",
+          "textLen": 563,
+          "sample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take your time. A LINE YOU KEPT CLOSE No lin",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 269,
+        "neitherAt200": false
+      },
+      {
+        "journey": "settings",
+        "kind": "settings",
+        "at100": {
+          "url": "/dashboard",
+          "textLen": 2462,
+          "sample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take your time. A LINE YOU KEPT CLOSE No lin",
+          "meaningfulContent": true,
+          "loadingIndicator": false,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/dashboard",
+          "textLen": 2462,
+          "sample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take your time. A LINE YOU KEPT CLOSE No lin",
+          "meaningfulContent": true,
+          "loadingIndicator": false,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 643,
+        "neitherAt200": false
+      }
+    ],
+    "focus": {
+      "conversationId": "6b30fbdb-950e-4e27-8272-f507afdc9ae9",
+      "toFocus": {
+        "kind": "focus",
+        "at100": {
+          "url": "/chat?c=6b30fbdb-950e-4e27-8272-f507afdc9ae9",
+          "textLen": 272,
+          "sample": "parlé New chat Moments TODAY New Chat New Chat New Chat New Chat New Chat New Chat Y You New Chat Chat Focus Exchange 1 ",
+          "meaningfulContent": true,
+          "loadingIndicator": false,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/chat?c=6b30fbdb-950e-4e27-8272-f507afdc9ae9",
+          "textLen": 272,
+          "sample": "parlé New chat Moments TODAY New Chat New Chat New Chat New Chat New Chat New Chat Y You New Chat Chat Focus Exchange 1 ",
+          "meaningfulContent": true,
+          "loadingIndicator": false,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 272,
+        "neitherAt200": false
+      },
+      "toChat": {
+        "kind": "chat",
+        "at100": {
+          "url": "/chat?c=6b30fbdb-950e-4e27-8272-f507afdc9ae9",
+          "textLen": 242,
+          "sample": "parlé New chat Moments TODAY New Chat New Chat New Chat New Chat New Chat New Chat Y You New Chat Chat Focus You Need a ",
+          "meaningfulContent": true,
+          "loadingIndicator": false,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/chat?c=6b30fbdb-950e-4e27-8272-f507afdc9ae9",
+          "textLen": 242,
+          "sample": "parlé New chat Moments TODAY New Chat New Chat New Chat New Chat New Chat New Chat Y You New Chat Chat Focus You Need a ",
+          "meaningfulContent": true,
+          "loadingIndicator": false,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 273,
+        "neitherAt200": false
+      }
+    },
+    "neitherAt200": []
+  },
+  "mobile": {
+    "project": "mobile",
+    "samples": [
+      {
+        "journey": "landing-cold",
+        "kind": "landing",
+        "at100": {
+          "url": "/",
+          "textLen": 6456,
+          "sample": "parlé Start free Log in parlé / par.leɪ / noun A private space to say the things you can't say out loud. Start talking W",
+          "meaningfulContent": true,
+          "loadingIndicator": false,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/",
+          "textLen": 6456,
+          "sample": "parlé Start free Log in parlé / par.leɪ / noun A private space to say the things you can't say out loud. Start talking W",
+          "meaningfulContent": true,
+          "loadingIndicator": false,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 476,
+        "neitherAt200": false
+      },
+      {
+        "journey": "landing-warm",
+        "kind": "landing",
+        "at100": {
+          "url": "/",
+          "textLen": 6456,
+          "sample": "parlé Start free Log in parlé / par.leɪ / noun A private space to say the things you can't say out loud. Start talking W",
+          "meaningfulContent": true,
+          "loadingIndicator": false,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/",
+          "textLen": 6456,
+          "sample": "parlé Start free Log in parlé / par.leɪ / noun A private space to say the things you can't say out loud. Start talking W",
+          "meaningfulContent": true,
+          "loadingIndicator": false,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 332,
+        "neitherAt200": false
+      },
+      {
+        "journey": "chat-cold",
+        "kind": "chat",
+        "at100": {
+          "url": "/chat",
+          "textLen": 337,
+          "sample": "How are you doing? Tap to speak. You can edit before sending. Microphone is off By using parlé, you agree to our Terms. ",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/chat",
+          "textLen": 337,
+          "sample": "How are you doing? Tap to speak. You can edit before sending. Microphone is off By using parlé, you agree to our Terms. ",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 297,
+        "neitherAt200": false
+      },
+      {
+        "journey": "dashboard-cold",
+        "kind": "dashboard",
+        "at100": {
+          "url": "/dashboard",
+          "textLen": 216,
+          "sample": "parlé T Home Chat Chapters Quotes SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take your ",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/dashboard",
+          "textLen": 216,
+          "sample": "parlé T Home Chat Chapters Quotes SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take your ",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 299,
+        "neitherAt200": false
+      },
+      {
+        "journey": "dashboard-warm",
+        "kind": "dashboard",
+        "at100": {
+          "url": "/dashboard",
+          "textLen": 216,
+          "sample": "parlé T Home Chat Chapters Quotes SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take your ",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/dashboard",
+          "textLen": 216,
+          "sample": "parlé T Home Chat Chapters Quotes SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take your ",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 273,
+        "neitherAt200": false
+      },
+      {
+        "journey": "chapters-cold",
+        "kind": "chapters",
+        "at100": {
+          "url": "/chapters",
+          "textLen": 1420,
+          "sample": "parlé T Home Chat Chapters Quotes ‹ Home PRIVATE TO YOU Chapters. A little space for every version of you. Video Audio o",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/chapters",
+          "textLen": 1420,
+          "sample": "parlé T Home Chat Chapters Quotes ‹ Home PRIVATE TO YOU Chapters. A little space for every version of you. Video Audio o",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 286,
+        "neitherAt200": false
+      },
+      {
+        "journey": "chapters-warm",
+        "kind": "chapters",
+        "at100": {
+          "url": "/chapters",
+          "textLen": 1420,
+          "sample": "parlé T Home Chat Chapters Quotes ‹ Home PRIVATE TO YOU Chapters. A little space for every version of you. Video Audio o",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/chapters",
+          "textLen": 1420,
+          "sample": "parlé T Home Chat Chapters Quotes ‹ Home PRIVATE TO YOU Chapters. A little space for every version of you. Video Audio o",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 279,
+        "neitherAt200": false
+      },
+      {
+        "journey": "quotes-cold",
+        "kind": "quotes",
+        "at100": {
+          "url": "/quotes",
+          "textLen": 278,
+          "sample": "parlé T Home Chat Chapters Quotes Quiet words for loud feelings. Sourced quotations. Tap the ribbon to keep one. Saved 0",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/quotes",
+          "textLen": 278,
+          "sample": "parlé T Home Chat Chapters Quotes Quiet words for loud feelings. Sourced quotations. Tap the ribbon to keep one. Saved 0",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 284,
+        "neitherAt200": false
+      },
+      {
+        "journey": "quotes-warm",
+        "kind": "quotes",
+        "at100": {
+          "url": "/quotes",
+          "textLen": 278,
+          "sample": "parlé T Home Chat Chapters Quotes Quiet words for loud feelings. Sourced quotations. Tap the ribbon to keep one. Saved 0",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/quotes",
+          "textLen": 278,
+          "sample": "parlé T Home Chat Chapters Quotes Quiet words for loud feelings. Sourced quotations. Tap the ribbon to keep one. Saved 0",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 268,
+        "neitherAt200": false
+      },
+      {
+        "journey": "journal-cold",
+        "kind": "journal",
+        "at100": {
+          "url": "/journal",
+          "textLen": 622,
+          "sample": "parlé T Home Chat Chapters Quotes Tap a day to read a written page. Your journal is saved privately to your account and ",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/journal",
+          "textLen": 622,
+          "sample": "parlé T Home Chat Chapters Quotes Tap a day to read a written page. Your journal is saved privately to your account and ",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 271,
+        "neitherAt200": false
+      },
+      {
+        "journey": "journal-warm",
+        "kind": "journal",
+        "at100": {
+          "url": "/journal",
+          "textLen": 622,
+          "sample": "parlé T Home Chat Chapters Quotes Tap a day to read a written page. Your journal is saved privately to your account and ",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/journal",
+          "textLen": 622,
+          "sample": "parlé T Home Chat Chapters Quotes Tap a day to read a written page. Your journal is saved privately to your account and ",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 267,
+        "neitherAt200": false
+      },
+      {
+        "journey": "moments-cold",
+        "kind": "moments",
+        "at100": {
+          "url": "/moments",
+          "textLen": 141,
+          "sample": "Home Chat Chapters Quotes Moments Return to chat A private collection of lines that helped — reassurance, a boundary, a ",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/moments",
+          "textLen": 251,
+          "sample": "Home Chat Chapters Quotes Moments Return to chat A private collection of lines that helped — reassurance, a boundary, a ",
+          "meaningfulContent": true,
+          "loadingIndicator": false,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 304,
+        "neitherAt200": false
+      },
+      {
+        "journey": "moments-warm",
+        "kind": "moments",
+        "at100": {
+          "url": "/moments",
+          "textLen": 141,
+          "sample": "Home Chat Chapters Quotes Moments Return to chat A private collection of lines that helped — reassurance, a boundary, a ",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/moments",
+          "textLen": 251,
+          "sample": "Home Chat Chapters Quotes Moments Return to chat A private collection of lines that helped — reassurance, a boundary, a ",
+          "meaningfulContent": true,
+          "loadingIndicator": false,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 296,
+        "neitherAt200": false
+      },
+      {
+        "journey": "client-chat",
+        "kind": "chat",
+        "at100": {
+          "url": "/chat?c=6b30fbdb-950e-4e27-8272-f507afdc9ae9",
+          "textLen": 177,
+          "sample": "Home Chat Chapters Quotes How are you doing? Tap to speak. You can edit before sending. Microphone is off Cross-Mode Pri",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/chat?c=6b30fbdb-950e-4e27-8272-f507afdc9ae9",
+          "textLen": 177,
+          "sample": "Home Chat Chapters Quotes How are you doing? Tap to speak. You can edit before sending. Microphone is off Cross-Mode Pri",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 367,
+        "neitherAt200": false
+      },
+      {
+        "journey": "client-chapters",
+        "kind": "chapters",
+        "at100": {
+          "url": "/chapters",
+          "textLen": 1467,
+          "sample": "parlé T Home Chat Chapters Quotes ‹ Home PRIVATE TO YOU Chapters. A little space for every version of you. Video Audio o",
+          "meaningfulContent": true,
+          "loadingIndicator": false,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/chapters",
+          "textLen": 1467,
+          "sample": "parlé T Home Chat Chapters Quotes ‹ Home PRIVATE TO YOU Chapters. A little space for every version of you. Video Audio o",
+          "meaningfulContent": true,
+          "loadingIndicator": false,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 301,
+        "neitherAt200": false
+      },
+      {
+        "journey": "client-quotes",
+        "kind": "quotes",
+        "at100": {
+          "url": "/quotes",
+          "textLen": 325,
+          "sample": "parlé T Home Chat Chapters Quotes Quiet words for loud feelings. Sourced quotations. Tap the ribbon to keep one. Saved 0",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/quotes",
+          "textLen": 325,
+          "sample": "parlé T Home Chat Chapters Quotes Quiet words for loud feelings. Sourced quotations. Tap the ribbon to keep one. Saved 0",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 289,
+        "neitherAt200": false
+      },
+      {
+        "journey": "client-dashboard",
+        "kind": "dashboard",
+        "at100": {
+          "url": "/dashboard",
+          "textLen": 263,
+          "sample": "parlé T Home Chat Chapters Quotes SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take your ",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/dashboard",
+          "textLen": 263,
+          "sample": "parlé T Home Chat Chapters Quotes SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take your ",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 269,
+        "neitherAt200": false
+      },
+      {
+        "journey": "settings",
+        "kind": "settings",
+        "at100": {
+          "url": "/dashboard",
+          "textLen": 2232,
+          "sample": "parlé T Home Chat Chapters Quotes SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take your ",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/dashboard",
+          "textLen": 2232,
+          "sample": "parlé T Home Chat Chapters Quotes SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take your ",
+          "meaningfulContent": true,
+          "loadingIndicator": true,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 357,
+        "neitherAt200": false
+      }
+    ],
+    "focus": {
+      "conversationId": "84f7fc09-db6d-4894-9dbf-d2be794bfffa",
+      "toFocus": {
+        "kind": "focus",
+        "at100": {
+          "url": "/chat?c=84f7fc09-db6d-4894-9dbf-d2be794bfffa",
+          "textLen": 209,
+          "sample": "Home Chat Chapters Quotes New Chat Chat Focus Exchange 1 of 1 LATEST You shared Need a quieter view of this conversation",
+          "meaningfulContent": true,
+          "loadingIndicator": false,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/chat?c=84f7fc09-db6d-4894-9dbf-d2be794bfffa",
+          "textLen": 209,
+          "sample": "Home Chat Chapters Quotes New Chat Chat Focus Exchange 1 of 1 LATEST You shared Need a quieter view of this conversation",
+          "meaningfulContent": true,
+          "loadingIndicator": false,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 284,
+        "neitherAt200": false
+      },
+      "toChat": {
+        "kind": "chat",
+        "at100": {
+          "url": "/chat?c=84f7fc09-db6d-4894-9dbf-d2be794bfffa",
+          "textLen": 179,
+          "sample": "Home Chat Chapters Quotes New Chat Chat Focus You Need a quieter view of this conversation. parlé I am here with you. We",
+          "meaningfulContent": true,
+          "loadingIndicator": false,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "at200": {
+          "url": "/chat?c=84f7fc09-db6d-4894-9dbf-d2be794bfffa",
+          "textLen": 179,
+          "sample": "Home Chat Chapters Quotes New Chat Chat Focus You Need a quieter view of this conversation. parlé I am here with you. We",
+          "meaningfulContent": true,
+          "loadingIndicator": false,
+          "brandedEmpty": false,
+          "destinationReady": true,
+          "state": "meaningful"
+        },
+        "interactiveMs": 257,
+        "neitherAt200": false
+      }
+    },
+    "neitherAt200": []
+  }
+}

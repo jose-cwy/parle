@@ -1,0 +1,16 @@
+{
+  "generatedAt": "2026-12-20T08:23:43.052Z",
+  "origin": "http://127.0.0.1:3220",
+  "slow": {
+    "status": 200,
+    "error": null,
+    "stubbed": true
+  },
+  "crisis": {
+    "status": 200,
+    "safety": true,
+    "hotline": true,
+    "error": null
+  },
+  "pass": true
+}

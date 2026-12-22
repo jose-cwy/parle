@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-12-20T10:32:45.507Z",
+  "channel": "chrome",
+  "origin": "https://127.0.0.1:3243",
+  "preview": true,
+  "review": {
+    "duration": 1.979,
+    "currentTime": 0.26565,
+    "paused": false,
+    "error": null
+  },
+  "saved": true
+}

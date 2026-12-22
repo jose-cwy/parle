@@ -24,7 +24,7 @@ export default function TopProgressProvider({ children }) {
       showTimer = setTimeout(() => {
         showTimer = null
         if (routePending) topProgress.start()
-      }, 180)
+      }, 0)
     }
 
     function onDone() {

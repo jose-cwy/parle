@@ -1,0 +1,204 @@
+TAP version 13
+# [parle provider] {
+#   event: 'stream_complete',
+#   requestId: '7b31e03a-0521-4894-95d0-0198e181a9b7',
+#   endpoint: 'conversations',
+#   modeId: 'cross',
+#   model: 'gpt-6-luna',
+#   status: null,
+#   providerCode: null,
+#   keyStatus: 'placeholder',
+#   hasTokens: true,
+#   ttfbMs: 2004,
+#   durationMs: 2004
+# }
+# [parle provider] {
+#   event: 'stream_complete',
+#   requestId: 'c62198dd-3d8b-453a-816b-d49c5a463605',
+#   endpoint: 'conversations',
+#   modeId: 'cross',
+#   model: 'gpt-6-luna',
+#   status: null,
+#   providerCode: null,
+#   keyStatus: 'placeholder',
+#   hasTokens: true,
+#   ttfbMs: 256,
+#   durationMs: 256
+# }
+# [parle provider] {
+#   event: 'stream_complete',
+#   requestId: 'e017014e-ea33-47c7-bc1b-55dc1bb58151',
+#   endpoint: 'conversations',
+#   modeId: 'cross',
+#   model: 'gpt-6-luna',
+#   status: null,
+#   providerCode: null,
+#   keyStatus: 'placeholder',
+#   hasTokens: true,
+#   ttfbMs: 86,
+#   durationMs: 86
+# }
+# [parle provider] {
+#   event: 'stream_complete',
+#   requestId: 'eb501496-a88f-4b48-b45e-c6f342185197',
+#   endpoint: 'conversations',
+#   modeId: 'cross',
+#   model: 'gpt-6-luna',
+#   status: null,
+#   providerCode: null,
+#   keyStatus: 'placeholder',
+#   hasTokens: true,
+#   ttfbMs: 1,
+#   durationMs: 1
+# }
+# [parle provider] {
+#   event: 'stream_error',
+#   requestId: '783bb092-2909-43fb-bb06-ae57ceda7f1e',
+#   endpoint: 'conversations',
+#   modeId: 'cross',
+#   model: 'gpt-6-luna',
+#   status: 500,
+#   providerCode: 'Error',
+#   keyStatus: 'placeholder',
+#   hasTokens: false,
+#   ttfbMs: null,
+#   durationMs: 0
+# }
+# [parle provider] {
+#   event: 'stream_complete',
+#   requestId: '783bb092-2909-43fb-bb06-ae57ceda7f1e',
+#   endpoint: 'conversations',
+#   modeId: 'cross',
+#   model: 'gpt-6-luna',
+#   status: null,
+#   providerCode: null,
+#   keyStatus: 'placeholder',
+#   hasTokens: true,
+#   ttfbMs: 2,
+#   durationMs: 2
+# }
+# [parle provider] {
+#   event: 'stream_error',
+#   requestId: 'd1f97e9a-ed62-43f3-bcb9-c41bc9fc5681',
+#   endpoint: 'conversations',
+#   modeId: 'cross',
+#   model: 'gpt-6-luna',
+#   status: 503,
+#   providerCode: 'Error',
+#   keyStatus: 'placeholder',
+#   hasTokens: true,
+#   ttfbMs: 2,
+#   durationMs: 2
+# }
+# [parle provider] {
+#   event: 'stream_error',
+#   requestId: 'd3e873eb-6fff-4734-a236-22dc732c9218',
+#   endpoint: 'conversations',
+#   modeId: 'cross',
+#   model: 'gpt-6-luna',
+#   status: 500,
+#   providerCode: 'Error',
+#   keyStatus: 'placeholder',
+#   hasTokens: false,
+#   ttfbMs: null,
+#   durationMs: 0
+# }
+# [parle provider] {
+#   event: 'stream_complete',
+#   requestId: 'd3e873eb-6fff-4734-a236-22dc732c9218',
+#   endpoint: 'conversations',
+#   modeId: 'cross',
+#   model: 'gpt-6-luna',
+#   status: null,
+#   providerCode: null,
+#   keyStatus: 'placeholder',
+#   hasTokens: true,
+#   ttfbMs: 1,
+#   durationMs: 1
+# }
+# [parle provider] {
+#   event: 'stream_complete',
+#   requestId: 'e3fae6dd-8f15-4da0-86f5-120870dabc4f',
+#   endpoint: 'conversations',
+#   modeId: 'cross',
+#   model: 'gpt-6-luna',
+#   status: null,
+#   providerCode: null,
+#   keyStatus: 'placeholder',
+#   hasTokens: true,
+#   ttfbMs: 1,
+#   durationMs: 1
+# }
+# [parle provider] {
+#   event: 'stream_complete',
+#   requestId: '23910a24-b6b2-482d-af0c-d740406a89dd',
+#   endpoint: 'conversations',
+#   modeId: 'vent',
+#   model: 'gpt-6-luna',
+#   status: null,
+#   providerCode: null,
+#   keyStatus: 'placeholder',
+#   hasTokens: true,
+#   ttfbMs: 1,
+#   durationMs: 1
+# }
+# [parle provider] {
+#   event: 'stream_complete',
+#   requestId: 'a1f6d4d5-2b7b-47a8-ac46-9d53f1a6c841',
+#   endpoint: 'conversations',
+#   modeId: 'cross',
+#   model: 'gpt-6-luna',
+#   status: null,
+#   providerCode: null,
+#   keyStatus: 'placeholder',
+#   hasTokens: true,
+#   ttfbMs: 0,
+#   durationMs: 1
+# }
+# Subtest: P1.4-C authenticated send idempotency on synthetic Postgres
+ok 1 - P1.4-C authenticated send idempotency on synthetic Postgres
+  ---
+  duration_ms: 35067.6015
+  ...
+# session_summary_error Error: provider_down
+#     at completeFn (C:\\Project\\parle\\tests\\unit\\p33MemoryControl.int.test.js:274:13)
+#     at C:\\Project\\parle\\lib\\parle\\sessionEndMemory.js:527:25
+#     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+#     at async withConversationLock (C:\\Project\\parle\\lib\\parle\\sessionEndMemory.js:225:14)
+#     at async runSessionEnd (C:\\Project\\parle\\lib\\parle\\sessionEndMemory.js:463:22)
+#     at async TestContext.<anonymous> (C:\\Project\\parle\\tests\\unit\\p33MemoryControl.int.test.js:270:18)
+#     at async Test.run (node:internal/test_runner/test:932:9)
+#     at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+# Subtest: P3.3 tombstones, summary clear, and setting contracts
+ok 2 - P3.3 tombstones, summary clear, and setting contracts
+  ---
+  duration_ms: 31745.4594
+  ...
+# Subtest: P3.6 authenticated Moments encrypt, dedupe, and isolate by account
+ok 3 - P3.6 authenticated Moments encrypt, dedupe, and isolate by account
+  ---
+  duration_ms: 30812.1181
+  ...
+# (node:26904) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Project/parle/lib/journal.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Project\\parle\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P3.7b journal date identity, concurrent today, and owned deletion
+ok 4 - P3.7b journal date identity, concurrent today, and owned deletion
+  ---
+  duration_ms: 31375.7441
+  ...
+# Subtest: P3.7c.3 Chapters persist privately, isolate accounts, and delete media
+ok 5 - P3.7c.3 Chapters persist privately, isolate accounts, and delete media
+  ---
+  duration_ms: 30884.357
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 161640.4849

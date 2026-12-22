@@ -443,11 +443,15 @@ function ChatInputBar({
       if (!trimmed && !attachments.length) return false
       if (trimmed.length > LIMITS.chatMessage) return false
       sendingRef.current = true
-      onSend({
+      const accepted = onSend({
         text: trimmed,
         images: attachments.map((a) => a.dataUrl),
         origin: 'typed',
       })
+      if (accepted === false) {
+        sendingRef.current = false
+        return false
+      }
       clearDraft()
       setAttachments([])
       window.setTimeout(() => {

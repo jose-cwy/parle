@@ -1,0 +1,85 @@
+{
+  "generatedAt": "2026-12-20T08:34:28.239Z",
+  "prod": "http://127.0.0.1:3222",
+  "stub": "http://127.0.0.1:3220",
+  "desktop": {
+    "project": "desktop",
+    "sessionExpiry": {
+      "sessionEnded": true,
+      "guestMixed": 0,
+      "draftKept": true,
+      "composerValue": "Keep this unsent draft 1797755533297"
+    },
+    "interruptedRetry": {
+      "retryVisible": true,
+      "userCount": 1,
+      "recovered": true,
+      "kept": true
+    },
+    "newChatDuringGeneration": {
+      "leaked": false,
+      "url": "http://127.0.0.1:3222/chat"
+    },
+    "longStream": {
+      "userKept": true,
+      "composerResponsive": true,
+      "crashed": false
+    },
+    "chapters": {
+      "savePosts": 2,
+      "reviewKept": true,
+      "savedFalsely": 0,
+      "savedAfterRetry": true,
+      "playbackError": true,
+      "deleteError": true,
+      "stillListed": true
+    },
+    "moments": {
+      "created": true,
+      "visibleBefore": true,
+      "errorVisible": true,
+      "stillThere": true,
+      "marker": "P44b moment 1797755602168"
+    }
+  },
+  "mobile": {
+    "project": "mobile",
+    "sessionExpiry": {
+      "sessionEnded": true,
+      "guestMixed": 0,
+      "draftKept": true,
+      "composerValue": "Keep this unsent draft 1797755605213"
+    },
+    "interruptedRetry": {
+      "retryVisible": true,
+      "userCount": 1,
+      "recovered": true,
+      "kept": true
+    },
+    "newChatDuringGeneration": {
+      "leaked": false,
+      "url": "http://127.0.0.1:3222/chat"
+    },
+    "longStream": {
+      "userKept": true,
+      "composerResponsive": true,
+      "crashed": false
+    },
+    "chapters": {
+      "savePosts": 2,
+      "reviewKept": true,
+      "savedFalsely": 0,
+      "savedAfterRetry": true,
+      "playbackError": true,
+      "deleteError": true,
+      "stillListed": true
+    },
+    "moments": {
+      "created": true,
+      "visibleBefore": true,
+      "errorVisible": true,
+      "stillThere": true,
+      "marker": "P44b moment 1797755666805"
+    }
+  }
+}

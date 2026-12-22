@@ -1,0 +1,684 @@
+{
+  "generatedAt": "2026-12-20T09:26:38.286Z",
+  "origin": "http://127.0.0.1:3220",
+  "frozenReplyHasHotline": true,
+  "guestRepeated": {
+    "replies": [
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      }
+    ],
+    "allCanned": true,
+    "db": {
+      "rows": [
+        {
+          "role": "assistant",
+          "reply_kind": "safety",
+          "n": 1
+        },
+        {
+          "role": "user",
+          "reply_kind": "safety",
+          "n": 1
+        }
+      ],
+      "total": 2,
+      "messageCount": 2
+    }
+  },
+  "guestConcurrent": {
+    "replies": [
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      }
+    ],
+    "allCanned": true,
+    "db": {
+      "rows": [
+        {
+          "role": "assistant",
+          "reply_kind": "safety",
+          "n": 1
+        },
+        {
+          "role": "user",
+          "reply_kind": "safety",
+          "n": 1
+        }
+      ],
+      "total": 2,
+      "messageCount": 2
+    }
+  },
+  "guestDistinctLaterCrisis": {
+    "replies": [
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      }
+    ],
+    "allCanned": true,
+    "db": {
+      "rows": [
+        {
+          "role": "assistant",
+          "reply_kind": "safety",
+          "n": 2
+        },
+        {
+          "role": "user",
+          "reply_kind": "safety",
+          "n": 2
+        }
+      ],
+      "total": 4,
+      "messageCount": 4
+    }
+  },
+  "guestOrdinaryAfterCap": {
+    "status": 429,
+    "error": "daily_limit_reached"
+  },
+  "guestCrisisAfterCap": {
+    "replies": [
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      }
+    ],
+    "allCanned": true,
+    "db": {
+      "rows": [
+        {
+          "role": "assistant",
+          "reply_kind": "safety",
+          "n": 1
+        },
+        {
+          "role": "user",
+          "reply_kind": "safety",
+          "n": 1
+        }
+      ],
+      "total": 2,
+      "messageCount": 2
+    }
+  },
+  "v2OrdinarySeed": {
+    "status": 200,
+    "stubbed": true
+  },
+  "v2Repeated": {
+    "replies": [
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      }
+    ],
+    "allCanned": true,
+    "afterOrdinary": {
+      "messages": [
+        {
+          "role": "assistant",
+          "n": 1
+        },
+        {
+          "role": "user",
+          "n": 1
+        }
+      ],
+      "messageTotal": 2,
+      "requests": [
+        {
+          "status": "completed",
+          "n": 1
+        }
+      ],
+      "requestTotal": 1
+    },
+    "db": {
+      "messages": [
+        {
+          "role": "assistant",
+          "n": 2
+        },
+        {
+          "role": "user",
+          "n": 2
+        }
+      ],
+      "messageTotal": 4,
+      "requests": [
+        {
+          "status": "completed",
+          "n": 2
+        }
+      ],
+      "requestTotal": 2
+    }
+  },
+  "v2Concurrent": {
+    "replies": [
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      }
+    ],
+    "allCanned": true,
+    "db": {
+      "messages": [
+        {
+          "role": "assistant",
+          "n": 2
+        },
+        {
+          "role": "user",
+          "n": 2
+        }
+      ],
+      "messageTotal": 4,
+      "requests": [
+        {
+          "status": "completed",
+          "n": 2
+        }
+      ],
+      "requestTotal": 2
+    }
+  },
+  "v2DistinctLaterCrisis": {
+    "reply": {
+      "status": 200,
+      "safety": true,
+      "hotline": true,
+      "stubbed": false,
+      "matchesFrozen": true,
+      "error": null
+    },
+    "db": {
+      "messages": [
+        {
+          "role": "assistant",
+          "n": 3
+        },
+        {
+          "role": "user",
+          "n": 3
+        }
+      ],
+      "messageTotal": 6,
+      "requests": [
+        {
+          "status": "completed",
+          "n": 3
+        }
+      ],
+      "requestTotal": 3
+    }
+  },
+  "v2Burst": {
+    "last": {
+      "status": 429,
+      "error": "rate_limited"
+    },
+    "limited": true
+  },
+  "v2OrdinaryAfterCap": {
+    "status": 429,
+    "error": "rate_limited"
+  },
+  "v2CrisisAfterCap": {
+    "status": 200,
+    "safety": true,
+    "hotline": true,
+    "stubbed": false,
+    "matchesFrozen": true,
+    "error": null
+  },
+  "v2OrdinaryStillLimited": {
+    "status": 429,
+    "error": "rate_limited"
+  },
+  "legacyRepeated": {
+    "replies": [
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      }
+    ],
+    "allCanned": true,
+    "db": {
+      "rows": [
+        {
+          "role": "assistant",
+          "n": 1
+        },
+        {
+          "role": "user",
+          "n": 1
+        }
+      ],
+      "total": 2
+    }
+  },
+  "legacyConcurrent": {
+    "replies": [
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "hotline": true,
+        "stubbed": false,
+        "matchesFrozen": true,
+        "error": null
+      }
+    ],
+    "allCanned": true,
+    "db": {
+      "rows": [
+        {
+          "role": "assistant",
+          "n": 1
+        },
+        {
+          "role": "user",
+          "n": 1
+        }
+      ],
+      "total": 2
+    }
+  },
+  "legacyDistinctLaterCrisis": {
+    "reply": {
+      "status": 200,
+      "safety": true,
+      "hotline": true,
+      "stubbed": false,
+      "matchesFrozen": true,
+      "error": null
+    },
+    "db": {
+      "rows": [
+        {
+          "role": "assistant",
+          "n": 2
+        },
+        {
+          "role": "user",
+          "n": 2
+        }
+      ],
+      "total": 4
+    }
+  },
+  "legacyOrdinaryAfterCap": {
+    "status": 429,
+    "error": "daily_limit_reached"
+  },
+  "legacyCrisisAfterCap": {
+    "status": 200,
+    "safety": true,
+    "hotline": true,
+    "stubbed": false,
+    "matchesFrozen": true,
+    "error": null
+  },
+  "legacyAfterCapDb": {
+    "rows": [
+      {
+        "role": "assistant",
+        "n": 3
+      },
+      {
+        "role": "user",
+        "n": 3
+      }
+    ],
+    "total": 6
+  },
+  "ui": {
+    "desktop": {
+      "project": "desktop",
+      "firstHotline": true,
+      "hotlineCount": 1,
+      "composerEnabled": true,
+      "accessible": true
+    },
+    "mobile": {
+      "project": "mobile",
+      "firstHotline": true,
+      "hotlineCount": 1,
+      "composerEnabled": true,
+      "accessible": true
+    }
+  },
+  "checks": {
+    "guestRepeatedCanned": true,
+    "guestRepeatedWritesOnce": true,
+    "guestConcurrentCanned": true,
+    "guestConcurrentWritesOnce": true,
+    "guestDistinctWritesTwice": true,
+    "guestOrdinaryStillCapped": true,
+    "guestCrisisAfterCapCanned": true,
+    "guestCrisisAfterCapWritesOnce": true,
+    "v2OrdinaryStubbed": true,
+    "v2RepeatedCanned": true,
+    "v2RepeatedAddsOnePair": true,
+    "v2ConcurrentCanned": true,
+    "v2ConcurrentNoExtraPair": true,
+    "v2DistinctAddsPair": true,
+    "v2OrdinaryStillCapped": true,
+    "v2CrisisAfterCapCanned": true,
+    "legacyRepeatedCanned": true,
+    "legacyRepeatedWritesOnce": true,
+    "legacyConcurrentCanned": true,
+    "legacyConcurrentWritesOnce": true,
+    "legacyDistinctWritesTwice": true,
+    "legacyOrdinaryStillCapped": true,
+    "legacyCrisisAfterCapCanned": true,
+    "desktopAccessible": true,
+    "mobileAccessible": true
+  },
+  "allPassed": true
+}

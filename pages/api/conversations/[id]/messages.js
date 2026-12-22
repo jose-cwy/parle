@@ -118,12 +118,14 @@ async function handler(req, res) {
           safety: true,
         })
       }
-      await recordAuthedChatActivity({
-        userId,
-        modeId,
-        sessionKey: conversationId,
-        isNewSession: false,
-      }).catch(() => null)
+      if (!result.duplicate) {
+        await recordAuthedChatActivity({
+          userId,
+          modeId,
+          sessionKey: conversationId,
+          isNewSession: false,
+        }).catch(() => null)
+      }
       return res.status(200).json({
         reply: result.reply || CRISIS_SAFETY_REPLY,
         safety: true,

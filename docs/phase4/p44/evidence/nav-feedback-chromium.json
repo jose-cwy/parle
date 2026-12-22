@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-20T10:05:09.388Z",
+  "samples": [
+    {
+      "hop": "/^Chapters$/i",
+      "at120": {
+        "textLen": 585,
+        "branded": true,
+        "feedback": true,
+        "sample": "‹ Home PRIVATE TO YOU Chapters. A little space for every version of you. Video A"
+      }
+    },
+    {
+      "hop": "/^Quotes/i",
+      "at120": {
+        "textLen": 138,
+        "branded": true,
+        "feedback": true,
+        "sample": "parlé Opening quotes… parlé — A private space to talk things through parlé Home "
+      }
+    },
+    {
+      "hop": "/^Home$/i",
+      "at120": {
+        "textLen": 561,
+        "branded": true,
+        "feedback": true,
+        "sample": "SUNDAY, 20 DECEMBER Good evening. This is your room. No one else is here. Take y"
+      }
+    },
+    {
+      "hop": "/^Chat$/i",
+      "at120": {
+        "textLen": 561,
+        "branded": true,
+        "feedback": true,
+        "sample": "SUNDAY, 20 DECEMBER Good evening. This is your room. No one else is here. Take y"
+      }
+    }
+  ]
+}

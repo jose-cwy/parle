@@ -1,4 +1,5 @@
 const { test, expect } = require('@playwright/test')
+const { waitForChatReady } = require('./helpers/chatReady')
 
 test.describe('Landing page', () => {
   test('navbar wordmark and hero CTA route to chat', async ({ page }) => {
@@ -48,22 +49,27 @@ test.describe('Auth redirects', () => {
 test.describe('Guest chat crisis detection', () => {
   test('crisis message returns Singapore hotlines', async ({ page }) => {
     await page.goto('/chat')
-    const gotIt = page.getByRole('button', { name: /^got it$/i })
-    if (await gotIt.isVisible().catch(() => false)) {
-      await gotIt.click()
-    }
-    const input = page.getByPlaceholder(/say what's on your mind/i).filter({ visible: true }).first()
+    const input = await waitForChatReady(page, { timeout: 45_000 })
     await expect(input).toBeVisible()
+    await expect(input).toHaveAttribute('placeholder', /or write what's on your mind/i)
     await input.fill("i don't want to be here anymore")
     await page.getByRole('button', { name: 'Send', exact: true }).filter({ visible: true }).first().click()
     await expect(page.getByText(/1767/)).toBeVisible({ timeout: 30_000 })
     await expect(page.getByText(/1771/)).toBeVisible()
     await expect(page.getByText(/995/)).toBeVisible()
-    await expect(page.getByRole('dialog', { name: /quick question so i can show up better/i })).toBeVisible({
+    await expect(page.getByRole('dialog', { name: /quick question so i can show up better/i })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: /skip onboarding/i })).toHaveCount(0)
+    const privacyIcon = page.getByRole('button', { name: 'Privacy and safety details' })
+    const privacyLabel = page.getByRole('button', { name: /Private space/i })
+    const privacy = (await privacyIcon.first().isVisible().catch(() => false))
+      ? privacyIcon.first()
+      : privacyLabel.first()
+    await expect(privacy).toBeVisible()
+    await privacy.click()
+    await expect(page.getByRole('dialog').filter({ hasText: /SOS|emergency|crisis|safety|1771/i }).first()).toBeVisible({
       timeout: 10_000,
     })
-    const composer = page.getByPlaceholder(/say what's on your mind/i).filter({ visible: true }).first()
-    await expect(composer).toBeEnabled()
+    await expect(input).toBeEnabled()
   })
 })
 

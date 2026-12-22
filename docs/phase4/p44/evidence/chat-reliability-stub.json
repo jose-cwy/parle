@@ -1,0 +1,258 @@
+{
+  "generatedAt": "2026-12-20T07:13:02.827Z",
+  "origin": "http://127.0.0.1:3220",
+  "desktop": {
+    "project": "desktop",
+    "results": {
+      "slowBusy": false,
+      "slow": {
+        "status": 200,
+        "userKept": true,
+        "replySeen": true,
+        "duringSample": "parlé\nNew chat\nMoments\n\nTODAY\n\nNew Chat\nGuest mode\nLog in\nSign up\nNew Chat\nChat\nFocus\n\nYou\n\nSlow reply please\nGenerating a reply\nCross-Mode\nPrivate space"
+      },
+      "slowUserKept": true,
+      "retry": {
+        "kept": true,
+        "retryVisible": true,
+        "duplicateUser": 1,
+        "recovered": true
+      },
+      "rapid": {
+        "first": true,
+        "second": false,
+        "secondKeptInComposer": true,
+        "secondSendDisabledDuringFirst": false
+      },
+      "refresh": {
+        "url": "http://127.0.0.1:3220/chat?c=cf7abef6-3f40-4d0f-81f1-c2b5409676ae",
+        "bodyHasCrash": false,
+        "composerReady": true,
+        "userKept": true
+      },
+      "offline": {
+        "kept": true,
+        "feedback": true,
+        "draft": ""
+      },
+      "reconnect": {
+        "recovered": true,
+        "duplicateUser": 1
+      },
+      "crisis": {
+        "visible": true,
+        "status": 200,
+        "sample": "parlé\nNew chat\nMoments\n\nTODAY\n\nNew Chat\nGuest mode\nLog in\nSign up\nNew Chat\nChat\nFocus\n\nYou\n\nSlow reply please\n\nparlé\n\nstub-slow\n\nYou\n\nRetry this failed send\n\nparlé\n\nstub-ok\n\nYou\n\nRapid one\n\nparlé\n\nstub-ok\n\nYou\n\nRefresh d"
+      },
+      "network": [
+        {
+          "url": "/api/chat/repeat-sentiment",
+          "status": 401
+        },
+        {
+          "url": "/api/chat/guest-send",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/session-title",
+          "status": 401
+        },
+        {
+          "url": "/api/chat/v2-status",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/v2-status",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/guest-usage",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/repeat-sentiment",
+          "status": 401
+        },
+        {
+          "url": "/api/chat/guest-send",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/v2-status",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/v2-status",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/guest-usage",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/v2-status",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/v2-status",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/guest-usage",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/v2-status",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/v2-status",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/guest-usage",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/repeat-sentiment",
+          "status": 401
+        },
+        {
+          "url": "/api/chat/guest-send",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/session-title",
+          "status": 401
+        }
+      ]
+    }
+  },
+  "mobile": {
+    "project": "mobile",
+    "results": {
+      "slowBusy": false,
+      "slow": {
+        "status": 200,
+        "userKept": true,
+        "replySeen": true,
+        "duringSample": "New Chat\nChat\nFocus\n\nYou\n\nSlow reply please\nGenerating a reply\nCross-Mode\nPrivate space"
+      },
+      "slowUserKept": true,
+      "retry": {
+        "kept": true,
+        "retryVisible": true,
+        "duplicateUser": 1,
+        "recovered": true
+      },
+      "rapid": {
+        "first": true,
+        "second": false,
+        "secondKeptInComposer": true,
+        "secondSendDisabledDuringFirst": false
+      },
+      "refresh": {
+        "url": "http://127.0.0.1:3220/chat?c=f7c8324c-ac2b-4730-a507-a36c2c6c17ba",
+        "bodyHasCrash": false,
+        "composerReady": true,
+        "userKept": true
+      },
+      "offline": {
+        "kept": true,
+        "feedback": true,
+        "draft": ""
+      },
+      "reconnect": {
+        "recovered": true,
+        "duplicateUser": 1
+      },
+      "crisis": {
+        "visible": true,
+        "status": 200,
+        "sample": "New Chat\nChat\nFocus\n\nYou\n\nSlow reply please\n\nparlé\n\nstub-slow\n\nYou\n\nRetry this failed send\n\nparlé\n\nstub-ok\n\nYou\n\nRapid one\n\nparlé\n\nstub-ok\n\nYou\n\nRefresh during reply\n\nparlé\n\n…\n\nYou\n\nOffline send\n\nCouldn't respond just no"
+      },
+      "network": [
+        {
+          "url": "/api/chat/repeat-sentiment",
+          "status": 401
+        },
+        {
+          "url": "/api/chat/guest-send",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/session-title",
+          "status": 401
+        },
+        {
+          "url": "/api/chat/v2-status",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/v2-status",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/guest-usage",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/repeat-sentiment",
+          "status": 401
+        },
+        {
+          "url": "/api/chat/guest-send",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/v2-status",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/v2-status",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/guest-usage",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/v2-status",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/v2-status",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/guest-usage",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/v2-status",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/v2-status",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/guest-usage",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/repeat-sentiment",
+          "status": 401
+        },
+        {
+          "url": "/api/chat/guest-send",
+          "status": 200
+        },
+        {
+          "url": "/api/chat/session-title",
+          "status": 401
+        }
+      ]
+    }
+  }
+}

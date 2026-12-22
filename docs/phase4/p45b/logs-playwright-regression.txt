@@ -1,0 +1,59 @@
+---
+pid: 20264
+cwd: "C:\\Project\\parle"
+command: "$env:PLAYWRIGHT_BASE_URL='http://127.0.0.1:3220'; npx playwright test tests/e2e/p37c3-chapters-save.spec.js tests/e2e/p38-chapters.spec.js tests/e2e/voice-flow.spec.js --reporter=list"
+title: "Run targeted Chapters and Voice Playwright regressions"
+status: succeeded
+started_at: 2026-12-20T10:33:14.649Z
+running_for_ms: 194801   
+---
+
+Running 38 tests using 1 worker
+
+  ok  1 [chromium] › tests\e2e\p37c3-chapters-save.spec.js:84:3 › P3.7c.3 Chapters private save › save, persist, play, isolate, and delete (24.2s)
+  ok  2 [chromium] › tests\e2e\p38-chapters.spec.js:80:3 › P3.8 remaining Chapters recording-loss › leave during save, 401 during save, navigate during recording (9.7s)
+  ok  3 [chromium] › tests\e2e\p38-chapters.spec.js:143:3 › P3.8 remaining Chapters recording-loss › desktop integrated screenshots (15.2s)
+  ok  4 [chromium] › tests\e2e\voice-flow.spec.js:140:3 › Voice recording flow › Done after delayed finals opens review instead of resetting home (3.3s)
+  ok  5 [chromium] › tests\e2e\voice-flow.spec.js:160:3 › Voice recording flow › first short recording reaches review (2.9s)
+  ok  6 [chromium] › tests\e2e\voice-flow.spec.js:170:3 › Voice recording flow › cumulative recognition events do not duplicate overlapping phrases (2.8s)
+  ok  7 [chromium] › tests\e2e\voice-flow.spec.js:187:3 › Voice recording flow › silence then continued speech keeps earlier finals (2.8s)
+  ok  8 [chromium] › tests\e2e\voice-flow.spec.js:201:3 › Voice recording flow › empty Done stays on review with recovery copy (2.7s)
+  ok  9 [chromium] › tests\e2e\voice-flow.spec.js:213:3 › Voice recording flow › pause and resume keep the draft then append new speech (2.9s)
+  ok 10 [chromium] › tests\e2e\voice-flow.spec.js:230:3 › Voice recording flow › edit then continue talking appends to the edited transcript (4.5s)
+  ok 11 [chromium] › tests\e2e\voice-flow.spec.js:246:3 › Voice recording flow › cancel restores the previous typed draft (1.5s)
+  ok 12 [chromium] › tests\e2e\voice-flow.spec.js:258:3 › Voice recording flow › microphone permission denial stays recoverable (1.3s)
+  ok 13 [chromium] › tests\e2e\voice-flow.spec.js:269:3 › Voice recording flow › recognition error after speech keeps the draft in review (1.4s)
+  ok 14 [chromium] › tests\e2e\voice-flow.spec.js:283:3 › Voice recording flow › voice then typing then voice keeps the composer usable (3.5s)
+  ok 15 [chromium] › tests\e2e\voice-flow.spec.js:301:3 › Voice recording flow › three consecutive voice messages stay independent (9.0s)
+  ok 16 [chromium] › tests\e2e\voice-flow.spec.js:324:3 › Voice recording flow › recognized speech is never auto-sent and paid transcribe is not called (3.8s)
+  ok 17 [chromium] › tests\e2e\voice-flow.spec.js:345:3 › Voice recording flow › Chat and Focus share the same draft and conversation (4.6s)
+  ok 18 [chromium] › tests\e2e\voice-flow.spec.js:365:3 › Voice recording flow › new chat during recording returns to a recoverable home (2.5s)
+  ok 19 [chromium] › tests\e2e\voice-flow.spec.js:388:3 › Voice recording flow mobile › mobile empty chat can record and review (3.8s)
+  ok 20 [mobile] › tests\e2e\p37c3-chapters-save.spec.js:84:3 › P3.7c.3 Chapters private save › save, persist, play, isolate, and delete (23.5s)
+  ok 21 [mobile] › tests\e2e\p38-chapters.spec.js:80:3 › P3.8 remaining Chapters recording-loss › leave during save, 401 during save, navigate during recording (9.0s)
+  -  22 [mobile] › tests\e2e\p38-chapters.spec.js:143:3 › P3.8 remaining Chapters recording-loss › desktop integrated screenshots
+  ok 23 [mobile] › tests\e2e\voice-flow.spec.js:140:3 › Voice recording flow › Done after delayed finals opens review instead of resetting home (4.2s)
+  ok 24 [mobile] › tests\e2e\voice-flow.spec.js:160:3 › Voice recording flow › first short recording reaches review (2.9s)
+  ok 25 [mobile] › tests\e2e\voice-flow.spec.js:170:3 › Voice recording flow › cumulative recognition events do not duplicate overlapping phrases (2.9s)
+  ok 26 [mobile] › tests\e2e\voice-flow.spec.js:187:3 › Voice recording flow › silence then continued speech keeps earlier finals (2.9s)
+  ok 27 [mobile] › tests\e2e\voice-flow.spec.js:201:3 › Voice recording flow › empty Done stays on review with recovery copy (2.9s)
+  ok 28 [mobile] › tests\e2e\voice-flow.spec.js:213:3 › Voice recording flow › pause and resume keep the draft then append new speech (3.0s)
+  ok 29 [mobile] › tests\e2e\voice-flow.spec.js:230:3 › Voice recording flow › edit then continue talking appends to the edited transcript (4.6s)
+  ok 30 [mobile] › tests\e2e\voice-flow.spec.js:246:3 › Voice recording flow › cancel restores the previous typed draft (1.7s)
+  ok 31 [mobile] › tests\e2e\voice-flow.spec.js:258:3 › Voice recording flow › microphone permission denial stays recoverable (1.3s)
+  ok 32 [mobile] › tests\e2e\voice-flow.spec.js:269:3 › Voice recording flow › recognition error after speech keeps the draft in review (1.3s)
+  ok 33 [mobile] › tests\e2e\voice-flow.spec.js:283:3 › Voice recording flow › voice then typing then voice keeps the composer usable (3.4s)
+  ok 34 [mobile] › tests\e2e\voice-flow.spec.js:301:3 › Voice recording flow › three consecutive voice messages stay independent (8.6s)
+  ok 35 [mobile] › tests\e2e\voice-flow.spec.js:324:3 › Voice recording flow › recognized speech is never auto-sent and paid transcribe is not called (2.8s)
+  ok 36 [mobile] › tests\e2e\voice-flow.spec.js:345:3 › Voice recording flow › Chat and Focus share the same draft and conversation (3.6s)
+  ok 37 [mobile] › tests\e2e\voice-flow.spec.js:365:3 › Voice recording flow › new chat during recording returns to a recoverable home (1.4s)
+  ok 38 [mobile] › tests\e2e\voice-flow.spec.js:388:3 › Voice recording flow mobile › mobile empty chat can record and review (2.7s)
+
+  1 skipped
+  37 passed (3.2m)
+
+---
+exit_code: 0
+elapsed_ms: 194800
+ended_at: 2026-12-20T10:36:29.451Z
+---

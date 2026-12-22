@@ -200,6 +200,7 @@ export default function ParleMomentsCanvas() {
     >
       <ParleChatSidebar
         isAuthed={isAuthed}
+        authResolved={ready}
         user={user}
         sessions={sessions}
         activeSessionId={null}

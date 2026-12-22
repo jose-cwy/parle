@@ -1,0 +1,5 @@
+Test username and PWD:
+testuser_guest_empty@parle.test
+testuser_a@parle.test
+testuser_b@parle.test
+Password for all three: TestPassword123!

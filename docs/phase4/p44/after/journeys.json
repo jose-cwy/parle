@@ -1,0 +1,233 @@
+{
+  "generatedAt": "2026-12-20T07:21:56.095Z",
+  "origin": "http://127.0.0.1:3222",
+  "phase": "after",
+  "desktop": {
+    "project": "desktop",
+    "settings": {
+      "at100": {
+        "url": "/dashboard",
+        "textLen": 2419,
+        "sample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take your time",
+        "branded": true,
+        "feedback": false,
+        "blank": false
+      },
+      "at200": {
+        "url": "/dashboard",
+        "textLen": 2419,
+        "sample": "SUNDAY, 20 DECEMBER Good afternoon. This is your room. No one else is here. Take your time",
+        "branded": true,
+        "feedback": false,
+        "blank": false
+      },
+      "elapsedMs": 1519
+    },
+    "moments": {
+      "at100": {
+        "url": "/moments",
+        "textLen": 485,
+        "sample": "parlé New chat Moments TODAY New Chat New Chat New Chat New Chat New Chat New Chat New Cha",
+        "branded": true,
+        "feedback": false,
+        "blank": false
+      },
+      "at200": {
+        "url": "/moments",
+        "textLen": 485,
+        "sample": "parlé New chat Moments TODAY New Chat New Chat New Chat New Chat New Chat New Chat New Cha",
+        "branded": true,
+        "feedback": false,
+        "blank": false
+      },
+      "elapsedMs": 308
+    },
+    "focus": {
+      "at100": {
+        "url": "/chat?c=d6123e5f-c92f-4be0-90da-15292af2f858",
+        "textLen": 157,
+        "sample": "parlé New chat Moments TODAY New Chat New Chat Y You How are you doing? Tap to speak. You ",
+        "branded": true,
+        "feedback": false,
+        "blank": false
+      },
+      "at200": {
+        "url": "/chat?c=d6123e5f-c92f-4be0-90da-15292af2f858",
+        "textLen": 157,
+        "sample": "parlé New chat Moments TODAY New Chat New Chat Y You How are you doing? Tap to speak. You ",
+        "branded": true,
+        "feedback": false,
+        "blank": false
+      },
+      "elapsedMs": 3285
+    },
+    "chatBack": {
+      "at100": {
+        "url": "/chat?c=d6123e5f-c92f-4be0-90da-15292af2f858",
+        "textLen": 157,
+        "sample": "parlé New chat Moments TODAY New Chat New Chat Y You How are you doing? Tap to speak. You ",
+        "branded": true,
+        "feedback": false,
+        "blank": false
+      },
+      "at200": {
+        "url": "/chat?c=d6123e5f-c92f-4be0-90da-15292af2f858",
+        "textLen": 157,
+        "sample": "parlé New chat Moments TODAY New Chat New Chat Y You How are you doing? Tap to speak. You ",
+        "branded": true,
+        "feedback": false,
+        "blank": false
+      },
+      "elapsedMs": 276
+    },
+    "conversationSwitch": {
+      "at100": {
+        "url": "/chat?c=6c25f8f2-9585-4780-9a89-67f93ef8ab26",
+        "textLen": 73,
+        "sample": "parlé New chat Moments Y You parlé Opening chat… Cross-Mode Private space",
+        "branded": true,
+        "feedback": true,
+        "blank": false
+      },
+      "at200": {
+        "url": "/chat?c=6c25f8f2-9585-4780-9a89-67f93ef8ab26",
+        "textLen": 157,
+        "sample": "parlé New chat Moments TODAY New Chat New Chat Y You How are you doing? Tap to speak. You ",
+        "branded": true,
+        "feedback": true,
+        "blank": false
+      },
+      "elapsedMs": 364,
+      "ids": {
+        "a": "576c1a74-569f-4f54-82a2-e1db9c893ea7",
+        "b": "6c25f8f2-9585-4780-9a89-67f93ef8ab26"
+      }
+    },
+    "created": {
+      "a": {
+        "ok": true,
+        "id": "576c1a74-569f-4f54-82a2-e1db9c893ea7",
+        "title": "A"
+      },
+      "b": {
+        "ok": true,
+        "id": "6c25f8f2-9585-4780-9a89-67f93ef8ab26",
+        "title": "B"
+      }
+    }
+  },
+  "mobile": {
+    "project": "mobile",
+    "settings": {
+      "at100": {
+        "url": "/dashboard",
+        "textLen": 2189,
+        "sample": "parlé T Home Chat Chapters Quotes SUNDAY, 20 DECEMBER Good afternoon. This is your room. N",
+        "branded": true,
+        "feedback": false,
+        "blank": false
+      },
+      "at200": {
+        "url": "/dashboard",
+        "textLen": 2189,
+        "sample": "parlé T Home Chat Chapters Quotes SUNDAY, 20 DECEMBER Good afternoon. This is your room. N",
+        "branded": true,
+        "feedback": false,
+        "blank": false
+      },
+      "elapsedMs": 1267
+    },
+    "moments": {
+      "at100": {
+        "url": "/moments",
+        "textLen": 251,
+        "sample": "Home Chat Chapters Quotes Moments Return to chat A private collection of lines that helped",
+        "branded": true,
+        "feedback": false,
+        "blank": false
+      },
+      "at200": {
+        "url": "/moments",
+        "textLen": 251,
+        "sample": "Home Chat Chapters Quotes Moments Return to chat A private collection of lines that helped",
+        "branded": true,
+        "feedback": false,
+        "blank": false
+      },
+      "elapsedMs": 301
+    },
+    "focus": {
+      "at100": {
+        "url": "/chat?c=6c25f8f2-9585-4780-9a89-67f93ef8ab26",
+        "textLen": 130,
+        "sample": "Home Chat Chapters Quotes How are you doing? Tap to speak. You can edit before sending. Mi",
+        "branded": true,
+        "feedback": false,
+        "blank": false
+      },
+      "at200": {
+        "url": "/chat?c=6c25f8f2-9585-4780-9a89-67f93ef8ab26",
+        "textLen": 130,
+        "sample": "Home Chat Chapters Quotes How are you doing? Tap to speak. You can edit before sending. Mi",
+        "branded": true,
+        "feedback": false,
+        "blank": false
+      },
+      "elapsedMs": 3292
+    },
+    "chatBack": {
+      "at100": {
+        "url": "/chat?c=6c25f8f2-9585-4780-9a89-67f93ef8ab26",
+        "textLen": 130,
+        "sample": "Home Chat Chapters Quotes How are you doing? Tap to speak. You can edit before sending. Mi",
+        "branded": true,
+        "feedback": false,
+        "blank": false
+      },
+      "at200": {
+        "url": "/chat?c=6c25f8f2-9585-4780-9a89-67f93ef8ab26",
+        "textLen": 130,
+        "sample": "Home Chat Chapters Quotes How are you doing? Tap to speak. You can edit before sending. Mi",
+        "branded": true,
+        "feedback": false,
+        "blank": false
+      },
+      "elapsedMs": 284
+    },
+    "conversationSwitch": {
+      "at100": {
+        "url": "/chat?c=26b37ac4-8a8f-4771-9ef4-4163ea04879f",
+        "textLen": 136,
+        "sample": "Home Chat Chapters Quotes parlé Opening chat… New messages cannot be saved right now. Your",
+        "branded": true,
+        "feedback": true,
+        "blank": false
+      },
+      "at200": {
+        "url": "/chat?c=26b37ac4-8a8f-4771-9ef4-4163ea04879f",
+        "textLen": 130,
+        "sample": "Home Chat Chapters Quotes How are you doing? Tap to speak. You can edit before sending. Mi",
+        "branded": true,
+        "feedback": true,
+        "blank": false
+      },
+      "elapsedMs": 344,
+      "ids": {
+        "a": "0941a578-c0d1-4f29-9953-5e34cdce8ab0",
+        "b": "26b37ac4-8a8f-4771-9ef4-4163ea04879f"
+      }
+    },
+    "created": {
+      "a": {
+        "ok": true,
+        "id": "0941a578-c0d1-4f29-9953-5e34cdce8ab0",
+        "title": "A"
+      },
+      "b": {
+        "ok": true,
+        "id": "26b37ac4-8a8f-4771-9ef4-4163ea04879f",
+        "title": "B"
+      }
+    }
+  }
+}

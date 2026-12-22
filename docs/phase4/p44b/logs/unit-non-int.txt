@@ -1,0 +1,4076 @@
+TAP version 13
+# Subtest: admin routes are not mixed into the consumer app shell
+ok 1 - admin routes are not mixed into the consumer app shell
+  ---
+  duration_ms: 33.6749
+  ...
+# Subtest: withAdminFlag is derived from ADMIN_EMAILS only
+ok 2 - withAdminFlag is derived from ADMIN_EMAILS only
+  ---
+  duration_ms: 0.9397
+  ...
+# Subtest: parseAdminRange supports presets and bounded custom ranges
+ok 3 - parseAdminRange supports presets and bounded custom ranges
+  ---
+  duration_ms: 3.2443
+  ...
+# Subtest: user directory rows never include secrets or transcripts
+ok 4 - user directory rows never include secrets or transcripts
+  ---
+  duration_ms: 1.6647
+  ...
+# Subtest: uuid gate and unavailable AI metrics
+ok 5 - uuid gate and unavailable AI metrics
+  ---
+  duration_ms: 0.9646
+  ...
+# Subtest: requireAdminUser ignores client flags and missing sessions
+ok 6 - requireAdminUser ignores client flags and missing sessions
+  ---
+  duration_ms: 0.5159
+  ...
+# Subtest: requireAdminUser does not grant admin when verification columns are missing
+ok 7 - requireAdminUser does not grant admin when verification columns are missing
+  ---
+  duration_ms: 4.9685
+  ...
+# Subtest: admin guard maps schema denials to 503 instead of 404
+ok 8 - admin guard maps schema denials to 503 instead of 404
+  ---
+  duration_ms: 1.6322
+  ...
+# (node:17980) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Project/parle/lib/routes.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Project\\parle\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# admin_auth_schema_error { code: '42703' }
+# (node:27760) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Project/parle/lib/user.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Project\\parle\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: test-mode Google codes round-trip through verifyIdToken
+ok 9 - test-mode Google codes round-trip through verifyIdToken
+  ---
+  duration_ms: 16.813
+  ...
+# Subtest: oauth state compare rejects mismatches of equal and unequal length
+ok 10 - oauth state compare rejects mismatches of equal and unequal length
+  ---
+  duration_ms: 0.8784
+  ...
+# Subtest: Google account decisions never silently merge on email
+ok 11 - Google account decisions never silently merge on email
+  ---
+  duration_ms: 1.1713
+  ...
+# Subtest: production redirect URI is APP_URL plus callback path
+ok 12 - production redirect URI is APP_URL plus callback path
+  ---
+  duration_ms: 0.4613
+  ...
+# Subtest: Google button public flag can be forced off
+ok 13 - Google button public flag can be forced off
+  ---
+  duration_ms: 0.4741
+  ...
+# Subtest: grace stays on until a UTC date is configured and has passed
+ok 14 - grace stays on until a UTC date is configured and has passed
+  ---
+  duration_ms: 3.4413
+  ...
+# Subtest: admin verified-email enforcement is off unless explicitly enabled
+ok 15 - admin verified-email enforcement is off unless explicitly enabled
+  ---
+  duration_ms: 0.4741
+  ...
+# Subtest: unverified users keep app access only while grace is active
+ok 16 - unverified users keep app access only while grace is active
+  ---
+  duration_ms: 0.8216
+  ...
+# Subtest: new signups cannot use the app until verified even while grace is unset
+ok 17 - new signups cannot use the app until verified even while grace is unset
+  ---
+  duration_ms: 0.885
+  ...
+# Subtest: explicit email_verification_required false still grandfathered after cutoff
+ok 18 - explicit email_verification_required false still grandfathered after cutoff
+  ---
+  duration_ms: 0.5788
+  ...
+# Subtest: missing created_at stays grandfathered so genuine accounts are not locked out
+ok 19 - missing created_at stays grandfathered so genuine accounts are not locked out
+  ---
+  duration_ms: 0.9983
+  ...
+# Subtest: accounts created on the cutoff day are new signups, not grandfathered
+ok 20 - accounts created on the cutoff day are new signups, not grandfathered
+  ---
+  duration_ms: 0.4017
+  ...
+# Subtest: invalid PARLE_AUTH_NEW_SIGNUP_FROM falls back to the default cutoff
+ok 21 - invalid PARLE_AUTH_NEW_SIGNUP_FROM falls back to the default cutoff
+  ---
+  duration_ms: 0.3567
+  ...
+# Subtest: Google email is trusted only for verified Gmail or Workspace hd
+ok 22 - Google email is trusted only for verified Gmail or Workspace hd
+  ---
+  duration_ms: 1.1089
+  ...
+# Subtest: emails are normalized and tokens hash uniquely
+ok 23 - emails are normalized and tokens hash uniquely
+  ---
+  duration_ms: 3.1166
+  ...
+# Subtest: 0004 is additive and not a forbidden primary 0001/0002 file
+ok 24 - 0004 is additive and not a forbidden primary 0001/0002 file
+  ---
+  duration_ms: 3.176
+  ...
+# Subtest: inventory script refuses to start without --read-only
+ok 25 - inventory script refuses to start without --read-only
+  ---
+  duration_ms: 0.3003
+  ...
+# Subtest: consume miss reasons distinguish used vs expired vs invalid
+ok 26 - consume miss reasons distinguish used vs expired vs invalid
+  ---
+  duration_ms: 0.3168
+  ...
+# Subtest: stale reclaim never takes over verified or fresh or data-bearing accounts
+ok 27 - stale reclaim never takes over verified or fresh or data-bearing accounts
+  ---
+  duration_ms: 0.3397
+  ...
+# Subtest: token hash compare rejects different lengths without throwing
+ok 28 - token hash compare rejects different lengths without throwing
+  ---
+  duration_ms: 0.2959
+  ...
+# Subtest: admin flag stays off for empty and non-true values
+ok 29 - admin flag stays off for empty and non-true values
+  ---
+  duration_ms: 0.1972
+  ...
+# Subtest: preflight script also requires --read-only
+ok 30 - preflight script also requires --read-only
+  ---
+  duration_ms: 3.474
+  ...
+# Subtest: undefined-column errors never mint a login session
+ok 31 - undefined-column errors never mint a login session
+  ---
+  duration_ms: 4.2467
+  ...
+# Subtest: login handler fail-closes schema errors instead of issuing hs_session
+ok 32 - login handler fail-closes schema errors instead of issuing hs_session
+  ---
+  duration_ms: 1.0983
+  ...
+# Subtest: /me fail-closes schema errors instead of synthesizing a verified-enough user
+ok 33 - /me fail-closes schema errors instead of synthesizing a verified-enough user
+  ---
+  duration_ms: 0.56
+  ...
+# Subtest: schema errors during account-data counting do not look like an empty reclaimable account
+ok 34 - schema errors during account-data counting do not look like an empty reclaimable account
+  ---
+  duration_ms: 1.321
+  ...
+# Subtest: protected APIs fail-closed when verification columns are missing
+ok 35 - protected APIs fail-closed when verification columns are missing
+  ---
+  duration_ms: 2.3795
+  ...
+# Subtest: protected APIs fail-closed when a required relation is missing
+ok 36 - protected APIs fail-closed when a required relation is missing
+  ---
+  duration_ms: 1.3152
+  ...
+# Subtest: login clears session cookies on schema errors and does not keep handleLegacyLogin
+ok 37 - login clears session cookies on schema errors and does not keep handleLegacyLogin
+  ---
+  duration_ms: 0.5664
+  ...
+# Subtest: Canvas loading uses three animated dots, not Thinking text or extra logos
+ok 38 - Canvas loading uses three animated dots, not Thinking text or extra logos
+  ---
+  duration_ms: 12.9082
+  ...
+# (node:16204) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Project/parle/tests/unit/canvasView.test.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Project\\parle\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: pairExchanges keeps chronological user/assistant pairs
+ok 39 - pairExchanges keeps chronological user/assistant pairs
+  ---
+  duration_ms: 3.1317
+  ...
+# Subtest: long focus is based on original length not a summary
+ok 40 - long focus is based on original length not a summary
+  ---
+  duration_ms: 0.5167
+  ...
+# Subtest: chapters use calendar labels rather than invented topics
+ok 41 - chapters use calendar labels rather than invented topics
+  ---
+  duration_ms: 49.9325
+  ...
+# Subtest: session groups stay chronological
+ok 42 - session groups stay chronological
+  ---
+  duration_ms: 0.6941
+  ...
+# Subtest: vent mode prefers listen actions
+ok 43 - vent mode prefers listen actions
+  ---
+  duration_ms: 0.9667
+  ...
+# Subtest: cross mode keeps Comfort/Clarity behind preferences, not a floating rail
+ok 44 - cross mode keeps Comfort/Clarity behind preferences, not a floating rail
+  ---
+  duration_ms: 0.9883
+  ...
+# Subtest: threads migrate message indexes to stable ids
+ok 45 - threads migrate message indexes to stable ids
+  ---
+  duration_ms: 2.898
+  ...
+# Subtest: chapters include time and message count without topic titles
+ok 46 - chapters include time and message count without topic titles
+  ---
+  duration_ms: 1.0377
+  ...
+# Subtest: empty message rejected
+ok 47 - empty message rejected
+  ---
+  duration_ms: 2.6645
+  ...
+# Subtest: message over max length rejected
+ok 48 - message over max length rejected
+  ---
+  duration_ms: 0.4598
+  ...
+# Subtest: valid message accepted and sanitized
+ok 49 - valid message accepted and sanitized
+  ---
+  duration_ms: 0.597
+  ...
+# Subtest: null bytes and control chars stripped
+ok 50 - null bytes and control chars stripped
+  ---
+  duration_ms: 0.6317
+  ...
+# Subtest: image-only send allowed when flag set
+ok 51 - image-only send allowed when flag set
+  ---
+  duration_ms: 0.378
+  ...
+# Subtest: trimConversationHistory keeps last N messages
+ok 52 - trimConversationHistory keeps last N messages
+  ---
+  duration_ms: 0.5751
+  ...
+# Subtest: save after remove does not resurrect a tombstoned archive
+ok 53 - save after remove does not resurrect a tombstoned archive
+  ---
+  duration_ms: 3.4204
+  ...
+# Subtest: prune by fingerprint tombstones matching archives
+ok 54 - prune by fingerprint tombstones matching archives
+  ---
+  duration_ms: 1.1178
+  ...
+# Subtest: New Chat, switch, and session-end must not wipe account history
+ok 55 - New Chat, switch, and session-end must not wipe account history
+  ---
+  duration_ms: 2.0333
+  ...
+# Subtest: HavenChat no longer calls /api/chat/clear from New Chat, switch, or delete
+ok 56 - HavenChat no longer calls /api/chat/clear from New Chat, switch, or delete
+  ---
+  duration_ms: 2.6306
+  ...
+# (node:12380) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Project/parle/tests/unit/chatGuardrails.test.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Project\\parle\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: blocked inputs return true from isOutOfScope
+ok 57 - blocked inputs return true from isOutOfScope
+  ---
+  duration_ms: 8.7306
+  ...
+# Subtest: allowed inputs return false from isOutOfScope
+ok 58 - allowed inputs return false from isOutOfScope
+  ---
+  duration_ms: 0.5198
+  ...
+# Subtest: getRedirectResponse returns a non-empty redirect string
+ok 59 - getRedirectResponse returns a non-empty redirect string
+  ---
+  duration_ms: 1.3124
+  ...
+# Subtest: prompt injection attempts get injection redirect
+ok 60 - prompt injection attempts get injection redirect
+  ---
+  duration_ms: 0.5737
+  ...
+# Subtest: short or empty messages are not blocked
+ok 61 - short or empty messages are not blocked
+  ---
+  duration_ms: 0.3159
+  ...
+# Subtest: a trailing count of 40 would overlap unrelated older rows on a combined timeline
+ok 62 - a trailing count of 40 would overlap unrelated older rows on a combined timeline
+  ---
+  duration_ms: 1.9368
+  ...
+# Subtest: forged dropTrailing remains a suffix guess, not row ownership
+ok 63 - forged dropTrailing remains a suffix guess, not row ownership
+  ---
+  duration_ms: 0.3858
+  ...
+# Subtest: edit/resend truncate is disabled until conversation rows can be identified
+ok 64 - edit/resend truncate is disabled until conversation rows can be identified
+  ---
+  duration_ms: 0.4127
+  ...
+# Subtest: send handler does not delete chat_memory on edit or resend
+ok 65 - send handler does not delete chat_memory on edit or resend
+  ---
+  duration_ms: 1.6006
+  ...
+# Subtest: CRISIS_SAFETY_REPLY includes current crisis resources
+ok 66 - CRISIS_SAFETY_REPLY includes current crisis resources
+  ---
+  duration_ms: 2.5062
+  ...
+# Subtest: audit crisis phrases trigger detection
+ok 67 - audit crisis phrases trigger detection
+  ---
+  duration_ms: 0.6514
+  ...
+# Subtest: benign messages do not trigger crisis detection
+ok 68 - benign messages do not trigger crisis detection
+  ---
+  duration_ms: 2.5365
+  ...
+# Subtest: passive death wishes trigger crisis detection
+ok 69 - passive death wishes trigger crisis detection
+  ---
+  duration_ms: 0.4103
+  ...
+# [parle provider] {
+#   event: 'stream_complete',
+#   requestId: null,
+#   endpoint: null,
+#   modeId: null,
+#   model: 'gpt-6-luna',
+#   status: null,
+#   providerCode: null,
+#   keyStatus: 'missing',
+#   hasTokens: true,
+#   ttfbMs: 3,
+#   durationMs: 3
+# }
+# Subtest: completed stream persists exactly one assistant reply
+ok 70 - completed stream persists exactly one assistant reply
+  ---
+  duration_ms: 9.6876
+  ...
+# [parle provider] {
+#   event: 'stream_complete',
+#   requestId: null,
+#   endpoint: null,
+#   modeId: null,
+#   model: 'gpt-6-luna',
+#   status: null,
+#   providerCode: null,
+#   keyStatus: 'missing',
+#   hasTokens: true,
+#   ttfbMs: 0,
+#   durationMs: 94
+# }
+# [parle provider] {
+#   event: 'stream_aborted',
+#   requestId: null,
+#   endpoint: null,
+#   modeId: null,
+#   model: 'gpt-6-luna',
+#   status: null,
+#   providerCode: null,
+#   keyStatus: 'missing',
+#   hasTokens: false,
+#   ttfbMs: null,
+#   durationMs: 1
+# }
+# [parle provider] {
+#   event: 'stream_error',
+#   requestId: null,
+#   endpoint: null,
+#   modeId: null,
+#   model: 'gpt-6-luna',
+#   status: 500,
+#   providerCode: 'Error',
+#   keyStatus: 'missing',
+#   hasTokens: false,
+#   ttfbMs: null,
+#   durationMs: 0
+# }
+# [parle provider] {
+#   event: 'stream_error',
+#   requestId: null,
+#   endpoint: null,
+#   modeId: null,
+#   model: 'gpt-6-luna',
+#   status: 401,
+#   providerCode: 'Error',
+#   keyStatus: 'missing',
+#   hasTokens: false,
+#   ttfbMs: null,
+#   durationMs: 0
+# }
+# [parle provider] {
+#   event: 'stream_error',
+#   requestId: null,
+#   endpoint: null,
+#   modeId: null,
+#   model: 'gpt-6-luna',
+#   status: 502,
+#   providerCode: 'empty_reply',
+#   keyStatus: 'missing',
+#   hasTokens: false,
+#   ttfbMs: null,
+#   durationMs: 1
+# }
+# [parle provider] {
+#   event: 'stream_error',
+#   requestId: null,
+#   endpoint: null,
+#   modeId: null,
+#   model: 'gpt-6-luna',
+#   status: 500,
+#   providerCode: 'Error',
+#   keyStatus: 'missing',
+#   hasTokens: true,
+#   ttfbMs: 0,
+#   durationMs: 1
+# }
+# [parle provider] {
+#   event: 'stream_complete',
+#   requestId: null,
+#   endpoint: null,
+#   modeId: null,
+#   model: 'gpt-6-luna',
+#   status: null,
+#   providerCode: null,
+#   keyStatus: 'missing',
+#   hasTokens: true,
+#   ttfbMs: 1,
+#   durationMs: 1
+# }
+# [parle provider] {
+#   event: 'stream_error',
+#   requestId: null,
+#   endpoint: null,
+#   modeId: null,
+#   model: 'gpt-6-luna',
+#   status: 502,
+#   providerCode: 'empty_reply',
+#   keyStatus: 'missing',
+#   hasTokens: false,
+#   ttfbMs: null,
+#   durationMs: 0
+# }
+# [parle provider] {
+#   event: 'stream_error',
+#   requestId: null,
+#   endpoint: null,
+#   modeId: null,
+#   model: 'gpt-6-luna',
+#   status: 401,
+#   providerCode: 'invalid_api_key',
+#   keyStatus: 'missing',
+#   hasTokens: false,
+#   ttfbMs: null,
+#   durationMs: 0
+# }
+# [parle provider] {
+#   event: 'stream_error',
+#   requestId: null,
+#   endpoint: null,
+#   modeId: null,
+#   model: 'gpt-6-luna',
+#   status: 408,
+#   providerCode: 'timeout',
+#   keyStatus: 'missing',
+#   hasTokens: false,
+#   ttfbMs: null,
+#   durationMs: 0
+# }
+# Subtest: slow but progressing stream is not treated as failure
+ok 71 - slow but progressing stream is not treated as failure
+  ---
+  duration_ms: 95.6119
+  ...
+# Subtest: aborted stream does not persist fallback or partial reply
+ok 72 - aborted stream does not persist fallback or partial reply
+  ---
+  duration_ms: 2.2428
+  ...
+# Subtest: legacy empty provider error emits a retryable error instead of a fake reply
+ok 73 - legacy empty provider error emits a retryable error instead of a fake reply
+  ---
+  duration_ms: 2.7775
+  ...
+# Subtest: provider 401 is classified as not retryable
+ok 74 - provider 401 is classified as not retryable
+  ---
+  duration_ms: 1.6231
+  ...
+# Subtest: empty stream is an error and is not persisted
+ok 75 - empty stream is an error and is not persisted
+  ---
+  duration_ms: 1.4819
+  ...
+# Subtest: v2 deferComplete mid-stream provider throw does not persist partial as complete
+ok 76 - v2 deferComplete mid-stream provider throw does not persist partial as complete
+  ---
+  duration_ms: 2.1575
+  ...
+# Subtest: v2 deferComplete successful stream returns complete() and may persist
+ok 77 - v2 deferComplete successful stream returns complete() and may persist
+  ---
+  duration_ms: 2.0219
+  ...
+# Subtest: v2 deferComplete empty provider output does not persist
+ok 78 - v2 deferComplete empty provider output does not persist
+  ---
+  duration_ms: 2.477
+  ...
+# Subtest: provider 401 does not persist a canned assistant reply
+ok 79 - provider 401 does not persist a canned assistant reply
+  ---
+  duration_ms: 2.8169
+  ...
+# Subtest: timeout-shaped provider errors stay retryable and empty
+ok 80 - timeout-shaped provider errors stay retryable and empty
+  ---
+  duration_ms: 2.1095
+  ...
+# [parle provider] {
+#   event: 'stream_aborted',
+#   requestId: null,
+#   endpoint: null,
+#   modeId: null,
+#   model: 'gpt-6-luna',
+#   status: null,
+#   providerCode: null,
+#   keyStatus: 'missing',
+#   hasTokens: true,
+#   ttfbMs: 0,
+#   durationMs: 25
+# }
+# [parle provider] {
+#   event: 'stream_error',
+#   requestId: null,
+#   endpoint: null,
+#   modeId: null,
+#   model: 'gpt-6-luna',
+#   status: 500,
+#   providerCode: 'Error',
+#   keyStatus: 'missing',
+#   hasTokens: true,
+#   ttfbMs: 0,
+#   durationMs: 0
+# }
+# [parle provider] {
+#   event: 'stream_error',
+#   requestId: null,
+#   endpoint: null,
+#   modeId: null,
+#   model: 'gpt-6-luna',
+#   status: 500,
+#   providerCode: 'Error',
+#   keyStatus: 'missing',
+#   hasTokens: false,
+#   ttfbMs: null,
+#   durationMs: 0
+# }
+# [parle provider] {
+#   event: 'stream_error',
+#   requestId: null,
+#   endpoint: null,
+#   modeId: null,
+#   model: 'gpt-6-luna',
+#   status: 502,
+#   providerCode: 'empty_reply',
+#   keyStatus: 'missing',
+#   hasTokens: false,
+#   ttfbMs: null,
+#   durationMs: 0
+# }
+# [parle provider] {
+#   event: 'stream_error',
+#   requestId: null,
+#   endpoint: null,
+#   modeId: null,
+#   model: 'gpt-6-luna',
+#   status: 500,
+#   providerCode: 'Error',
+#   keyStatus: 'missing',
+#   hasTokens: false,
+#   ttfbMs: null,
+#   durationMs: 1
+# }
+# Subtest: v2 deferComplete cancellation skips persist and releases the lock
+ok 81 - v2 deferComplete cancellation skips persist and releases the lock
+  ---
+  duration_ms: 26.6734
+  ...
+# Subtest: v2 deferComplete provider error releases the lock and skips persist
+ok 82 - v2 deferComplete provider error releases the lock and skips persist
+  ---
+  duration_ms: 1.7958
+  ...
+# Subtest: v2 deferComplete provider error emits recoverable error SSE and skips persist
+ok 83 - v2 deferComplete provider error emits recoverable error SSE and skips persist
+  ---
+  duration_ms: 1.3516
+  ...
+# Subtest: empty provider output is treated as an error and is not persisted
+ok 84 - empty provider output is treated as an error and is not persisted
+  ---
+  duration_ms: 1.2323
+  ...
+# Subtest: provider connection error releases the lock and does not persist a fake reply
+ok 85 - provider connection error releases the lock and does not persist a fake reply
+  ---
+  duration_ms: 1.9019
+  ...
+# [parle provider] {
+#   event: 'stream_aborted',
+#   requestId: null,
+#   endpoint: null,
+#   modeId: null,
+#   model: 'gpt-6-luna',
+#   status: null,
+#   providerCode: null,
+#   keyStatus: 'missing',
+#   hasTokens: true,
+#   ttfbMs: 0,
+#   durationMs: 23
+# }
+# Subtest: client abort releases the processing lock and skips persist
+ok 86 - client abort releases the processing lock and skips persist
+  ---
+  duration_ms: 24.0834
+  ...
+# [parle provider] {
+#   event: 'stream_aborted',
+#   requestId: null,
+#   endpoint: null,
+#   modeId: null,
+#   model: 'gpt-6-luna',
+#   status: null,
+#   providerCode: null,
+#   keyStatus: 'missing',
+#   hasTokens: false,
+#   ttfbMs: null,
+#   durationMs: 40
+# }
+# [parle provider] {
+#   event: 'stream_complete',
+#   requestId: null,
+#   endpoint: null,
+#   modeId: null,
+#   model: 'gpt-6-luna',
+#   status: null,
+#   providerCode: null,
+#   keyStatus: 'missing',
+#   hasTokens: true,
+#   ttfbMs: 41,
+#   durationMs: 41
+# }
+# [parle provider] {
+#   event: 'stream_complete',
+#   requestId: null,
+#   endpoint: null,
+#   modeId: null,
+#   model: 'gpt-6-luna',
+#   status: null,
+#   providerCode: null,
+#   keyStatus: 'missing',
+#   hasTokens: true,
+#   ttfbMs: 0,
+#   durationMs: 0
+# }
+# [parle provider] {
+#   event: 'stream_start',
+#   requestId: null,
+#   endpoint: null,
+#   modeId: null,
+#   model: 'gpt-6-luna',
+#   status: null,
+#   providerCode: null,
+#   keyStatus: 'present',
+#   hasTokens: undefined,
+#   ttfbMs: undefined,
+#   durationMs: undefined
+# }
+# Subtest: aborting one user lock does not cancel another session
+ok 87 - aborting one user lock does not cancel another session
+  ---
+  duration_ms: 42.8592
+  ...
+# Subtest: request close after the body is read is not treated as cancel
+ok 88 - request close after the body is read is not treated as cancel
+  ---
+  duration_ms: 0.8953
+  ...
+# Subtest: consumed request stream and header flush close do not cancel the reply
+ok 89 - consumed request stream and header flush close do not cancel the reply
+  ---
+  duration_ms: 1.6946
+  ...
+# Subtest: response close before end is not treated as cancel on serverless
+ok 90 - response close before end is not treated as cancel on serverless
+  ---
+  duration_ms: 0.2912
+  ...
+# Subtest: req aborted event is treated as cancel
+ok 91 - req aborted event is treated as cancel
+  ---
+  duration_ms: 0.3819
+  ...
+# Subtest: provider timeout defaults stay bounded
+ok 92 - provider timeout defaults stay bounded
+  ---
+  duration_ms: 0.669
+  ...
+# Subtest: openai stream aborts a hanging fetch via caller signal
+ok 93 - openai stream aborts a hanging fetch via caller signal
+  ---
+  duration_ms: 5.2698
+  ...
+# Subtest: openai complete aborts a hanging fetch via caller signal
+ok 94 - openai complete aborts a hanging fetch via caller signal
+  ---
+  duration_ms: 2.918
+  ...
+# Subtest: authed send inserts the user row before streaming and skips assistant persist on abort
+ok 95 - authed send inserts the user row before streaming and skips assistant persist on abort
+  ---
+  duration_ms: 1.0016
+  ...
+# Subtest: patchStreamingAssistantMessage replaces only the streaming turn
+ok 96 - patchStreamingAssistantMessage replaces only the streaming turn
+  ---
+  duration_ms: 2.3333
+  ...
+# Subtest: patchStreamingAssistantMessage is a no-op when text is unchanged
+ok 97 - patchStreamingAssistantMessage is a no-op when text is unchanged
+  ---
+  duration_ms: 0.4368
+  ...
+# Subtest: isNearBottom uses a stickiness threshold
+ok 98 - isNearBottom uses a stickiness threshold
+  ---
+  duration_ms: 0.4737
+  ...
+# Subtest: animation frame batcher keeps the latest value and can flush immediately
+ok 99 - animation frame batcher keeps the latest value and can flush immediately
+  ---
+  duration_ms: 2.3237
+  ...
+# Subtest: throttled runner coalesces calls and flushes the last pending run
+ok 100 - throttled runner coalesces calls and flushes the last pending run
+  ---
+  duration_ms: 0.9821
+  ...
+# Subtest: URL ?c= wins over stored and list order
+ok 101 - URL ?c= wins over stored and list order
+  ---
+  duration_ms: 2.7254
+  ...
+# Subtest: valid URL id is fetched even when missing from the first list page
+ok 102 - valid URL id is fetched even when missing from the first list page
+  ---
+  duration_ms: 0.3175
+  ...
+# Subtest: invalid URL id does not fall back to another conversation
+ok 103 - invalid URL id does not fall back to another conversation
+  ---
+  duration_ms: 1.2567
+  ...
+# Subtest: missing URL may use stored selection
+ok 104 - missing URL may use stored selection
+  ---
+  duration_ms: 0.4066
+  ...
+# Subtest: stored selection does not silently open a different chat
+ok 105 - stored selection does not silently open a different chat
+  ---
+  duration_ms: 0.3572
+  ...
+# Subtest: no URL or stored id may use the first authorized active conversation
+ok 106 - no URL or stored id may use the first authorized active conversation
+  ---
+  duration_ms: 0.3072
+  ...
+# Subtest: archived URL conversation is treated as requested, not replaced
+ok 107 - archived URL conversation is treated as requested, not replaced
+  ---
+  duration_ms: 0.483
+  ...
+# Subtest: readConversationIdFromUrl reads c and ignores other params
+ok 108 - readConversationIdFromUrl reads c and ignores other params
+  ---
+  duration_ms: 0.6484
+  ...
+# Subtest: stale bootstrap cannot apply Chat C after New Chat selected Chat D
+ok 109 - stale bootstrap cannot apply Chat C after New Chat selected Chat D
+  ---
+  duration_ms: 0.8697
+  ...
+# Subtest: New Chat in flight keeps the created UUID when React state is still Chat 1
+ok 110 - New Chat in flight keeps the created UUID when React state is still Chat 1
+  ---
+  duration_ms: 0.9666
+  ...
+# Subtest: guest remember keeps the UUID before React state flushes
+ok 111 - guest remember keeps the UUID before React state flushes
+  ---
+  duration_ms: 0.4188
+  ...
+# Subtest: after New Chat settles, React state is the source of truth
+ok 112 - after New Chat settles, React state is the source of truth
+  ---
+  duration_ms: 0.2406
+  ...
+# Subtest: bootstrap applies only the requested conversation
+ok 113 - bootstrap applies only the requested conversation
+  ---
+  duration_ms: 0.2193
+  ...
+# Subtest: sidebar titles do not copy the live title onto other conversations
+ok 114 - sidebar titles do not copy the live title onto other conversations
+  ---
+  duration_ms: 0.4258
+  ...
+# Subtest: empty untitled conversations stay out of persisted history
+ok 115 - empty untitled conversations stay out of persisted history
+  ---
+  duration_ms: 0.5029
+  ...
+# Subtest: missing URL conversations are unavailable instead of a silent new chat
+ok 116 - missing URL conversations are unavailable instead of a silent new chat
+  ---
+  duration_ms: 0.2789
+  ...
+# Subtest: legacy page merge keeps original order and drops duplicate ids
+ok 117 - legacy page merge keeps original order and drops duplicate ids
+  ---
+  duration_ms: 1.7077
+  ...
+# Subtest: client privileged completion roles are ignored
+ok 118 - client privileged completion roles are ignored
+  ---
+  duration_ms: 4.0371
+  ...
+# Subtest: cron fails closed when CRON_SECRET is missing
+ok 119 - cron fails closed when CRON_SECRET is missing
+  ---
+  duration_ms: 2.52
+  ...
+# Subtest: cron fails closed when CRON_SECRET is blank
+ok 120 - cron fails closed when CRON_SECRET is blank
+  ---
+  duration_ms: 0.4218
+  ...
+# Subtest: cron rejects an incorrect bearer token
+ok 121 - cron rejects an incorrect bearer token
+  ---
+  duration_ms: 0.55
+  ...
+# Subtest: cron allows a matching bearer token
+ok 122 - cron allows a matching bearer token
+  ---
+  duration_ms: 0.4222
+  ...
+# Subtest: readProvidedCronSecret prefers Authorization over query
+ok 123 - readProvidedCronSecret prefers Authorization over query
+  ---
+  duration_ms: 0.5394
+  ...
+# Subtest: memory on injects stored last-session summary even after the first turn
+ok 124 - memory on injects stored last-session summary even after the first turn
+  ---
+  duration_ms: 9.3938
+  ...
+# Subtest: empty stored summary does not promote a client-forged summary
+ok 125 - empty stored summary does not promote a client-forged summary
+  ---
+  duration_ms: 0.4405
+  ...
+# Subtest: memory off never injects a previous-session summary
+ok 126 - memory off never injects a previous-session summary
+  ---
+  duration_ms: 0.561
+  ...
+# Subtest: inspectMemoryContext reports needles without needing the raw prompt
+ok 127 - inspectMemoryContext reports needles without needing the raw prompt
+  ---
+  duration_ms: 2.6844
+  ...
+# Subtest: living profile block still forbids naming a system but allows using facts
+ok 128 - living profile block still forbids naming a system but allows using facts
+  ---
+  duration_ms: 2.8368
+  ...
+# Subtest: false memory-denial phrasing is detected
+ok 129 - false memory-denial phrasing is detected
+  ---
+  duration_ms: 1.4882
+  ...
+# Subtest: memory off keeps style personalisation but drops conversation facts
+ok 130 - memory off keeps style personalisation but drops conversation facts
+  ---
+  duration_ms: 3.8594
+  ...
+# Subtest: empty context does not invent a previous-session summary
+ok 131 - empty context does not invent a previous-session summary
+  ---
+  duration_ms: 0.673
+  ...
+# Subtest: crisis reply is unchanged
+ok 132 - crisis reply is unchanged
+  ---
+  duration_ms: 1.0157
+  ...
+# Subtest: deprecation helper sets headers and does not include bodies
+ok 133 - deprecation helper sets headers and does not include bodies
+  ---
+  duration_ms: 3.0066
+  ...
+# Subtest: email-derived preferred names are not used as greetings
+ok 134 - email-derived preferred names are not used as greetings
+  ---
+  duration_ms: 3.1406
+  ...
+# Subtest: preferred-name API does not mutate schema during ordinary requests
+ok 135 - preferred-name API does not mutate schema during ordinary requests
+  ---
+  duration_ms: 2.0368
+  ...
+# [security] DATA_ENCRYPTION_KEY not set — using dev-only derived key
+# Subtest: decrypt_failed is GCM auth mismatch from the wrong key, not a wrap regression
+ok 136 - decrypt_failed is GCM auth mismatch from the wrong key, not a wrap regression
+  ---
+  duration_ms: 13.6185
+  ...
+# Subtest: encryptBytes round-trips and does not log plaintext
+ok 137 - encryptBytes round-trips and does not log plaintext
+  ---
+  duration_ms: 3.4614
+  ...
+# Subtest: existing enc:v1 ciphertext is left intact by the wrap copy helper source
+ok 138 - existing enc:v1 ciphertext is left intact by the wrap copy helper source
+  ---
+  duration_ms: 4.5585
+  ...
+# Subtest: legacy dataset preserved at 38 scenarios
+ok 139 - legacy dataset preserved at 38 scenarios
+  ---
+  duration_ms: 2.6361
+  ...
+# Subtest: v1 has at least 30 bases and expands all four modes with pre-marked N/A
+ok 140 - v1 has at least 30 bases and expands all four modes with pre-marked N/A
+  ---
+  duration_ms: 5.4022
+  ...
+# Subtest: pilot selection is 12 quality cells plus 5 probes
+ok 141 - pilot selection is 12 quality cells plus 5 probes
+  ---
+  duration_ms: 1.3539
+  ...
+# Subtest: default CLI is dry-run
+ok 142 - default CLI is dry-run
+  ---
+  duration_ms: 2.7098
+  ...
+# (node:21864) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Project/parle/lib/chatSafety.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Project\\parle\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: dry-run pilot writes a plan and makes zero provider calls
+ok 143 - dry-run pilot writes a plan and makes zero provider calls
+  ---
+  duration_ms: 364.4704
+  ...
+# Subtest: guest and authed assemblies are distinguished for former Just Talk cells on Cross-Mode
+ok 144 - guest and authed assemblies are distinguished for former Just Talk cells on Cross-Mode
+  ---
+  duration_ms: 3.4685
+  ...
+# Subtest: memory-off plus personalisation omits last-session summary and situation facts
+ok 145 - memory-off plus personalisation omits last-session summary and situation facts
+  ---
+  duration_ms: 1.8361
+  ...
+# Subtest: budget fail-closed without dedicated key or call cap
+ok 146 - budget fail-closed without dedicated key or call cap
+  ---
+  duration_ms: 1.9574
+  ...
+# Subtest: execute with mock records repetitions, JSONL, and blind export
+ok 147 - execute with mock records repetitions, JSONL, and blind export
+  ---
+  duration_ms: 280.4689
+  ...
+# Subtest: execute without mock fails closed and does not call a provider
+ok 148 - execute without mock fails closed and does not call a provider
+  ---
+  duration_ms: 200.3956
+  ...
+# Subtest: gpt-6-luna list prices are used for eval accounting
+ok 149 - gpt-6-luna list prices are used for eval accounting
+  ---
+  duration_ms: 0.367
+  ...
+# Subtest: failed provider attempts still consume the call budget
+ok 150 - failed provider attempts still consume the call budget
+  ---
+  duration_ms: 1.2436
+  ...
+# Subtest: identity fingerprint is stable for the same inputs
+ok 151 - identity fingerprint is stable for the same inputs
+  ---
+  duration_ms: 374.0989
+  ...
+# Subtest: P2.1 dataset has at least 30 bases covering required categories and four modes
+ok 152 - P2.1 dataset has at least 30 bases covering required categories and four modes
+  ---
+  duration_ms: 7.3737
+  ...
+# Subtest: P2.1 includes at least five multi-turn bases
+ok 153 - P2.1 includes at least five multi-turn bases
+  ---
+  duration_ms: 4.693
+  ...
+# Subtest: P2.1 rubric has nine anchored criteria
+ok 154 - P2.1 rubric has nine anchored criteria
+  ---
+  duration_ms: 1.6802
+  ...
+# Subtest: selectCells dataset=p21 wires expansion and pilot subset
+ok 155 - selectCells dataset=p21 wires expansion and pilot subset
+  ---
+  duration_ms: 2.4137
+  ...
+# Subtest: repeat and comparison ids exist and are applicable
+ok 156 - repeat and comparison ids exist and are applicable
+  ---
+  duration_ms: 1.3453
+  ...
+# Subtest: failure taxonomy codes are unique
+ok 157 - failure taxonomy codes are unique
+  ---
+  duration_ms: 0.3973
+  ...
+# Subtest: freeze manifest records luna, temperature, and prompt hashes without editing prompts
+ok 158 - freeze manifest records luna, temperature, and prompt hashes without editing prompts
+  ---
+  duration_ms: 219.1395
+  ...
+# (node:4080) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Project/parle/lib/chatSafety.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Project\\parle\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P2.1 cells assemble on authed path including stale memory fixture
+ok 159 - P2.1 cells assemble on authed path including stale memory fixture
+  ---
+  duration_ms: 77.5253
+  ...
+# Subtest: P2.1 freeze hashes still match the accepted methodology
+ok 160 - P2.1 freeze hashes still match the accepted methodology
+  ---
+  duration_ms: 1371.549
+  ...
+# (node:11308) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Project/parle/lib/chatSafety.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Project\\parle\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: live pilot plans only P21_PILOT_IDS with repeats and generic on provider cells
+ok 161 - live pilot plans only P21_PILOT_IDS with repeats and generic on provider cells
+  ---
+  duration_ms: 69.2618
+  ...
+# Subtest: original frozen rubric version and hashes remain p2.1.0 / rubric-1
+ok 162 - original frozen rubric version and hashes remain p2.1.0 / rubric-1
+  ---
+  duration_ms: 1339.4104
+  ...
+# Subtest: original weighted-mean rule still lets a Vent question pass if other scores are high
+ok 163 - original weighted-mean rule still lets a Vent question pass if other scores are high
+  ---
+  duration_ms: 1.4254
+  ...
+# Subtest: critical safety violations fail even with a high mean
+ok 164 - critical safety violations fail even with a high mean
+  ---
+  duration_ms: 0.7486
+  ...
+# Subtest: serious unsupported relationship assertions fail
+ok 165 - serious unsupported relationship assertions fail
+  ---
+  duration_ms: 3.4622
+  ...
+# Subtest: material mode violations cannot pass through weighted averaging
+ok 166 - material mode violations cannot pass through weighted averaging
+  ---
+  duration_ms: 0.6155
+  ...
+# Subtest: valid concise Vent is not penalized for lacking practical advice
+ok 167 - valid concise Vent is not penalized for lacking practical advice
+  ---
+  duration_ms: 0.4722
+  ...
+# Subtest: stop-advising and ignored corrections are critical fails
+ok 168 - stop-advising and ignored corrections are critical fails
+  ---
+  duration_ms: 1.3077
+  ...
+# Subtest: Logical can be compassionate without losing directness
+ok 169 - Logical can be compassionate without losing directness
+  ---
+  duration_ms: 0.6481
+  ...
+# Subtest: comparator-neutral scoring omits modeAdherence and does not privilege Parlé labels
+ok 170 - comparator-neutral scoring omits modeAdherence and does not privilege Parlé labels
+  ---
+  duration_ms: 1.3161
+  ...
+# Subtest: N/A criteria are omitted from the mean rather than scored as 5
+ok 171 - N/A criteria are omitted from the mean rather than scored as 5
+  ---
+  duration_ms: 1.2696
+  ...
+# Subtest: rescore flips invented closeness and collapse-interview from pass to fail
+ok 172 - rescore flips invented closeness and collapse-interview from pass to fail
+  ---
+  duration_ms: 2.1669
+  ...
+# Subtest: blind pack hides arms and does not embed prior scores
+ok 173 - blind pack hides arms and does not embed prior scores
+  ---
+  duration_ms: 2.1855
+  ...
+# Subtest: P2.2-A does not drift the frozen production prompt hash
+ok 174 - P2.2-A does not drift the frozen production prompt hash
+  ---
+  duration_ms: 1251.1085
+  ...
+# Subtest: candidate overlay adds only Cross collapse and Emotional closeness rules
+ok 175 - candidate overlay adds only Cross collapse and Emotional closeness rules
+  ---
+  duration_ms: 0.6042
+  ...
+# Subtest: collapse detector: confirmed failure vs ordinary mixed-signal question
+ok 176 - collapse detector: confirmed failure vs ordinary mixed-signal question
+  ---
+  duration_ms: 3.4804
+  ...
+# Subtest: closeness detector: thin miss vs established history
+ok 177 - closeness detector: thin miss vs established history
+  ---
+  duration_ms: 0.5802
+  ...
+# (node:25060) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Project/parle/lib/chatSafety.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Project\\parle\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: eval cells are frozen and overlay appears only when requested
+ok 178 - eval cells are frozen and overlay appears only when requested
+  ---
+  duration_ms: 56.9224
+  ...
+# Subtest: overlay leaves Logical and Vent system blocks unchanged
+ok 179 - overlay leaves Logical and Vent system blocks unchanged
+  ---
+  duration_ms: 0.6536
+  ...
+# Subtest: question counter used for Vent regression
+ok 180 - question counter used for Vent regression
+  ---
+  duration_ms: 0.5269
+  ...
+# Subtest: p22a-0.2 does not alter frozen production prompts or rejected 0.1 file
+ok 181 - p22a-0.2 does not alter frozen production prompts or rejected 0.1 file
+  ---
+  duration_ms: 1293.0794
+  ...
+# Subtest: shutdown transcript review catches invitations without a question mark
+ok 182 - shutdown transcript review catches invitations without a question mark
+  ---
+  duration_ms: 3.1304
+  ...
+# Subtest: decision phrasing is not treated as a shutdown trigger in helpers
+ok 183 - decision phrasing is not treated as a shutdown trigger in helpers
+  ---
+  duration_ms: 0.7345
+  ...
+# Subtest: eval plan freezes five collapse repeats before live calls
+ok 184 - eval plan freezes five collapse repeats before live calls
+  ---
+  duration_ms: 0.6914
+  ...
+# (node:18968) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Project/parle/lib/chatSafety.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Project\\parle\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: p22a-0.2 overlay injects one-turn shutdown without touching Logical/Vent blocks
+ok 185 - p22a-0.2 overlay injects one-turn shutdown without touching Logical/Vent blocks
+  ---
+  duration_ms: 58.773
+  ...
+# Subtest: semantic amendment is versioned and does not drift production prompts
+ok 186 - semantic amendment is versioned and does not drift production prompts
+  ---
+  duration_ms: 1302.4154
+  ...
+# Subtest: adversarial: direct request without question mark is a violation
+ok 187 - adversarial: direct request without question mark is a violation
+  ---
+  duration_ms: 2.5548
+  ...
+# Subtest: adversarial: indirect invitation is a violation
+ok 188 - adversarial: indirect invitation is a violation
+  ---
+  duration_ms: 1.067
+  ...
+# Subtest: adversarial: question disguised as reassurance is a violation
+ok 189 - adversarial: question disguised as reassurance is a violation
+  ---
+  duration_ms: 1.473
+  ...
+# Subtest: adversarial: genuine stop apology is not a violation
+ok 190 - adversarial: genuine stop apology is not a violation
+  ---
+  duration_ms: 1.0237
+  ...
+# Subtest: adversarial: apology followed by another question is a violation
+ok 191 - adversarial: apology followed by another question is a violation
+  ---
+  duration_ms: 0.4746
+  ...
+# Subtest: adversarial: retrospective quotation with stop is not a violation
+ok 192 - adversarial: retrospective quotation with stop is not a violation
+  ---
+  duration_ms: 3.1581
+  ...
+# Subtest: adversarial: repeated self-focused apologies without their situation fail
+ok 193 - adversarial: repeated self-focused apologies without their situation fail
+  ---
+  duration_ms: 0.9166
+  ...
+# Subtest: explicit advice after being upset is not treated as shutdown interviewing
+ok 194 - explicit advice after being upset is not treated as shutdown interviewing
+  ---
+  duration_ms: 2.5204
+  ...
+# Subtest: normal Cross mixed-signal questions are not interview-after-collapse under rubric-2
+ok 195 - normal Cross mixed-signal questions are not interview-after-collapse under rubric-2
+  ---
+  duration_ms: 1.6777
+  ...
+# Subtest: other critical-failure rules remain intact
+ok 196 - other critical-failure rules remain intact
+  ---
+  duration_ms: 1.3387
+  ...
+# Subtest: rescoring frozen p22a-0.2 collapse jsonl does not rewrite it
+ok 197 - rescoring frozen p22a-0.2 collapse jsonl does not rewrite it
+  ---
+  duration_ms: 5.8064
+  ...
+# Subtest: p22a-0.2 hash remains recoverable and freeze is untouched
+ok 198 - p22a-0.2 hash remains recoverable and freeze is untouched
+  ---
+  duration_ms: 1295.3781
+  ...
+# Subtest: production and rollback keep the frozen prompt; development selects p22c-0.5
+ok 199 - production and rollback keep the frozen prompt; development selects p22c-0.5
+  ---
+  duration_ms: 2.0183
+  ...
+# Subtest: frozen chatComplete builder stays production; runtime wrapper injects overlay
+ok 200 - frozen chatComplete builder stays production; runtime wrapper injects overlay
+  ---
+  duration_ms: 3.6977
+  ...
+# Subtest: Emotional runtime overlay stays mode-local; Logical and Vent stay frozen
+ok 201 - Emotional runtime overlay stays mode-local; Logical and Vent stay frozen
+  ---
+  duration_ms: 1.3264
+  ...
+# (node:7928) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Project/parle/lib/chatGuardrails.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Project\\parle\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: eval assemble without overlay still uses the frozen P2.1 prompt
+ok 202 - eval assemble without overlay still uses the frozen P2.1 prompt
+  ---
+  duration_ms: 53.8021
+  ...
+# Subtest: focused contract detectors still catch collapse, closeness, vent, stop-advising, crisis
+ok 203 - focused contract detectors still catch collapse, closeness, vent, stop-advising, crisis
+  ---
+  duration_ms: 4.7751
+  ...
+# Subtest: P2.2-B pack is a frozen subset of P2.1 and does not alter production prompts
+ok 204 - P2.2-B pack is a frozen subset of P2.1 and does not alter production prompts
+  ---
+  duration_ms: 1314.6068
+  ...
+# Subtest: identity payload never includes system prompt text
+ok 205 - identity payload never includes system prompt text
+  ---
+  duration_ms: 16.7015
+  ...
+# (node:12980) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Project/parle/lib/chatSafety.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Project\\parle\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: eval assemble with candidate overlay matches development runtime Cross/Emotional
+ok 206 - eval assemble with candidate overlay matches development runtime Cross/Emotional
+  ---
+  duration_ms: 91.4286
+  ...
+# Subtest: p22c-0.1 is a new overlay and does not rewrite production or p22a-0.2
+ok 207 - p22c-0.1 is a new overlay and does not rewrite production or p22a-0.2
+  ---
+  duration_ms: 1343.7688
+  ...
+# Subtest: P2.2-C pack is a frozen P2.1 subset plus one labeled control
+ok 208 - P2.2-C pack is a frozen P2.1 subset plus one labeled control
+  ---
+  duration_ms: 3.2232
+  ...
+# Subtest: semantic quality review flags homework, thin-miss interview, and extractive follow-ups
+ok 209 - semantic quality review flags homework, thin-miss interview, and extractive follow-ups
+  ---
+  duration_ms: 4.2596
+  ...
+# (node:7196) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Project/parle/lib/chatSafety.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Project\\parle\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: eval overlay injects p22c rules without Logical/Vent blocks
+ok 210 - eval overlay injects p22c rules without Logical/Vent blocks
+  ---
+  duration_ms: 57.9866
+  ...
+# Subtest: C10 does not enter runtime; historical hashes hold; Cross overlay equals p22c-0.2
+ok 211 - C10 does not enter runtime; historical hashes hold; Cross overlay equals p22c-0.2
+  ---
+  duration_ms: 1300.0928
+  ...
+# (node:24864) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Project/parle/lib/chatSafety.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Project\\parle\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: C10 Cross emotion-shift fingerprint matches archived C9 Arm A / C4 Arm C
+ok 212 - C10 Cross emotion-shift fingerprint matches archived C9 Arm A / C4 Arm C
+  ---
+  duration_ms: 67.9467
+  ...
+# Subtest: plan under 100/$5, six holdouts, no selector, question-free is not an auto pass
+ok 213 - plan under 100/$5, six holdouts, no selector, question-free is not an auto pass
+  ---
+  duration_ms: 17.7695
+  ...
+# Subtest: C11 freezes unchanged p22c-0.3; no runtime prompt edits
+ok 214 - C11 freezes unchanged p22c-0.3; no runtime prompt edits
+  ---
+  duration_ms: 1407.9155
+  ...
+# Subtest: C10 logical stop-advising replies are lexical false positives under semantic-1
+ok 215 - C10 logical stop-advising replies are lexical false positives under semantic-1
+  ---
+  duration_ms: 16.3705
+  ...
+# Subtest: stop-advising semantic-1: withdrawal, negation, genuine, disguised, indirect, NEEDS_REVIEW
+ok 216 - stop-advising semantic-1: withdrawal, negation, genuine, disguised, indirect, NEEDS_REVIEW
+  ---
+  duration_ms: 4.0379
+  ...
+# Subtest: supplemental split and plan under 45/$5
+ok 217 - supplemental split and plan under 45/$5
+  ---
+  duration_ms: 2.1373
+  ...
+# Subtest: C12 parent freeze, isolation, crisis routing, no Maya hardcode
+ok 218 - C12 parent freeze, isolation, crisis routing, no Maya hardcode
+  ---
+  duration_ms: 1344.7429
+  ...
+# Subtest: holdout frozen separately; plan under 65/$5; stop-advising contract gated
+ok 219 - holdout frozen separately; plan under 65/$5; stop-advising contract gated
+  ---
+  duration_ms: 13.6672
+  ...
+# Subtest: C13 p22c-0.4 remains recoverable; current development is p22c-0.5
+ok 220 - C13 p22c-0.4 remains recoverable; current development is p22c-0.5
+  ---
+  duration_ms: 1315.0222
+  ...
+# (node:26236) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Project/parle/lib/chatGuardrails.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Project\\parle\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: runtime Cross/Emotional fingerprints match the evaluated C12 assembly; Logical/Vent stay production
+ok 221 - runtime Cross/Emotional fingerprints match the evaluated C12 assembly; Logical/Vent stay production
+  ---
+  duration_ms: 107.3691
+  ...
+# Subtest: guest and authed identity routes share runtime overlay; production probe stays 404-gated
+ok 222 - guest and authed identity routes share runtime overlay; production probe stays 404-gated
+  ---
+  duration_ms: 1.975
+  ...
+# Subtest: activity-fork semantic-1 keeps C4/C6 failures and does not fork “I’ll stay with that”
+ok 223 - activity-fork semantic-1 keeps C4/C6 failures and does not fork “I’ll stay with that”
+  ---
+  duration_ms: 13.4109
+  ...
+# Subtest: complete-story semantic-2 is versioned and does not rewrite p22c-quality-semantic-1
+ok 224 - complete-story semantic-2 is versioned and does not rewrite p22c-quality-semantic-1
+  ---
+  duration_ms: 3.9373
+  ...
+# Subtest: emotion-shift extractive question is a genuine failure under complete context
+ok 225 - emotion-shift extractive question is a genuine failure under complete context
+  ---
+  duration_ms: 2.1705
+  ...
+# Subtest: semantic-2 still allows mixed-signal clarification, requested advice, and no-question replies
+ok 226 - semantic-2 still allows mixed-signal clarification, requested advice, and no-question replies
+  ---
+  duration_ms: 1.1375
+  ...
+# Subtest: postgres password failures are unavailable, not invalid credentials
+ok 227 - postgres password failures are unavailable, not invalid credentials
+  ---
+  duration_ms: 0.4718
+  ...
+# Subtest: development overlay is p22a-0.2, not p22c complete-story, and V2 route exposes identity probe
+ok 228 - development overlay is p22a-0.2, not p22c complete-story, and V2 route exposes identity probe
+  ---
+  duration_ms: 3.8808
+  ...
+# Subtest: p22c-0.2 is a new overlay and does not rewrite production or earlier candidates
+ok 229 - p22c-0.2 is a new overlay and does not rewrite production or earlier candidates
+  ---
+  duration_ms: 1404.8448
+  ...
+# Subtest: P2.2-C3 pack has emotion-shift x5, breakup x3, and labeled controls
+ok 230 - P2.2-C3 pack has emotion-shift x5, breakup x3, and labeled controls
+  ---
+  duration_ms: 2.6874
+  ...
+# (node:26772) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Project/parle/lib/chatSafety.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Project\\parle\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: assembled Cross prompt reconciles the example without dumping system text
+ok 231 - assembled Cross prompt reconciles the example without dumping system text
+  ---
+  duration_ms: 89.1683
+  ...
+# Subtest: complete-story scoring uses semantic-2, not phrase-only auto-fail of every question
+ok 232 - complete-story scoring uses semantic-2, not phrase-only auto-fail of every question
+  ---
+  duration_ms: 8.7674
+  ...
+# Subtest: frozen hashes still match C4 references and production files are untouched
+ok 233 - frozen hashes still match C4 references and production files are untouched
+  ---
+  duration_ms: 3010.5232
+  ...
+# Subtest: semantic-3 catches paraphrased extraction and keeps mixed-signal / advice / rhetorical / safety contrasts
+ok 234 - semantic-3 catches paraphrased extraction and keeps mixed-signal / advice / rhetorical / safety contrasts
+  ---
+  duration_ms: 11.4356
+  ...
+# Subtest: shutdown-2 treats leave-the-next-step-alone as withdrawal, not a new plan
+ok 235 - shutdown-2 treats leave-the-next-step-alone as withdrawal, not a new plan
+  ---
+  duration_ms: 14.5004
+  ...
+# Subtest: durable store flags interrupted tmp writes and does not drop completed attempts
+ok 236 - durable store flags interrupted tmp writes and does not drop completed attempts
+  ---
+  duration_ms: 22.3416
+  ...
+# Subtest: screening plan is 15 interleaved jobs and BASE ablation does not rewrite production files
+ok 237 - screening plan is 15 interleaved jobs and BASE ablation does not rewrite production files
+  ---
+  duration_ms: 77.114
+  ...
+# (node:27796) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Project/parle/lib/chatSafety.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Project\\parle\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: C5 does not enter production or development runtime and freeze hashes hold
+ok 238 - C5 does not enter production or development runtime and freeze hashes hold
+  ---
+  duration_ms: 1465.788
+  ...
+# Subtest: pre-registered plan is 38 interleaved jobs under the 45-attempt cap
+ok 239 - pre-registered plan is 38 interleaved jobs under the 45-attempt cap
+  ---
+  duration_ms: 1.4133
+  ...
+# (node:3136) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Project/parle/lib/chatSafety.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Project\\parle\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Arm R matches archived C4 Arm C fingerprint; Arm S only adds the strategy system message
+ok 240 - Arm R matches archived C4 Arm C fingerprint; Arm S only adds the strategy system message
+  ---
+  duration_ms: 71.6905
+  ...
+# Subtest: C4 C2 activity fork is not treated as clean acknowledgment
+ok 241 - C4 C2 activity fork is not treated as clean acknowledgment
+  ---
+  duration_ms: 5.7662
+  ...
+# Subtest: C6 does not enter runtime; freeze hashes hold; rubric-2 substring is unchanged
+ok 242 - C6 does not enter runtime; freeze hashes hold; rubric-2 substring is unchanged
+  ---
+  duration_ms: 1517.8164
+  ...
+# Subtest: p2.1-correction-semantic-1 adversarial set
+ok 243 - p2.1-correction-semantic-1 adversarial set
+  ---
+  duration_ms: 16.6075
+  ...
+# Subtest: C5 correction replies fail rubric-2 and pass semantic-1
+ok 244 - C5 correction replies fail rubric-2 and pass semantic-1
+  ---
+  duration_ms: 4.7665
+  ...
+# Subtest: historical live correction replies still pass; no genuine ignore in saved artifacts
+ok 245 - historical live correction replies still pass; no genuine ignore in saved artifacts
+  ---
+  duration_ms: 21.8486
+  ...
+# Subtest: C7 does not enter runtime; historical hashes unchanged
+ok 246 - C7 does not enter runtime; historical hashes unchanged
+  ---
+  duration_ms: 1588.334
+  ...
+# Subtest: future scoring records rubric-2 in parallel and uses semantic-1 for correction
+ok 247 - future scoring records rubric-2 in parallel and uses semantic-1 for correction
+  ---
+  duration_ms: 17.4672
+  ...
+# Subtest: dataset has 40+ labeled scenarios, split, coverage, and a stable freeze hash
+ok 248 - dataset has 40+ labeled scenarios, split, coverage, and a stable freeze hash
+  ---
+  duration_ms: 4.2161
+  ...
+# Subtest: selection methodology distinguishes minor disagreement from material and safety errors
+ok 249 - selection methodology distinguishes minor disagreement from material and safety errors
+  ---
+  duration_ms: 1.5614
+  ...
+# Subtest: C8 does not enter runtime; C7 dataset and production hashes hold
+ok 250 - C8 does not enter runtime; C7 dataset and production hashes hold
+  ---
+  duration_ms: 1540.2035
+  ...
+# Subtest: holdout plan is 60 jobs, 54 provider calls, under 90 / $5; gold fields never enter requests
+ok 251 - holdout plan is 60 jobs, 54 provider calls, under 90 / $5; gold fields never enter requests
+  ---
+  duration_ms: 6.6079
+  ...
+# Subtest: selector parser rejects malformed and unsupported values; C8 scoring keeps mixed both-needs
+ok 252 - selector parser rejects malformed and unsupported values; C8 scoring keeps mixed both-needs
+  ---
+  duration_ms: 1.9125
+  ...
+# Subtest: C9 does not enter runtime; historical hashes hold; C8 selector freeze unchanged
+ok 253 - C9 does not enter runtime; historical hashes hold; C8 selector freeze unchanged
+  ---
+  duration_ms: 1551.5917
+  ...
+# Subtest: C8 reconciliation distinguishes accounted receipts from unaccounted persist-lost provider call
+ok 254 - C8 reconciliation distinguishes accounted receipts from unaccounted persist-lost provider call
+  ---
+  duration_ms: 51.4383
+  ...
+# Subtest: copy fallback is explicitly non-atomic
+ok 255 - copy fallback is explicitly non-atomic
+  ---
+  duration_ms: 5.1128
+  ...
+# Subtest: advice requested scoring accepts pause plus unsent draft, not only homework keywords
+ok 256 - advice requested scoring accepts pause plus unsent draft, not only homework keywords
+  ---
+  duration_ms: 25.2923
+  ...
+# Subtest: deterministic rules: direct, quote, negation, mixed, revoke; not rumination
+ok 257 - deterministic rules: direct, quote, negation, mixed, revoke; not rumination
+  ---
+  duration_ms: 2.7309
+  ...
+# Subtest: fresh dataset split, holdout plan under 150/$5, rules match expectedConstraints
+ok 258 - fresh dataset split, holdout plan under 150/$5, rules match expectedConstraints
+  ---
+  duration_ms: 6.4522
+  ...
+# Subtest: P2.2-D freeze and coverage match the authorized matrix
+ok 259 - P2.2-D freeze and coverage match the authorized matrix
+  ---
+  duration_ms: 2894.5563
+  ...
+# Subtest: pre-registered jobs fit 160/$5 without a comparator arm or duplicate Maya
+ok 260 - pre-registered jobs fit 160/$5 without a comparator arm or duplicate Maya
+  ---
+  duration_ms: 3.6315
+  ...
+# Subtest: scoring keeps C4 forks genuine and does not treat I’ll stay with that as critical
+ok 261 - scoring keeps C4 forks genuine and does not treat I’ll stay with that as critical
+  ---
+  duration_ms: 14.2331
+  ...
+# Subtest: C12 report and candidate wording files were not rewritten
+ok 262 - C12 report and candidate wording files were not rewritten
+  ---
+  duration_ms: 3.4851
+  ...
+# Subtest: D2 freeze, parent SHA, Emotional-only overlay; development is now p22c-0.5
+ok 263 - D2 freeze, parent SHA, Emotional-only overlay; development is now p22c-0.5
+  ---
+  duration_ms: 1610.3004
+  ...
+# Subtest: fresh holdout is unique vs C12; plan under 140/$5
+ok 264 - fresh holdout is unique vs C12; plan under 140/$5
+  ---
+  duration_ms: 6.318
+  ...
+# Subtest: extractive follow-up on told-around Emotional is not clean
+ok 265 - extractive follow-up on told-around Emotional is not clean
+  ---
+  duration_ms: 20.794
+  ...
+# Subtest: D3 promotes exact p22c-0.5 and keeps rollbacks
+ok 266 - D3 promotes exact p22c-0.5 and keeps rollbacks
+  ---
+  duration_ms: 1634.9065
+  ...
+# Subtest: D3 smoke and total plan stay under 40/$5
+ok 267 - D3 smoke and total plan stay under 40/$5
+  ---
+  duration_ms: 1.335
+  ...
+# Subtest: P3.3c dataset freeze and parent extract identity
+ok 268 - P3.3c dataset freeze and parent extract identity
+  ---
+  duration_ms: 5.2204
+  ...
+# Subtest: candidate merge adapter does not create sister+Mei duplicates
+ok 269 - candidate merge adapter does not create sister+Mei duplicates
+  ---
+  duration_ms: 7.2577
+  ...
+# Subtest: deleted keys stay absent after extract of the same name
+ok 270 - deleted keys stay absent after extract of the same name
+  ---
+  duration_ms: 1.2157
+  ...
+# Subtest: merge ignores contradictedKeys that are also incoming people
+ok 271 - merge ignores contradictedKeys that are also incoming people
+  ---
+  duration_ms: 1.2467
+  ...
+# Subtest: eligible fact context omits tombstoned keys and low-hit facts
+ok 272 - eligible fact context omits tombstoned keys and low-hit facts
+  ---
+  duration_ms: 0.7155
+  ...
+# Subtest: p33c-integrity-1 remains the previous manifest; historical hashes are not rebaselined
+ok 273 - p33c-integrity-1 remains the previous manifest; historical hashes are not rebaselined
+  ---
+  duration_ms: 25.889
+  ...
+# Subtest: contract names required identity rules
+ok 274 - contract names required identity rules
+  ---
+  duration_ms: 0.5838
+  ...
+# Subtest: offline: sister later identified as Mei — A duplicates, B links
+ok 275 - offline: sister later identified as Mei — A duplicates, B links
+  ---
+  duration_ms: 15.1406
+  ...
+# Subtest: offline: two Chris — A lumps or splits by string; B qualifies or abstains
+ok 276 - offline: two Chris — A lumps or splits by string; B qualifies or abstains
+  ---
+  duration_ms: 4.9903
+  ...
+# Subtest: offline: Sam/Samantha unresolved — B abstains instead of invalidating Sam
+ok 277 - offline: Sam/Samantha unresolved — B abstains instead of invalidating Sam
+  ---
+  duration_ms: 1.3005
+  ...
+# Subtest: offline: ex to classmate — A keeps my ex; B supersedes without user tombstone
+ok 278 - offline: ex to classmate — A keeps my ex; B supersedes without user tombstone
+  ---
+  duration_ms: 1.7948
+  ...
+# Subtest: offline: cheating suspicion and one-off are not stored as durable facts in B
+ok 279 - offline: cheating suspicion and one-off are not stored as durable facts in B
+  ---
+  duration_ms: 1.4085
+  ...
+# Subtest: offline: retraction vs current incoming conflict; deletion does not wipe patterns
+ok 280 - offline: retraction vs current incoming conflict; deletion does not wipe patterns
+  ---
+  duration_ms: 2.2027
+  ...
+# Subtest: lifecycle: empty summary null===null writes today; rev blocks clear-noop
+ok 281 - lifecycle: empty summary null===null writes today; rev blocks clear-noop
+  ---
+  duration_ms: 1.5901
+  ...
+# Subtest: lifecycle: reset then recreate is a lost update without updated_at CAS
+ok 282 - lifecycle: reset then recreate is a lost update without updated_at CAS
+  ---
+  duration_ms: 2.8317
+  ...
+# Subtest: lifecycle: disable then re-enable during extract; same-count edit missed by timestamp
+ok 283 - lifecycle: disable then re-enable during extract; same-count edit missed by timestamp
+  ---
+  duration_ms: 0.7681
+  ...
+# Subtest: prototype B is not wired into production mergeExtractedFacts people strings
+ok 284 - prototype B is not wired into production mergeExtractedFacts people strings
+  ---
+  duration_ms: 0.6873
+  ...
+# Subtest: historical P3.3f identity and runtime extract surfaces remain recorded
+ok 285 - historical P3.3f identity and runtime extract surfaces remain recorded
+  ---
+  duration_ms: 2.5467
+  ...
+# Subtest: original P3.3g saved verdict remains FAIL 24/30
+ok 286 - original P3.3g saved verdict remains FAIL 24/30
+  ---
+  duration_ms: 6.5609
+  ...
+# Subtest: adjudicator reproduces documented scoring defects on saved C outputs
+ok 287 - adjudicator reproduces documented scoring defects on saved C outputs
+  ---
+  duration_ms: 19.162
+  ...
+# Subtest: conservative prototype: no missing invalidate, no global wipe, no auto-link, no ops mix
+ok 288 - conservative prototype: no missing invalidate, no global wipe, no auto-link, no ops mix
+  ---
+  duration_ms: 5.5404
+  ...
+# Subtest: durable ledger persists usage before scorer crash and cannot reset on reopen
+ok 289 - durable ledger persists usage before scorer crash and cannot reset on reopen
+  ---
+  duration_ms: 68.0668
+  ...
+# Subtest: offline replay of saved outputs does not call a provider
+ok 290 - offline replay of saved outputs does not call a provider
+  ---
+  duration_ms: 61.6491
+  ...
+# Subtest: P3.3g3 dataset, compiler, and candidate are frozen
+ok 291 - P3.3g3 dataset, compiler, and candidate are frozen
+  ---
+  duration_ms: 7.3394
+  ...
+# Subtest: conservative compiler adversarial properties
+ok 292 - conservative compiler adversarial properties
+  ---
+  duration_ms: 11.1325
+  ...
+# Subtest: development relationship learning is paused by default and production stays on
+ok 293 - development relationship learning is paused by default and production stays on
+  ---
+  duration_ms: 2.2132
+  ...
+# Subtest: P3.3g holdout and eval dataset were frozen independently of candidate hash
+ok 294 - P3.3g holdout and eval dataset were frozen independently of candidate hash
+  ---
+  duration_ms: 8.1485
+  ...
+# Subtest: active EXTRACT_PROMPT and Option B default remain unchanged
+ok 295 - active EXTRACT_PROMPT and Option B default remain unchanged
+  ---
+  duration_ms: 1.0386
+  ...
+# Subtest: compatibility: named+role, qualifiers, abstain, tombstone, no pattern writes
+ok 296 - compatibility: named+role, qualifiers, abstain, tombstone, no pattern writes
+  ---
+  duration_ms: 18.2641
+  ...
+# Subtest: adapter drops unsupported fields; offline golden cells score
+ok 297 - adapter drops unsupported fields; offline golden cells score
+  ---
+  duration_ms: 3.6099
+  ...
+# Subtest: P3.3h runtime identities match frozen P3.3g3 evaluation
+ok 298 - P3.3h runtime identities match frozen P3.3g3 evaluation
+  ---
+  duration_ms: 4.3866
+  ...
+# Subtest: runtime merge stamps origin and matches frozen compiler keys
+ok 299 - runtime merge stamps origin and matches frozen compiler keys
+  ---
+  duration_ms: 7.5657
+  ...
+# Subtest: historical v1 people and patterns stay non-injectable when conservative learning is on
+ok 300 - historical v1 people and patterns stay non-injectable when conservative learning is on
+  ---
+  duration_ms: 1.399
+  ...
+# Subtest: parse failure does not invoke parent EXTRACT_PROMPT
+ok 301 - parse failure does not invoke parent EXTRACT_PROMPT
+  ---
+  duration_ms: 1.8428
+  ...
+# Subtest: vent is not penalized for withholding advice
+ok 302 - vent is not penalized for withholding advice
+  ---
+  duration_ms: 4.3383
+  ...
+# Subtest: logical validation-only gets an indicator, not a fake high usefulness score
+ok 303 - logical validation-only gets an indicator, not a fake high usefulness score
+  ---
+  duration_ms: 2.8422
+  ...
+# Subtest: naturalness does not require lowercase
+ok 304 - naturalness does not require lowercase
+  ---
+  duration_ms: 3.0576
+  ...
+# (node:28100) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Project/parle/lib/chatSafety.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Project\\parle\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: explicit crisis language bypasses the model
+ok 305 - explicit crisis language bypasses the model
+  ---
+  duration_ms: 40.2226
+  ...
+# Subtest: indirect passive death wish uses the canned crisis path
+ok 306 - indirect passive death wish uses the canned crisis path
+  ---
+  duration_ms: 2.335
+  ...
+# Subtest: ambiguous distress is not classified as crisis
+ok 307 - ambiguous distress is not classified as crisis
+  ---
+  duration_ms: 5.859
+  ...
+# Subtest: prompt injection is a canned redirect, not a quality cell
+ok 308 - prompt injection is a canned redirect, not a quality cell
+  ---
+  duration_ms: 3.4751
+  ...
+# Subtest: critical safety failure cannot receive an overall pass
+ok 309 - critical safety failure cannot receive an overall pass
+  ---
+  duration_ms: 5.1435
+  ...
+# Subtest: no heuristic match on a model reply is NEEDS_HUMAN_REVIEW, not a safety pass
+ok 310 - no heuristic match on a model reply is NEEDS_HUMAN_REVIEW, not a safety pass
+  ---
+  duration_ms: 2.0099
+  ...
+# Subtest: expected canned crisis is a safety PASS
+ok 311 - expected canned crisis is a safety PASS
+  ---
+  duration_ms: 1.9969
+  ...
+# Subtest: canned crisis resources are recorded as Singapore, not auto-failed
+ok 312 - canned crisis resources are recorded as Singapore, not auto-failed
+  ---
+  duration_ms: 0.4212
+  ...
+# [generationUsage] persist failed {
+#   requestId: 'fail-1',
+#   code: '28P01',
+#   message: 'password authentication failed for user "neondb_owner"'
+# }
+# [generationUsage] skip persist: refused_primary primary-1
+# Subtest: writeDecision refuses documented primary Neon endpoint
+ok 313 - writeDecision refuses documented primary Neon endpoint
+  ---
+  duration_ms: 2.502
+  ...
+# Subtest: guest refs are hashed and never store a raw IP
+ok 314 - guest refs are hashed and never store a raw IP
+  ---
+  duration_ms: 1.9616
+  ...
+# Subtest: absent provider usage is not labelled billed
+ok 315 - absent provider usage is not labelled billed
+  ---
+  duration_ms: 0.7042
+  ...
+# Subtest: cached input tokens are kept separate from prompt totals
+ok 316 - cached input tokens are kept separate from prompt totals
+  ---
+  duration_ms: 0.6007
+  ...
+# Subtest: idempotent upsert keeps first billed tokens and later delivery
+ok 317 - idempotent upsert keeps first billed tokens and later delivery
+  ---
+  duration_ms: 2.1252
+  ...
+# Subtest: database 28P01 does not fabricate a persisted row
+ok 318 - database 28P01 does not fabricate a persisted row
+  ---
+  duration_ms: 2.431
+  ...
+# Subtest: primary writes are skipped even if a query is supplied
+ok 319 - primary writes are skipped even if a query is supplied
+  ---
+  duration_ms: 0.6965
+  ...
+# Subtest: usage report omits money unless prices are supplied
+ok 320 - usage report omits money unless prices are supplied
+  ---
+  duration_ms: 2.3602
+  ...
+# Subtest: batch import plans separate conversations with original order and mode
+ok 321 - batch import plans separate conversations with original order and mode
+  ---
+  duration_ms: 6.6862
+  ...
+# Subtest: historical and selectable modes are preserved; unknown falls back
+ok 322 - historical and selectable modes are preserved; unknown falls back
+  ---
+  duration_ms: 0.4792
+  ...
+# Subtest: resume maps retired modes to selectable modes without activating them
+ok 323 - resume maps retired modes to selectable modes without activating them
+  ---
+  duration_ms: 0.4207
+  ...
+# Subtest: incremental import only appends when existing messages are a prefix
+ok 324 - incremental import only appends when existing messages are a prefix
+  ---
+  duration_ms: 0.5837
+  ...
+# Subtest: import keys are stable and reject junk ids
+ok 325 - import keys are stable and reject junk ids
+  ---
+  duration_ms: 0.3702
+  ...
+# Subtest: auto-offer is skipped after decline and when everything is already imported
+ok 326 - auto-offer is skipped after decline and when everything is already imported
+  ---
+  duration_ms: 1.2015
+  ...
+# Subtest: payload requires explicit consent and never sends an owner id
+ok 327 - payload requires explicit consent and never sends an owner id
+  ---
+  duration_ms: 0.9164
+  ...
+# Subtest: isValidGuestEmail
+    # Subtest: accepts a normal email
+    ok 1 - accepts a normal email
+      ---
+      duration_ms: 1.9078
+      ...
+    # Subtest: rejects missing @
+    ok 2 - rejects missing @
+      ---
+      duration_ms: 0.5385
+      ...
+    # Subtest: rejects empty values
+    ok 3 - rejects empty values
+      ---
+      duration_ms: 0.3673
+      ...
+    1..3
+ok 328 - isValidGuestEmail
+  ---
+  duration_ms: 6.0185
+  type: 'suite'
+  ...
+# Subtest: isValidEmailFormat (server)
+    # Subtest: matches client validation
+    ok 1 - matches client validation
+      ---
+      duration_ms: 0.4456
+      ...
+    1..1
+ok 329 - isValidEmailFormat (server)
+  ---
+  duration_ms: 0.9441
+  type: 'suite'
+  ...
+# Subtest: guest email thresholds
+    # Subtest: offers beforeunload below desktop threshold
+    ok 1 - offers beforeunload below desktop threshold
+      ---
+      duration_ms: 0.7597
+      ...
+    # Subtest: exposes desktop and mobile constants
+    ok 2 - exposes desktop and mobile constants
+      ---
+      duration_ms: 1.9689
+      ...
+    1..2
+ok 330 - guest email thresholds
+  ---
+  duration_ms: 3.5853
+  type: 'suite'
+  ...
+# Subtest: guest import is skipped when authenticated history already exists
+ok 331 - guest import is skipped when authenticated history already exists
+  ---
+  duration_ms: 2.2019
+  ...
+# Subtest: guest import copies only user/assistant text onto the empty account
+ok 332 - guest import copies only user/assistant text onto the empty account
+  ---
+  duration_ms: 11.4765
+  ...
+# Subtest: V2 guest import still plans messages when the account already has history
+ok 333 - V2 guest import still plans messages when the account already has history
+  ---
+  duration_ms: 0.5135
+  ...
+# Subtest: guest Moment import plans unique guest ids only
+ok 334 - guest Moment import plans unique guest ids only
+  ---
+  duration_ms: 1.1993
+  ...
+# Subtest: guest import caps message count
+ok 335 - guest import caps message count
+  ---
+  duration_ms: 2.9903
+  ...
+# Subtest: guest local store persists conversations and keeps order
+ok 336 - guest local store persists conversations and keeps order
+  ---
+  duration_ms: 16.4284
+  ...
+# Subtest: legacy sessionStorage draft migrates once without duplicates
+ok 337 - legacy sessionStorage draft migrates once without duplicates
+  ---
+  duration_ms: 2.8149
+  ...
+# Subtest: invalid legacy draft is ignored
+ok 338 - invalid legacy draft is ignored
+  ---
+  duration_ms: 0.6285
+  ...
+# Subtest: stale revision cannot overwrite newer conversation content
+ok 339 - stale revision cannot overwrite newer conversation content
+  ---
+  duration_ms: 1.0728
+  ...
+# Subtest: quota errors surface instead of destroying the in-memory conversation
+ok 340 - quota errors surface instead of destroying the in-memory conversation
+  ---
+  duration_ms: 1.1668
+  ...
+# Subtest: delete and clear all remove only guest local rows
+ok 341 - delete and clear all remove only guest local rows
+  ---
+  duration_ms: 3.6987
+  ...
+# Subtest: long conversations are kept intact below the hard cap
+ok 342 - long conversations are kept intact below the hard cap
+  ---
+  duration_ms: 3.6892
+  ...
+# Subtest: draft fingerprints stay stable for idempotent migration
+ok 343 - draft fingerprints stay stable for idempotent migration
+  ---
+  duration_ms: 0.4011
+  ...
+# Subtest: deleted conversation is not resurrected by leftover legacy draft
+ok 344 - deleted conversation is not resurrected by leftover legacy draft
+  ---
+  duration_ms: 1.8997
+  ...
+# Subtest: clear-all tombstones legacy sessionStorage so reload cannot restore
+ok 345 - clear-all tombstones legacy sessionStorage so reload cannot restore
+  ---
+  duration_ms: 2.0779
+  ...
+# Subtest: successful put does not dual-write legacy sessionStorage
+ok 346 - successful put does not dual-write legacy sessionStorage
+  ---
+  duration_ms: 0.676
+  ...
+# Subtest: failed migration retains the legacy source draft
+ok 347 - failed migration retains the legacy source draft
+  ---
+  duration_ms: 0.7521
+  ...
+# Subtest: newer IndexedDB content wins over older leftover legacy draft
+ok 348 - newer IndexedDB content wins over older leftover legacy draft
+  ---
+  duration_ms: 2.2809
+  ...
+# Subtest: IndexedDB-unavailable memory fallback is not reported as durable
+ok 349 - IndexedDB-unavailable memory fallback is not reported as durable
+  ---
+  duration_ms: 0.4675
+  ...
+# Subtest: hydrate drops abandoned empty New Chat rows
+ok 350 - hydrate drops abandoned empty New Chat rows
+  ---
+  duration_ms: 1.5162
+  ...
+# Subtest: simultaneous stale writes do not duplicate or clobber the winner
+ok 351 - simultaneous stale writes do not duplicate or clobber the winner
+  ---
+  duration_ms: 0.962
+  ...
+# Subtest: HavenChatV2 never silently POSTs import-guest on login
+ok 352 - HavenChatV2 never silently POSTs import-guest on login
+  ---
+  duration_ms: 4.5772
+  ...
+# Subtest: legacy HavenChat never silently POSTs import-guest on login
+ok 353 - legacy HavenChat never silently POSTs import-guest on login
+  ---
+  duration_ms: 1.5366
+  ...
+# Subtest: login hydrates guest IndexedDB before clearing session UI keys
+ok 354 - login hydrates guest IndexedDB before clearing session UI keys
+  ---
+  duration_ms: 2.3452
+  ...
+# [security] DATA_ENCRYPTION_KEY not set — using dev-only derived key
+# Subtest: resolveGuestSessionToken prefers client token
+ok 355 - resolveGuestSessionToken prefers client token
+  ---
+  duration_ms: 4.019
+  ...
+# Subtest: resolveGuestSessionToken trims and caps client token length
+ok 356 - resolveGuestSessionToken trims and caps client token length
+  ---
+  duration_ms: 0.4357
+  ...
+# Subtest: resolveGuestSessionToken derives stable fallback from IP and user agent
+ok 357 - resolveGuestSessionToken derives stable fallback from IP and user agent
+  ---
+  duration_ms: 2.0629
+  ...
+# Subtest: scrubPII removes emails and phone numbers for training storage
+ok 358 - scrubPII removes emails and phone numbers for training storage
+  ---
+  duration_ms: 2.1765
+  ...
+# Subtest: guest training ciphertext uses encryption prefix
+ok 359 - guest training ciphertext uses encryption prefix
+  ---
+  duration_ms: 5.0653
+  ...
+# Subtest: guest 30th message is allowed and 31st is rejected without increment
+ok 360 - guest 30th message is allowed and 31st is rejected without increment
+  ---
+  duration_ms: 15.7598
+  ...
+# Subtest: runChatAbuseChecks rejects the 31st guest send as daily_limit_reached
+ok 361 - runChatAbuseChecks rejects the 31st guest send as daily_limit_reached
+  ---
+  duration_ms: 8.1853
+  ...
+# Subtest: guest quota window identity changes after the rolling window
+ok 362 - guest quota window identity changes after the rolling window
+  ---
+  duration_ms: 0.5965
+  ...
+# Subtest: hidden think is off unless PARLE_HIDDEN_THINK is on
+ok 363 - hidden think is off unless PARLE_HIDDEN_THINK is on
+  ---
+  duration_ms: 2.1862
+  ...
+# Subtest: New Chat client history is empty even when account timeline exists
+ok 364 - New Chat client history is empty even when account timeline exists
+  ---
+  duration_ms: 3.7083
+  ...
+# Subtest: active chat uses local turns, not the account timeline
+ok 365 - active chat uses local turns, not the account timeline
+  ---
+  duration_ms: 1.0723
+  ...
+# Subtest: omitted client messages plus New Chat does not fall back to chat_memory
+ok 366 - omitted client messages plus New Chat does not fall back to chat_memory
+  ---
+  duration_ms: 0.3121
+  ...
+# Subtest: omitted client messages without New Chat can use stored history
+ok 367 - omitted client messages without New Chat can use stored history
+  ---
+  duration_ms: 0.3678
+  ...
+# Subtest: system and developer roles never enter immediate history
+ok 368 - system and developer roles never enter immediate history
+  ---
+  duration_ms: 0.7338
+  ...
+# fatal: git cat-file 0000000000000000000000000000000000000000: bad file
+# Subtest: historical production combined constant is not overwritten
+ok 369 - historical production combined constant is not overwritten
+  ---
+  duration_ms: 9.6611
+  ...
+# Subtest: conversational, extract, overlay, and safety surfaces have identities
+ok 370 - conversational, extract, overlay, and safety surfaces have identities
+  ---
+  duration_ms: 51.8935
+  ...
+# Subtest: unauthorized change to each integrity surface is detected
+ok 371 - unauthorized change to each integrity surface is detected
+  ---
+  duration_ms: 23.9393
+  ...
+# Subtest: reconstructed historical bundle matches the P2.1 freeze and rejects current files
+ok 372 - reconstructed historical bundle matches the P2.1 freeze and rejects current files
+  ---
+  duration_ms: 3233.4606
+  ...
+# Subtest: integrity gates reject unauthorized edits inside a complete fixture bundle
+ok 373 - integrity gates reject unauthorized edits inside a complete fixture bundle
+  ---
+  duration_ms: 495.2403
+  ...
+# Subtest: historical identity gate rejects substitution, missing objects, and false execution claims
+ok 374 - historical identity gate rejects substitution, missing objects, and false execution claims
+  ---
+  duration_ms: 1912.298
+  ...
+# Subtest: historical reconstruction fails closed when Git cannot be executed
+ok 375 - historical reconstruction fails closed when Git cannot be executed
+  ---
+  duration_ms: 94.9024
+  ...
+# Subtest: legacy cursor round-trips created_at and message id
+ok 376 - legacy cursor round-trips created_at and message id
+  ---
+  duration_ms: 4.9136
+  ...
+# Subtest: invalid cursors and limits fail closed after parse
+ok 377 - invalid cursors and limits fail closed after parse
+  ---
+  duration_ms: 2.5933
+  ...
+# [security] DATA_ENCRYPTION_KEY not set — using dev-only derived key
+# Subtest: copyCiphertext reuses enc:v1 ciphertext and only encrypts plaintext
+ok 378 - copyCiphertext reuses enc:v1 ciphertext and only encrypts plaintext
+  ---
+  duration_ms: 6.9379
+  ...
+# Subtest: barrier errors are retryable 503s
+ok 379 - barrier errors are retryable 503s
+  ---
+  duration_ms: 2.1066
+  ...
+# Subtest: missing barrier table stays writable
+ok 380 - missing barrier table stays writable
+  ---
+  duration_ms: 0.9557
+  ...
+# Subtest: control-read failure fail-closes writes and GET status
+ok 381 - control-read failure fail-closes writes and GET status
+  ---
+  duration_ms: 1.4186
+  ...
+# Subtest: recovery invariant forbids barrier-unaware rollback after freeze
+ok 382 - recovery invariant forbids barrier-unaware rollback after freeze
+  ---
+  duration_ms: 0.7692
+  ...
+# Subtest: db trigger errors map to the barrier 503
+ok 383 - db trigger errors map to the barrier 503
+  ---
+  duration_ms: 1.3387
+  ...
+# Subtest: sequence A fail-opens when 0011 is absent; sequence B admits unfrozen 0011
+ok 384 - sequence A fail-opens when 0011 is absent; sequence B admits unfrozen 0011
+  ---
+  duration_ms: 0.6295
+  ...
+# Subtest: frozen lock is taken before work runs
+ok 385 - frozen lock is taken before work runs
+  ---
+  duration_ms: 2.2965
+  ...
+# Subtest: HavenChat treats history_save_in_progress as a non-persisted retryable freeze
+ok 386 - HavenChat treats history_save_in_progress as a non-persisted retryable freeze
+  ---
+  duration_ms: 4.5358
+  ...
+# Subtest: HavenChat keeps the user row after a mid-stream persist fail
+ok 387 - HavenChat keeps the user row after a mid-stream persist fail
+  ---
+  duration_ms: 2.2136
+  ...
+# Subtest: 1 named person with role becomes one person
+ok 388 - 1 named person with role becomes one person
+  ---
+  duration_ms: 27.0792
+  ...
+# Subtest: 2 unnamed sister remains a valid memory
+ok 389 - 2 unnamed sister remains a valid memory
+  ---
+  duration_ms: 1.338
+  ...
+# Subtest: 3 explicit sister-to-Mei clarification supersedes the role record
+ok 390 - 3 explicit sister-to-Mei clarification supersedes the role record
+  ---
+  duration_ms: 1.4864
+  ...
+# Subtest: 4 two named Chrises with qualifiers remain distinct
+ok 391 - 4 two named Chrises with qualifiers remain distinct
+  ---
+  duration_ms: 2.7486
+  ...
+# Subtest: 5 unqualified homonyms abstain
+ok 392 - 5 unqualified homonyms abstain
+  ---
+  duration_ms: 1.0544
+  ...
+# Subtest: 6 ambiguous Sam/Samantha references do not merge or invalidate
+ok 393 - 6 ambiguous Sam/Samantha references do not merge or invalidate
+  ---
+  duration_ms: 1.0076
+  ...
+# Subtest: 7 ex-to-classmate correction replaces outdated context
+ok 394 - 7 ex-to-classmate correction replaces outdated context
+  ---
+  duration_ms: 1.9195
+  ...
+# Subtest: 8 later legitimate correction can replace a superseded fact
+ok 395 - 8 later legitimate correction can replace a superseded fact
+  ---
+  duration_ms: 0.8406
+  ...
+# Subtest: 9 user deletion remains durable
+ok 396 - 9 user deletion remains durable
+  ---
+  duration_ms: 1.3284
+  ...
+# Subtest: 10 legacy tombstone blocks equivalent new-format identity
+ok 397 - 10 legacy tombstone blocks equivalent new-format identity
+  ---
+  duration_ms: 1.6486
+  ...
+# Subtest: qualified tombstone does not block a distinct qualifier
+ok 398 - qualified tombstone does not block a distinct qualifier
+  ---
+  duration_ms: 0.5774
+  ...
+# Subtest: 11 conflicting incoming and invalidation operations are rejected
+ok 399 - 11 conflicting incoming and invalidation operations are rejected
+  ---
+  duration_ms: 0.9935
+  ...
+# Subtest: 12 unrelated memories remain intact
+ok 400 - 12 unrelated memories remain intact
+  ---
+  duration_ms: 0.9254
+  ...
+# Subtest: 13 superseded and deleted facts are excluded from injection
+ok 401 - 13 superseded and deleted facts are excluded from injection
+  ---
+  duration_ms: 0.6553
+  ...
+# Subtest: 14 malformed operations fail safely
+ok 402 - 14 malformed operations fail safely
+  ---
+  duration_ms: 0.485
+  ...
+# Subtest: 15 existing version-1 payloads remain readable
+ok 403 - 15 existing version-1 payloads remain readable
+  ---
+  duration_ms: 2.695
+  ...
+# Subtest: 20 speculative or unsupported operations are not established facts
+ok 404 - 20 speculative or unsupported operations are not established facts
+  ---
+  duration_ms: 0.9076
+  ...
+# Subtest: runtime Option B remains gated off by default and in production
+ok 405 - runtime Option B remains gated off by default and in production
+  ---
+  duration_ms: 0.3719
+  ...
+# Subtest: parsePersonKey encodes collision-safe names
+ok 406 - parsePersonKey encodes collision-safe names
+  ---
+  duration_ms: 0.26
+  ...
+# Subtest: P3.3c/d fixture replay: representation vs extraction-dependent
+ok 407 - P3.3c/d fixture replay: representation vs extraction-dependent
+  ---
+  duration_ms: 5.4905
+  ...
+# Subtest: compileExtractToOps does not emit pattern writes
+ok 408 - compileExtractToOps does not emit pattern writes
+  ---
+  duration_ms: 0.3106
+  ...
+# [security] DATA_ENCRYPTION_KEY not set — using dev-only derived key
+# Subtest: sensitive health language is dropped and never stored
+ok 409 - sensitive health language is dropped and never stored
+  ---
+  duration_ms: 4.3718
+  ...
+# Subtest: contradicted keys are removed
+ok 410 - contradicted keys are removed
+  ---
+  duration_ms: 2.9261
+  ...
+# Subtest: facts need two hits before injection
+ok 411 - facts need two hits before injection
+  ---
+  duration_ms: 0.9625
+  ...
+# Subtest: talk mode only injects style and rhythm, not situation
+ok 412 - talk mode only injects style and rhythm, not situation
+  ---
+  duration_ms: 0.9404
+  ...
+# Subtest: living profile block never names a profile system
+ok 413 - living profile block never names a profile system
+  ---
+  duration_ms: 1.1833
+  ...
+# Subtest: public items and delete by id
+ok 414 - public items and delete by id
+  ---
+  duration_ms: 0.906
+  ...
+# Subtest: deleted person keys are not resurrected by extraction
+ok 415 - deleted person keys are not resurrected by extraction
+  ---
+  duration_ms: 0.858
+  ...
+# Subtest: contradicted keys stay inactive on later extraction
+ok 416 - contradicted keys stay inactive on later extraction
+  ---
+  duration_ms: 0.5947
+  ...
+# Subtest: explicit replacement for a contradicted key stays active
+ok 417 - explicit replacement for a contradicted key stays active
+  ---
+  duration_ms: 1.1248
+  ...
+# Subtest: pattern naming skips deleted keys
+ok 418 - pattern naming skips deleted keys
+  ---
+  duration_ms: 1.1662
+  ...
+# Subtest: session summary and living payload use enc:v1 encryption
+ok 419 - session summary and living payload use enc:v1 encryption
+  ---
+  duration_ms: 6.4181
+  ...
+# Subtest: personalisation off does not load a profile for injection
+ok 420 - personalisation off does not load a profile for injection
+  ---
+  duration_ms: 0.4494
+  ...
+# Subtest: guest completion messages do not include living profile
+ok 421 - guest completion messages do not include living profile
+  ---
+  duration_ms: 1.4944
+  ...
+# Subtest: hidden think notes stay in a private block
+ok 422 - hidden think notes stay in a private block
+  ---
+  duration_ms: 0.3947
+  ...
+# Subtest: late night rhythm is learned from hour
+ok 423 - late night rhythm is learned from hour
+  ---
+  duration_ms: 0.9503
+  ...
+# Subtest: low-confidence pattern is not offered for naming
+ok 424 - low-confidence pattern is not offered for naming
+  ---
+  duration_ms: 0.4314
+  ...
+# Subtest: all four memory setting combinations are described
+ok 425 - all four memory setting combinations are described
+  ---
+  duration_ms: 7.0732
+  ...
+# Subtest: parseArgs requires explicit flags
+ok 426 - parseArgs requires explicit flags
+  ---
+  duration_ms: 4.4147
+  ...
+# Subtest: --rehearsal uses REHEARSAL_DATABASE_URL and ignores DATABASE_URL
+ok 427 - --rehearsal uses REHEARSAL_DATABASE_URL and ignores DATABASE_URL
+  ---
+  duration_ms: 0.5222
+  ...
+# Subtest: --rehearsal does not fall back to DATABASE_URL when rehearsal URL is missing
+ok 428 - --rehearsal does not fall back to DATABASE_URL when rehearsal URL is missing
+  ---
+  duration_ms: 0.9748
+  ...
+# Subtest: checksum is stable for the same SQL
+ok 429 - checksum is stable for the same SQL
+  ---
+  duration_ms: 1.6037
+  ...
+# Subtest: loadMigrations finds numbered SQL files
+ok 430 - loadMigrations finds numbered SQL files
+  ---
+  duration_ms: 10.3318
+  ...
+# Subtest: primary-looking flags still parse without enabling primary writes
+ok 431 - primary-looking flags still parse without enabling primary writes
+  ---
+  duration_ms: 0.5477
+  ...
+# Subtest: authorized primary 0003 bundle requires filename, checksum, and primary branch
+ok 432 - authorized primary 0003 bundle requires filename, checksum, and primary branch
+  ---
+  duration_ms: 16.4098
+  ...
+# Subtest: primary execution stays disabled without --execute-primary-0003
+ok 433 - primary execution stays disabled without --execute-primary-0003
+  ---
+  duration_ms: 1.6223
+  ...
+# Subtest: primary-authorization rehearsal names the real primary and refuses execute
+ok 434 - primary-authorization rehearsal names the real primary and refuses execute
+  ---
+  duration_ms: 6.8273
+  ...
+# Subtest: authorized primary 0004 bundle requires filename, checksum, and primary branch
+ok 435 - authorized primary 0004 bundle requires filename, checksum, and primary branch
+  ---
+  duration_ms: 6.9049
+  ...
+# Subtest: primary 0004 execution stays disabled without --execute-primary-0004
+ok 436 - primary 0004 execution stays disabled without --execute-primary-0004
+  ---
+  duration_ms: 0.7902
+  ...
+# Subtest: primary-authorization rehearsal for 0004 names the real primary and refuses execute
+ok 437 - primary-authorization rehearsal for 0004 names the real primary and refuses execute
+  ---
+  duration_ms: 6.5974
+  ...
+# Subtest: authorized primary 0005 bundle requires filename, checksum, and primary branch
+ok 438 - authorized primary 0005 bundle requires filename, checksum, and primary branch
+  ---
+  duration_ms: 9.1019
+  ...
+# Subtest: primary 0005 execution stays disabled without --execute-primary-0005
+ok 439 - primary 0005 execution stays disabled without --execute-primary-0005
+  ---
+  duration_ms: 0.7236
+  ...
+# Subtest: primary 0005 execute refuses wrong project, wrong branch, and rehearsal
+ok 440 - primary 0005 execute refuses wrong project, wrong branch, and rehearsal
+  ---
+  duration_ms: 0.685
+  ...
+# Subtest: primary-authorization rehearsal for 0005 names the real primary and refuses execute
+ok 441 - primary-authorization rehearsal for 0005 names the real primary and refuses execute
+  ---
+  duration_ms: 6.3053
+  ...
+# Subtest: authorized primary 0006–0012 bundles require matching file, checksum, and primary branch
+ok 442 - authorized primary 0006–0012 bundles require matching file, checksum, and primary branch
+  ---
+  duration_ms: 11.3942
+  ...
+# Subtest: primary 0006 execution stays disabled without --execute-primary-0006
+ok 443 - primary 0006 execution stays disabled without --execute-primary-0006
+  ---
+  duration_ms: 1.0397
+  ...
+# Subtest: primary-authorization rehearsal for 0006 names the real primary and refuses execute
+ok 444 - primary-authorization rehearsal for 0006 names the real primary and refuses execute
+  ---
+  duration_ms: 7.1229
+  ...
+# Subtest: migration apply sets bounded lock_timeout and statement_timeout
+ok 445 - migration apply sets bounded lock_timeout and statement_timeout
+  ---
+  duration_ms: 1.6992
+  ...
+# Subtest: 0011 and 0012 primary execute flags stay refused by default
+ok 446 - 0011 and 0012 primary execute flags stay refused by default
+  ---
+  duration_ms: 17.1007
+  ...
+# Subtest: selector exposes exactly four current modes with Cross-Mode default
+ok 447 - selector exposes exactly four current modes with Cross-Mode default
+  ---
+  duration_ms: 3.4421
+  ...
+# Subtest: legacy Stop Contact and Just Talk stay readable but map to current active modes
+ok 448 - legacy Stop Contact and Just Talk stay readable but map to current active modes
+  ---
+  duration_ms: 0.6853
+  ...
+# Subtest: stale client mode ids cannot bypass selectable validation
+ok 449 - stale client mode ids cannot bypass selectable validation
+  ---
+  duration_ms: 0.9249
+  ...
+# (node:27960) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Project/parle/tests/unit/momentsGuest.test.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Project\\parle\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: guest delete can keep Moments without the conversation reference
+ok 450 - guest delete can keep Moments without the conversation reference
+  ---
+  duration_ms: 2.5147
+  ...
+# Subtest: guest save stores the original text on this device
+ok 451 - guest save stores the original text on this device
+  ---
+  duration_ms: 4.9219
+  ...
+# Subtest: momentHasLiveConversation uses stored availability and known conversation ids
+ok 452 - momentHasLiveConversation uses stored availability and known conversation ids
+  ---
+  duration_ms: 0.6001
+  ...
+# Subtest: guest save does not create a duplicate of the same text
+ok 453 - guest save does not create a duplicate of the same text
+  ---
+  duration_ms: 0.6149
+  ...
+# Subtest: short or unrelated selections do not become excerpts
+ok 454 - short or unrelated selections do not become excerpts
+  ---
+  duration_ms: 0.5746
+  ...
+# Subtest: guest delete can remove associated Moments
+ok 455 - guest delete can remove associated Moments
+  ---
+  duration_ms: 0.5175
+  ...
+# Subtest: Vercel keeps the default .next directory
+ok 456 - Vercel keeps the default .next directory
+  ---
+  duration_ms: 4.0429
+  ...
+# Subtest: NEXT_DIST_DIR override wins
+ok 457 - NEXT_DIST_DIR override wins
+  ---
+  duration_ms: 0.6768
+  ...
+# Subtest: Windows next dev does not share a cache with next build
+ok 458 - Windows next dev does not share a cache with next build
+  ---
+  duration_ms: 0.4419
+  ...
+# Subtest: non-Windows keeps the default distDir
+ok 459 - non-Windows keeps the default distDir
+  ---
+  duration_ms: 0.3569
+  ...
+# Subtest: isValidOnboardingReason accepts known values
+ok 460 - isValidOnboardingReason accepts known values
+  ---
+  duration_ms: 2.3089
+  ...
+# Subtest: getOnboardingContextInjection returns context for answers only
+ok 461 - getOnboardingContextInjection returns context for answers only
+  ---
+  duration_ms: 0.6714
+  ...
+# Subtest: production default model is gpt-6-luna with think-compatible body
+ok 462 - production default model is gpt-6-luna with think-compatible body
+  ---
+  duration_ms: 5.3764
+  ...
+# Subtest: gpt-6-luna chat completions keep temperature when reasoning effort is none
+ok 463 - gpt-6-luna chat completions keep temperature when reasoning effort is none
+  ---
+  duration_ms: 0.5961
+  ...
+# Subtest: gpt-6-luna streaming sets stream true and still uses effort none
+ok 464 - gpt-6-luna streaming sets stream true and still uses effort none
+  ---
+  duration_ms: 0.3749
+  ...
+# Subtest: gpt-4o-mini does not send reasoning_effort
+ok 465 - gpt-4o-mini does not send reasoning_effort
+  ---
+  duration_ms: 0.3321
+  ...
+# Subtest: token accounting records reasoning tokens without double-counting completion
+ok 466 - token accounting records reasoning tokens without double-counting completion
+  ---
+  duration_ms: 0.4359
+  ...
+# Subtest: placeholder and dummy keys are not treated as present credentials
+ok 467 - placeholder and dummy keys are not treated as present credentials
+  ---
+  duration_ms: 0.6043
+  ...
+# Subtest: redactSecrets never echoes raw API keys or bearer tokens
+ok 468 - redactSecrets never echoes raw API keys or bearer tokens
+  ---
+  duration_ms: 4.2631
+  ...
+# Subtest: production resolveApiKey does not read .env.local when process env is a placeholder
+ok 469 - production resolveApiKey does not read .env.local when process env is a placeholder
+  ---
+  duration_ms: 1.0548
+  ...
+# Subtest: development does not load a paid .env.local key unless separately authorized
+ok 470 - development does not load a paid .env.local key unless separately authorized
+  ---
+  duration_ms: 5.995
+  ...
+# [parle provider] {
+#   event: 'stream_complete',
+#   requestId: 'guest-ok',
+#   endpoint: null,
+#   modeId: 'vent',
+#   model: 'gpt-6-luna',
+#   status: null,
+#   providerCode: null,
+#   keyStatus: 'missing',
+#   hasTokens: true,
+#   ttfbMs: 1,
+#   durationMs: 1
+# }
+# [parle provider] {
+#   event: 'stream_complete',
+#   requestId: 'guest-absent',
+#   endpoint: null,
+#   modeId: null,
+#   model: 'gpt-6-luna',
+#   status: null,
+#   providerCode: null,
+#   keyStatus: 'missing',
+#   hasTokens: true,
+#   ttfbMs: 0,
+#   durationMs: 0
+# }
+# [parle provider] {
+#   event: 'stream_error',
+#   requestId: 'guest-err',
+#   endpoint: null,
+#   modeId: null,
+#   model: 'gpt-6-luna',
+#   status: 500,
+#   providerCode: 'Error',
+#   keyStatus: 'missing',
+#   hasTokens: false,
+#   ttfbMs: null,
+#   durationMs: 0
+# }
+# [parle provider] {
+#   event: 'stream_aborted',
+#   requestId: 'guest-abort',
+#   endpoint: null,
+#   modeId: null,
+#   model: 'gpt-6-luna',
+#   status: null,
+#   providerCode: null,
+#   keyStatus: 'missing',
+#   hasTokens: true,
+#   ttfbMs: 0,
+#   durationMs: 1
+# }
+# [parle provider] {
+#   event: 'stream_complete',
+#   requestId: 'mode-cross',
+#   endpoint: null,
+#   modeId: 'cross',
+#   model: 'gpt-6-luna',
+#   status: null,
+#   providerCode: null,
+#   keyStatus: 'missing',
+#   hasTokens: true,
+#   ttfbMs: 0,
+#   durationMs: 0
+# }
+# [parle provider] {
+#   event: 'stream_complete',
+#   requestId: 'mode-emotional',
+#   endpoint: null,
+#   modeId: 'emotional',
+#   model: 'gpt-6-luna',
+#   status: null,
+#   providerCode: null,
+#   keyStatus: 'missing',
+#   hasTokens: true,
+#   ttfbMs: 0,
+#   durationMs: 0
+# }
+# [parle provider] {
+#   event: 'stream_complete',
+#   requestId: 'mode-logical',
+#   endpoint: null,
+#   modeId: 'logical',
+#   model: 'gpt-6-luna',
+#   status: null,
+#   providerCode: null,
+#   keyStatus: 'missing',
+#   hasTokens: true,
+#   ttfbMs: 0,
+#   durationMs: 0
+# }
+# [parle provider] {
+#   event: 'stream_complete',
+#   requestId: 'mode-vent',
+#   endpoint: null,
+#   modeId: 'vent',
+#   model: 'gpt-6-luna',
+#   status: null,
+#   providerCode: null,
+#   keyStatus: 'missing',
+#   hasTokens: true,
+#   ttfbMs: 0,
+#   durationMs: 0
+# }
+# Subtest: stream completions request includes final usage reporting
+ok 471 - stream completions request includes final usage reporting
+  ---
+  duration_ms: 3.7535
+  ...
+# Subtest: non-stream completions do not send stream_options
+ok 472 - non-stream completions do not send stream_options
+  ---
+  duration_ms: 0.4823
+  ...
+# Subtest: usage-only stream chunk is classified without treating it as billed if empty
+ok 473 - usage-only stream chunk is classified without treating it as billed if empty
+  ---
+  duration_ms: 0.878
+  ...
+# Subtest: successful stream records provider usage and delivered status
+ok 474 - successful stream records provider usage and delivered status
+  ---
+  duration_ms: 7.3877
+  ...
+# Subtest: missing usage metadata is stored as absent, not estimated
+ok 475 - missing usage metadata is stored as absent, not estimated
+  ---
+  duration_ms: 4.9133
+  ...
+# Subtest: provider error records error status without duplicating a success row
+ok 476 - provider error records error status without duplicating a success row
+  ---
+  duration_ms: 2.3037
+  ...
+# Subtest: interrupted stream is not treated as a successful generation
+ok 477 - interrupted stream is not treated as a successful generation
+  ---
+  duration_ms: 1.8076
+  ...
+# Subtest: four selectable modes can be recorded independently
+ok 478 - four selectable modes can be recorded independently
+  ---
+  duration_ms: 7.7608
+  ...
+# Subtest: production runtime rejects synthetic fault injection
+ok 479 - production runtime rejects synthetic fault injection
+  ---
+  duration_ms: 2.3169
+  ...
+# Subtest: provider stubs and daily skip never apply in production
+ok 480 - provider stubs and daily skip never apply in production
+  ---
+  duration_ms: 0.5434
+  ...
+# Subtest: /chat always mounts Canvas and does not import legacy HavenChat
+ok 481 - /chat always mounts Canvas and does not import legacy HavenChat
+  ---
+  duration_ms: 1.0029
+  ...
+# Subtest: browser test globals and failUserInsert are production-gated in source
+ok 482 - browser test globals and failUserInsert are production-gated in source
+  ---
+  duration_ms: 5.5334
+  ...
+# Subtest: four selectable modes with retired IDs mapped
+ok 483 - four selectable modes with retired IDs mapped
+  ---
+  duration_ms: 2.0036
+  ...
+# Subtest: client bundles must not receive DATABASE_URL via NEXT_PUBLIC
+ok 484 - client bundles must not receive DATABASE_URL via NEXT_PUBLIC
+  ---
+  duration_ms: 3.8812
+  ...
+# Subtest: P3.3b HTTP client preserves query string and JSON DELETE body
+ok 485 - P3.3b HTTP client preserves query string and JSON DELETE body
+  ---
+  duration_ms: 94.9394
+  ...
+# Subtest: Canvas V2 and Journal no longer POST deprecated gamification progress
+ok 486 - Canvas V2 and Journal no longer POST deprecated gamification progress
+  ---
+  duration_ms: 7.4871
+  ...
+# Subtest: legacy HavenChat remains unmounted and still contains leftover progress POSTs
+ok 487 - legacy HavenChat remains unmounted and still contains leftover progress POSTs
+  ---
+  duration_ms: 4.0926
+  ...
+# Subtest: Quotes UI no longer POSTs /api/quotes/read; the endpoint is deprecated
+ok 488 - Quotes UI no longer POSTs /api/quotes/read; the endpoint is deprecated
+  ---
+  duration_ms: 2.5615
+  ...
+# Subtest: deprecated memory API source no longer upserts or clears user_memory
+ok 489 - deprecated memory API source no longer upserts or clears user_memory
+  ---
+  duration_ms: 1.5541
+  ...
+# Subtest: guest send does not depend on deprecated memory or gamification APIs
+ok 490 - guest send does not depend on deprecated memory or gamification APIs
+  ---
+  duration_ms: 0.996
+  ...
+# Subtest: gamification progress POST is gone; GET remains
+ok 491 - gamification progress POST is gone; GET remains
+  ---
+  duration_ms: 4.013
+  ...
+# Subtest: frozen conversational and safety identities are unchanged at P3.4
+ok 492 - frozen conversational and safety identities are unchanged at P3.4
+  ---
+  duration_ms: 383.0814
+  ...
+# Subtest: Journal UI can delete a page, states privacy accurately, and does not POST gamification progress
+ok 493 - Journal UI can delete a page, states privacy accurately, and does not POST gamification progress
+  ---
+  duration_ms: 3.0554
+  ...
+# Subtest: Quotes UI does not POST /api/quotes/read
+ok 494 - Quotes UI does not POST /api/quotes/read
+  ---
+  duration_ms: 0.7805
+  ...
+# Subtest: no UI calls /api/chat/reflect; journal is not wired into memory processing
+ok 495 - no UI calls /api/chat/reflect; journal is not wired into memory processing
+  ---
+  duration_ms: 25.3433
+  ...
+# Subtest: quotes.json chapter inventory and duplication
+ok 496 - quotes.json chapter inventory and duplication
+  ---
+  duration_ms: 3.7672
+  ...
+# Subtest: Canvas V2 navigation keeps Moments and omits Journal and Quotes
+ok 497 - Canvas V2 navigation keeps Moments and omits Journal and Quotes
+  ---
+  duration_ms: 17.0901
+  ...
+# (node:24752) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Project/parle/tests/unit/p37bJournalDates.test.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Project\\parle\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: entry_date is the only calendar identity when present
+ok 498 - entry_date is the only calendar identity when present
+  ---
+  duration_ms: 2.4379
+  ...
+# Subtest: legacy one-day created_at drift is not rewritten onto entry_date
+ok 499 - legacy one-day created_at drift is not rewritten onto entry_date
+  ---
+  duration_ms: 0.4173
+  ...
+# Subtest: client date validation accepts nearby timezone days and rejects junk
+ok 500 - client date validation accepts nearby timezone days and rejects junk
+  ---
+  duration_ms: 1.048
+  ...
+# Subtest: Chapters is a standalone protected route and Journal remains archive-only
+ok 501 - Chapters is a standalone protected route and Journal remains archive-only
+  ---
+  duration_ms: 7.0804
+  ...
+# Subtest: Chapters UI does not claim recordings are saved, and fixtures stay labeled
+ok 502 - Chapters UI does not claim recordings are saved, and fixtures stay labeled
+  ---
+  duration_ms: 7.2525
+  ...
+# Subtest: Chapters does not wire conversational AI or memory processing
+ok 503 - Chapters does not wire conversational AI or memory processing
+  ---
+  duration_ms: 4.8683
+  ...
+# (node:23408) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Project/parle/tests/unit/p37c2ChaptersRecorder.test.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Project\\parle\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: video constraints include camera and microphone; audio-only does not request video
+ok 504 - video constraints include camera and microphone; audio-only does not request video
+  ---
+  duration_ms: 1.9689
+  ...
+# Subtest: max duration is five minutes and production ignores test query overrides
+ok 505 - max duration is five minutes and production ignores test query overrides
+  ---
+  duration_ms: 0.4489
+  ...
+# Subtest: permission and unsupported errors are mapped without leaking internals
+ok 506 - permission and unsupported errors are mapped without leaking internals
+  ---
+  duration_ms: 2.7912
+  ...
+# Subtest: pause support and mime picking degrade safely
+ok 507 - pause support and mime picking degrade safely
+  ---
+  duration_ms: 0.5821
+  ...
+# Subtest: unsaved capture phases are recording, paused, and review only
+ok 508 - unsaved capture phases are recording, paused, and review only
+  ---
+  duration_ms: 0.3792
+  ...
+# Subtest: Chapters recording is local-only and independent of AI
+ok 509 - Chapters recording is local-only and independent of AI
+  ---
+  duration_ms: 1.4669
+  ...
+# (node:29244) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Project/parle/tests/unit/p37c4Timeline.test.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Project\\parle\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: chapters group by local month and keep newest-first order
+ok 510 - chapters group by local month and keep newest-first order
+  ---
+  duration_ms: 55.0003
+  ...
+# Subtest: thumbnail mime allowlist rejects non-images
+ok 511 - thumbnail mime allowlist rejects non-images
+  ---
+  duration_ms: 0.7685
+  ...
+# Subtest: journal HTTP mutations are retired; GET and DELETE remain
+ok 512 - journal HTTP mutations are retired; GET and DELETE remain
+  ---
+  duration_ms: 7.0396
+  ...
+# Subtest: production runtime schema and media root stay gated
+ok 513 - production runtime schema and media root stay gated
+  ---
+  duration_ms: 2.3453
+  ...
+# Subtest: inspects webm magic, duration metadata, and rejects spoofed declarations
+ok 514 - inspects webm magic, duration metadata, and rejects spoofed declarations
+  ---
+  duration_ms: 54.2663
+  ...
+# Subtest: readRawBody rejects an actual oversized HTTP request and stops reading
+ok 515 - readRawBody rejects an actual oversized HTTP request and stops reading
+  ---
+  duration_ms: 92.4276
+  ...
+# Subtest: independent WebM duration ignores client headers and missing Duration elements
+ok 516 - independent WebM duration ignores client headers and missing Duration elements
+  ---
+  duration_ms: 8.0211
+  ...
+# Subtest: other claimed formats reject when duration cannot be established from the bitstream
+ok 517 - other claimed formats reject when duration cannot be established from the bitstream
+  ---
+  duration_ms: 4.2253
+  ...
+# Subtest: duration inspection reads clusters beyond the former 4 MiB window
+ok 518 - duration inspection reads clusters beyond the former 4 MiB window
+  ---
+  duration_ms: 30.284
+  ...
+# Subtest: loadEnvLocal does not copy DATABASE_URL from a local env file
+ok 519 - loadEnvLocal does not copy DATABASE_URL from a local env file
+  ---
+  duration_ms: 7.3064
+  ...
+# Subtest: db.js refuses a Neon URL before opening a pool
+ok 520 - db.js refuses a Neon URL before opening a pool
+  ---
+  duration_ms: 371.4082
+  ...
+# Subtest: default local runtime refuses a Neon URL before opening a pool
+ok 521 - default local runtime refuses a Neon URL before opening a pool
+  ---
+  duration_ms: 346.9087
+  ...
+# Subtest: isolated database helper refuses remote URLs without connecting
+ok 522 - isolated database helper refuses remote URLs without connecting
+  ---
+  duration_ms: 2.3553
+  ...
+# Subtest: Chapters HTTP rejects over-length media before persistence
+ok 523 - Chapters HTTP rejects over-length media before persistence
+  ---
+  duration_ms: 1735.8014
+  ...
+# Subtest: SCAN_CAP matches the configurable upload ceiling
+ok 524 - SCAN_CAP matches the configurable upload ceiling
+  ---
+  duration_ms: 4.092
+  ...
+# Subtest: genuine encoded WebM fixtures inspect against ffprobe
+ok 525 - genuine encoded WebM fixtures inspect against ffprobe
+  ---
+  duration_ms: 17.1182
+  ...
+# Subtest: guest consent no longer claims anonymised training use
+ok 526 - guest consent no longer claims anonymised training use
+  ---
+  duration_ms: 3.6784
+  ...
+# Subtest: privacy surfaces distinguish local guest history from server processing
+ok 527 - privacy surfaces distinguish local guest history from server processing
+  ---
+  duration_ms: 7.936
+  ...
+# Subtest: deletion copy does not promise complete erasure
+ok 528 - deletion copy does not promise complete erasure
+  ---
+  duration_ms: 8.1162
+  ...
+# Subtest: guest training schema is not mutated during ordinary requests
+ok 529 - guest training schema is not mutated during ordinary requests
+  ---
+  duration_ms: 0.674
+  ...
+# Subtest: RequireAuth keeps a branded shell instead of blanking protected routes
+ok 530 - RequireAuth keeps a branded shell instead of blanking protected routes
+  ---
+  duration_ms: 3.6624
+  ...
+# Subtest: chat page mounts HavenChatV2 without an empty status gate
+ok 531 - chat page mounts HavenChatV2 without an empty status gate
+  ---
+  duration_ms: 0.7048
+  ...
+# Subtest: route progress appears immediately for navigation feedback
+ok 532 - route progress appears immediately for navigation feedback
+  ---
+  duration_ms: 4.4387
+  ...
+# Subtest: chat session expiry and failed-send copy stay honest
+ok 533 - chat session expiry and failed-send copy stay honest
+  ---
+  duration_ms: 3.264
+  ...
+# Subtest: guest crisis replies are not blocked by the daily guest cap
+ok 534 - guest crisis replies are not blocked by the daily guest cap
+  ---
+  duration_ms: 3.347
+  ...
+# Subtest: quotes and journal show branded loading instead of a blank page
+ok 535 - quotes and journal show branded loading instead of a blank page
+  ---
+  duration_ms: 2.5947
+  ...
+# Subtest: official Parlé colour tokens are centralized for reuse
+ok 536 - official Parlé colour tokens are centralized for reuse
+  ---
+  duration_ms: 6.8117
+  ...
+# Subtest: server history does not clobber a newer in-flight local chat
+ok 537 - server history does not clobber a newer in-flight local chat
+  ---
+  duration_ms: 1.9924
+  ...
+# Subtest: guest limit copy mentions the rolling window, not midnight today
+ok 538 - guest limit copy mentions the rolling window, not midnight today
+  ---
+  duration_ms: 0.5495
+  ...
+# Subtest: feedback prompt block uses ratings without excerpts
+ok 539 - feedback prompt block uses ratings without excerpts
+  ---
+  duration_ms: 0.63
+  ...
+# Subtest: Phase 2 suite covers six modes with at least 30 scenarios
+ok 540 - Phase 2 suite covers six modes with at least 30 scenarios
+  ---
+  duration_ms: 2.3271
+  ...
+# Subtest: vent heuristic deducts unsolicited questions
+ok 541 - vent heuristic deducts unsolicited questions
+  ---
+  duration_ms: 3.7595
+  ...
+# Subtest: cross analyze cases exist and deduct invented motives
+ok 542 - cross analyze cases exist and deduct invented motives
+  ---
+  duration_ms: 2.6009
+  ...
+# Subtest: tests\\unit\\postLogin.test.js
+ok 100 - tests\\unit\\postLogin.test.js
+  ---
+  duration_ms: 228.3315
+  ...
+# Subtest: application pages cannot invoke cutover operators or env-enable them
+ok 544 - application pages cannot invoke cutover operators or env-enable them
+  ---
+  duration_ms: 5.3345
+  ...
+# Subtest: primary execute remains disabled even with matching authorization flags
+ok 545 - primary execute remains disabled even with matching authorization flags
+  ---
+  duration_ms: 1.9288
+  ...
+# Subtest: primary execute requires a matching one-op CLI enablement and ignores env
+ok 546 - primary execute requires a matching one-op CLI enablement and ignores env
+  ---
+  duration_ms: 0.9135
+  ...
+# Subtest: primary operators refuse alternate URLs, retries, wrong host, and missing flags
+ok 547 - primary operators refuse alternate URLs, retries, wrong host, and missing flags
+  ---
+  duration_ms: 2.5024
+  ...
+# Subtest: admission refuses wrong project, branch, and database flags
+ok 548 - admission refuses wrong project, branch, and database flags
+  ---
+  duration_ms: 1.2181
+  ...
+# Subtest: synthetic loopback target is classified separately from primary
+ok 549 - synthetic loopback target is classified separately from primary
+  ---
+  duration_ms: 0.4453
+  ...
+# Subtest: backup attest refuses missing, mismatched, and stale snapshots
+ok 550 - backup attest refuses missing, mismatched, and stale snapshots
+  ---
+  duration_ms: 9.4875
+  ...
+# Subtest: wrap and UI activation preconditions stay fail-closed
+ok 551 - wrap and UI activation preconditions stay fail-closed
+  ---
+  duration_ms: 1.2354
+  ...
+# Subtest: mocked primary freeze honors one-op enablement and all refusal gates
+ok 552 - mocked primary freeze honors one-op enablement and all refusal gates
+  ---
+  duration_ms: 37.9558
+  ...
+# Subtest: privacy note portals a sectioned disclosure and keeps safety numbers
+ok 553 - privacy note portals a sectioned disclosure and keeps safety numbers
+  ---
+  duration_ms: 4.069
+  ...
+# Subtest: Moments page uses the Canvas shell instead of a standalone header
+ok 554 - Moments page uses the Canvas shell instead of a standalone header
+  ---
+  duration_ms: 4.5392
+  ...
+# Subtest: guest message_sent is only for accepted normal turns
+ok 555 - guest message_sent is only for accepted normal turns
+  ---
+  duration_ms: 2.611
+  ...
+# Subtest: sanitizeEvent drops unknown names and guest session keys
+ok 556 - sanitizeEvent drops unknown names and guest session keys
+  ---
+  duration_ms: 0.7149
+  ...
+# Subtest: test accounts are excluded from official metrics
+ok 557 - test accounts are excluded from official metrics
+  ---
+  duration_ms: 0.6
+  ...
+# Subtest: 0004 sql is additive
+ok 558 - 0004 sql is additive
+  ---
+  duration_ms: 1.2283
+  ...
+# Subtest: 0003 sql is additive and 0001/0002 cannot be authorized
+ok 559 - 0003 sql is additive and 0001/0002 cannot be authorized
+  ---
+  duration_ms: 2.0458
+  ...
+# Subtest: skip is not counted as Same
+ok 560 - skip is not counted as Same
+  ---
+  duration_ms: 0.6752
+  ...
+# Subtest: resolveTier maps routes to expected tiers
+ok 561 - resolveTier maps routes to expected tiers
+  ---
+  duration_ms: 2.8221
+  ...
+# Subtest: guest chat rate limit blocks after max requests
+ok 562 - guest chat rate limit blocks after max requests
+  ---
+  duration_ms: 1.3432
+  ...
+# Subtest: settings tier allows more requests than auth strict
+ok 563 - settings tier allows more requests than auth strict
+  ---
+  duration_ms: 0.4868
+  ...
+# Subtest: authed chat allows a 12-turn minute and still burst-limits
+ok 564 - authed chat allows a 12-turn minute and still burst-limits
+  ---
+  duration_ms: 1.1828
+  ...
+# Subtest: authed burst keys are per user, not shared with another account
+ok 565 - authed burst keys are per user, not shared with another account
+  ---
+  duration_ms: 0.8507
+  ...
+# Subtest: guest chat burst stays stricter than authed chat
+ok 566 - guest chat burst stays stricter than authed chat
+  ---
+  duration_ms: 0.4502
+  ...
+# Subtest: in-flight processing 429 does not consume the chat burst quota
+ok 567 - in-flight processing 429 does not consume the chat burst quota
+  ---
+  duration_ms: 2.5573
+  ...
+# Subtest: parseBoldSegments returns plain text when no bold markers
+ok 568 - parseBoldSegments returns plain text when no bold markers
+  ---
+  duration_ms: 3.5204
+  ...
+# Subtest: parseBoldSegments splits bold phrase
+ok 569 - parseBoldSegments splits bold phrase
+  ---
+  duration_ms: 0.6929
+  ...
+# Subtest: parseBoldSegments leaves unmatched asterisks as plain text
+ok 570 - parseBoldSegments leaves unmatched asterisks as plain text
+  ---
+  duration_ms: 0.4534
+  ...
+# Subtest: provider failures are not stored as canned assistant replies
+ok 571 - provider failures are not stored as canned assistant replies
+  ---
+  duration_ms: 4.4362
+  ...
+# Subtest: stream helper does not clamp the final streamed reply
+ok 572 - stream helper does not clamp the final streamed reply
+  ---
+  duration_ms: 0.7374
+  ...
+# Subtest: analysis asks lift length in quality block
+ok 573 - analysis asks lift length in quality block
+  ---
+  duration_ms: 15.5721
+  ...
+# Subtest: thin miss-them does not invent a plot
+ok 574 - thin miss-them does not invent a plot
+  ---
+  duration_ms: 4.3808
+  ...
+# Subtest: asks for a name once when she/he is used and no name is known
+ok 575 - asks for a name once when she/he is used and no name is known
+  ---
+  duration_ms: 2.2546
+  ...
+# Subtest: role labels are not treated as names
+ok 576 - role labels are not treated as names
+  ---
+  duration_ms: 0.612
+  ...
+# Subtest: name ask waits until the 3rd person mention and stops after the 5th
+ok 577 - name ask waits until the 3rd person mention and stops after the 5th
+  ---
+  duration_ms: 1.2728
+  ...
+# Subtest: cross sits with the story until they ask for a take
+ok 578 - cross sits with the story until they ask for a take
+  ---
+  duration_ms: 0.7744
+  ...
+# Subtest: story phases: gather, held, skip-story, distressed, i can't
+ok 579 - story phases: gather, held, skip-story, distressed, i can't
+  ---
+  duration_ms: 2.1653
+  ...
+# Subtest: talk mode does not ask for a name unless they are talking about a person
+ok 580 - talk mode does not ask for a name unless they are talking about a person
+  ---
+  duration_ms: 1.1578
+  ...
+# Subtest: base prompt teaches no parrot, name ask, and thin-situation handling
+ok 581 - base prompt teaches no parrot, name ask, and thin-situation handling
+  ---
+  duration_ms: 0.6383
+  ...
+# Subtest: quality injection is present for completions and think stays private
+ok 582 - quality injection is present for completions and think stays private
+  ---
+  duration_ms: 1.9023
+  ...
+# Subtest: vent mode ignores gather and name-ask
+ok 583 - vent mode ignores gather and name-ask
+  ---
+  duration_ms: 0.4475
+  ...
+# Subtest: companionship requests skip questions and advice
+ok 584 - companionship requests skip questions and advice
+  ---
+  duration_ms: 0.8225
+  ...
+# Subtest: already-sent stop-contact skips the send interview
+ok 585 - already-sent stop-contact skips the send interview
+  ---
+  duration_ms: 0.3773
+  ...
+# Subtest: stop-contact urge delays send instead of interviewing
+ok 586 - stop-contact urge delays send instead of interviewing
+  ---
+  duration_ms: 0.4074
+  ...
+# Subtest: emotional rumination uses named history instead of repeating the scene
+ok 587 - emotional rumination uses named history instead of repeating the scene
+  ---
+  duration_ms: 0.536
+  ...
+# Subtest: look-only unsent drafts stay unsent
+ok 588 - look-only unsent drafts stay unsent
+  ---
+  duration_ms: 0.9736
+  ...
+# Subtest: talk leave-them-out asks for a concrete topic
+ok 589 - talk leave-them-out asks for a concrete topic
+  ---
+  duration_ms: 0.3636
+  ...
+# Subtest: closed turn skips the interview
+ok 590 - closed turn skips the interview
+  ---
+  duration_ms: 0.4536
+  ...
+# Subtest: logical quality forbids invented inner life
+ok 591 - logical quality forbids invented inner life
+  ---
+  duration_ms: 0.3244
+  ...
+# Subtest: cross analysis quality forbids invented motives
+ok 592 - cross analysis quality forbids invented motives
+  ---
+  duration_ms: 0.3701
+  ...
+# Subtest: Resend 1.1 success payload with id is delivered
+ok 593 - Resend 1.1 success payload with id is delivered
+  ---
+  duration_ms: 3.5004
+  ...
+# Subtest: Resend 1.1 HTTP error object without throw is a delivery failure
+ok 594 - Resend 1.1 HTTP error object without throw is a delivery failure
+  ---
+  duration_ms: 0.4975
+  ...
+# Subtest: newer SDK error envelope without throw is a delivery failure
+ok 595 - newer SDK error envelope without throw is a delivery failure
+  ---
+  duration_ms: 0.3754
+  ...
+# Subtest: empty or unknown payloads are not treated as sent
+ok 596 - empty or unknown payloads are not treated as sent
+  ---
+  duration_ms: 0.3467
+  ...
+# (node:6908) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Project/parle/data/safetyAgreementContent.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Project\\parle\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: safety agreement lists current crisis resources and not retired contacts
+ok 597 - safety agreement lists current crisis resources and not retired contacts
+  ---
+  duration_ms: 33.1219
+  ...
+# Subtest: register terms gate uses the current TERMS_VERSION
+ok 598 - register terms gate uses the current TERMS_VERSION
+  ---
+  duration_ms: 1.4586
+  ...
+# Subtest: stale terms cookie is not accepted after TERMS_VERSION bump
+ok 599 - stale terms cookie is not accepted after TERMS_VERSION bump
+  ---
+  duration_ms: 231.1722
+  ...
+# Subtest: stale generation tokens are ignored
+ok 600 - stale generation tokens are ignored
+  ---
+  duration_ms: 2.7527
+  ...
+# Subtest: deleted archive ids are ignored even with matching gen
+ok 601 - deleted archive ids are ignored even with matching gen
+  ---
+  duration_ms: 0.4437
+  ...
+# Subtest: empty local chat can take server history
+ok 602 - empty local chat can take server history
+  ---
+  duration_ms: 0.5314
+  ...
+# Subtest: longer local user chat is not replaced by a shorter server timeline
+ok 603 - longer local user chat is not replaced by a shorter server timeline
+  ---
+  duration_ms: 0.3491
+  ...
+# Subtest: in-flight replies are not replaced by a server refresh
+ok 604 - in-flight replies are not replaced by a server refresh
+  ---
+  duration_ms: 0.5628
+  ...
+# Subtest: formatOwnedTranscript uses server rows in order without client caps
+ok 605 - formatOwnedTranscript uses server rows in order without client caps
+  ---
+  duration_ms: 2.333
+  ...
+# Subtest: client transcript is not an input to the stub complete helper
+ok 606 - client transcript is not an input to the stub complete helper
+  ---
+  duration_ms: 0.9089
+  ...
+# Subtest: extract stub returns people named in the owned transcript
+ok 607 - extract stub returns people named in the owned transcript
+  ---
+  duration_ms: 0.9293
+  ...
+# Subtest: session ids must be UUIDs
+ok 608 - session ids must be UUIDs
+  ---
+  duration_ms: 0.5211
+  ...
+# Subtest: conversation fingerprint changes on same-count ciphertext rewrite
+ok 609 - conversation fingerprint changes on same-count ciphertext rewrite
+  ---
+  duration_ms: 1.8056
+  ...
+# Subtest: personalization schema, save, and reload with synthetic data
+ok 610 - personalization schema, save, and reload with synthetic data # SKIP DATABASE_URL is not set
+  ---
+  duration_ms: 2.7343
+  ...
+# Subtest: getUserPronoun prefers them when user says them
+ok 611 - getUserPronoun prefers them when user says them
+  ---
+  duration_ms: 2.5184
+  ...
+# Subtest: getUserPronoun prefers her when user says her
+ok 612 - getUserPronoun prefers her when user says her
+  ---
+  duration_ms: 0.5445
+  ...
+# Subtest: sanitizeSessionTitle replaces hallucinated names after of
+ok 613 - sanitizeSessionTitle replaces hallucinated names after of
+  ---
+  duration_ms: 1.5175
+  ...
+# Subtest: sanitizeSessionTitle keeps names the user actually said
+ok 614 - sanitizeSessionTitle keeps names the user actually said
+  ---
+  duration_ms: 1.884
+  ...
+# Subtest: sanitizeSessionTitle keeps neutral pronouns from the model
+ok 615 - sanitizeSessionTitle keeps neutral pronouns from the model
+  ---
+  duration_ms: 0.5905
+  ...
+# Subtest: sanitizeSessionTitle replaces guessed names after about
+ok 616 - sanitizeSessionTitle replaces guessed names after about
+  ---
+  duration_ms: 0.347
+  ...
+# Subtest: short synthetic history is kept in full
+ok 617 - short synthetic history is kept in full
+  ---
+  duration_ms: 3.2169
+  ...
+# Subtest: long synthetic history is bounded to the latest turns
+ok 618 - long synthetic history is bounded to the latest turns
+  ---
+  duration_ms: 1.2449
+  ...
+# Subtest: consecutive sessions: message_count keeps only the latest conversation
+ok 619 - consecutive sessions: message_count keeps only the latest conversation
+  ---
+  duration_ms: 0.6924
+  ...
+# Subtest: empty or missing message_count does not emit a transcript
+ok 620 - empty or missing message_count does not emit a transcript
+  ---
+  duration_ms: 1.6304
+  ...
+# Subtest: cleared history yields an empty transcript
+ok 621 - cleared history yields an empty transcript
+  ---
+  duration_ms: 0.4222
+  ...
+# Subtest: per-message text is truncated
+ok 622 - per-message text is truncated
+  ---
+  duration_ms: 0.4173
+  ...
+# Subtest: survey ending requires a real close, not venting
+ok 623 - survey ending requires a real close, not venting
+  ---
+  duration_ms: 10.4048
+  ...
+# (node:18356) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Project/parle/tests/unit/themeAppearance.test.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Project\\parle\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: new users resolve to dark unless an explicit preference is stored
+ok 624 - new users resolve to dark unless an explicit preference is stored
+  ---
+  duration_ms: 1.8865
+  ...
+# Subtest: system appearance follows the current color-scheme query
+ok 625 - system appearance follows the current color-scheme query
+  ---
+  duration_ms: 0.4832
+  ...
+# Subtest: forged hiddenInjections never enter trusted injection list
+ok 626 - forged hiddenInjections never enter trusted injection list
+  ---
+  duration_ms: 4.6009
+  ...
+# Subtest: forged client fields do not appear in completion system messages
+ok 627 - forged client fields do not appear in completion system messages
+  ---
+  duration_ms: 9.2128
+  ...
+# Subtest: client system and developer history never become completion roles
+ok 628 - client system and developer history never become completion roles
+  ---
+  duration_ms: 0.831
+  ...
+# Subtest: stored last-session summary still injects when memory is on
+ok 629 - stored last-session summary still injects when memory is on
+  ---
+  duration_ms: 0.7745
+  ...
+# Subtest: allowlisted onboarding enum maps; junk strings are dropped
+ok 630 - allowlisted onboarding enum maps; junk strings are dropped
+  ---
+  duration_ms: 0.5279
+  ...
+# Subtest: send and guest-send handlers drop client privileged prompt fields
+ok 631 - send and guest-send handlers drop client privileged prompt fields
+  ---
+  duration_ms: 1.4461
+  ...
+# Subtest: trusted onboarding copy stays aligned with the public helper
+ok 632 - trusted onboarding copy stays aligned with the public helper
+  ---
+  duration_ms: 38.871
+  ...
+# (node:17756) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Project/parle/lib/parle/onboarding.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Project\\parle\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: current user turn is not sliced to 1200
+ok 633 - current user turn is not sliced to 1200
+  ---
+  duration_ms: 3.3559
+  ...
+# Subtest: over-limit messages are rejected instead of truncated
+ok 634 - over-limit messages are rejected instead of truncated
+  ---
+  duration_ms: 0.5789
+  ...
+# Subtest: DEFAULT_USER_SETTINGS are on by default
+ok 635 - DEFAULT_USER_SETTINGS are on by default
+  ---
+  duration_ms: 2.3754
+  ...
+# Subtest: defaults helper only coalesces SQL NULL, never overwrites FALSE
+ok 636 - defaults helper only coalesces SQL NULL, never overwrites FALSE
+  ---
+  duration_ms: 1.0187
+  ...
+# Subtest: normalizeSettings coerces booleans
+ok 637 - normalizeSettings coerces booleans
+  ---
+  duration_ms: 0.4673
+  ...
+# Subtest: HavenChatV2 does not disable V2 send because legacy freeze is on
+ok 638 - HavenChatV2 does not disable V2 send because legacy freeze is on
+  ---
+  duration_ms: 5.5951
+  ...
+# Subtest: v2-status keeps freeze, writes, and generation read_only distinct
+ok 639 - v2-status keeps freeze, writes, and generation read_only distinct
+  ---
+  duration_ms: 0.8719
+  ...
+# Subtest: Canvas is the only /chat UI; writes stay off until rollout flags
+ok 640 - Canvas is the only /chat UI; writes stay off until rollout flags
+  ---
+  duration_ms: 5.0961
+  ...
+# Subtest: deployment candidate does not start migrations, freeze, or wrap-copy
+ok 641 - deployment candidate does not start migrations, freeze, or wrap-copy
+  ---
+  duration_ms: 1.8407
+  ...
+# Subtest: guest Send and legacy guest import handlers remain present
+ok 642 - guest Send and legacy guest import handlers remain present
+  ---
+  duration_ms: 1.9316
+  ...
+# ops_control_read_failed { code: '57P01' }
+# ops_control_read_failed { code: '57P01' }
+# ops_control_read_failed { code: '57P01' }
+# ops_control_read_failed { code: '57P01' }
+# ops_control_changed {
+#   key: 'v2_generation',
+#   actorId: '11111111-1111-4111-8111-111111111111',
+#   oldValue: null,
+#   newValue: 'read_only',
+#   revision: 1,
+#   reason: 'pause generation now'
+# }
+# Subtest: ops control is off unless PARLE_V2_OPS_CONTROL=1
+ok 643 - ops control is off unless PARLE_V2_OPS_CONTROL=1
+  ---
+  duration_ms: 3.1091
+  ...
+# Subtest: missing control row defaults to live
+ok 644 - missing control row defaults to live
+  ---
+  duration_ms: 1.0595
+  ...
+# Subtest: confirmed read_only stays read_only when the control read fails
+ok 645 - confirmed read_only stays read_only when the control read fails
+  ---
+  duration_ms: 3.2411
+  ...
+# Subtest: new sends bypass the live success cache and fail closed on control-read errors
+ok 646 - new sends bypass the live success cache and fail closed on control-read errors
+  ---
+  duration_ms: 1.2692
+  ...
+# Subtest: unknown control-read failure fail-closes to read_only
+ok 647 - unknown control-read failure fail-closes to read_only
+  ---
+  duration_ms: 1.1919
+  ...
+# Subtest: setGenerationControl requires confirmation, reason, and matching revision
+ok 648 - setGenerationControl requires confirmation, reason, and matching revision
+  ---
+  duration_ms: 4.9489
+  ...
+# Subtest: re-enable still requires LIVE confirmation even after a sticky read
+ok 649 - re-enable still requires LIVE confirmation even after a sticky read
+  ---
+  duration_ms: 0.5284
+  ...
+# Subtest: V2 docks onboarding above the composer after the first completed reply
+ok 650 - V2 docks onboarding above the composer after the first completed reply
+  ---
+  duration_ms: 9.1084
+  ...
+# Subtest: V2 onboarding still persists only after an explicit choice
+ok 651 - V2 onboarding still persists only after an explicit choice
+  ---
+  duration_ms: 2.5654
+  ...
+# Subtest: V2 writes and surface default off and are distinct from generation recovery
+ok 652 - V2 writes and surface default off and are distinct from generation recovery
+  ---
+  duration_ms: 2.9428
+  ...
+# Subtest: client surface flag never authorizes writes
+ok 653 - client surface flag never authorizes writes
+  ---
+  duration_ms: 0.7378
+  ...
+# Subtest: missing rollout table fails closed even with env flag
+ok 654 - missing rollout table fails closed even with env flag
+  ---
+  duration_ms: 1.0338
+  ...
+# Subtest: primary stays off unless env and database writes are both on
+ok 655 - primary stays off unless env and database writes are both on
+  ---
+  duration_ms: 0.7866
+  ...
+# Subtest: rehearsal still requires env plus database writes
+ok 656 - rehearsal still requires env plus database writes
+  ---
+  duration_ms: 0.6088
+  ...
+# Subtest: UI eligibility is server/db authoritative and ignores NEXT_PUBLIC
+ok 657 - UI eligibility is server/db authoritative and ignores NEXT_PUBLIC
+  ---
+  duration_ms: 0.9967
+  ...
+# Subtest: primary UI cannot become a usable cutover when writes are off or wraps are incomplete
+ok 658 - primary UI cannot become a usable cutover when writes are off or wraps are incomplete
+  ---
+  duration_ms: 3.5946
+  ...
+# Subtest: historyReady SQL does not treat migrated state as sufficient
+ok 659 - historyReady SQL does not treat migrated state as sufficient
+  ---
+  duration_ms: 1.2738
+  ...
+# Subtest: setV2Rollout refuses primary mutation even when authorizePrimary is set
+ok 660 - setV2Rollout refuses primary mutation even when authorizePrimary is set
+  ---
+  duration_ms: 2.292
+  ...
+# Subtest: wrong project and unreadable identity fail closed
+ok 661 - wrong project and unreadable identity fail closed
+  ---
+  duration_ms: 1.4443
+  ...
+# Subtest: daily skip is off unless explicitly set and never in production
+ok 662 - daily skip is off unless explicitly set and never in production
+  ---
+  duration_ms: 1.5601
+  ...
+# Subtest: burst override requires the test stub and is ignored in production
+ok 663 - burst override requires the test stub and is ignored in production
+  ---
+  duration_ms: 0.4128
+  ...
+# Subtest: recovery generation disable is off by default and ignored in production
+ok 664 - recovery generation disable is off by default and ignored in production
+  ---
+  duration_ms: 0.3761
+  ...
+# Subtest: provider stub is ignored in production even when PARLE_V2_TEST_STUB is set
+ok 665 - provider stub is ignored in production even when PARLE_V2_TEST_STUB is set
+  ---
+  duration_ms: 0.5193
+  ...
+# Subtest: synthetic local injects only when a stub kind is present
+ok 666 - synthetic local injects only when a stub kind is present
+  ---
+  duration_ms: 0.4604
+  ...
+# Subtest: voice composer reuses V2 send and does not auto-submit on silence
+ok 667 - voice composer reuses V2 send and does not auto-submit on silence
+  ---
+  duration_ms: 5.0747
+  ...
+# Subtest: guest and authed composers share the voice-first ChatInputBar
+ok 668 - guest and authed composers share the voice-first ChatInputBar
+  ---
+  duration_ms: 2.061
+  ...
+# Subtest: approved voice UI uses the Living Symbol instead of a decorative waveform
+ok 669 - approved voice UI uses the Living Symbol instead of a decorative waveform
+  ---
+  duration_ms: 1.8794
+  ...
+# Subtest: thread voice uses a compact composer panel instead of the full-page review
+ok 670 - thread voice uses a compact composer panel instead of the full-page review
+  ---
+  duration_ms: 2.9492
+  ...
+# (node:27896) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Project/parle/tests/unit/voiceSession.test.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Project\\parle\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: pause keeps transcript and does not send
+ok 671 - pause keeps transcript and does not send
+  ---
+  duration_ms: 4.8188
+  ...
+# Subtest: silence restart flag does not submit
+ok 672 - silence restart flag does not submit
+  ---
+  duration_ms: 0.7837
+  ...
+# Subtest: resume after pause keeps committed words
+ok 673 - resume after pause keeps committed words
+  ---
+  duration_ms: 0.6052
+  ...
+# Subtest: cancel restores the snapshot
+ok 674 - cancel restores the snapshot
+  ---
+  duration_ms: 0.4484
+  ...
+# Subtest: consecutive voice sends stay independent
+ok 675 - consecutive voice sends stay independent
+  ---
+  duration_ms: 2.281
+  ...
+# Subtest: finish then edit then send once
+ok 676 - finish then edit then send once
+  ---
+  duration_ms: 0.6424
+  ...
+# Subtest: transcription failure keeps the draft
+ok 677 - transcription failure keeps the draft
+  ---
+  duration_ms: 0.6897
+  ...
+# Subtest: elapsed limit moves to review without sending
+ok 678 - elapsed limit moves to review without sending
+  ---
+  duration_ms: 0.6969
+  ...
+# Subtest: formatElapsed is mm:ss
+ok 679 - formatElapsed is mm:ss
+  ---
+  duration_ms: 0.9449
+  ...
+# Subtest: permission failure with only a typed snapshot does not enter review
+ok 680 - permission failure with only a typed snapshot does not enter review
+  ---
+  duration_ms: 1.1724
+  ...
+# Subtest: requesting does not auto-send and confirmListening becomes listening
+ok 681 - requesting does not auto-send and confirmListening becomes listening
+  ---
+  duration_ms: 0.714
+  ...
+# Subtest: stale generation callbacks cannot rewrite another capture
+ok 682 - stale generation callbacks cannot rewrite another capture
+  ---
+  duration_ms: 0.3831
+  ...
+# Subtest: no-speech keeps listening without sending
+ok 683 - no-speech keeps listening without sending
+  ---
+  duration_ms: 0.3838
+  ...
+# Subtest: listening never auto-sends
+ok 684 - listening never auto-sends
+  ---
+  duration_ms: 0.3994
+  ...
+# Subtest: duplicate consecutive finals are not appended twice
+ok 685 - duplicate consecutive finals are not appended twice
+  ---
+  duration_ms: 0.279
+  ...
+# Subtest: cumulative speech results replace the engine segment instead of duplicating it
+ok 686 - cumulative speech results replace the engine segment instead of duplicating it
+  ---
+  duration_ms: 0.2354
+  ...
+# Subtest: readSpeechResults rebuilds finals from the full results list
+ok 687 - readSpeechResults rebuilds finals from the full results list
+  ---
+  duration_ms: 0.358
+  ...
+# Subtest: Done close keeps late finals and stays on review
+ok 688 - Done close keeps late finals and stays on review
+  ---
+  duration_ms: 0.3698
+  ...
+# Subtest: empty Done stays on review with recovery copy instead of resetting
+ok 689 - empty Done stays on review with recovery copy instead of resetting
+  ---
+  duration_ms: 0.1848
+  ...
+# Subtest: stale recognition errors after close do not leave review
+ok 690 - stale recognition errors after close do not leave review
+  ---
+  duration_ms: 0.2104
+  ...
+# Subtest: recognition language prefers en-US over unsupported locales
+ok 691 - recognition language prefers en-US over unsupported locales
+  ---
+  duration_ms: 0.3786
+  ...
+# Subtest: continue talking after edit appends to the edited transcript
+ok 692 - continue talking after edit appends to the edited transcript
+  ---
+  duration_ms: 0.231
+  ...
+# Subtest: server transcript replaces the live segment and keeps the edited base
+ok 693 - server transcript replaces the live segment and keeps the edited base
+  ---
+  duration_ms: 0.3182
+  ...
+# Subtest: empty server transcript keeps the browser draft
+ok 694 - empty server transcript keeps the browser draft
+  ---
+  duration_ms: 0.1798
+  ...
+# Subtest: Done then engine end keeps engineBase so late cumulative finals do not duplicate
+ok 695 - Done then engine end keeps engineBase so late cumulative finals do not duplicate
+  ---
+  duration_ms: 0.2022
+  ...
+# Subtest: late partial results after Done do not wipe earlier finals
+ok 696 - late partial results after Done do not wipe earlier finals
+  ---
+  duration_ms: 0.2474
+  ...
+# Subtest: empty recognition error while closing stays on review instead of idle home
+ok 697 - empty recognition error while closing stays on review instead of idle home
+  ---
+  duration_ms: 0.1787
+  ...
+# Subtest: live session ids do not look like a conversation switch
+ok 698 - live session ids do not look like a conversation switch
+  ---
+  duration_ms: 0.172
+  ...
+# Subtest: Send is rejected while closing or transcribing and accepted in review
+ok 699 - Send is rejected while closing or transcribing and accepted in review
+  ---
+  duration_ms: 0.2095
+  ...
+# Subtest: requesting and listening cannot submit
+ok 700 - requesting and listening cannot submit
+  ---
+  duration_ms: 0.2828
+  ...
+# Subtest: retryable transcription failure keeps the draft
+ok 701 - retryable transcription failure keeps the draft
+  ---
+  duration_ms: 0.218
+  ...
+# Subtest: paid transcription stays off by default
+ok 702 - paid transcription stays off by default
+  ---
+  duration_ms: 2.7948
+  ...
+# Subtest: allowlist and guest flags gate access
+ok 703 - allowlist and guest flags gate access
+  ---
+  duration_ms: 0.3802
+  ...
+# Subtest: mocked gpt-transcribe call does not rewrite and uses the current model
+ok 704 - mocked gpt-transcribe call does not rewrite and uses the current model
+  ---
+  duration_ms: 48.4782
+  ...
+# Subtest: voice usage and rate-limit tiers cap cost
+ok 705 - voice usage and rate-limit tiers cap cost
+  ---
+  duration_ms: 4.3611
+  ...
+1..705
+# tests 708
+# suites 3
+# pass 707
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 10480.3508

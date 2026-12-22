@@ -1,0 +1,1522 @@
+{
+  "origin": "http://127.0.0.1:3240",
+  "phase": "before",
+  "capturedAt": "2026-12-20T17:05:48.662Z",
+  "surfaces": [
+    {
+      "viewport": "320",
+      "surface": "landing",
+      "overflowX": 0,
+      "clientWidth": 320,
+      "scrollWidth": 320,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "text": "Start free",
+          "w": 88,
+          "h": 30
+        },
+        {
+          "text": "Log in",
+          "w": 57,
+          "h": 30
+        }
+      ]
+    },
+    {
+      "viewport": "320",
+      "surface": "dashboard",
+      "overflowX": 0,
+      "clientWidth": 320,
+      "scrollWidth": 320,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "viewport": "320",
+      "surface": "chat",
+      "empty": {
+        "overflowX": 0,
+        "clientWidth": 320,
+        "scrollWidth": 320,
+        "clipped": [
+          {
+            "tag": "span",
+            "text": "Cross-Mode",
+            "scrollWidth": 78,
+            "clientWidth": 66
+          }
+        ],
+        "smallTargets": [
+          {
+            "text": "Settings",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Open sidebar",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Chat",
+            "w": 55,
+            "h": 32
+          },
+          {
+            "text": "Focus",
+            "w": 63,
+            "h": 32
+          },
+          {
+            "text": "Explore conversation",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Conversation options",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Message actions",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Copy reply",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Remove from Moments",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Thumbs up",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Thumbs down",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Response preferences",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Message actions",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Attach image",
+            "w": 32,
+            "h": 32
+          },
+          {
+            "text": "Conversation mode: Cross-Mode",
+            "w": 104,
+            "h": 36
+          },
+          {
+            "text": "Expand writing space",
+            "w": 34,
+            "h": 34
+          }
+        ]
+      },
+      "thread": {
+        "overflowX": 0,
+        "clientWidth": 320,
+        "scrollWidth": 320,
+        "clipped": [
+          {
+            "tag": "span",
+            "text": "Cross-Mode",
+            "scrollWidth": 78,
+            "clientWidth": 66
+          }
+        ],
+        "smallTargets": [
+          {
+            "text": "Settings",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Open sidebar",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Chat",
+            "w": 55,
+            "h": 32
+          },
+          {
+            "text": "Focus",
+            "w": 63,
+            "h": 32
+          },
+          {
+            "text": "Explore conversation",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Conversation options",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Response preferences",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Copy message",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Resend message",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Edit message",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Copy reply",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Save to Moments",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Thumbs up",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Thumbs down",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Response preferences",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Attach image",
+            "w": 32,
+            "h": 32
+          }
+        ]
+      }
+    },
+    {
+      "viewport": "375",
+      "surface": "landing",
+      "overflowX": 0,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "text": "Start free",
+          "w": 88,
+          "h": 30
+        },
+        {
+          "text": "Log in",
+          "w": 57,
+          "h": 30
+        }
+      ]
+    },
+    {
+      "viewport": "375",
+      "surface": "dashboard",
+      "overflowX": 0,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "viewport": "375",
+      "surface": "chat",
+      "empty": {
+        "overflowX": 0,
+        "clientWidth": 375,
+        "scrollWidth": 375,
+        "clipped": [
+          {
+            "tag": "h1",
+            "text": "New Chat",
+            "scrollWidth": 80,
+            "clientWidth": 53
+          },
+          {
+            "tag": "span",
+            "text": "Cross-Mode",
+            "scrollWidth": 78,
+            "clientWidth": 66
+          }
+        ],
+        "smallTargets": [
+          {
+            "text": "Settings",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Open sidebar",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Chat",
+            "w": 55,
+            "h": 32
+          },
+          {
+            "text": "Focus",
+            "w": 63,
+            "h": 32
+          },
+          {
+            "text": "Explore conversation",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Conversation options",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Message actions",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Copy reply",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Remove from Moments",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Thumbs up",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Thumbs down",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Response preferences",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Message actions",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Copy reply",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Remove from Moments",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Thumbs up",
+            "w": 34,
+            "h": 34
+          }
+        ]
+      },
+      "thread": {
+        "overflowX": 0,
+        "clientWidth": 375,
+        "scrollWidth": 375,
+        "clipped": [
+          {
+            "tag": "h1",
+            "text": "New Chat",
+            "scrollWidth": 80,
+            "clientWidth": 53
+          },
+          {
+            "tag": "span",
+            "text": "Cross-Mode",
+            "scrollWidth": 78,
+            "clientWidth": 66
+          }
+        ],
+        "smallTargets": [
+          {
+            "text": "Settings",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Open sidebar",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Chat",
+            "w": 55,
+            "h": 32
+          },
+          {
+            "text": "Focus",
+            "w": 63,
+            "h": 32
+          },
+          {
+            "text": "Explore conversation",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Conversation options",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Message actions",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Copy reply",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Remove from Moments",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Thumbs up",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Thumbs down",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Response preferences",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Copy message",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Resend message",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Edit message",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Copy reply",
+            "w": 34,
+            "h": 34
+          }
+        ]
+      }
+    },
+    {
+      "viewport": "390",
+      "surface": "landing",
+      "overflowX": 0,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "text": "Start free",
+          "w": 88,
+          "h": 30
+        },
+        {
+          "text": "Log in",
+          "w": 57,
+          "h": 30
+        }
+      ]
+    },
+    {
+      "viewport": "390",
+      "surface": "dashboard",
+      "overflowX": 0,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "viewport": "390",
+      "surface": "chat",
+      "empty": {
+        "overflowX": 0,
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "clipped": [
+          {
+            "tag": "h1",
+            "text": "New Chat",
+            "scrollWidth": 80,
+            "clientWidth": 68
+          },
+          {
+            "tag": "span",
+            "text": "Cross-Mode",
+            "scrollWidth": 78,
+            "clientWidth": 66
+          }
+        ],
+        "smallTargets": [
+          {
+            "text": "Settings",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Open sidebar",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Chat",
+            "w": 55,
+            "h": 32
+          },
+          {
+            "text": "Focus",
+            "w": 63,
+            "h": 32
+          },
+          {
+            "text": "Explore conversation",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Conversation options",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Message actions",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Copy reply",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Remove from Moments",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Thumbs up",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Thumbs down",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Response preferences",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Message actions",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Copy reply",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Remove from Moments",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Thumbs up",
+            "w": 34,
+            "h": 34
+          }
+        ]
+      },
+      "thread": {
+        "overflowX": 0,
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "clipped": [
+          {
+            "tag": "h1",
+            "text": "New Chat",
+            "scrollWidth": 80,
+            "clientWidth": 68
+          },
+          {
+            "tag": "span",
+            "text": "Cross-Mode",
+            "scrollWidth": 78,
+            "clientWidth": 66
+          }
+        ],
+        "smallTargets": [
+          {
+            "text": "Settings",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Open sidebar",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Chat",
+            "w": 55,
+            "h": 32
+          },
+          {
+            "text": "Focus",
+            "w": 63,
+            "h": 32
+          },
+          {
+            "text": "Explore conversation",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Conversation options",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Message actions",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Copy reply",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Remove from Moments",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Thumbs up",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Thumbs down",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Response preferences",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Copy message",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Resend message",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Edit message",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Copy reply",
+            "w": 34,
+            "h": 34
+          }
+        ]
+      }
+    },
+    {
+      "viewport": "430",
+      "surface": "landing",
+      "overflowX": 0,
+      "clientWidth": 430,
+      "scrollWidth": 430,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "text": "Start free",
+          "w": 88,
+          "h": 30
+        },
+        {
+          "text": "Log in",
+          "w": 57,
+          "h": 30
+        }
+      ]
+    },
+    {
+      "viewport": "430",
+      "surface": "dashboard",
+      "overflowX": 0,
+      "clientWidth": 430,
+      "scrollWidth": 430,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "viewport": "430",
+      "surface": "chat",
+      "empty": {
+        "overflowX": 0,
+        "clientWidth": 430,
+        "scrollWidth": 430,
+        "clipped": [
+          {
+            "tag": "span",
+            "text": "Cross-Mode",
+            "scrollWidth": 78,
+            "clientWidth": 66
+          }
+        ],
+        "smallTargets": [
+          {
+            "text": "Settings",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Open sidebar",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Chat",
+            "w": 55,
+            "h": 32
+          },
+          {
+            "text": "Focus",
+            "w": 63,
+            "h": 32
+          },
+          {
+            "text": "Explore conversation",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Conversation options",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Message actions",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Copy reply",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Remove from Moments",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Thumbs up",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Thumbs down",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Response preferences",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Message actions",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Copy reply",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Remove from Moments",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Thumbs up",
+            "w": 34,
+            "h": 34
+          }
+        ]
+      },
+      "thread": {
+        "overflowX": 0,
+        "clientWidth": 430,
+        "scrollWidth": 430,
+        "clipped": [
+          {
+            "tag": "span",
+            "text": "Cross-Mode",
+            "scrollWidth": 78,
+            "clientWidth": 66
+          }
+        ],
+        "smallTargets": [
+          {
+            "text": "Settings",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Open sidebar",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Chat",
+            "w": 55,
+            "h": 32
+          },
+          {
+            "text": "Focus",
+            "w": 63,
+            "h": 32
+          },
+          {
+            "text": "Explore conversation",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Conversation options",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Message actions",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Copy reply",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Remove from Moments",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Thumbs up",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Thumbs down",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Response preferences",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Copy message",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Resend message",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Edit message",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Copy reply",
+            "w": 34,
+            "h": 34
+          }
+        ]
+      }
+    },
+    {
+      "viewport": "tablet",
+      "surface": "landing",
+      "overflowX": 0,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "text": "Start free",
+          "w": 105,
+          "h": 35
+        },
+        {
+          "text": "Log in",
+          "w": 83,
+          "h": 35
+        }
+      ]
+    },
+    {
+      "viewport": "tablet",
+      "surface": "dashboard",
+      "overflowX": 0,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "text": "Pin navigation open",
+          "w": 42,
+          "h": 39
+        },
+        {
+          "text": "Home",
+          "w": 42,
+          "h": 44
+        },
+        {
+          "text": "Chat",
+          "w": 42,
+          "h": 44
+        },
+        {
+          "text": "Chapters",
+          "w": 42,
+          "h": 44
+        },
+        {
+          "text": "Quotes Book",
+          "w": 42,
+          "h": 44
+        },
+        {
+          "text": "Journal archive",
+          "w": 42,
+          "h": 44
+        },
+        {
+          "text": "Settings",
+          "w": 42,
+          "h": 44
+        },
+        {
+          "text": "",
+          "w": 42,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "viewport": "tablet",
+      "surface": "chat",
+      "empty": {
+        "overflowX": 0,
+        "clientWidth": 768,
+        "scrollWidth": 768,
+        "clipped": [],
+        "smallTargets": [
+          {
+            "text": "parlé home",
+            "w": 102,
+            "h": 34
+          },
+          {
+            "text": "New chat",
+            "w": 232,
+            "h": 40
+          },
+          {
+            "text": "Moments",
+            "w": 232,
+            "h": 40
+          },
+          {
+            "text": "New Chat",
+            "w": 243,
+            "h": 35
+          },
+          {
+            "text": "New Chat",
+            "w": 243,
+            "h": 35
+          },
+          {
+            "text": "Settings",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Open sidebar",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Chat",
+            "w": 55,
+            "h": 32
+          },
+          {
+            "text": "Focus",
+            "w": 63,
+            "h": 32
+          },
+          {
+            "text": "Explore conversation",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Conversation options",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Message actions",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Copy reply",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Remove from Moments",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Thumbs up",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Thumbs down",
+            "w": 34,
+            "h": 34
+          }
+        ]
+      },
+      "thread": {
+        "overflowX": 0,
+        "clientWidth": 768,
+        "scrollWidth": 768,
+        "clipped": [],
+        "smallTargets": [
+          {
+            "text": "parlé home",
+            "w": 102,
+            "h": 34
+          },
+          {
+            "text": "New chat",
+            "w": 232,
+            "h": 40
+          },
+          {
+            "text": "Moments",
+            "w": 232,
+            "h": 40
+          },
+          {
+            "text": "New Chat",
+            "w": 243,
+            "h": 35
+          },
+          {
+            "text": "New Chat",
+            "w": 243,
+            "h": 35
+          },
+          {
+            "text": "Settings",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Open sidebar",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Chat",
+            "w": 55,
+            "h": 32
+          },
+          {
+            "text": "Focus",
+            "w": 63,
+            "h": 32
+          },
+          {
+            "text": "Explore conversation",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Conversation options",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Copy reply",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Remove from Moments",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Thumbs up",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Thumbs down",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Response preferences",
+            "w": 34,
+            "h": 34
+          }
+        ]
+      }
+    },
+    {
+      "viewport": "desktop",
+      "surface": "landing",
+      "overflowX": 0,
+      "clientWidth": 1280,
+      "scrollWidth": 1280,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "text": "Start free",
+          "w": 105,
+          "h": 35
+        },
+        {
+          "text": "Log in",
+          "w": 83,
+          "h": 35
+        },
+        {
+          "text": "Open menu",
+          "w": 38,
+          "h": 38
+        }
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "surface": "dashboard",
+      "overflowX": 0,
+      "clientWidth": 1280,
+      "scrollWidth": 1280,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "text": "Pin navigation open",
+          "w": 42,
+          "h": 39
+        },
+        {
+          "text": "Home",
+          "w": 42,
+          "h": 44
+        },
+        {
+          "text": "Chat",
+          "w": 42,
+          "h": 44
+        },
+        {
+          "text": "Chapters",
+          "w": 42,
+          "h": 44
+        },
+        {
+          "text": "Quotes Book",
+          "w": 42,
+          "h": 44
+        },
+        {
+          "text": "Journal archive",
+          "w": 42,
+          "h": 44
+        },
+        {
+          "text": "Settings",
+          "w": 42,
+          "h": 44
+        },
+        {
+          "text": "",
+          "w": 42,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "surface": "chat",
+      "empty": {
+        "overflowX": 0,
+        "clientWidth": 1280,
+        "scrollWidth": 1280,
+        "clipped": [],
+        "smallTargets": [
+          {
+            "text": "Go back",
+            "w": 32,
+            "h": 32
+          },
+          {
+            "text": "parlé home",
+            "w": 102,
+            "h": 34
+          },
+          {
+            "text": "Collapse sidebar",
+            "w": 32,
+            "h": 32
+          },
+          {
+            "text": "New chat",
+            "w": 232,
+            "h": 40
+          },
+          {
+            "text": "Moments",
+            "w": 232,
+            "h": 40
+          },
+          {
+            "text": "New Chat",
+            "w": 243,
+            "h": 35
+          },
+          {
+            "text": "Archive New Chat",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "New Chat",
+            "w": 243,
+            "h": 35
+          },
+          {
+            "text": "Archive New Chat",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Settings",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Open sidebar",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Chat",
+            "w": 55,
+            "h": 32
+          },
+          {
+            "text": "Focus",
+            "w": 63,
+            "h": 32
+          },
+          {
+            "text": "Explore conversation",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Conversation options",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Message actions",
+            "w": 28,
+            "h": 28
+          }
+        ]
+      },
+      "thread": {
+        "overflowX": 0,
+        "clientWidth": 1280,
+        "scrollWidth": 1280,
+        "clipped": [],
+        "smallTargets": [
+          {
+            "text": "Go back",
+            "w": 32,
+            "h": 32
+          },
+          {
+            "text": "parlé home",
+            "w": 102,
+            "h": 34
+          },
+          {
+            "text": "Collapse sidebar",
+            "w": 32,
+            "h": 32
+          },
+          {
+            "text": "New chat",
+            "w": 232,
+            "h": 40
+          },
+          {
+            "text": "Moments",
+            "w": 232,
+            "h": 40
+          },
+          {
+            "text": "New Chat",
+            "w": 243,
+            "h": 35
+          },
+          {
+            "text": "Archive New Chat",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "New Chat",
+            "w": 243,
+            "h": 35
+          },
+          {
+            "text": "Archive New Chat",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Settings",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "text": "Open sidebar",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Chat",
+            "w": 55,
+            "h": 32
+          },
+          {
+            "text": "Focus",
+            "w": 63,
+            "h": 32
+          },
+          {
+            "text": "Explore conversation",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Conversation options",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Message actions",
+            "w": 28,
+            "h": 28
+          }
+        ]
+      }
+    },
+    {
+      "viewport": "390",
+      "surface": "guest-chat",
+      "consent": {
+        "overflowX": 0,
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "clipped": [
+          {
+            "tag": "span",
+            "text": "Cross-Mode",
+            "scrollWidth": 78,
+            "clientWidth": 66
+          }
+        ],
+        "smallTargets": [
+          {
+            "text": "",
+            "w": 114,
+            "h": 30
+          },
+          {
+            "text": "",
+            "w": 114,
+            "h": 30
+          },
+          {
+            "text": "Conversation mode: Cross-Mode",
+            "w": 104,
+            "h": 36
+          },
+          {
+            "text": "Expand writing space",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Start voice message",
+            "w": 35,
+            "h": 35
+          },
+          {
+            "text": "Send",
+            "w": 35,
+            "h": 35
+          }
+        ]
+      },
+      "after": {
+        "overflowX": 0,
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "clipped": [
+          {
+            "tag": "span",
+            "text": "Cross-Mode",
+            "scrollWidth": 78,
+            "clientWidth": 66
+          }
+        ],
+        "smallTargets": [
+          {
+            "text": "",
+            "w": 114,
+            "h": 30
+          },
+          {
+            "text": "",
+            "w": 114,
+            "h": 30
+          },
+          {
+            "text": "Conversation mode: Cross-Mode",
+            "w": 104,
+            "h": 36
+          },
+          {
+            "text": "Expand writing space",
+            "w": 34,
+            "h": 34
+          },
+          {
+            "text": "Start voice message",
+            "w": 35,
+            "h": 35
+          },
+          {
+            "text": "Send",
+            "w": 35,
+            "h": 35
+          }
+        ]
+      }
+    }
+  ]
+}

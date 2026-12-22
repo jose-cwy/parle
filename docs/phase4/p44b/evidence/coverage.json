@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026-12-20T08:45:00.000Z",
+  "crisis": {
+    "guestDailyCap": "executed",
+    "guestBurst": "executed",
+    "authenticatedDailyCap": "executed",
+    "authenticatedBurst": "executed",
+    "legacySendDailyCap": "fixed and retested",
+    "processingLock": "executed after burst window",
+    "desktopMobileUi": "executed",
+    "accountIsolation": "executed",
+    "cannedNotStubbed": "executed"
+  },
+  "performance": {
+    "mobileLanding": "executed",
+    "mobileJournal": "executed",
+    "chatFocusExistingConversation": "executed",
+    "navStateAt200": "executed, neither=0"
+  },
+  "reliability": {
+    "sessionExpiryDraft": "executed desktop and mobile",
+    "interruptedRetry": "executed, one user turn recovered",
+    "newChatDuringGeneration": "executed, no leak",
+    "longStream": "executed",
+    "chaptersSaveFailRetry": "executed",
+    "chaptersPlaybackFail": "executed",
+    "chaptersDeleteFail": "executed",
+    "momentsDeleteFail": "executed",
+    "voiceFocus": "p14 and voice-flow suites",
+    "p33bKendra": "failed because seeded Kendra fact was already absent"
+  }
+}

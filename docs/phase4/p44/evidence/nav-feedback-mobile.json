@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-20T10:09:19.795Z",
+  "samples": [
+    {
+      "hop": "/^Chapters$/i",
+      "at120": {
+        "textLen": 549,
+        "branded": true,
+        "feedback": true,
+        "sample": "parlé T Home Chat Chapters Quotes ‹ Home PRIVATE TO YOU Chapters. A little space"
+      }
+    },
+    {
+      "hop": "/^Quotes/i",
+      "at120": {
+        "textLen": 102,
+        "branded": true,
+        "feedback": true,
+        "sample": "parlé T Home Chat Chapters Quotes parlé Opening quotes… parlé — A private space "
+      }
+    },
+    {
+      "hop": "/^Home$/i",
+      "at120": {
+        "textLen": 261,
+        "branded": true,
+        "feedback": true,
+        "sample": "parlé T Home Chat Chapters Quotes SUNDAY, 20 DECEMBER Good evening. This is your"
+      }
+    },
+    {
+      "hop": "/^Chat$/i",
+      "at120": {
+        "textLen": 261,
+        "branded": true,
+        "feedback": true,
+        "sample": "parlé T Home Chat Chapters Quotes SUNDAY, 20 DECEMBER Good evening. This is your"
+      }
+    }
+  ]
+}

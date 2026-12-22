@@ -6,6 +6,7 @@ import { fileURLToPath } from 'url'
 import {
   CHAPTERS_MAX_SECONDS,
   chaptersHasUnsavedCapture,
+  chaptersHideAction,
   chaptersMediaSupported,
   chaptersPauseSupported,
   mapChaptersMediaError,
@@ -29,6 +30,15 @@ test('max duration is five minutes and production ignores test query overrides',
   assert.equal(CHAPTERS_MAX_SECONDS, 300)
   assert.equal(resolveChaptersMaxSeconds({ maxSeconds: '3' }, 'production'), 300)
   assert.equal(resolveChaptersMaxSeconds({ maxSeconds: '3' }, 'development'), 3)
+})
+
+test('hiding the page finishes an active recording and releases an unused preview', () => {
+  assert.equal(chaptersHideAction('recording'), 'finish')
+  assert.equal(chaptersHideAction('paused'), 'finish')
+  assert.equal(chaptersHideAction('preview'), 'release')
+  assert.equal(chaptersHideAction('requesting'), 'release')
+  assert.equal(chaptersHideAction('review'), 'none')
+  assert.equal(chaptersHideAction('idle'), 'none')
 })
 
 test('permission and unsupported errors are mapped without leaking internals', () => {

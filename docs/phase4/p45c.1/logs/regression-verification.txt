@@ -1,0 +1,18 @@
+P4.5c.1 remaining regression verification
+Origin: http://127.0.0.1:3220
+Updated: tests/e2e/audit.spec.js crisis cases only
+
+Six previously failed cases:
+  ok 1 [chromium] audit.spec.js crisis message returns Singapore hotlines
+  ok 2 [chromium] canvas-view.spec.js authenticated shell still uses Canvas layout
+  ok 3 [chromium] canvas-view.spec.js failed authenticated deletion stays open with an error
+  ok 4 [mobile] audit.spec.js crisis message returns Singapore hotlines
+  ok 5 [mobile] canvas-view.spec.js authenticated shell still uses Canvas layout
+  ok 6 [mobile] canvas-view.spec.js failed authenticated deletion stays open with an error
+
+6 passed (37.6s)
+0 failed
+
+Frozen integrity: allMatch true
+HTTPS: https://127.0.0.1:3243/chat 200
+HTTPS: https://192.168.68.57:3243/chat 200

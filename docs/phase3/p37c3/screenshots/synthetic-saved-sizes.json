@@ -1,17 +1,17 @@
 {
   "video": {
-    "id": "7be5edf5-8a49-4214-9bf7-04a03230547b",
+    "id": "b82fbd86-4b2c-43e5-b80c-4d641b808338",
     "mode": "video",
     "mime": "video/webm",
-    "durationMs": 1472,
+    "durationMs": 1412,
     "durationSec": 1,
-    "byteSize": 25510,
+    "byteSize": 24544,
     "title": "Quiet evening",
-    "recordedAt": "2026-12-20T05:43:19.646Z",
-    "createdAt": "2026-12-20T05:43:23.135Z",
+    "recordedAt": "2026-12-20T10:35:09.345Z",
+    "createdAt": "2026-12-20T10:35:13.876Z",
     "playable": true,
     "availability": "ok",
-    "hasThumb": false
+    "hasThumb": true
   },
   "note": "synthetic canvas/oscillator, not a laptop camera"
 }

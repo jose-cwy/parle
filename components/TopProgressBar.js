@@ -5,7 +5,12 @@ export default function TopProgressBar({ visible, opacity, width, completing }) 
     <div
       className="top-progress"
       style={{ opacity }}
-      aria-hidden="true"
+      data-parle-nav-feedback="true"
+      role="progressbar"
+      aria-label="Opening"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(width)}
     >
       <div
         className={`top-progress__bar${completing ? ' top-progress__bar--completing' : ''}`}

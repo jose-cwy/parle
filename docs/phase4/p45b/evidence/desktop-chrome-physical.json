@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-12-20T10:27:19.849Z",
+  "origin": "https://127.0.0.1:3243",
+  "browser": "installed Google Chrome",
+  "note": "Physical Windows PC, real installed browser, real camera/microphone. Not phone or Safari evidence.",
+  "steps": {
+    "secureContext": true,
+    "chatLoaded": true,
+    "guestSend": true,
+    "crisis": true,
+    "voiceAvailable": true,
+    "voiceUiOpened": true,
+    "loginStatus": 200,
+    "chaptersHeading": true,
+    "previewReady": true,
+    "previewCopy": true,
+    "recordingStarted": true,
+    "paused": true,
+    "resumed": true,
+    "review": true,
+    "playbackPresent": true,
+    "duration": null,
+    "canSeek": false,
+    "mimeHint": "0:02 · video/webm",
+    "discardAvailable": true,
+    "saved": false
+  }
+}

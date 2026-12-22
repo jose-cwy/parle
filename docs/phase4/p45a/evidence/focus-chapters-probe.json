@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-12-20T09:53:00.000Z",
+  "origin": "http://127.0.0.1:3220",
+  "note": "Synthetic media and Playwright engines only. Not physical camera or real Safari evidence.",
+  "chromium": {
+    "focusReturn": true,
+    "recording": true,
+    "hideMovesToReview": true,
+    "videoWebm": true,
+    "videoMp4": true
+  },
+  "firefox": {
+    "focusReturn": true,
+    "recording": true,
+    "hideMovesToReview": true,
+    "speechRecognition": false,
+    "videoWebm": true,
+    "videoMp4": false
+  },
+  "webkit": {
+    "focusReturn": true,
+    "mediaRecorder": false,
+    "getUserMedia": false,
+    "unsupportedFallback": true,
+    "note": "Playwright WebKit on Windows does not expose MediaRecorder or getUserMedia. This is not proof of real Safari behaviour."
+  }
+}

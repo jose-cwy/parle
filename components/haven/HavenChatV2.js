@@ -3,7 +3,8 @@ import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { Check, ChevronLeft, ChevronRight, Clock, CloudRain, Copy, Heart, MessageCircle, Mic, MoreHorizontal, Pencil, RotateCcw, X } from 'lucide-react'
-import { fetchAuthUser } from '../../lib/authSession'
+import { fetchAuthUser, hadAuthSession } from '../../lib/authSession'
+import { containsCrisisLanguage } from '../../lib/chatSafety'
 import { cn } from '../../lib/cn'
 import { pulseWarmth } from '../../lib/warmthPulse'
 import { useTopProgress } from '../../lib/hooks/useTopProgress'
@@ -1028,6 +1029,8 @@ export default function HavenChat() {
   const router = useRouter()
   const [messages, setMessages] = useState([])
   const [historyLoading, setHistoryLoading] = useState(true)
+  const [authResolved, setAuthResolved] = useState(false)
+  const [sessionEnded, setSessionEnded] = useState(false)
   const [composerRestore, setComposerRestore] = useState(null)
   const composerDraftRef = useRef('')
   const [loadingRevision, setLoadingRevision] = useState(0)
@@ -1683,6 +1686,13 @@ export default function HavenChat() {
         const authed = Boolean(authUser)
         setIsAuthed(authed)
         setUser(authUser)
+        setAuthResolved(true)
+        if (!authed && hadAuthSession()) {
+          setSessionEnded(true)
+          setHistoryLoading(false)
+          return
+        }
+        setSessionEnded(false)
 
         if (authed) {
           setChatLocalUserId(authUser.id)
@@ -1708,7 +1718,14 @@ export default function HavenChat() {
             })),
           ])
           if (!active) return
-          const conversations = listed.unauthorized ? [] : listed.conversations
+          if (listed.unauthorized) {
+            setSessionEnded(true)
+            setIsAuthed(false)
+            setUser(null)
+            setHistoryLoading(false)
+            return
+          }
+          const conversations = listed.conversations
           const archived = (archivedListed.unauthorized ? [] : archivedListed.conversations)
             .filter((row) => row.origin !== 'legacy_timeline')
           setServerConversations(conversations)
@@ -1879,7 +1896,13 @@ export default function HavenChat() {
           .catch(() => {})
       } catch {
         if (active) {
+          setAuthResolved(true)
           setIsAuthed(false)
+          if (hadAuthSession()) {
+            setSessionEnded(true)
+            setHistoryLoading(false)
+            return
+          }
           const urlId = readConversationIdFromUrl()
           if (urlId && !hasUserMessages(messagesRef.current) && !pendingReplyRef.current) {
             applyConversationUnavailable()
@@ -2348,9 +2371,9 @@ export default function HavenChat() {
         data?.message
         || (res.status === 429
           ? data?.error === 'processing'
-            ? 'Still finishing the last reply. Your message is saved.'
+            ? 'Still finishing the last reply. Your message is still here.'
             : 'slow down a little.'
-          : 'That reply did not come through. Your message is saved — try again.')
+          : 'That reply did not come through. Your message is still here — try again.')
       commitMessages(
         conversationId,
         (prev) => [...(prev || []), createSystemNotice(notice)],
@@ -2618,6 +2641,9 @@ export default function HavenChat() {
         ...(prev || []),
         createSystemNotice(PROVIDER_ERROR_COPY, { retryable: true }),
       ], { chatModeId: mode.id, opGen })
+      if (isViewingStorageKey(storageKey) && userText) {
+        setComposerRestore({ key: Date.now(), text: userText })
+      }
       return
     }
 
@@ -2969,7 +2995,10 @@ export default function HavenChat() {
     ) {
       return false
     }
-    if (!isAuthed && guestUsageRemaining === 0) return false
+    if (!isAuthed && guestUsageRemaining === 0 && !containsCrisisLanguage(v)) {
+      setComposerRestore({ key: Date.now(), text: v })
+      return false
+    }
     if (sendInflightRef.current) return false
     sendInflightRef.current = true
 
@@ -3577,11 +3606,13 @@ export default function HavenChat() {
   const inputDisabled =
     thinking
     || historyLoading
-    || guestDailyCapReached
+    || !authResolved
+    || sessionEnded
     || viewingLegacy
     || generationBlocked
     || (isAuthed && !v2WritesOn)
-  const showEmptyUI = !conversationUnavailable && !viewingLegacy && !generationBlocked && (entryExiting || (!hasLiveUserMessages && !thinking))
+  const chatSurfaceReady = authResolved && !historyLoading && !sessionEnded
+  const showEmptyUI = chatSurfaceReady && !conversationUnavailable && !viewingLegacy && !generationBlocked && (entryExiting || (!hasLiveUserMessages && !thinking))
   const exchanges = useMemo(() => pairExchanges(messages), [messages])
   const conversationIdForMoments = isAuthed
     ? activeSessionId
@@ -3799,6 +3830,8 @@ export default function HavenChat() {
     >
       <ParleChatSidebar
         isAuthed={isAuthed}
+        authResolved={authResolved}
+        sessionEnded={sessionEnded}
         user={user}
         sessions={sidebarSessions}
         activeSessionId={resolvedActiveSessionId}
@@ -3857,11 +3890,13 @@ export default function HavenChat() {
       />
 
       <div className="parle-chat-main">
-        <ParleChatMobileToolbar onOpenHistory={() => setMobileSidebarOpen(true)} />
+        {chatSurfaceReady && !showEmptyUI ? null : (
+          <ParleChatMobileToolbar onOpenHistory={() => setMobileSidebarOpen(true)} />
+        )}
         {sidebarCollapsed ? (
           <ParleChatSidebarExpandButton onClick={expandSidebar} />
         ) : null}
-        {!showEmptyUI ? (
+        {chatSurfaceReady && !showEmptyUI ? (
           <CanvasHeader
             title={liveSessionTitle}
             view={canvasView}
@@ -3885,7 +3920,24 @@ export default function HavenChat() {
         <div className={cn('parle-canvas-stage', exploreOpen && !showEmptyUI && 'has-explore')}>
         <div ref={scrollRef} className="parle-chat-main__scroll">
           <div className="parle-chat-main__scroll-inner">
-          {!hasLiveUserMessages && returningOpening ? (
+          {sessionEnded ? (
+            <div className="parle-chat-history-banner" role="status" aria-live="polite" data-testid="session-ended">
+              <p className="parle-chat-history-banner__label">Session ended</p>
+              <p className="parle-chat-history-banner__text">
+                Your session ended. Sign in again to open this account. Guest chat is a separate space and is not mixed with your saved conversations.
+              </p>
+              <div className="parle-chat-history-banner__actions">
+                <Link href="/login?next=/chat" className="parle-chat-history-banner__btn parle-chat-history-banner__btn--primary">
+                  Sign in
+                </Link>
+              </div>
+            </div>
+          ) : !authResolved || historyLoading ? (
+            <div className="parle-route-shell parle-route-shell--inline" data-parle-nav-feedback="true" role="status" aria-live="polite" aria-busy="true">
+              <p className="parle-route-shell__brand">parlé</p>
+              <p className="parle-route-shell__copy">Opening chat…</p>
+            </div>
+          ) : !hasLiveUserMessages && returningOpening ? (
             <div className="parle-chat__messages">
               <Bubble
                 msg={{
@@ -4116,9 +4168,8 @@ export default function HavenChat() {
             />
 
             <div className="parle-chat-empty-state__input parle-chat-empty-state__input--center">
-              {guestDailyCapReached ? (
-                <GuestLimitBlock />
-              ) : generationBlocked ? null : (
+              {guestDailyCapReached ? <GuestLimitBlock /> : null}
+              {generationBlocked ? null : (
                 <VoiceHomeStage
                   disabled={inputDisabled || thinking}
                   onSend={onSendStable}
@@ -4137,7 +4188,7 @@ export default function HavenChat() {
         )}
 
         <div className="parle-chat-main__bottom-fixed">
-          {!isAuthed && <GuestConsentBanner visible />}
+          {authResolved && !isAuthed && <GuestConsentBanner visible />}
           <div className="parle-chat-main__bottom-inner">
             <OnboardingSheet
               open={onboardingSheetOpen}

@@ -419,10 +419,10 @@ export function useParleSettings(isAuthed = true) {
         setLivingGroups(Array.isArray(data?.groups) ? data.groups : [])
         showStatus('Removed.')
       } else {
-        showStatus("couldn't save, try again")
+        showStatus('Could not remove that memory. It is still saved.')
       }
     } catch {
-      showStatus("couldn't save, try again")
+      showStatus('Could not remove that memory. It is still saved.')
     } finally {
       setDeletingFactId('')
     }

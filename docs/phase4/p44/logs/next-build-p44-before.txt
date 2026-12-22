@@ -1,0 +1,128 @@
+   Linting and checking validity of types ...
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Collecting page data ...
+   Generating static pages (0/19) ...
+   Generating static pages (4/19) 
+   Generating static pages (9/19) 
+   Generating static pages (14/19) 
+ ✓ Generating static pages (19/19) 
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (pages)                              Size     First Load JS
+┌ ○ / (343 ms)                             9.01 kB         161 kB
+├   /_app                                  0 B             152 kB
+├ λ /404                                   625 B           153 kB
+├ λ /admin                                 2.79 kB         155 kB
+├ λ /admin/ai                              1.49 kB         153 kB
+├ λ /admin/conversations                   2.75 kB         155 kB
+├ λ /admin/feedback                        2.79 kB         155 kB
+├ λ /admin/insights                        265 B           152 kB
+├ λ /admin/ops                             1.68 kB         154 kB
+├ λ /admin/retention                       2.78 kB         155 kB
+├ λ /admin/users                           1.84 kB         154 kB
+├ λ /admin/users/[id]                      2.52 kB         155 kB
+├ λ /api/admin/conversations               0 B             152 kB
+├ λ /api/admin/feedback                    0 B             152 kB
+├ λ /api/admin/insights                    0 B             152 kB
+├ λ /api/admin/ops                         0 B             152 kB
+├ λ /api/admin/ops/v2-generation           0 B             152 kB
+├ λ /api/admin/overview                    0 B             152 kB
+├ λ /api/admin/retention                   0 B             152 kB
+├ λ /api/admin/users                       0 B             152 kB
+├ λ /api/admin/users/[id]                  0 B             152 kB
+├ λ /api/auth/google/callback              0 B             152 kB
+├ λ /api/auth/google/complete              0 B             152 kB
+├ λ /api/auth/google/start                 0 B             152 kB
+├ λ /api/auth/login                        0 B             152 kB
+├ λ /api/auth/logout                       0 B             152 kB
+├ λ /api/auth/me                           0 B             152 kB
+├ λ /api/auth/preferred-name               0 B             152 kB
+├ λ /api/auth/register                     0 B             152 kB
+├ λ /api/auth/terms-accept                 0 B             152 kB
+├ λ /api/auth/terms-status                 0 B             152 kB
+├ λ /api/auth/verify-email                 0 B             152 kB
+├ λ /api/auth/verify-email/change          0 B             152 kB
+├ λ /api/auth/verify-email/resend          0 B             152 kB
+├ λ /api/auth/verify-email/status          0 B             152 kB
+├ λ /api/auth/verify-email/test-mailbox    0 B             152 kB
+├ λ /api/chapters                          0 B             152 kB
+├ λ /api/chapters/[id]                     0 B             152 kB
+├ λ /api/chapters/[id]/media               0 B             152 kB
+├ λ /api/chapters/[id]/thumb               0 B             152 kB
+├ λ /api/chat/clear                        0 B             152 kB
+├ λ /api/chat/context                      0 B             152 kB
+├ λ /api/chat/guest-send                   0 B             152 kB
+├ λ /api/chat/guest-usage                  0 B             152 kB
+├ λ /api/chat/history                      0 B             152 kB
+├ λ /api/chat/import-guest                 0 B             152 kB
+├ λ /api/chat/import-guest-conversations   0 B             152 kB
+├ λ /api/chat/recap                        0 B             152 kB
+├ λ /api/chat/reflect                      0 B             152 kB
+├ λ /api/chat/repeat-sentiment             0 B             152 kB
+├ λ /api/chat/returning-opening            0 B             152 kB
+├ λ /api/chat/send                         0 B             152 kB
+├ λ /api/chat/session-end                  0 B             152 kB
+├ λ /api/chat/session-title                0 B             152 kB
+├ λ /api/chat/sessions                     0 B             152 kB
+├ λ /api/chat/v2-status                    0 B             152 kB
+├ λ /api/chat/write-status                 0 B             152 kB
+├ λ /api/conversations                     0 B             152 kB
+├ λ /api/conversations/[id]                0 B             152 kB
+├ λ /api/conversations/[id]/messages       0 B             152 kB
+├ λ /api/conversations/legacy              0 B             152 kB
+├ λ /api/cron/guest-email-followups        0 B             152 kB
+├ λ /api/events                            0 B             152 kB
+├ λ /api/feedback                          0 B             152 kB
+├ λ /api/feedback/product                  0 B             152 kB
+├ λ /api/gamification/progress             0 B             152 kB
+├ λ /api/guest/email                       0 B             152 kB
+├ λ /api/health                            0 B             152 kB
+├ λ /api/journal                           0 B             152 kB
+├ λ /api/journal/[id]                      0 B             152 kB
+├ λ /api/memory                            0 B             152 kB
+├ λ /api/moments                           0 B             152 kB
+├ λ /api/moments/[id]                      0 B             152 kB
+├ λ /api/moments/count                     0 B             152 kB
+├ λ /api/quotes                            0 B             152 kB
+├ λ /api/quotes/favorites                  0 B             152 kB
+├ λ /api/quotes/read                       0 B             152 kB
+├ λ /api/user/account                      0 B             152 kB
+├ λ /api/user/last-session-summary         0 B             152 kB
+├ λ /api/user/living-profile               0 B             152 kB
+├ λ /api/user/onboarding                   0 B             152 kB
+├ λ /api/user/parle-settings               0 B             152 kB
+├ λ /api/user/settings                     0 B             152 kB
+├ λ /api/voice/status                      0 B             152 kB
+├ λ /api/voice/transcribe                  0 B             152 kB
+├ ○ /chapters                              9.01 kB         161 kB
+├ ○ /chat                                  44.7 kB         212 kB
+├ ○ /contact (320 ms)                      2.15 kB         154 kB
+├ ○ /dashboard (301 ms)                    3.86 kB         156 kB
+├ ○ /diary (330 ms)                        304 B           152 kB
+├ ○ /explore (339 ms)                      749 B           153 kB
+├ ○ /journal                               6.11 kB         158 kB
+├ ○ /login                                 3.19 kB         159 kB
+├ ○ /moments (306 ms)                      3.03 kB         167 kB
+├ ○ /privacy (350 ms)                      4.35 kB         156 kB
+├ ○ /quotes (306 ms)                       3.98 kB         156 kB
+├ ○ /register (370 ms)                     7.95 kB         160 kB
+├ ○ /terms (303 ms)                        3.71 kB         156 kB
+├ ○ /verify-email (363 ms)                 2.03 kB         154 kB
+├ ○ /verify-email/pending (304 ms)         2.2 kB          154 kB
+├ ○ /verify-email/recovery                 2.45 kB         154 kB
+├ ○ /verify-email/required                 2.03 kB         154 kB
+└ ○ /welcome                               2.04 kB         154 kB
++ First Load JS shared by all              234 kB
+  ├ chunks/framework-fae63b21a27d6472.js   45.4 kB
+  ├ chunks/main-398766bf7cb58ceb.js        33 kB
+  ├ chunks/pages/_app-fe313659c254add3.js  72.8 kB
+  ├ chunks/webpack-fa99431b15635937.js     836 B
+  └ css/e4ab6e25039e6e6e.css               82 kB
+
+ƒ Middleware                               25.5 kB
+
+λ  (Server)  server-side renders at runtime (uses getInitialProps or getServerSideProps)
+○  (Static)  automatically rendered as static HTML (uses no initial props)
+

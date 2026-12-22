@@ -1,6 +1,7 @@
 import { containsCrisisLanguage, CRISIS_SAFETY_REPLY } from '../../../lib/chatSafety'
 import { isOutOfScope, getRedirectResponse } from '../../../lib/chatGuardrails'
 import { insertChatMessage, getRecentChatMessages } from '../../../lib/chatMemoryDb'
+import { persistLegacyCrisisOnce } from '../../../lib/parle/crisisPersist'
 import {
   buildRuntimeChatCompletionMessages,
   promptIdentityHeaders,
@@ -44,6 +45,7 @@ import { sanitizeRequestedModeId } from '../../../lib/parle/modes'
 import {
   getProcessingBlock,
   runChatAbuseChecks,
+  validateChatMessageInput,
   withChatProcessing,
 } from '../../../lib/chatAbuse'
 import { assertLegacyWritesAdmitted } from '../../../lib/parle/legacyWriteBarrier'
@@ -83,6 +85,29 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Invalid image attachment' })
     }
     const safeImages = imageCheck.images
+
+    const previewText = sanitizeChatMessage(text) || ''
+    if (containsCrisisLanguage(previewText)) {
+      const messageCheck = validateChatMessageInput(text)
+      if (!messageCheck.ok) {
+        return res.status(messageCheck.status).json(messageCheck.body)
+      }
+      await assertLegacyWritesAdmitted()
+      const persisted = await persistLegacyCrisisOnce({
+        userId: payload.id,
+        userText: messageCheck.text,
+        assistantText: CRISIS_SAFETY_REPLY,
+      })
+      if (persisted?.persisted) {
+        await recordAuthedChatActivity({
+          userId: payload.id,
+          modeId: modeId || 'cross',
+          sessionKey: sessionId,
+          isNewSession: Boolean(isNewSession),
+        }).catch(() => null)
+      }
+      return res.status(200).json({ reply: CRISIS_SAFETY_REPLY, safety: true })
+    }
 
     const processing = getProcessingBlock(req, { userId: payload.id })
     if (processing.blocked) {
@@ -127,14 +152,19 @@ export default async function handler(req, res) {
     await assertLegacyWritesAdmitted()
 
     if (containsCrisisLanguage(userText)) {
-      await insertChatMessage(payload.id, 'user', userText)
-      await insertChatMessage(payload.id, 'assistant', CRISIS_SAFETY_REPLY)
-      await recordAuthedChatActivity({
+      const persisted = await persistLegacyCrisisOnce({
         userId: payload.id,
-        modeId: modeId || 'cross',
-        sessionKey: sessionId,
-        isNewSession: Boolean(isNewSession),
-      }).catch(() => null)
+        userText,
+        assistantText: CRISIS_SAFETY_REPLY,
+      })
+      if (persisted?.persisted) {
+        await recordAuthedChatActivity({
+          userId: payload.id,
+          modeId: modeId || 'cross',
+          sessionKey: sessionId,
+          isNewSession: Boolean(isNewSession),
+        }).catch(() => null)
+      }
       return res.status(200).json({ reply: CRISIS_SAFETY_REPLY, safety: true })
     }
 

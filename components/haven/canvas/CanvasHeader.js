@@ -13,7 +13,7 @@ export default function CanvasHeader({
   return (
     <header className="parle-canvas-header">
       {showSidebarToggle ? (
-        <button type="button" className="parle-canvas-iconbtn" onClick={onOpenSidebar} aria-label="Open sidebar">
+        <button type="button" className="parle-canvas-iconbtn parle-canvas-header__sidebar" onClick={onOpenSidebar} aria-label="Open sidebar">
           <PanelLeftOpen size={18} strokeWidth={1.8} />
         </button>
       ) : null}
@@ -26,12 +26,12 @@ export default function CanvasHeader({
           Focus
         </button>
       </div>
-      <button type="button" className="parle-canvas-iconbtn" onClick={onOpenExplore} aria-label="Explore conversation">
+      <button type="button" className="parle-canvas-iconbtn parle-canvas-header__explore" onClick={onOpenExplore} aria-label="Explore conversation">
         <ListTree size={18} strokeWidth={1.8} />
       </button>
       <button
         type="button"
-        className={cn('parle-canvas-iconbtn')}
+        className={cn('parle-canvas-iconbtn', 'parle-canvas-header__options')}
         onClick={onOpenOptions}
         aria-label="Conversation options"
       >

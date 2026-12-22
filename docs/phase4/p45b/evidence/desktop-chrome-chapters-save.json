@@ -1,0 +1,45 @@
+{
+  "generatedAt": "2026-12-20T10:28:03.356Z",
+  "channel": "chrome",
+  "origin": "https://127.0.0.1:3243",
+  "loginStatus": 200,
+  "media": {
+    "duration": null,
+    "readyState": 0,
+    "videoWidth": 0,
+    "videoHeight": 0,
+    "currentTime": 0.3,
+    "seeked": true,
+    "error": 4
+  },
+  "afterSaveText": "‹\nHome\n\nPRIVATE TO YOU\n\nChapters.\n\nA little space for every version of you.\n\nVideo\nAudio only\n\nSAVED · PRIVATE\n\nSun, Dec 20\n\nSun, Dec 20 · 6:28 PM · 0:03 · Video\n\nOnly you can play this. It is not shared and it is not part of Chat.\n\nBack to capture\nDelete\nYour chapters\n\nJust for you. No audience, no judgement.\n\nDECEMBER 2026\n\nSun, Dec 20\nSun, Dec 20 · 6:28 PM · 0:03 · Video\nSun, Dec 20\nSun, Dec 20 · 6:27 PM · 0:03 · Video\nSun, Dec 20\nSun, Dec 20 · 6:08 PM · 0:02 · Video\nSun, Dec 20\nSun, Dec 20 · 6:08 PM · 0:01 · Audio\n\nPast writing\nEarlier written pages stay private here if you want them.",
+  "savedNotice": false,
+  "saveError": null,
+  "uploads": [
+    {
+      "url": "https://127.0.0.1:3243/api/chapters",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "https://127.0.0.1:3243/api/chapters",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "https://127.0.0.1:3243/api/chapters",
+      "status": 201,
+      "method": "POST"
+    },
+    {
+      "url": "https://127.0.0.1:3243/api/chapters",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "url": "https://127.0.0.1:3243/api/chapters/a0859272-ed6f-4dfa-bb9b-a05f93b0a762/media",
+      "status": 200,
+      "method": "GET"
+    }
+  ]
+}

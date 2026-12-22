@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-12-22T13:51:12.218Z",
+  "http": [
+    {
+      "url": "https://127.0.0.1:3243/chat",
+      "status": 200
+    },
+    {
+      "url": "https://192.168.68.57:3243/chat",
+      "status": 200
+    }
+  ],
+  "browserAcceptedCert": {
+    "local": {
+      "href": "https://127.0.0.1:3243/chat",
+      "protocol": "https:",
+      "isSecureContext": true
+    },
+    "lan": {
+      "href": "https://192.168.68.57:3243/chat",
+      "protocol": "https:",
+      "isSecureContext": true
+    }
+  },
+  "note": "Playwright ignoreHTTPSErrors accepts the test certificate. Founder iPhone Safari must show a trusted lock, not Not Secure, before treating the session as a secure context."
+}

@@ -1,0 +1,46 @@
+{
+  "generatedAt": "2026-12-20T07:17:55.451Z",
+  "origin": "http://127.0.0.1:3222",
+  "desktop": {
+    "project": "desktop",
+    "results": {
+      "quotes": {
+        "errorVisible": true,
+        "savedBefore": "Saved\n0",
+        "savedAfter": "Saved\n0",
+        "unchanged": true
+      },
+      "journal": {
+        "errorVisible": true,
+        "stillThere": true
+      },
+      "memory": {
+        "errorVisible": true,
+        "stillThere": true,
+        "fact": "You often stay in Cross-Mode."
+      },
+      "momentsLoaded": true
+    }
+  },
+  "mobile": {
+    "project": "mobile",
+    "results": {
+      "quotes": {
+        "errorVisible": true,
+        "savedBefore": "Saved\n0",
+        "savedAfter": "Saved\n0",
+        "unchanged": true
+      },
+      "journal": {
+        "errorVisible": true,
+        "stillThere": true
+      },
+      "memory": {
+        "errorVisible": true,
+        "stillThere": true,
+        "fact": "You often stay in Cross-Mode."
+      },
+      "momentsLoaded": true
+    }
+  }
+}

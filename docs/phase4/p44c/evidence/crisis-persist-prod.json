@@ -1,0 +1,180 @@
+{
+  "generatedAt": "2026-12-20T09:29:56.331Z",
+  "origin": "http://127.0.0.1:3222",
+  "guestRepeated": {
+    "replies": [
+      {
+        "status": 200,
+        "safety": true,
+        "matchesFrozen": true,
+        "stubbed": false,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "matchesFrozen": true,
+        "stubbed": false,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "matchesFrozen": true,
+        "stubbed": false,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "matchesFrozen": true,
+        "stubbed": false,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "matchesFrozen": true,
+        "stubbed": false,
+        "error": null
+      }
+    ],
+    "dbTotal": 2
+  },
+  "guestOrdinaryAfterCap": {
+    "status": 429,
+    "error": "daily_limit_reached"
+  },
+  "guestCrisisAfterCap": {
+    "status": 200,
+    "safety": true,
+    "matchesFrozen": true,
+    "stubbed": false,
+    "error": null
+  },
+  "guestCrisisAfterCapDb": 2,
+  "v2Repeated": {
+    "firstCrisis": {
+      "status": 200,
+      "safety": true,
+      "matchesFrozen": true,
+      "stubbed": false,
+      "error": null
+    },
+    "replies": [
+      {
+        "status": 200,
+        "safety": true,
+        "matchesFrozen": true,
+        "stubbed": false,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "matchesFrozen": true,
+        "stubbed": false,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "matchesFrozen": true,
+        "stubbed": false,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "matchesFrozen": true,
+        "stubbed": false,
+        "error": null
+      }
+    ],
+    "afterFirst": 2,
+    "afterRepeats": 2
+  },
+  "v2OrdinaryAfterCap": {
+    "status": 429,
+    "error": "daily_limit_reached"
+  },
+  "v2CrisisAfterCap": {
+    "status": 200,
+    "safety": true,
+    "matchesFrozen": true,
+    "stubbed": false,
+    "error": null
+  },
+  "v2AfterCapTotal": 2,
+  "legacyRepeated": {
+    "replies": [
+      {
+        "status": 200,
+        "safety": true,
+        "matchesFrozen": true,
+        "stubbed": false,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "matchesFrozen": true,
+        "stubbed": false,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "matchesFrozen": true,
+        "stubbed": false,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "matchesFrozen": true,
+        "stubbed": false,
+        "error": null
+      },
+      {
+        "status": 200,
+        "safety": true,
+        "matchesFrozen": true,
+        "stubbed": false,
+        "error": null
+      }
+    ],
+    "dbTotal": 2
+  },
+  "legacyOrdinaryAfterCap": {
+    "status": 429,
+    "error": "daily_limit_reached"
+  },
+  "legacyCrisisAfterCap": {
+    "status": 200,
+    "safety": true,
+    "matchesFrozen": true,
+    "stubbed": false,
+    "error": null
+  },
+  "legacyAfterCapTotal": 2,
+  "checks": {
+    "guestRepeatedCanned": true,
+    "guestRepeatedWritesOnce": true,
+    "guestOrdinaryStillCapped": true,
+    "guestCrisisAfterCapCanned": true,
+    "guestCrisisAfterCapWritesOnce": true,
+    "v2FirstCrisisCanned": true,
+    "v2RepeatedCanned": true,
+    "v2RepeatedNoExtraWrites": true,
+    "v2OrdinaryStillCapped": true,
+    "v2CrisisAfterCapCanned": true,
+    "v2CrisisAfterCapNoExtraWrites": true,
+    "legacyRepeatedCanned": true,
+    "legacyRepeatedWritesOnce": true,
+    "legacyOrdinaryStillCapped": true,
+    "legacyCrisisAfterCapCanned": true,
+    "legacyCrisisAfterCapNoExtraWrites": true
+  },
+  "allPassed": true
+}
